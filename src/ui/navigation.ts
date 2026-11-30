@@ -28,7 +28,7 @@ const dashboardNavigation = [...new Set(screens.map(s => s.group))]
   }));
 
 export const navigation = dashboardNavigation.map(group => group.group === "Research & Decisions"
-  ? { ...group, items: [...group.items, ["acb-scoring", "ACB Scoring Details"] as const, ["vnm-scoring", "VNM Scoring Details"] as const] }
+  ? { ...group, items: [...group.items, ["acb-scoring", "ACB Scoring Details"] as const, ["vnm-scoring", "VNM Scoring Details"] as const, ["company-assessment/FPT", "FPT Company Assessment"] as const] }
   : group);
 
 export function isDashboardScreen(value: string): value is DashboardScreenId {
