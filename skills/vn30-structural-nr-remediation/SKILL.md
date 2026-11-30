@@ -13,6 +13,7 @@ Accept exactly one ticker, qualified sector, baseline cutoff and pinned universe
 4. Complete one resolution and validation review. Compare with approved sector topics and bands, challenge adjacent bands, verify against raw source for a mapping repair and check scope and clocks. Record VERIFIED for a defensible band, CONSERVATIVE at the minimum of the lowest supported approved band, or N/R with null points. End each row RESOLVED or ESCALATED. Version proposals and record blockers and approval requirements.
 5. Retain one final diagnostic packet per execution and the decision matrix. Retry the same packet deterministically. A substantive new input or approved rule requires a separately scoped execution. Apply the existing assessment, trusted review, scoring and publication gates for any successor.
 
+    # Historical ACB example. Use the requested ticker and its packet.
     python3 -B tools/scoring/structural_nr.py --ticker ACB --universe-version vn30-20260803-reviewed-20261115 --packet docs/fundamental-data-engine/structural-nr-remediation/2026-11-23/ACB_DIAGNOSTIC.json
 
 The [governance contract](../../docs/03%20SCORING/STRUCTURAL_NR_REMEDIATION_v1.0.md) defines the validation rules. The tool reads pinned files and emits to stdout. A trusted orchestrator host can call diagnose(context, packet) with the packet digest bound in the prepared request, then return ticker-scoped evidence and blockers using the existing queue contract. The validator checks recorded reviews. Economic judgment and receipt verification remain with the designated reviewers and existing gates.
@@ -109,3 +110,7 @@ Audit retained materials first and distinguish extracted, unextracted, derivable
 ### Reasoned Economic Judgment v1.0
 
 Challenge specific economic contradictions using RV01–RV06 and RB01–RB05. Missing exact project IRR or causal ESOP benefit alone does not justify rejection. Missing data do not support zero and no proven harm does not establish positive discipline. Only CA-REINV and CA-DIL have approved REJ research band semantics. See the [approved REJ baseline](../../docs/03%20SCORING/REASONED_ECONOMIC_JUDGMENT_v1.0.md).
+
+### Unified research workflow reference
+
+Use the N/R taxonomy and bounded stop rule. Distinguish denied authority from insufficient evidence before remediation. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)

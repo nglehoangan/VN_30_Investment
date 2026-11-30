@@ -15,7 +15,7 @@ python3 -B skills/vn30-rollout-orchestrator/scripts/runtime.py prepare \
   --purpose RETROSPECTIVE_RESEARCH --universe-version vn30-20260803-reviewed-20261115 --sector INDUSTRIAL
 ```
 
-Lệnh này chỉ tạo context, không chạy worker. Dùng ticker/context đã kiểm tra khi thực hiện các bước dưới đây; worker/script cũ không phải lối bỏ qua guard. Output/evidence/checkpoint/blocker phải gắn executionId và đúng ticker. Không tái dùng authority, assessment, deployment hoặc publication permission của mã khác. Chỉ kiểm kê/readiness toàn universe mới được read-only nhiều mã; xử lý nhiều mã phải qua [orchestrator tuần tự](../vn30-rollout-orchestrator/SKILL.md), concurrency=1. Không tự cấp approval hoặc kích hoạt production.
+Ví dụ trên chỉ minh họa bộ tham số VNM. Lệnh này chỉ tạo context, không chạy worker. Dùng ticker/context đã kiểm tra khi thực hiện các bước dưới đây; worker/script cũ không phải lối bỏ qua guard. Output/evidence/checkpoint/blocker phải gắn executionId và đúng ticker. Không tái dùng authority, assessment, deployment hoặc publication permission của mã khác. Chỉ kiểm kê/readiness toàn universe mới được read-only nhiều mã; xử lý nhiều mã phải qua [orchestrator tuần tự](../vn30-rollout-orchestrator/SKILL.md), concurrency=1. Không tự cấp approval hoặc kích hoạt production.
 
 
 Dùng trong repository VN_30_Investment. Các đường dẫn `docs/`, `src/`, `data/`, `skills/` dưới đây tính từ gốc repo. Skill là quy trình nghiên cứu và đối chiếu acceptance, không phải pipeline tự động bảo đảm đóng S1–S5 hoặc công cụ phát lệnh giao dịch.
@@ -163,3 +163,7 @@ The [scoped research pilot](../../docs/fundamental-data-engine/fpt-capital-alloc
 ### Reasoned Economic Judgment v1.0
 
 The analyst owns the economic conclusion, reasoned assumptions, counterevidence and confidence. Portfolio deployment, implementation and observed operating results can support mixed reinvestment under REJ. Evaluate equity compensation against enterprise scale, recurrence, design and safeguards. Keep confidence independent of points and unknown causal benefit estimates unfilled. Only CA-REINV and CA-DIL have approved REJ research band semantics. See the [approved REJ baseline](../../docs/03%20SCORING/REASONED_ECONOMIC_JUDGMENT_v1.0.md).
+
+### Unified research workflow reference
+
+Resolve the approved sector and rubric route from the registry. Preserve distinct economic judgments, confidence, review limitations and maximum rules. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)

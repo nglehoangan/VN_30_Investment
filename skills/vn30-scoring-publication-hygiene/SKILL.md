@@ -101,3 +101,7 @@ Audit retained materials first and distinguish extracted, unextracted, derivable
 ### Reasoned Economic Judgment v1.0
 
 Label REJ totals as versioned research, including provisional Effective Scores. Do not assume cross-version equivalence. Preserve formal authority, Risk Policy, ranking, actionability and publication restrictions. Only CA-REINV and CA-DIL have approved REJ research band semantics. See the [approved REJ baseline](../../docs/03%20SCORING/REASONED_ECONOMIC_JUDGMENT_v1.0.md).
+
+### Unified research workflow reference
+
+Validate the versioned research read model independently of the separate governed formal publisher. Keep approval, coverage, direct N/R and provisional origins visible. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)

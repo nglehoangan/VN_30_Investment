@@ -41,3 +41,7 @@ Audit retained materials first and distinguish extracted, unextracted, derivable
 ### Reasoned Economic Judgment v1.0
 
 Use eligible public facts, scope-aligned assumptions and observed outcomes. Independent external analysts are optional corroboration. Preserve adverse evidence, distinguish calculated exposure from observed loss, and do not fabricate causal offsets. Only CA-REINV and CA-DIL have approved REJ research band semantics. See the [approved REJ baseline](../../docs/03%20SCORING/REASONED_ECONOMIC_JUDGMENT_v1.0.md).
+
+### Unified research workflow reference
+
+Evidence coverage owns the retained-data-first gate. Treat a lead as a lead until scope, source and admissible time qualify. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)

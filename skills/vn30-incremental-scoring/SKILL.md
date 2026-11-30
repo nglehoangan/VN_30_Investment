@@ -98,3 +98,7 @@ Audit retained materials first and distinguish extracted, unextracted, derivable
 ### Reasoned Economic Judgment v1.0
 
 Track REJ methodology independently of canonical and legacy research semantics. Qualify dated applicability before preserving historical points, keep direct current N/R visible, and preserve confidence separately from points and validity. Only CA-REINV and CA-DIL have approved REJ research band semantics. See the [approved REJ baseline](../../docs/03%20SCORING/REASONED_ECONOMIC_JUDGMENT_v1.0.md).
+
+### Unified research workflow reference
+
+Distinguish first assessment, incremental evidence, material events, dated provisional review, annual baseline, methodology migration and full re-score. Reopen only approved affected rows; a quarterly filing does not by itself reopen all rubrics. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)

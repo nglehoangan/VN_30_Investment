@@ -1,0 +1,41 @@
+{
+  "sharedAuthority": "VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md",
+  "roles": [
+    {
+      "skill": "equity-s1-s5-assessment",
+      "dependsOnWhenApplicable": "vn30-evidence-coverage-closure",
+      "handsOffTo": "vn30-rollout-orchestrator"
+    },
+    {
+      "skill": "vn30-evidence-coverage-closure",
+      "dependsOnWhenApplicable": "vn30-external-research-evidence",
+      "handsOffTo": "equity-s1-s5-assessment"
+    },
+    {
+      "skill": "vn30-incremental-scoring",
+      "dependsOnWhenApplicable": "equity-s1-s5-assessment",
+      "handsOffTo": "vn30-rollout-orchestrator"
+    },
+    {
+      "skill": "vn30-rollout-orchestrator",
+      "dependsOnWhenApplicable": "vn30-incremental-scoring",
+      "handsOffTo": "vn30-scoring-publication-hygiene"
+    },
+    {
+      "skill": "vn30-structural-nr-remediation",
+      "dependsOnWhenApplicable": "vn30-evidence-coverage-closure",
+      "handsOffTo": "equity-s1-s5-assessment"
+    },
+    {
+      "skill": "vn30-scoring-publication-hygiene",
+      "dependsOnWhenApplicable": "vn30-rollout-orchestrator",
+      "handsOffTo": null
+    },
+    {
+      "skill": "vn30-external-research-evidence",
+      "dependsOnWhenApplicable": "vn30-evidence-coverage-closure",
+      "handsOffTo": "equity-s1-s5-assessment"
+    }
+  ],
+  "note": "External research follows retained audit and separate intake authority. Optional handoffs do not create repeated remediation or job recursion."
+}

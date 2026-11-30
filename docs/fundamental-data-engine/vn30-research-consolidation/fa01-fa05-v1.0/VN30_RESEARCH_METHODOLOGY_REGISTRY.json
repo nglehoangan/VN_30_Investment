@@ -1,0 +1,631 @@
+{
+  "id": "vn30-unified-research-methodology-v1.0",
+  "methods": [
+    {
+      "id": "INVESTMENT_CONSTITUTION",
+      "version": "approved versions",
+      "status": "APPROVED_CANONICAL",
+      "approvalAndSources": [
+        {
+          "path": "docs/01 SYSTEM/DECISION_FRAMEWORK_v1.0.md",
+          "sha256": "e1929fd8d8fe337c3d80fe2c76dfbd48e1f41d2d4b4a0618b42269b2635f8b1d"
+        },
+        {
+          "path": "docs/01 SYSTEM/INVESTMENT_POLICY.md",
+          "sha256": "7160610b4c415a08f4a88b5d20ca6cc079119d5da552791f0c26781da7bd8e4c"
+        },
+        {
+          "path": "docs/01 SYSTEM/RISK_POLICY_v1.0.md",
+          "sha256": "3785c1bb39b80435655a1621b2afbda992c38beaff82edebc0c67b0bc54ee744"
+        },
+        {
+          "path": "docs/01 SYSTEM/SCORING_MODEL_v1.0.md",
+          "sha256": "2afc75a20e13d08b88459f57b39a6ebb13f91452fc8b3313a0e817ea0dd44aff"
+        },
+        {
+          "path": "docs/01 SYSTEM/SYSTEM_PROMPT_v1.0.md",
+          "sha256": "9004087f00df2b0d85fc09edd0f3d9ad2c514d7d6d5278d01cbe1707fa16a189"
+        }
+      ],
+      "rubrics": [
+        "BQ-EQ",
+        "BQ-MOAT",
+        "BQ-CASH",
+        "BQ-RES",
+        "FH-BS",
+        "FH-LIQ",
+        "FH-STRESS",
+        "GQ-HIST",
+        "GQ-FWD",
+        "GQ-INC",
+        "IC-IND",
+        "IC-POS",
+        "IC-CYCLE",
+        "VAL-PRIMARY",
+        "VAL-RET",
+        "VAL-MOS",
+        "RG-GOV",
+        "RG-RISK",
+        "RG-UNC",
+        "CA-REINV",
+        "CA-DIST",
+        "CA-DIL",
+        "CA-PSV"
+      ],
+      "precedence": 1,
+      "predecessor": null,
+      "scope": "CONSTITUTION",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "CANONICAL_M3",
+      "version": "1.0.0",
+      "status": "APPROVED_CANONICAL",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/METRIC_DEFINITIONS.md",
+          "sha256": "c624180510ecbaf652c7120ebdcc331bfa80f72b2d772380d1caeec35c0b697c"
+        },
+        {
+          "path": "docs/03 SCORING/SECTOR_NORMALIZATION.md",
+          "sha256": "0c32d15fb2ed5fec67f3887231d4116b379edb29d8eb0b25b654a40c48f715e4"
+        },
+        {
+          "path": "docs/03 SCORING/SCORING_ENGINE.md",
+          "sha256": "c30f6c4009587bdb7d820b36f91b459665670d3acb222777bcec21b817283019"
+        },
+        {
+          "path": "src/domain/scoring/methodology.ts",
+          "sha256": "e7031bf6b00e38670016888928ceb941e5c3a524016a1f8ce84123aca6c7da41"
+        }
+      ],
+      "rubrics": [
+        "BQ-EQ",
+        "BQ-MOAT",
+        "BQ-CASH",
+        "BQ-RES",
+        "FH-BS",
+        "FH-LIQ",
+        "FH-STRESS",
+        "GQ-HIST",
+        "GQ-FWD",
+        "GQ-INC",
+        "IC-IND",
+        "IC-POS",
+        "IC-CYCLE",
+        "VAL-PRIMARY",
+        "VAL-RET",
+        "VAL-MOS",
+        "RG-GOV",
+        "RG-RISK",
+        "RG-UNC",
+        "CA-REINV",
+        "CA-DIST",
+        "CA-DIL",
+        "CA-PSV"
+      ],
+      "precedence": 2,
+      "predecessor": null,
+      "scope": "CANONICAL",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "FORMAL_EXECUTABLE",
+      "version": "exact pinned versions",
+      "status": "APPROVED_FORMAL",
+      "approvalAndSources": [
+        {
+          "path": "src/infrastructure/source-admission/current-scoring-authority.ts",
+          "sha256": "3f72f70344395a0dd8cfc7562b04341589dc004fbcb371db208a2c9c87a190ec"
+        },
+        {
+          "path": "src/domain/current-scoring/limited-coverage.ts",
+          "sha256": "8f82133d4f64542b56d0e8e395784d3f0f7f2882ad8dbd950bfcc68c371fec22"
+        }
+      ],
+      "rubrics": [
+        "BQ-EQ",
+        "BQ-MOAT",
+        "BQ-CASH",
+        "BQ-RES",
+        "FH-BS",
+        "FH-LIQ",
+        "FH-STRESS",
+        "GQ-HIST",
+        "GQ-FWD",
+        "GQ-INC",
+        "IC-IND",
+        "IC-POS",
+        "IC-CYCLE",
+        "VAL-PRIMARY",
+        "VAL-RET",
+        "VAL-MOS",
+        "RG-GOV",
+        "RG-RISK",
+        "RG-UNC",
+        "CA-REINV",
+        "CA-DIST",
+        "CA-DIL",
+        "CA-PSV"
+      ],
+      "precedence": 3,
+      "predecessor": null,
+      "scope": "EXACT_SEPARATE_GOVERNED_BINDING",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP1_current",
+      "version": "current",
+      "status": "APPROVED_RESEARCH",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/BQ_EQ_EFFECTIVE_SCORE_ADDENDUM_v1.2.json",
+          "sha256": "658d63e3c0c954f850b96f0fa80954c280a6d9816c1c7436d6d8468383bf3bbe"
+        },
+        {
+          "path": "docs/03 SCORING/BQ_EQ_EVIDENCE_SUFFICIENCY_v1.0.json",
+          "sha256": "67420743de7e94261ca0bcdaca08510a94294fee1e81d3c748c5e616c85857ef"
+        },
+        {
+          "path": "docs/03 SCORING/BQ_EQ_INCREMENTAL_ASSESSMENT_v1.2.json",
+          "sha256": "68a39c2aa8ad5fe15296bb0507d01141ec8259abfd0de0034b67e73813d3a105"
+        },
+        {
+          "path": "docs/03 SCORING/BQ_MOAT_EVIDENCE_SUFFICIENCY_v1.0.json",
+          "sha256": "c5185e27429c6ae3fa0998e6608e249c33d11cd851d2fab5136dd92ae5ada85c"
+        },
+        {
+          "path": "docs/03 SCORING/BUSINESS_QUALITY_CASH_RES_AMENDMENTS_v1.0.json",
+          "sha256": "7d3b59a56aa75cc2f9c23811f60c4ca0604b3879e01ffa04e8dbce1f3727cdc7"
+        }
+      ],
+      "rubrics": [
+        "BQ-EQ",
+        "BQ-MOAT",
+        "BQ-CASH",
+        "BQ-RES"
+      ],
+      "precedence": 4,
+      "predecessor": null,
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP2_1.0",
+      "version": "1.0",
+      "status": "APPROVED_RESEARCH",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/WP2_FINANCIAL_HEALTH_AMENDMENT_v1.0.json",
+          "sha256": "d29e72c60270f92ed94520d21c7e1a0f394ea2aedcb7287799ff58ab984b4cea"
+        }
+      ],
+      "rubrics": [
+        "FH-BS",
+        "FH-LIQ",
+        "FH-STRESS"
+      ],
+      "precedence": 4,
+      "predecessor": null,
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP2_1.1",
+      "version": "1.1",
+      "status": "SUPERSEDED",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/WP2_FINANCIAL_HEALTH_DUAL_ROUTE_v1.1.json",
+          "sha256": "6943044153e4de8a185bec1b07378c6912c006cec6039d0ca21fda2ce1f31811"
+        }
+      ],
+      "rubrics": [
+        "FH-LIQ",
+        "FH-STRESS"
+      ],
+      "precedence": 4,
+      "predecessor": "WP2_1.0",
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP2_1.2",
+      "version": "1.2",
+      "status": "APPROVED_RESEARCH",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json",
+          "sha256": "e6449f12c24109ec4997b5413b2998a2dd67052df423614a794c266cc093d79a"
+        }
+      ],
+      "rubrics": [
+        "FH-LIQ",
+        "FH-STRESS"
+      ],
+      "precedence": 4,
+      "predecessor": "WP2_1.1",
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP3_1.0",
+      "version": "1.0",
+      "status": "APPROVED_RESEARCH",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/WP3_GROWTH_QUALITY_AMENDMENT_v1.0.json",
+          "sha256": "715ee68d51ba9c3183d1c1fa7696f305d3ab8bd4bb730f373f9b4ef1d3029b96"
+        }
+      ],
+      "rubrics": [
+        "GQ-HIST",
+        "GQ-FWD",
+        "GQ-INC"
+      ],
+      "precedence": 4,
+      "predecessor": null,
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP4_1.0",
+      "version": "1.0",
+      "status": "APPROVED_RESEARCH",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/WP4_INDUSTRY_COMPETITIVE_POSITION_AMENDMENT_v1.0.json",
+          "sha256": "ef9a4a3e2af51c1ebe54566cf1167bdc7091474a0ebc0c7e5cb8659200b12cb1"
+        }
+      ],
+      "rubrics": [
+        "IC-IND",
+        "IC-POS",
+        "IC-CYCLE"
+      ],
+      "precedence": 4,
+      "predecessor": null,
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP5_1.0",
+      "version": "1.0",
+      "status": "RETAINED_HISTORICAL",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/WP5_VALUATION_FORWARD_RETURN_AMENDMENT_v1.0.json",
+          "sha256": "dd375002a38a9a2ed1f6c3e4d3b3dc554bd89595dfdffa8020e8f886e496486c"
+        }
+      ],
+      "rubrics": [
+        "VAL-PRIMARY",
+        "VAL-RET",
+        "VAL-MOS"
+      ],
+      "precedence": 4,
+      "predecessor": null,
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP5_1.1",
+      "version": "1.1",
+      "status": "RETAINED_HISTORICAL",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/WP5_VALUATION_FORWARD_RETURN_AMENDMENT_v1.1.json",
+          "sha256": "6cb4c8eab18192d73fdc4dee9c9912abc3f10822f16fe71d4706f9954e8ca605"
+        }
+      ],
+      "rubrics": [
+        "VAL-PRIMARY",
+        "VAL-RET",
+        "VAL-MOS"
+      ],
+      "precedence": 4,
+      "predecessor": "WP5_1.0",
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP5_1.2",
+      "version": "1.2",
+      "status": "RETAINED_HISTORICAL",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/WP5_VALUATION_FORWARD_RETURN_AMENDMENT_v1.2.json",
+          "sha256": "feb3fd19b16c3ec94233cbbe15b445c489b669f272815a311661a8c7b7335b6e"
+        }
+      ],
+      "rubrics": [
+        "VAL-PRIMARY",
+        "VAL-RET",
+        "VAL-MOS"
+      ],
+      "precedence": 4,
+      "predecessor": "WP5_1.1",
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP5_2.0",
+      "version": "2.0",
+      "status": "APPROVED_RESEARCH",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/WP5_VALUE_INVESTING_ANALYSIS_AMENDMENT_v2.0.json",
+          "sha256": "0f983da9694d085d5374f3aaab6f6432a0a3e029f06c8f912039e8a3c9fbecd2"
+        }
+      ],
+      "rubrics": [
+        "VAL-PRIMARY",
+        "VAL-RET",
+        "VAL-MOS"
+      ],
+      "precedence": 4,
+      "predecessor": "WP5_1.2",
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP6_1.0",
+      "version": "1.0",
+      "status": "APPROVED_RESEARCH",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/WP6_RISK_GOVERNANCE_AMENDMENT_v1.0.json",
+          "sha256": "482acbf976e0e5eaff132ce712cec31dbee2d43f3cb7bdf2e235f964c4ccdd55"
+        }
+      ],
+      "rubrics": [
+        "RG-GOV",
+        "RG-RISK",
+        "RG-UNC"
+      ],
+      "precedence": 4,
+      "predecessor": null,
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP7_1.0",
+      "version": "1.0",
+      "status": "APPROVED_RESEARCH",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/WP7_CAPITAL_ALLOCATION_AMENDMENT_v1.0.json",
+          "sha256": "47cf93f68a976ba1d8218e14ef020e657089aed9566d70d835c713d8f71b5711"
+        }
+      ],
+      "rubrics": [
+        "CA-REINV",
+        "CA-DIST",
+        "CA-DIL",
+        "CA-PSV"
+      ],
+      "precedence": 4,
+      "predecessor": null,
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "WP7_1.1",
+      "version": "1.1",
+      "status": "APPROVED_RESEARCH",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/WP7_CAPITAL_ALLOCATION_AMENDMENT_v1.1.json",
+          "sha256": "9d2bbfb862532d326956e38e3ee6f9e799f0d0ddcca76ba86d9efd7d2a69efe0"
+        }
+      ],
+      "rubrics": [
+        "CA-REINV",
+        "CA-DIST",
+        "CA-DIL",
+        "CA-PSV"
+      ],
+      "precedence": 4,
+      "predecessor": "WP7_1.0",
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "BQ_EQ_INCREMENTAL_1.1",
+      "version": "1.1",
+      "status": "SUPERSEDED",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/BQ_EQ_INCREMENTAL_ASSESSMENT_v1.1.json",
+          "sha256": "cde92814b0ef18d7324eaf6c91e2efdfc5752430220256e85ba3ff99b612b6fc"
+        }
+      ],
+      "rubrics": [
+        "BQ-EQ"
+      ],
+      "precedence": 4,
+      "predecessor": null,
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "PUBLIC_PROXY",
+      "version": "approved five",
+      "status": "APPROVED_RESEARCH",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/PUBLIC_DATA_PROXY_OWNER_APPROVAL.json",
+          "sha256": "0edd2e81d930d4134b6228a80d34a9473ab0a0633130a9c947c7d54437300b5a"
+        },
+        {
+          "path": "docs/03 SCORING/PUBLIC_DATA_PROXY_SPECIFICATION_23_RUBRICS.md",
+          "sha256": "b0e27c9bed0f63942c72dd81494db5be23cd0ce4da720a418a6b42b7b19a7682"
+        },
+        {
+          "path": "src/domain/current-scoring/public-proxy-review.ts",
+          "sha256": "84fc3bd779238188b260b167329b032f26712aec8b879ff19e392573ecbf254f"
+        }
+      ],
+      "rubrics": [
+        "FH-LIQ",
+        "GQ-INC",
+        "IC-POS",
+        "CA-REINV",
+        "CA-DIL"
+      ],
+      "precedence": 5,
+      "predecessor": null,
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "reasoned-economic-judgment-v1.0",
+      "version": "1.0",
+      "status": "APPROVED_RESEARCH",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/REJ_OWNER_APPROVAL.json",
+          "sha256": "6a0b9794e67e074c953411cb7c2c74b4c4dd8d2364db62593656ebd8aa466258"
+        },
+        {
+          "path": "docs/03 SCORING/REASONED_ECONOMIC_JUDGMENT_v1.0.md",
+          "sha256": "2efc0713e0014fd58e75802b1b709ff1097389d0a20ff347861ce559cc6ea223"
+        },
+        {
+          "path": "docs/03 SCORING/REJ_RUBRIC_APPLICABILITY_MATRIX.json",
+          "sha256": "9817e42ecba6b2a7c09350e9f47e8f1575d4ad30ddc8adfee0bc10faeb1738cb"
+        }
+      ],
+      "rubrics": [
+        "CA-REINV",
+        "CA-DIL"
+      ],
+      "precedence": 5,
+      "predecessor": "WP7_1.1 and historically retained CA-DIL pilot",
+      "scope": "RESEARCH_ONLY",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "CA_DIL_ECONOMIC_DISCIPLINE_PILOT_V1_0",
+      "version": "1.0",
+      "status": "RESEARCH_CANDIDATE",
+      "approvalAndSources": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-capital-allocation/ca-dil-discipline-pilot-v1.0/PILOT_METHODOLOGY.json",
+          "sha256": "e018fb761d2ae09b5280509a00560e15ad1495f8b5371eccb4578453ef19c19f"
+        }
+      ],
+      "rubrics": [
+        "CA-DIL"
+      ],
+      "precedence": 9,
+      "predecessor": "WP7_1.1",
+      "scope": "HISTORICAL_FPT_EXPERIMENT_ONLY",
+      "compatibleSectors": "FPT retained context only",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "FPT_TARGETED_EVIDENCE",
+      "version": "2026-11-27",
+      "status": "RETAINED_HISTORICAL",
+      "approvalAndSources": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-capital-allocation/targeted-evidence-update-2026-11-27/TARGETED_EVIDENCE_AUTHORITY.json",
+          "sha256": "7dc31460f6ca05b88e1eb21d6fb49090a4e200f8e5e238f84c83b09782c2ee40"
+        }
+      ],
+      "rubrics": [
+        "CA-REINV",
+        "CA-DIL"
+      ],
+      "precedence": 9,
+      "predecessor": "WP7_1.1",
+      "scope": "FPT_HISTORICAL",
+      "compatibleSectors": "FPT retained context only",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    },
+    {
+      "id": "REJ_FORMAL",
+      "version": "1.0",
+      "status": "NOT_AUTHORIZED",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/REJ_OWNER_APPROVAL.json",
+          "sha256": "6a0b9794e67e074c953411cb7c2c74b4c4dd8d2364db62593656ebd8aa466258"
+        }
+      ],
+      "rubrics": [
+        "CA-REINV",
+        "CA-DIL"
+      ],
+      "precedence": 3,
+      "predecessor": null,
+      "scope": "NONE",
+      "compatibleSectors": "Existing approved sector rules",
+      "effectiveDate": null,
+      "dateBasis": "Use exact source approval or historical execution dates. No system-wide effective date inferred.",
+      "authorityRestrictions": "Exact approved purpose, ticker and bindings only for formal records; research never grants formal, production, publication or trading authority."
+    }
+  ]
+}

@@ -29,6 +29,8 @@ python3 -B skills/vn30-rollout-orchestrator/scripts/runtime.py prepare \
 
 `plan --requests-json <explicit-jobs.json> --store <review-store> --universe-version <version>` persists a queue but invokes zero workers. `status --queue-id <id> --store <same-store> --universe-version <version>` is read-only. There is deliberately no CLI `run`, scoring, deployment or publication command. `control.py::run_next` is the tested host-adapter foundation; live bindings are not installed by this amendment.
 
+The VNM command above is a historical example. Bind the actual ticker, cutoff and eligible sector for a new request.
+
 Keep sector-specific M3/M4 rules in `equity-s1-s5-assessment`; no VNM assumptions or industrial formula defaults. Research completion does not approve an assessment or authorize production. **STOP for CIO review within the requested scope.**
 
 ## Public-data assessment routes
@@ -107,3 +109,7 @@ Audit retained materials first and distinguish extracted, unextracted, derivable
 ### Reasoned Economic Judgment v1.0
 
 Bind the REJ methodology, exact data freeze, analyst proposal and reviewed economic disposition to the isolated single-ticker run. The reviewer identifies the challenged conclusion, material defect and effect on the band, with at most one coordinated revision. Only CA-REINV and CA-DIL have approved REJ research band semantics. See the [approved REJ baseline](../../docs/03%20SCORING/REASONED_ECONOMIC_JUDGMENT_v1.0.md).
+
+### Unified research workflow reference
+
+Use existing Prepare and serial planning contracts. A plan, dry-run and readback never imply an installed economic worker or formal authority. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)
