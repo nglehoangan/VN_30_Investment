@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read an accepted research result or prepare one non-scoring VN30 job."""
+"""Prepare, stage or read back one governed VN30 research job."""
 import argparse
 import json
 from pathlib import Path
@@ -93,8 +93,11 @@ def run(args):
     require(len(args.ticker) == 1, 'EXACTLY_ONE_TICKER_REQUIRED')
     symbol = ticker(args.ticker[0])
     require(args.methodology_version == METHOD, 'UNSUPPORTED_RESEARCH_METHODOLOGY')
-    require(args.mode not in ('full-research-assessment', 'incremental-research-assessment'),
-            'RESEARCH_WORKER_NOT_REGISTERED_AND_FUTURE_SCOPE_REQUIRED')
+    from tools.scoring.vn30_research_worker import MODES, execute, registration
+
+    if getattr(args, 'worker_registry', False):
+        require(args.mode == 'readback', 'WORKER_REGISTRY_REQUIRES_READBACK')
+        return registration()
     universe = Universe(args.universe_version, ROOT)
     if args.mode == 'readback':
         index = read(DIRECTORY / 'FPT_APPROVED_RESEARCH_RESULT_INDEX.json')
@@ -119,6 +122,8 @@ def run(args):
                'purpose': 'RETROSPECTIVE_RESEARCH', 'sector': sector,
                'parameters': {'methodologyVersion': METHOD, 'executionMode': args.mode,
                               'evidenceAcquisitionPolicy': 'RETAINED_ONLY', 'outputScope': 'READINESS_ONLY'}}
+    if args.mode in MODES:
+        return execute(args, universe, request)
     context = prepare(request, universe)
     output = {'status': 'PREPARED', 'mode': args.mode, 'context': context, 'retainedContext': retained,
               'retainedInventoryStatus': 'EXACT_CONTEXT_FOUND' if retained else 'INVENTORY_REQUIRED',
@@ -134,7 +139,9 @@ def run(args):
         output['routePlan'] = [{'id': row['rubric'], 'sector': sector, 'approvedSources': row['sources'],
                                 'sectorDispatch': row['sectorDispatch'], 'proxy': row['approvedProxy'],
                                 'rej': row['rejApplicability']} for row in matrix]
-        output['economicWorkerStatus'] = readiness['workerStatus']
+        output['economicWorkerStatus'] = ('STAGED_CODEX_RESEARCH_AVAILABLE_WITH_EXACT_OWNER_AUTHORIZATION'
+                                          if any(sector in worker['sectors'] for worker in registration()['workers'])
+                                          else 'SECTOR_NOT_EXECUTION_QUALIFIED')
     return output
 
 
@@ -147,9 +154,20 @@ def main():
     parser.add_argument('--universe-version', required=True)
     parser.add_argument('--sector')
     parser.add_argument('--methodology-version', default=METHOD)
+    parser.add_argument('--authorization', help='SHA-256 of a registered owner grant')
+    parser.add_argument('--store', help='Dedicated directory beneath the system temporary directory')
+    parser.add_argument('--analyst', type=Path)
+    parser.add_argument('--reviewer', type=Path)
+    parser.add_argument('--result-readback', action='store_true')
+    parser.add_argument('--worker-registry', action='store_true')
     try:
-        print(json.dumps(run(parser.parse_args()), ensure_ascii=False, indent=2))
-    except (ValueError, KeyError, OSError) as error:
+        args = parser.parse_args()
+        require(args.mode in ('full-research-assessment', 'incremental-research-assessment') or
+                not any((args.authorization, args.store, args.analyst, args.reviewer, args.result_readback)),
+                'EXECUTION_OPTIONS_REQUIRE_ASSESSMENT_MODE')
+        require(not args.result_readback or not (args.analyst or args.reviewer), 'READBACK_WITH_SUBMISSION_DENIED')
+        print(json.dumps(run(args), ensure_ascii=False, indent=2))
+    except (ValueError, KeyError, OSError, TypeError, AttributeError) as error:
         print(json.dumps({'status': 'BLOCKED', 'reason': str(error), 'workersInvoked': 0}), file=sys.stderr)
         return 1
     return 0

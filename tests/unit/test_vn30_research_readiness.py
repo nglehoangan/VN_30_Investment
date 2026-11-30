@@ -87,7 +87,7 @@ class ResearchReadiness(unittest.TestCase):
             self.assertEqual(operation.returncode, 0, operation.stderr)
             self.assertEqual(json.loads(operation.stdout)['workersInvoked'], 0)
         for mode in ('full-research-assessment', 'incremental-research-assessment'):
-            self.assertIn(b'RESEARCH_WORKER_NOT_REGISTERED', self.cli(*base, '--mode', mode).stderr)
+            self.assertIn(b'MATCHING_OWNER_EXECUTION_AUTHORIZATION_REQUIRED', self.cli(*base, '--mode', mode).stderr)
         for extra in (('--ticker','FPT'), ('--sector','BANK'), ('--methodology-version','formal')):
             self.assertNotEqual(self.cli(*base, '--mode', 'dry-run', *extra).returncode, 0)
         self.assertNotEqual(self.cli('--ticker','FPT,TCB','--cutoff','2026-11-13','--mode','dry-run').returncode, 0)

@@ -1,0 +1,455 @@
+"""Staged, retained-only research adapter for the VN30 readiness front door."""
+import json
+from decimal import Decimal, InvalidOperation
+from hashlib import sha256
+from pathlib import Path
+import subprocess
+from tempfile import gettempdir
+
+from control import Rollout, Worker, atomic, day, digest, pinned, prepare, read, require_input_identity
+from tools.scoring.vn30_research_readiness import DIRECTORY, METHOD, ROOT, require, validate_coverage
+
+WR01 = DIRECTORY.parent / 'wr01-v1.0'
+MODES = ('full-research-assessment', 'incremental-research-assessment')
+POLICY = {'evidencePolicy': 'RETAINED_ONLY', 'outputScope': 'ISOLATED_RESEARCH_ONLY'}
+REJ = 'reasoned-economic-judgment-v1.0'
+CHECKS = {f'RV0{i}' for i in range(1, 7)}
+NR_CODES = {'DATA_MAPPING_GAP', 'DATA_UTILIZATION_GAP', 'SOURCE_QUALIFICATION_GAP',
+            'ANALYTICAL_METHOD_GAP', 'MATERIAL_COMPARABILITY_GAP', 'MATERIAL_ECONOMIC_INSUFFICIENCY'}
+
+
+def text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def registration():
+    registry = read(WR01 / 'RESEARCH_WORKER_REGISTRY.json')
+    require(registry['contract'] == 'vn30-research-worker-registry-v1', 'RESEARCH_WORKER_REGISTRY_INVALID')
+    return registry
+
+
+def resolve_worker(mode, sector):
+    matches = [row for row in registration()['workers']
+               if (row['id'], row['version'], row['methodology']) == ('vn30-codex-research', '1.0', METHOD)
+               and mode in row['modes']]
+    require(len(matches) == 1, 'RESEARCH_WORKER_NOT_REGISTERED')
+    require(sector in matches[0]['sectors'], 'SECTOR_NOT_EXECUTION_QUALIFIED')
+    return matches[0]
+
+
+def authorization(args, context, worker):
+    registry = read(WR01 / 'RESEARCH_EXECUTION_AUTHORIZATIONS.json')
+    require(registry['contract'] == 'vn30-wr01-owner-authorizations-v1', 'OWNER_AUTHORITY_REGISTRY_INVALID')
+    matches = [pin for pin in registry['grants'] if pin['sha256'] == args.authorization]
+    require(len(matches) == 1, 'MATCHING_OWNER_EXECUTION_AUTHORIZATION_REQUIRED')
+    pin = matches[0]
+    grant = json.loads(pinned(ROOT, pin))
+    request = context['request']
+    identity = {'ticker': request['ticker'], 'cutoff': request['referenceDate'], 'sector': request['sector'],
+                'mode': args.mode, 'universe': request['universe'], 'methodology': METHOD}
+    expected = {'contract': 'vn30-wr01-grant-v1', 'status': 'OWNER_AUTHORIZED',
+                'identity': identity, 'worker': digest(worker), 'methodologyPins': methodology_pins(), **POLICY}
+    require(all(grant.get(key) == value for key, value in expected.items()) and
+            set(grant) == set(expected) | {'ownerDirection', 'freeze', 'analyst', 'reviewer',
+                                          'alternateRoutes', 'incremental'},
+            'RESEARCH_EXECUTION_AUTHORITY_SCOPE')
+    require(text(pinned(ROOT, grant['ownerDirection']).decode()) and
+            text(grant['analyst']) and text(grant['reviewer']) and grant['analyst'] != grant['reviewer'],
+            'OWNER_DIRECTION_AND_DISTINCT_REVIEW_ROLES_REQUIRED')
+    return pin, grant
+
+
+def load_freeze(grant, context, matrix):
+    freeze = json.loads(pinned(ROOT, grant['freeze']))
+    require(freeze['contract'] == 'vn30-wr01-freeze-v1' and freeze['identity'] == grant['identity'] and
+            freeze['evidencePolicy'] == 'RETAINED_ONLY' and text(freeze['sectorNormalization']) and
+            text(freeze['utilization']), 'RETAINED_FREEZE_SCOPE')
+    entries = freeze['sources']
+    require(isinstance(entries, dict), 'RETAINED_SOURCE_INVENTORY_REQUIRED')
+    for source in entries.values():
+        require_input_identity(context, source)
+        require(source['cutoff'] == freeze['identity']['cutoff'] and
+                day(source['periodEnd']) <= day(source['availableBy']) <= freeze['identity']['cutoff'] and
+                all(text(source[key]) for key in ('scope', 'unit', 'qualification', 'locator')),
+                'RETAINED_SOURCE_TEMPORAL_OR_SCOPE')
+        pinned(ROOT, source['pin'])
+    require(set(freeze['dependencies']) == set(matrix), 'RUBRIC_DEPENDENCY_INVENTORY_REQUIRED')
+    for refs in freeze['dependencies'].values():
+        require(isinstance(refs, list) and len(refs) == len(set(refs)) and set(refs) <= set(entries),
+                'INVALID_RUBRIC_DEPENDENCIES')
+    return freeze
+
+
+def assessment_scope(grant, freeze, matrix):
+    change = grant['incremental']
+    if grant['identity']['mode'] == MODES[0]:
+        require(change is None, 'FULL_MODE_PREDECESSOR_DENIED')
+        return list(matrix), {}, None
+    require(change is not None, 'EXACT_PREDECESSOR_REQUIRED')
+    previous = json.loads(pinned(ROOT, change['result']))
+    identity = grant['identity']
+    require(previous['contract'] == 'vn30-wr01-scorecard-v1' and
+            previous['identity']['methodology'] == identity['methodology'] and
+            previous['methodologyPins'] == methodology_pins() and
+            previous['identity']['ticker'] == identity['ticker'] and previous['identity']['sector'] == identity['sector']
+            and day(previous['identity']['cutoff']) < identity['cutoff'],
+            'INCREMENTAL_COMPARABILITY_REQUIRED_SCOPE_DECISION')
+    approval = json.loads(pinned(ROOT, change['acceptance']))
+    require(approval == {'contract': 'vn30-wr01-accepted-predecessor-v1', 'status': 'ACCEPTED_RESEARCH_ONLY',
+                         'result': change['result'], 'identity': previous['identity'],
+                         'executionAuthorization': previous['authorization']},
+            'PREDECESSOR_RESEARCH_ACCEPTANCE_REQUIRED')
+    predecessor_grant = json.loads(pinned(ROOT, previous['authorization']))
+    require(predecessor_grant['contract'] == 'vn30-wr01-grant-v1' and
+            predecessor_grant['status'] == 'OWNER_AUTHORIZED' and
+            predecessor_grant['identity'] == previous['identity'] and
+            predecessor_grant['methodologyPins'] == previous['methodologyPins'] and
+            all(predecessor_grant[key] == value for key, value in POLICY.items()),
+            'PREDECESSOR_AUTHORITY_SCOPE')
+    require(previous['formalScore'] is None and previous['scope'] == POLICY['outputScope'],
+            'PREDECESSOR_AUTHORITY_SCOPE')
+    validate_coverage(previous['rubrics'], previous['coverage'], previous['researchScore'])
+    prior = {row['id']: row for row in previous['rubrics']}
+    require(set(prior) == set(matrix) and all(prior[key]['max'] == row['maximum'] and
+            prior[key]['category'] == row['category'] for key, row in matrix.items()), 'PREDECESSOR_RUBRIC_DRIFT')
+    current = dependency_pins(freeze)
+    changed = {key for key in matrix if previous['dependencies'][key] != current[key] or
+               predecessor_grant['alternateRoutes'].get(key) != grant['alternateRoutes'].get(key)}
+    additional = change['materialChanges']
+    require(set(additional) <= set(matrix) and all(text(reason) for reason in additional.values()),
+            'INVALID_MATERIAL_DEPENDENCY_REVIEW')
+    affected = changed | set(additional)
+    require(0 < len(affected) < len(matrix) and sorted(affected) == sorted(change['authorizedRubrics']),
+            'INCREMENTAL_REQUIRED_SCOPE_DECISION')
+    require(set(change['applicability']) == set(matrix) - affected, 'DATED_UNAFFECTED_REVIEW_REQUIRED')
+    for key, review in change['applicability'].items():
+        applicability(review, identity['cutoff'], set(freeze['dependencies'][key]), prior[key]['status'] == 'PROVISIONAL')
+        if prior[key]['status'] == 'PROVISIONAL':
+            old_expiry = prior[key]['applicability']['expiresOn']
+            prior_change = previous.get('predecessor')
+            if prior_change and key in prior_change['applicability']:
+                old_expiry = min(old_expiry, prior_change['applicability'][key]['expiresOn'])
+            require(identity['cutoff'] < day(old_expiry) and review['expiresOn'] <= old_expiry,
+                    'INCREMENTAL_PROVISIONAL_EXPIRY_SCOPE_DECISION')
+    return [key for key in matrix if key in affected], prior, previous
+
+
+def methodology_pins():
+    names = ('VN30_RESEARCH_METHODOLOGY_REGISTRY.json', 'VN30_23_RUBRIC_ASSESSMENT_MATRIX.json',
+             'VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md', 'VN30_ANALYST_REVIEWER_EXECUTABLE_CONTRACT.md')
+    return {name: sha256((DIRECTORY / name).read_bytes()).hexdigest() for name in names}
+
+
+def dependency_pins(freeze):
+    # The freeze cutoff is a binding, not a source change.
+    return {key: {ref: digest({k: v for k, v in freeze['sources'][ref].items() if k != 'cutoff'})
+                  for ref in refs} for key, refs in freeze['dependencies'].items()}
+
+
+def record_rows(packet, contract, scope, role, dispatch):
+    keys = {'contract', 'dispatchHash', 'identity', 'author', 'rows'}
+    keys |= {'analystHash'} if contract == 'vn30-wr01-review-v1' else {'supersedes'}
+    require(set(packet) <= keys and packet['contract'] == contract and packet['dispatchHash'] == digest(dispatch) and
+            packet['identity'] == dispatch['identity'] and packet['author'] == role,
+            'SUBMISSION_IDENTITY_OR_ROLE')
+    require(isinstance(packet['rows'], dict) and set(packet['rows']) == set(scope), 'ASSESSMENT_RUBRIC_SCOPE')
+    return packet['rows']
+
+
+def qualified(entry, eligible):
+    return (text(entry['statement']) and isinstance(entry['refs'], list) and bool(entry['refs'])
+            and all(ref in eligible for ref in entry['refs']))
+
+
+def applicability(review, cutoff, eligible, provisional):
+    require(review['reviewedAt'] == cutoff and review['applicable'] is True and
+            review['materialInvalidation'] is False and qualified(review['basis'], eligible),
+            'DATED_APPLICABILITY_REQUIRED')
+    if provisional:
+        require(cutoff < day(review['expiresOn']) and text(review['nextReviewTrigger']),
+                'PROVISIONAL_EXPIRY_OR_TRIGGER_REQUIRED')
+
+
+def validate_calculations(entries):
+    # Narrative calculations can be challenged by the Reviewer. Machine-readable
+    # calculations carry exact operands and a tolerance in the same unit.
+    for entry in entries:
+        calculation = entry.get('arithmetic')
+        if calculation is None:
+            continue
+        try:
+            left, right = map(Decimal, calculation['operands'])
+            expected = Decimal(calculation['result'])
+            tolerance = Decimal(calculation['tolerance'])
+            require(all(value.is_finite() for value in (left, right, expected, tolerance)) and tolerance >= 0,
+                    'ASSESSMENT_ARITHMETIC_MISMATCH')
+            operation = calculation['operator']
+            operators = {'ADD': Decimal.__add__, 'SUBTRACT': Decimal.__sub__,
+                         'MULTIPLY': Decimal.__mul__, 'DIVIDE': Decimal.__truediv__}
+            require(operation in operators and (operation != 'DIVIDE' or right != 0) and
+                    abs(operators[operation](left, right) - expected) <= tolerance,
+                    'ASSESSMENT_ARITHMETIC_MISMATCH')
+        except (ArithmeticError, InvalidOperation, TypeError):
+            raise ValueError('ASSESSMENT_ARITHMETIC_MISMATCH') from None
+
+
+def validate_judgment(key, proposal, review, eligible, rubric, alternate, rej_requests):
+    require(review['proposalHash'] == digest(proposal), 'REVIEW_PROPOSAL_HASH_MISMATCH')
+    judgment = proposal['judgment']
+    points = proposal['points']
+    require(judgment['rubric'] == key and
+            (points is None or type(points) is int and 0 <= points <= rubric['maximum']),
+            'INVALID_RUBRIC_BAND')
+    require(set(review['checks']) == CHECKS and all(qualified(check, eligible) for check in review['checks'].values()),
+            'REVIEW_CHECKS_REQUIRED')
+    require(text(judgment['judgment']) and text(judgment['limitations']) and
+            all(isinstance(judgment[name], list) for name in ('facts', 'calculations', 'estimates', 'support', 'counterevidence')) and
+            all(qualified(entry, eligible) for name in ('facts', 'calculations', 'estimates', 'support', 'counterevidence')
+                for entry in judgment[name]), 'ASSESSMENT_FACTUAL_FOUNDATION_REQUIRED')
+    validate_calculations(judgment['calculations'])
+    confidence = judgment['confidence']
+    require(len(confidence) == 5 and all(type(value) is int and value in (0, 1, 2) for value in confidence),
+            'ASSESSMENT_CONFIDENCE_REQUIRED')
+    blockers = review['blockers']
+    require(isinstance(blockers, list) and all(b['code'] in {f'RB0{i}' for i in range(1, 6)} and
+            all(text(b[field]) for field in ('challenge', 'requirement', 'defect', 'effectOnBand', 'alternative'))
+            for b in blockers), 'REVIEW_BLOCKER_CONTRACT')
+    if points is None:
+        require(judgment['band'] is None and proposal['nrCode'] in NR_CODES and text(judgment['dependency']) and
+                text(judgment['whyNoBand']) and review['disposition'] == 'RETAIN_NR' and blockers,
+                'GENUINE_NR_REVIEW_REQUIRED')
+    else:
+        require(all(judgment[field] for field in ('facts', 'calculations', 'support', 'counterevidence')),
+                'ASSESSMENT_FACTUAL_FOUNDATION_REQUIRED')
+        require(review['disposition'] == 'ACCEPTED_WITH_LIMITATIONS' and not blockers, 'REVIEW_REJECTION_OR_REVISION_REQUIRED')
+        if points == rubric['maximum']:
+            require(qualified(judgment.get('maximum', {'statement': None, 'refs': []}), eligible),
+                    'MAXIMUM_BAND_PREREQUISITE')
+    route = proposal['route']
+    if route == 'REJ':
+        require(rubric['rejApplicability'] == 'APPROVED_RUBRIC_ROUTE', 'REJ_RUBRIC_SCOPE')
+        rej_requests.append((points, {'judgment': judgment, 'review': review, 'eligible': sorted(eligible)}))
+    else:
+        require(judgment['methodology'] == METHOD, 'ASSESSMENT_METHODOLOGY_MISMATCH')
+        if route == 'CANONICAL':
+            bands = rubric['canonicalBands']
+        else:
+            require(route in alternate, 'UNBOUND_ALTERNATE_RUBRIC_ROUTE')
+            bands = alternate[route]['bands']
+        require(points is None or any(b['label'] == judgment['band'] and b['min'] <= points <= b['max']
+                                      for b in bands), 'INVALID_RUBRIC_BAND')
+
+
+def validate_rej(requests, lock_fd):
+    if requests:
+        process = subprocess.run(['node', 'tools/scoring/validate_wr01_rej.mjs'], cwd=ROOT,
+                                 input=json.dumps([payload for _, payload in requests]), text=True,
+                                 capture_output=True, timeout=60, pass_fds=(lock_fd,))
+        require(process.returncode == 0, 'REJ_EXECUTABLE_VALIDATOR_FAILED')
+        outcomes = json.loads(process.stdout)
+        require(len(outcomes) == len(requests) and all(not output['gaps'] and output['points'] == points
+                for (points, _), output in zip(requests, outcomes)), 'REJ_EXECUTABLE_VALIDATION_DENIED')
+
+
+def resolve_rows(dispatch, freeze, matrix, grant, prior, analyst, reviewer, lock_fd):
+    scope = dispatch['rubricIds']
+    proposals = record_rows(analyst, 'vn30-wr01-analyst-v1', scope, grant['analyst'], dispatch)
+    reviews = record_rows(reviewer, 'vn30-wr01-review-v1', scope, grant['reviewer'], dispatch)
+    require(reviewer['analystHash'] == digest(analyst), 'REVIEW_ANALYST_HASH_MISMATCH')
+    cutoff = dispatch['identity']['cutoff']
+    results, rej_requests = {}, []
+    for key in matrix:
+        if key not in scope:
+            results[key] = prior[key]
+            continue
+        proposal, review = proposals[key], reviews[key]
+        rubric = matrix[key]
+        refs = set(freeze['dependencies'][key])
+        alternate = grant['alternateRoutes'].get(key, {})
+        current = proposal['current']
+        validate_judgment(key, current, review['current'], refs, rubric, alternate, rej_requests)
+        direct = current['points']
+        effective, origin, carry = direct, None, None
+        historical = proposal.get('historical')
+        require((historical is None) == (review.get('historical') is None), 'HISTORICAL_REVIEW_REQUIRED')
+        if historical is not None:
+            history_date = day(historical['cutoff'])
+            require(direct is None and history_date < cutoff and historical['assessment']['points'] is not None and
+                    key in grant['alternateRoutes'] and historical['assessment']['route'] in alternate and
+                    alternate[historical['assessment']['route']]['provisionalAllowed'] is True,
+                    'HISTORICAL_ROUTE_OR_DIRECT_SCORE_CONFLICT')
+            historical_refs = {ref for ref in refs if freeze['sources'][ref]['availableBy'] <= history_date}
+            validate_judgment(key, historical['assessment'], review['historical'], historical_refs, rubric,
+                              alternate, rej_requests)
+            carry = review['applicability']
+            applicability(carry, cutoff, refs, True)
+            effective, origin = historical['assessment']['points'], historical
+        results[key] = {'id': key, 'max': rubric['maximum'], 'category': rubric['category'],
+                        'directCurrentPoints': direct, 'effectivePoints': effective,
+                        'status': 'CONFIRMED_CURRENT' if direct is not None else 'PROVISIONAL' if origin else 'N/R',
+                        'assessmentCutoff': cutoff, 'historicalOrigin': origin, 'applicability': carry,
+                        'proposal': proposal, 'review': review}
+    validate_rej(rej_requests, lock_fd)
+    return list(results.values())
+
+
+def aggregate(rows):
+    groups = {'effective': [row for row in rows if row['effectivePoints'] is not None]}
+    groups.update({name: [row for row in rows if row['status'] == status] for name, status in
+                   [('confirmedCurrent', 'CONFIRMED_CURRENT'), ('provisional', 'PROVISIONAL'), ('genuineNR', 'N/R')]})
+    coverage = {name: {'count': len(group), 'weight': sum(row['max'] for row in group),
+                       'points': sum(row['effectivePoints'] or 0 for row in group)} for name, group in groups.items()}
+    full = coverage['effective']['points'] if len(groups['effective']) == 23 else None
+    coverage['completedAssessments'] = len(rows)
+    validate_coverage(rows, coverage, full)
+    categories = {}
+    for row in rows:
+        category = categories.setdefault(row['category'], {'max': 0, 'ratedWeight': 0, 'assessedPoints': 0,
+                                                          'includesProvisional': False})
+        category['max'] += row['max']
+        if row['effectivePoints'] is not None:
+            category['ratedWeight'] += row['max']
+            category['assessedPoints'] += row['effectivePoints']
+        category['includesProvisional'] |= row['status'] == 'PROVISIONAL'
+    for category in categories.values():
+        category['points'] = category['assessedPoints'] if category['max'] == category['ratedWeight'] else None
+    return coverage, full, categories
+
+
+def execute(args, universe, request):
+    worker = resolve_worker(args.mode, request['sector'])
+    context = prepare(request, universe)
+    pin, grant = authorization(args, context, worker)
+    require(args.store is not None, 'ISOLATED_SCRATCH_STORE_REQUIRED')
+    store = Path(args.store).resolve()
+    scratch = Path(gettempdir()).resolve()
+    require(store.is_relative_to(scratch) and store != scratch and not store.is_relative_to(ROOT),
+            'ISOLATED_SCRATCH_STORE_REQUIRED')
+    registry = read(DIRECTORY / 'VN30_RESEARCH_METHODOLOGY_REGISTRY.json')
+    require(registry['id'] == METHOD, 'RESEARCH_METHODOLOGY_REGISTRY_MISMATCH')
+    for method in registry['methods']:
+        if method['status'] in ('APPROVED_RESEARCH', 'APPROVED_CANONICAL'):
+            for source in method['approvalAndSources']:
+                pinned(ROOT, source)
+    matrix = {row['rubric']: row for row in read(DIRECTORY / 'VN30_23_RUBRIC_ASSESSMENT_MATRIX.json')['rubrics']}
+    for key, routes in grant['alternateRoutes'].items():
+        require(key in matrix, 'INVALID_ALTERNATE_RUBRIC')
+        for route, policy in routes.items():
+            require(route != 'CANONICAL' and policy['method'] in matrix[key]['sources'] and
+                    isinstance(policy['provisionalAllowed'], bool), 'UNAPPROVED_ROUTE_SOURCE')
+            approved = [m for m in registry['methods'] if m['id'] == policy['method']]
+            require(len(approved) == 1 and approved[0]['status'] in ('APPROVED_RESEARCH', 'APPROVED_CANONICAL') and
+                    policy['source'] in approved[0]['approvalAndSources'], 'UNAPPROVED_ROUTE_SOURCE')
+            pinned(ROOT, policy['source'])
+    freeze = load_freeze(grant, context, matrix)
+    scope, prior, previous = assessment_scope(grant, freeze, matrix)
+    request['parameters'] = {**request['parameters'], 'outputScope': POLICY['outputScope'],
+                             'grantHash': pin['sha256'], 'worker': digest(worker),
+                             'methodologyPins': methodology_pins()}
+    job = prepare(request, universe)
+    rollout = Rollout(store, universe)
+    home = rollout.home(job)
+    require(not any(path.is_symlink() for path in store.rglob('*')), 'EXECUTION_PATH_ALIAS_REJECTED')
+    if args.result_readback:
+        require((home / 'STATE.json').is_file(), 'RESEARCH_RESULT_NOT_COMPLETE')
+    queue = rollout.plan([request])
+    dispatch = {'identity': grant['identity'], 'executionId': job['executionId'],
+                'authorization': pin, 'worker': worker, 'freeze': grant['freeze'],
+                'methodologyPins': request['parameters']['methodologyPins'],
+                'rubricIds': scope, 'routes': [matrix[key] for key in scope],
+                'alternateRoutes': grant['alternateRoutes'],
+                'analyst': grant['analyst'], 'reviewer': grant['reviewer'],
+                'predecessor': grant['incremental']}
+    base = {'queueId': queue, 'executionId': job['executionId'], 'dispatchHash': digest(dispatch)}
+    with rollout.lock():
+        state = rollout.state(job)
+        for name in ('DISPATCH.json', 'ANALYST.json', 'REVIEW.json', 'REQUEST.json', 'STATE.json'):
+            require(not (home / name).is_symlink(), 'EXECUTION_PATH_ALIAS_REJECTED')
+        if state['status'] == 'COMPLETED':
+            require(not (args.analyst or args.reviewer), 'COMPLETED_SCORE_MUTATION_DENIED')
+            result = read(home / state['resultFile'])
+            return {**base, **result}
+        require(not args.result_readback, 'RESEARCH_RESULT_NOT_COMPLETE')
+        atomic(home / 'DISPATCH.json', dispatch, True)
+        active_analyst = home / 'ANALYST.json'
+        revision = home / 'REVISION.json'
+        require(not revision.is_symlink(), 'EXECUTION_PATH_ALIAS_REJECTED')
+        if args.analyst:
+            analyst = read(args.analyst)
+            record_rows(analyst, 'vn30-wr01-analyst-v1', scope, grant['analyst'], dispatch)
+            if analyst.get('supersedes'):
+                challenge = read(home / 'CHALLENGE.json')
+                initial = read(active_analyst)
+                require(analyst['supersedes'] == challenge['analystHash'] == digest(initial),
+                        'ANALYST_REVISION_LINEAGE_REQUIRED')
+                atomic(revision, analyst, True)
+            else:
+                atomic(active_analyst, analyst, True)
+        if revision.is_file():
+            active_analyst = revision
+        if not (home / 'ANALYST.json').is_file():
+            require(not args.reviewer, 'ANALYST_OUTPUT_REQUIRED_BEFORE_REVIEW')
+            return {**base, 'status': 'AWAITING_ANALYST', 'dispatch': dispatch, 'scoreWrites': 0}
+        analyst = read(active_analyst)
+        if args.reviewer:
+            reviewer = read(args.reviewer)
+            record_rows(reviewer, 'vn30-wr01-review-v1', scope, grant['reviewer'], dispatch)
+            require(reviewer['analystHash'] == digest(analyst), 'REVIEW_ANALYST_HASH_MISMATCH')
+            challenged = [key for key in scope if reviewer['rows'][key]['current']['disposition']
+                          in ('REJECTED', 'REVISION_REQUIRED')]
+            if challenged:
+                for key in challenged:
+                    reviewed = reviewer['rows'][key]['current']
+                    require(reviewed['proposalHash'] == digest(analyst['rows'][key]['current']) and
+                            reviewed['blockers'] and all(
+                                all(text(item[field]) for field in ('code', 'challenge', 'requirement',
+                                                                   'defect', 'effectOnBand', 'alternative'))
+                                for item in reviewed['blockers']), 'REVIEW_BLOCKER_CONTRACT')
+                require(active_analyst != revision, 'BOUNDED_REVISION_EXHAUSTED')
+                atomic(home / 'CHALLENGE.json', reviewer, True)
+                return {**base, 'status': 'REVIEW_CHALLENGE_RECORDED', 'rubrics': challenged, 'scoreWrites': 0}
+        elif (home / 'REVIEW.json').is_file():
+            reviewer = read(home / 'REVIEW.json')
+        else:
+            return {**base, 'status': 'AWAITING_REVIEWER', 'analystHash': digest(analyst), 'scoreWrites': 0}
+        require(not (home / 'CHALLENGE.json').exists() or active_analyst == revision,
+                'REVIEW_CHALLENGE_REQUIRES_REVISION')
+        # Validate before locking submissions so a defective attempt can be corrected.
+        rows = resolve_rows(dispatch, freeze, matrix, grant, prior, analyst, reviewer, rollout.lock_fd)
+        atomic(home / 'REVIEW.json', reviewer, True)
+
+    def work(bound_job, checkpoint):
+        # Recheck frozen inputs and the persisted staged records under the serial lock.
+        load_freeze(grant, bound_job, matrix)
+        require(read(home / 'DISPATCH.json') == dispatch and read(active_analyst) == analyst and
+                read(home / 'REVIEW.json') == reviewer, 'STAGED_RESEARCH_INPUT_CHANGED')
+        steps = []
+
+        def record(stage, payload):
+            checkpoint(stage, payload)
+            steps.append({'stage': stage, 'subjectTicker': request['ticker'], 'result': payload})
+
+        record('PREPARE', dispatch)
+        record('DATA_FREEZE', grant['freeze'])
+        record('ANALYST_PROPOSAL', {'hash': digest(analyst)})
+        record('REASONABLENESS_REVIEW', {'hash': digest(reviewer)})
+        record('EXECUTABLE_VALIDATION', {'effectiveRowsHash': digest(rows)})
+        record('ASSESSMENT_ADOPTION', {'scope': POLICY['outputScope'], 'reviewHash': digest(reviewer)})
+        record('PREFLIGHT', {'executionAuthorization': pin, 'permissions': bound_job['permissions']})
+        coverage, total, categories = aggregate(rows)
+        pending = [{'id': row['id'], 'status': row['status'],
+                    'limitations': row['proposal']['current']['judgment']['limitations'],
+                    'dependency': row['proposal']['current']['judgment'].get('dependency')}
+                   for row in rows]
+        scorecard = {'contract': 'vn30-wr01-scorecard-v1', 'identity': grant['identity'], 'scope': POLICY['outputScope'],
+                     'status': 'PENDING_OWNER_ACCEPTANCE', 'authorization': pin, 'executionId': job['executionId'],
+                     'methodologyPins': dispatch['methodologyPins'], 'dispatchHash': digest(dispatch),
+                     'analystHash': digest(analyst), 'reviewHash': digest(reviewer), 'freeze': grant['freeze'],
+                     'dependencies': dependency_pins(freeze), 'rubrics': rows, 'coverage': coverage,
+                     'categories': categories, 'pending': pending, 'researchScore': total, 'formalScore': None, 'publicationAuthorized': False,
+                     'predecessor': grant['incremental'], 'version': 1 if previous is None else previous['version'] + 1}
+        record('SCORING', scorecard)
+        return {'ticker': request['ticker'], 'executionId': job['executionId'], 'status': 'COMPLETED',
+                'evidence': steps, 'blockers': []}
+
+    return {**base, **rollout.run_next(queue, Worker(request['skill'], work, 'IDEMPOTENT'), request['ticker'])}
