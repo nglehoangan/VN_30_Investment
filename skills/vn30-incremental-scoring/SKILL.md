@@ -106,3 +106,7 @@ Distinguish first assessment, incremental evidence, material events, dated provi
 ## M1 reasoned risk assessment
 
 Reopen the M1 gate only where dated new evidence or a changed material assumption affects its conclusion. Preserve prior issuer outcome and never port a pilot gate by carrying historical points. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)
+
+## Company Assessment purpose
+
+Retain historical origin, direct N/R, dated applicability and review triggers for provisional Company Assessment credit. A research carry does not automatically grant a formal carry. [Separation contract](../../docs/fundamental-data-engine/scoring-investment-eligibility-separation/v1.0/SCORING_INVESTMENT_ELIGIBILITY_SEPARATION_v1.0.md)

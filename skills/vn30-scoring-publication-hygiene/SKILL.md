@@ -109,3 +109,7 @@ Validate the versioned research read model independently of the separate governe
 ## M1 reasoned risk assessment
 
 Preserve the pilot receipt and gate lineage separately from formal authority. The validator produces unadopted candidates and does not register scoring or publication rights. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)
+
+## Company Assessment purpose
+
+Keep Company Assessment publication authority separate from both legacy Investment Score authority and investment actionability. Disclose score coverage and unresolved M1 gates, and exclude the company-only result from actionable ranking. [Separation contract](../../docs/fundamental-data-engine/scoring-investment-eligibility-separation/v1.0/SCORING_INVESTMENT_ELIGIBILITY_SEPARATION_v1.0.md)

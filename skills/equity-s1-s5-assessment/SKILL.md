@@ -171,3 +171,7 @@ Resolve the approved sector and rubric route from the registry. Preserve distinc
 ## M1 reasoned risk assessment
 
 For issuer M1, use the reasoned risk method below to formulate a distinct E4 judgment on each applicable policy gate. Keep Financial Health and research residual-risk points separate from issuer survivability and formal gate adoption. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)
+
+## Company Assessment purpose
+
+An approved Company Assessment examines eligible economic rubric judgments independently of the adopted M1 investment-risk state. Keep the research score and the formal score in distinct fields; an unresolved veto remains visible. [Separation contract](../../docs/fundamental-data-engine/scoring-investment-eligibility-separation/v1.0/SCORING_INVESTMENT_ELIGIBILITY_SEPARATION_v1.0.md)

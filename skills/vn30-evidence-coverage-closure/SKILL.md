@@ -99,3 +99,7 @@ Apply the utilization order and all seven classifications in the skill audit bef
 ## M1 reasoned risk assessment
 
 Freeze retained E1 observation bytes, issuer, date, unit and scope before M1. Link E2 arithmetic and E3 estimates to the freeze. Record which missing funding observation could change the decision before broad evidence discovery. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)
+
+## Company Assessment purpose
+
+Qualify exact cutoff, source, method and lifecycle for each Company Assessment row. Independent company scoring review and M1 review have separate receipt scopes. [Separation contract](../../docs/fundamental-data-engine/scoring-investment-eligibility-separation/v1.0/SCORING_INVESTMENT_ELIGIBILITY_SEPARATION_v1.0.md)

@@ -117,3 +117,7 @@ Use existing Prepare and serial planning contracts. A plan, dry-run and readback
 ## M1 reasoned risk assessment
 
 Use the single-ticker M1 validator documented below after the analyst packet and freeze are prepared. Keep the actual analyst, independent review, executable validation and separate formal adoption as identifiable checkpoints. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)
+
+## Company Assessment purpose
+
+A Company Assessment candidate requires the exact trusted Company Assessment Reviewer and scoped executable authority before materialization. M1 PENDING is a disclosed status under the approved purpose. [Separation contract](../../docs/fundamental-data-engine/scoring-investment-eligibility-separation/v1.0/SCORING_INVESTMENT_ELIGIBILITY_SEPARATION_v1.0.md)
