@@ -47,7 +47,8 @@ export async function readDashboard(client: PrismaClient, screen = "audit", refe
   const needMethods = screen === "audit";
   const needExecutions = ["audit", "dca", "journal"].includes(screen);
   const analytics = needAnalytics ? await client.analyticalArtifact.findMany({ take: 101,
-    where: screen === "scoring" && reference ? { id: reference } : screen === "ranking" && reference ? { id: reference } : undefined,
+    where: { NOT: { methodologyId: { startsWith: "current-company-assessment-" } },
+      ...(["scoring", "ranking"].includes(screen) && reference ? { id: reference } : {}) },
     orderBy: [{ asOf: "desc" }, { calculatedAt: "desc" }, { id: "asc" }], select: { id: true, kind: true, body:true } }) : [];
   const filteredAnalytics = ["dashboard", "data", "settings", "imports"].includes(screen)
     ? [analytics.find(a => a.kind === "SCORECARD"), analytics.find(a => a.kind === "RANKING")].filter(a => a !== undefined) : analytics;

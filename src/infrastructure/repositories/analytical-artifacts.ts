@@ -25,6 +25,7 @@ export class PrismaAnalyticalArtifacts implements AnalyticalArtifacts {
     id(key);const row=await this.client.analyticalArtifact.findUnique({where:{id:key}});if(!row)return null;
     try {
       check(hash(row.body)===row.bodyHash,"ARTIFACT_CHECKSUM_MISMATCH");
+      if(row.methodologyId.startsWith("current-company-assessment-"))return null;
       const result=snapshot(JSON.parse(row.body)) as Scorecard|Ranking;
       const score="totalScore" in result;
       check(result.id===row.id&&result.asOf===row.asOf&&result.calculatedAt===row.calculatedAt&&row.kind===(score?"SCORECARD":"RANKING"),"ARTIFACT_METADATA_MISMATCH");

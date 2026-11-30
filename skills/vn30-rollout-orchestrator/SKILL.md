@@ -121,3 +121,7 @@ Use the single-ticker M1 validator documented below after the analyst packet and
 ## Company Assessment purpose
 
 A Company Assessment candidate requires the exact trusted Company Assessment Reviewer and scoped executable authority before materialization. M1 PENDING is a disclosed status under the approved purpose. [Separation contract](../../docs/fundamental-data-engine/scoring-investment-eligibility-separation/v1.0/SCORING_INVESTMENT_ELIGIBILITY_SEPARATION_v1.0.md)
+
+## Company Assessment release handoff
+
+For a scoped Company Assessment release, inventory review mode, trusted passes, exact executable identity, SQLite, catalog, reader, UI and investment isolation in one pass. Rehearse on a disposable copy before obtaining exact approval. Use registered ticker scope for materialize, publish and read. [FPT consolidated example](../../docs/fundamental-data-engine/fpt-consolidated-blocker-resolution/v1.0/FPT_CONSOLIDATED_BLOCKER_RESOLUTION_FINAL_REPORT.md)

@@ -113,3 +113,7 @@ Preserve the pilot receipt and gate lineage separately from formal authority. Th
 ## Company Assessment purpose
 
 Keep Company Assessment publication authority separate from both legacy Investment Score authority and investment actionability. Disclose score coverage and unresolved M1 gates, and exclude the company-only result from actionable ranking. [Separation contract](../../docs/fundamental-data-engine/scoring-investment-eligibility-separation/v1.0/SCORING_INVESTMENT_ELIGIBILITY_SEPARATION_v1.0.md)
+
+## Company Assessment release handoff
+
+Before requesting approval, bind the exact candidate, reviewed evidence, code manifest and configured SQLite target. A Company Assessment subject is constructed from the persisted card and its immutable hashes. Obtain scoped READ/PUBLISH on that subject, then verify actual API and website; revocation fails closed. [FPT consolidated example](../../docs/fundamental-data-engine/fpt-consolidated-blocker-resolution/v1.0/FPT_CONSOLIDATED_BLOCKER_RESOLUTION_FINAL_REPORT.md)
