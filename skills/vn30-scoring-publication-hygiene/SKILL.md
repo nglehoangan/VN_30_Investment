@@ -105,3 +105,7 @@ Label REJ totals as versioned research, including provisional Effective Scores. 
 ### Unified research workflow reference
 
 Validate the versioned research read model independently of the separate governed formal publisher. Keep approval, coverage, direct N/R and provisional origins visible. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)
+
+## M1 reasoned risk assessment
+
+Preserve the pilot receipt and gate lineage separately from formal authority. The validator produces unadopted candidates and does not register scoring or publication rights. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)

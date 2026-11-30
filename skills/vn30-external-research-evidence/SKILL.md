@@ -45,3 +45,7 @@ Use eligible public facts, scope-aligned assumptions and observed outcomes. Inde
 ### Unified research workflow reference
 
 Evidence coverage owns the retained-data-first gate. Treat a lead as a lead until scope, source and admissible time qualify. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)
+
+## M1 reasoned risk assessment
+
+For an M1 retained-only assignment, qualify already retained sources and availability bounds. Preserve external research as an attributed estimate or supporting observation. Any new intake requires separate authorization. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)

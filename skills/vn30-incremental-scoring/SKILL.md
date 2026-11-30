@@ -102,3 +102,7 @@ Track REJ methodology independently of canonical and legacy research semantics. 
 ### Unified research workflow reference
 
 Distinguish first assessment, incremental evidence, material events, dated provisional review, annual baseline, methodology migration and full re-score. Reopen only approved affected rows; a quarterly filing does not by itself reopen all rubrics. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)
+
+## M1 reasoned risk assessment
+
+Reopen the M1 gate only where dated new evidence or a changed material assumption affects its conclusion. Preserve prior issuer outcome and never port a pilot gate by carrying historical points. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)

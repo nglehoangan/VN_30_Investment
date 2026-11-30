@@ -114,3 +114,7 @@ Challenge specific economic contradictions using RV01–RV06 and RB01–RB05. Mi
 ### Unified research workflow reference
 
 Use the N/R taxonomy and bounded stop rule. Distinguish denied authority from insufficient evidence before remediation. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)
+
+## M1 reasoned risk assessment
+
+Distinguish bounded uncertainty from a missing dependency that changes a veto. Scope the missing economic fact and the minimum correction. A PENDING conclusion can complete the pilot. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)

@@ -113,3 +113,7 @@ Bind the REJ methodology, exact data freeze, analyst proposal and reviewed econo
 ### Unified research workflow reference
 
 Use existing Prepare and serial planning contracts. A plan, dry-run and readback never imply an installed economic worker or formal authority. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)
+
+## M1 reasoned risk assessment
+
+Use the single-ticker M1 validator documented below after the analyst packet and freeze are prepared. Keep the actual analyst, independent review, executable validation and separate formal adoption as identifiable checkpoints. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)

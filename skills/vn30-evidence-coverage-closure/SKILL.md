@@ -95,3 +95,7 @@ Separate mandatory factual foundations from economic inference. A traceable qual
 ### Unified research workflow reference
 
 Apply the utilization order and all seven classifications in the skill audit before any separately authorized intake. Repair eligible consumer mappings before treating a fact as missing. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)
+
+## M1 reasoned risk assessment
+
+Freeze retained E1 observation bytes, issuer, date, unit and scope before M1. Link E2 arithmetic and E3 estimates to the freeze. Record which missing funding observation could change the decision before broad evidence discovery. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)

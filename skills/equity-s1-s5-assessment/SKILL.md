@@ -167,3 +167,7 @@ The analyst owns the economic conclusion, reasoned assumptions, counterevidence 
 ### Unified research workflow reference
 
 Resolve the approved sector and rubric route from the registry. Preserve distinct economic judgments, confidence, review limitations and maximum rules. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)
+
+## M1 reasoned risk assessment
+
+For issuer M1, use the reasoned risk method below to formulate a distinct E4 judgment on each applicable policy gate. Keep Financial Health and research residual-risk points separate from issuer survivability and formal gate adoption. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)
