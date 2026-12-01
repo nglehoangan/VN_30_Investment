@@ -87,6 +87,10 @@ Theo [phụ lục Effective Score D19–D23](../../docs/03%20SCORING/BQ_EQ_EFFEC
 
 Với [BQ-MOAT v1.0](../../docs/03%20SCORING/BQ_MOAT_EVIDENCE_SUFFICIENCY_v1.0.json), liên kết cơ chế cạnh tranh với hành vi khách hàng hoặc kết quả vận hành quan sát được. Chọn band theo độ bền tương ứng và nêu giới hạn của chỉ báo công khai về giữ chân, chi phí chuyển đổi hoặc định giá hợp đồng. Rà FTEL theo tác động lên cơ chế cạnh tranh. Kế thừa và tổng hợp Effective Score theo cùng quy tắc nghiên cứu đã duyệt cho BQ-EQ.
 
+**BQ-MOAT cho BANK.** Gắn cơ chế phân phối số với giao dịch thực tế, khách hàng phát sinh giao dịch hoặc sử dụng sản phẩm tiền gửi qua cùng kênh. Gộp chỉ báo cùng cơ chế khi chọn band. CASA, chi phí vốn theo nhóm so sánh, dịch chuyển nhóm nợ và dự phòng dùng để kiểm tra luận điểm huy động hoặc thẩm định. Số dư tổng hợp và kế hoạch triển khai chưa xác nhận hành vi cùng kênh. Kiểm tra vai trò của chuyển dịch từ quầy sang app và ưu đãi. Band cao hơn cần bằng chứng độ bền tương ứng.
+
+[Ví dụ ACB đã duyệt](../../docs/fundamental-data-engine/acb-bq-moat/2026-11-30/ACB_BQ_MOAT_APPROVED_RESEARCH_BASELINE_v1.0.json) dùng hoạt động ACB ONE để xác lập FY2025 3/6. Tại 30/11/2026 direct là N/R và Effective Score là 3/6 PROVISIONAL. Khi bàn giao Company Assessment, giữ nguồn gốc FY2025 và trạng thái direct. Vòng nghiên cứu đã đóng chỉ mở lại theo trigger có bằng chứng đủ điều kiện hoặc khi cơ chế bị ảnh hưởng trọng yếu.
+
 Áp dụng [amendment BQ-CASH và BQ-RES](../../docs/03%20SCORING/BUSINESS_QUALITY_CASH_RES_AMENDMENTS_v1.0.json) khi hoàn tất Business Quality. BQ-CASH kiểm hiện thực hóa và ghi nhận lợi nhuận, mức trọng yếu của vốn lưu động và khoản bất thường, cùng phạm vi CFO/NPAT. Giữ tổng CAPEX nếu chưa đủ căn cứ tách. BQ-RES kiểm mức độ tập trung và tính chu kỳ, dùng bằng chứng giá và stress theo band. Giữ riêng Effective Score tạm tính, điểm hiện hành và quyền sử dụng chính thức.
 
 ## Governed category rollout
