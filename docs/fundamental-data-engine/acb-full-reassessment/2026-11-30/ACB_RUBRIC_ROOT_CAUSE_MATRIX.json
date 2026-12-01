@@ -1,0 +1,2097 @@
+{
+  "ticker": "ACB",
+  "sector": "BANK",
+  "date": "2026-12-01",
+  "economicCutoff": "2026-11-30",
+  "purpose": "COMPANY_ASSESSMENT_ONLY",
+  "sourceHead": "558615bb7e66f90e540b188b07f2dff296e3853e",
+  "sharedGates": {
+    "G1": {
+      "path": "tools/scoring/vn30_score.py",
+      "function": "prepare_route",
+      "line": 168,
+      "predicate": "coverageFrom <= cutoff <= coverageThrough",
+      "result": {
+        "command": [
+          "python3",
+          "-B",
+          "tools/scoring/vn30_score.py",
+          "--mode",
+          "prepare",
+          "--ticker",
+          "ACB",
+          "--cutoff",
+          "2026-11-30",
+          "--universe-version",
+          "vn30-20260803-reviewed-20261115"
+        ],
+        "exitCode": 2,
+        "response": {
+          "status": "ERROR",
+          "reason": "REFERENCE_DATE_COVERAGE_UNVERIFIED_NOT_MEMBERSHIP_EXIT"
+        }
+      }
+    },
+    "G2": {
+      "path": "tools/scoring/vn30_company_assessment.py",
+      "function": "candidate",
+      "line": 43,
+      "predicate": "(ticker, cutoff) == ('FPT', '2026-11-13')",
+      "result": {
+        "command": [
+          "python3",
+          "-B",
+          "tools/scoring/vn30_company_assessment.py",
+          "--ticker",
+          "ACB",
+          "--cutoff",
+          "2026-11-30",
+          "--universe-version",
+          "vn30-20260803-reviewed-20261115"
+        ],
+        "exitCode": 1,
+        "response": {
+          "status": "BLOCKED",
+          "reason": "COMPANY_PILOT_SCOPE"
+        }
+      }
+    },
+    "G3": {
+      "path": "tools/scoring/acb-bank-adapter.ts",
+      "function": "createCurrentDatasetConsumer",
+      "line": 13,
+      "predicate": "Existing ACB adapter requires cutoff 2026-10-30",
+      "result": "STATIC_SCOPE_MISMATCH_NOT_REACHED"
+    },
+    "G4": {
+      "path": "tools/scoring/vn30_company_assessment_release.py",
+      "function": "approval_payload",
+      "line": 76,
+      "predicate": "Exact FPT formal REJ policy approval identity must equal packet ticker and cutoff",
+      "result": "STATIC_SCOPE_MISMATCH_NOT_REACHED"
+    },
+    "G5": {
+      "path": "tools/scoring/vn30_company_assessment.py",
+      "function": "check_lifecycle",
+      "line": 31,
+      "predicate": "Direct null; eligible dated origin; review through new cutoff; no invalidation; expiry or trigger",
+      "result": "NOT_REACHED_FOR_ACB"
+    },
+    "G6": {
+      "path": "tools/scoring/vn30_company_assessment_release.py",
+      "function": "release_approval",
+      "line": 268,
+      "predicate": "Exact owner publication binding for successor",
+      "result": "NOT_REACHED_NO_SUCCESSOR"
+    }
+  },
+  "sqlite": {
+    "integrity": "ok",
+    "sha256": "6a704557f118b49204486aa1c4296f6bbba5c4298618d8656bd510ee0b45e9e7",
+    "datasets": [
+      {
+        "cutoff": "2026-10-30",
+        "count": 1
+      }
+    ],
+    "v4BundleHash": "dabb1d9939ae0f126bcb591241779acdcd07db5343a4a13386b4078c673338ed",
+    "v4PublicationHash": "d7bf7095aa984decbf521df18290f841dd7e502521a7192d4833767226059c88",
+    "fptPublicationHash": "1aa03435093bd9764d80fcb2b2ff83da63e66c96d9458a1136668449b021c733",
+    "fptFrozenFilesVerified": 25
+  },
+  "coverage": {
+    "v4RatedRubrics": 14,
+    "v4RatedWeight": 58,
+    "successorEffectiveRubrics": 0,
+    "successorEffectiveWeight": 0,
+    "netChangeFromV4Rubrics": -14,
+    "netChangeFromV4Weight": -58,
+    "additionalQualifiedCoverage": 0,
+    "diagnosticRows": 23,
+    "finalGenuineNRCount": null
+  },
+  "rubrics": [
+    {
+      "rubricId": "BQ-EQ",
+      "economicObjective": "Economic quality",
+      "maximum": 8,
+      "v4Score": 3,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Average economics band.",
+      "historicalAssessmentStatus": "ANALYST_ESTIMATE_REQUIRES_QUALIFICATION",
+      "fy2025HistoricalBaselineScore": 3,
+      "economicAssessmentStatus": "HISTORICAL_PENDING",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "3",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/0"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "Cơ sở 3/8 dùng ROE chuẩn hóa cuối kỳ 14,84%; mức 14,72% trong thử nghiệm 9T cho chênh lệch nhỏ so với Ke 15%.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BAND_SELECTION_2026-11-21.md",
+          "sha256": "08f314e8d27de3db436691336cfcc112022d3ff8613639d1232be60fdff94fab"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BAND_SELECTION_2026-11-21.md",
+          "sha256": "08f314e8d27de3db436691336cfcc112022d3ff8613639d1232be60fdff94fab",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Lợi nhuận và vốn trong repo; Ke là giả định, chưa có cơ sở cutoff đã review.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "ROE chuẩn hóa trên vốn phổ thông bình quân; độ nhạy Ke và cầu nối vốn hữu hình nếu dùng ROTE.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_bq_successor.py",
+        "function": "prepare_assessment",
+        "line": 77,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "ECONOMIC_JUDGMENT_REQUIRED",
+      "secondaryCauses": [],
+      "minimumResolution": "Tái tính spread, đối chiếu average equity và kiểm sự kiện trước khi xét carry.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "D",
+          "label": "xét lịch sử theo điều kiện hiệu lực"
+        },
+        {
+          "code": "F",
+          "label": "dùng giả định và độ nhạy có giải trình"
+        }
+      ],
+      "documentRegisterRefs": [],
+      "remainingUncertainty": "Retain the BANK normalized ROE/Ke spread judgment if eligible audited comparable periods sustain it. Preserve positive Ke sensitivity and equity/perimeter reconciliation.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "BQ-EQ",
+      "potentialRatedWeight": 8,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "BQ-MOAT",
+      "economicObjective": "Competitive advantage",
+      "maximum": 6,
+      "v4Score": null,
+      "v4Rationale": "Product coverage and digital presence support differentiation, but neither an observed retention series nor comparable servicing economics bounds a durable advantage band.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "ROUTE_AVAILABLE_UNEXECUTED",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "3",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/1"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "Số hóa, độ phủ sản phẩm và QR xuyên biên giới gợi ý khác biệt; chưa quan sát hành vi chọn lại hoặc gắn bó với cơ chế đó.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BANK_RUBRIC_EVIDENCE_DISPOSITION.md",
+          "sha256": "8a3a790a35c82c0ff7d21ff8d1bf341a6b8c6bfcbfd1766df7ebeab6d82cb859"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_V3_FOUR_TOPIC_EVIDENCE.md",
+          "sha256": "ca32bb3df9e6188db576e091b1d8d332180330e60db95b694d342a1d78579311",
+          "publicationDate": null
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_LIMITED_COVERAGE_SCOPE_DECISION_PROPOSAL.md",
+          "sha256": "6e16249a518a90f60b94a2dc9b084a263a827174d002b73f2a3f8620012645a5",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Có số hóa/sản phẩm trong repo; chưa thấy chuỗi hành vi phù hợp trong bằng chứng đã review.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Chuỗi hành vi lặp lại trên cùng phân khúc gắn với lợi thế; churn và unit cost chỉ cần nếu lập luận dựa trên chúng.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "src/domain/current-scoring/bq-moat-research.ts",
+        "function": "scoreCompetitiveAdvantage",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "ECONOMIC_JUDGMENT_REQUIRED",
+      "secondaryCauses": [],
+      "minimumResolution": "Thử mức khác biệt quan sát được theo rubric hiện hành; kiểm phản chứng chi phí huy động và đối thủ.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "C",
+          "label": "thử proxy được duyệt"
+        },
+        {
+          "code": "G",
+          "label": "lấy trường tài liệu cụ thể"
+        },
+        {
+          "code": "I",
+          "label": "giữ N/R nếu không có band bảo vệ được"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D01"
+      ],
+      "remainingUncertainty": "Retention, churn and unit servicing cost using the same customer segment and period.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "BQ-MOAT",
+      "potentialRatedWeight": 6,
+      "newCoverageAboveV4Ceiling": 6
+    },
+    {
+      "rubricId": "BQ-CASH",
+      "economicObjective": "Earnings quality",
+      "maximum": 6,
+      "v4Score": 3,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Adequate realization with material qualifications band.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "V4_REASSESSMENT_UNEXECUTED",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "3",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/2"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "Thực thu lãi 95,98% đã dùng ở V4; bao phủ dự phòng giảm và nợ nhóm 2 tăng là phản chứng.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BAND_SELECTION_2026-11-21.md",
+          "sha256": "08f314e8d27de3db436691336cfcc112022d3ff8613639d1232be60fdff94fab"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BAND_SELECTION_2026-11-21.md",
+          "sha256": "08f314e8d27de3db436691336cfcc112022d3ff8613639d1232be60fdff94fab",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "BCTC và phép tính V4 trong repo; chuỗi annual/interim chưa tái tính.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Cầu nối lãi thực thu/lãi dồn tích và phí định kỳ cùng kỳ, cùng phạm vi; tách khoản thu hồi nợ một lần.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_bq_successor.py",
+        "function": "prepare_assessment",
+        "line": 77,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "DATA_TRANSFORMATION_GAP",
+      "secondaryCauses": [],
+      "minimumResolution": "Ghép dòng lưu chuyển tiền và thuyết minh lãi theo phạm vi; kiểm suy giảm có làm mất hiệu lực trước khi carry.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "D",
+          "label": "xét lịch sử theo điều kiện hiệu lực"
+        }
+      ],
+      "documentRegisterRefs": [],
+      "remainingUncertainty": "Cash interest realization and reserve-quality qualifications address the BANK accrual question. Tie collection, provisions and comparators to the retained periods and avoid industrial CFO conversion.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "BQ-CASH",
+      "potentialRatedWeight": 6,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "BQ-RES",
+      "economicObjective": "Business resilience",
+      "maximum": 5,
+      "v4Score": 2,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Material vulnerabilities band.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "V4_REASSESSMENT_UNEXECUTED",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "2",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/3"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "V4 ghi nhận tăng PPOP nhưng chi phí vốn và nợ có vấn đề gia tăng.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_RESILIENCE_AND_CAPITAL_REVERSE_STRESS.md",
+          "sha256": "4386bdb654d9ca83c8b0c2191a608c0ab52b2cd67d928d2f011501fd662afc97"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_RESILIENCE_AND_CAPITAL_REVERSE_STRESS.md",
+          "sha256": "4386bdb654d9ca83c8b0c2191a608c0ab52b2cd67d928d2f011501fd662afc97",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Chuỗi FY và Q3 trong repo; chưa lập cầu nối qua chu kỳ tại cutoff.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Stress window nối funding mix, NIM và di chuyển nhóm nợ với PPOP/chi phí tín dụng chuẩn hóa.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_bq_successor.py",
+        "function": "prepare_assessment",
+        "line": 77,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "DATA_TRANSFORMATION_GAP",
+      "secondaryCauses": [],
+      "minimumResolution": "Dùng các cửa sổ funding/credit ngược chiều để challenge V4; review hiệu lực trước khi carry.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "D",
+          "label": "xét lịch sử theo điều kiện hiệu lực"
+        },
+        {
+          "code": "F",
+          "label": "dùng giả định và độ nhạy có giải trình"
+        }
+      ],
+      "documentRegisterRefs": [],
+      "remainingUncertainty": "Higher funding burden and weaker quality coexist with NII/PPOP gains. Qualify dated deposit and problem-loan observations and preserve the franchise-versus-funding distinction.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "BQ-RES",
+      "potentialRatedWeight": 5,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "FH-BS",
+      "economicObjective": "Balance-sheet strength",
+      "maximum": 6,
+      "v4Score": 3,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Adequate band.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "V4_REASSESSMENT_UNEXECUTED",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "3",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/4"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "CAR H1 riêng 10,50% và hợp nhất 11,87%; Q3 chất lượng tài sản xấu hơn.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_RESILIENCE_AND_CAPITAL_REVERSE_STRESS.md",
+          "sha256": "4386bdb654d9ca83c8b0c2191a608c0ab52b2cd67d928d2f011501fd662afc97"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_RESILIENCE_AND_CAPITAL_REVERSE_STRESS.md",
+          "sha256": "4386bdb654d9ca83c8b0c2191a608c0ab52b2cd67d928d2f011501fd662afc97",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "FY và H1 disclosures trong repo; chưa có Q3 CAR được ghép trên cùng cơ sở.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "CAR/Tier 1/CET1 và RWA cùng phạm vi cho kỳ so sánh; đối chiếu nợ nhóm 2, NPL và dự phòng Q3.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_fh_analyst_risk.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "DATA_MAPPING_GAP",
+      "secondaryCauses": [],
+      "minimumResolution": "Ánh xạ vốn H1 và asset quality Q3 theo từng ngày; ghi rõ độ trễ CAR, tránh nội suy CAR Q3.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "G",
+          "label": "lấy trường tài liệu cụ thể"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D02"
+      ],
+      "remainingUncertainty": "Adequacy relies on capital headroom, RWA and current asset-quality deterioration. Re-establish a consistent BANK capital/asset-quality baseline using provably eligible sources.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "FH-BS",
+      "potentialRatedWeight": 6,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "FH-LIQ",
+      "economicObjective": "Liquidity and refinancing",
+      "maximum": 4,
+      "v4Score": null,
+      "v4Rationale": "The Q3 contractual gap and H1 collateral disclosures bound selected sensitivities only. Funding date, availability and rollover can change the sign.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "ROUTE_AVAILABLE_UNEXECUTED",
+      "currentAssessmentStatus": "NO_VALIDATED_CUTOFF_BAND",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": null,
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/5"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "Tháng đầu hụt hợp đồng khoảng 183,1 nghìn tỷ; bảng H1 và thông báo hợp vốn cho phép thử độ nhạy.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_FH_30_DAY_LIQUIDITY_BRIDGE.md",
+          "sha256": "7bdd4eb7454e32e7767a36a6023ebbaf6d6b069b1369cf58776ebdcc73dc08bf"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_FH_PUBLIC_EVIDENCE_REGISTER.md",
+          "sha256": "84d8e7f174f27d6e6799ffde6ee74b26860a2fd49c2464a1d407356797f73b69",
+          "publicationDate": null
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_FH_30_DAY_LIQUIDITY_BRIDGE.md",
+          "sha256": "7bdd4eb7454e32e7767a36a6023ebbaf6d6b069b1369cf58776ebdcc73dc08bf",
+          "publicationDate": null
+        },
+        {
+          "path": "data/manual-download/ACB/2026-11-20-liquidity-review/ACB_9M2026_RESULTS_2026-10-27.html",
+          "sha256": "af3b47c6cc516cb01ec45c837d36f9ae8d702dc4094c9251d0551570c73c2ffe",
+          "publicationDate": "2026-10-27"
+        }
+      ],
+      "locationOfInformation": "Bảng kỳ hạn, tài sản cầm cố và thông báo vốn có trong repo; hạn mức thực rút và hành vi trong stress chưa có.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Method B/PX01 cần phần rút được, hiệu lực, haircut, trùng dòng và tái tục; Method A cần khoảng funding/rollover đủ ổn định band.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_fh_analyst_risk.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "ECONOMIC_JUDGMENT_REQUIRED",
+      "secondaryCauses": [
+        "INTERNAL_DATA_REQUIREMENT"
+      ],
+      "minimumResolution": "Thử Method A từ cấu trúc kỳ hạn và funding mix, kiểm thận trọng giá trị nguồn buộc phải loại.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "C",
+          "label": "thử proxy được duyệt"
+        },
+        {
+          "code": "F",
+          "label": "dùng giả định và độ nhạy có giải trình"
+        },
+        {
+          "code": "G",
+          "label": "lấy trường tài liệu cụ thể"
+        },
+        {
+          "code": "I",
+          "label": "giữ N/R nếu không có band bảo vệ được"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D03"
+      ],
+      "remainingUncertainty": "Value date and amount available on the facility; eligible collateral, haircuts, overlapping flows and behavioral retention.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "FH-LIQ",
+      "potentialRatedWeight": 4,
+      "newCoverageAboveV4Ceiling": 4
+    },
+    {
+      "rubricId": "FH-STRESS",
+      "economicObjective": "Downside survivability",
+      "maximum": 5,
+      "v4Score": null,
+      "v4Rationale": "Capital reverse stress and liquidity sensitivities are available. An assumed funding premium does not establish financing availability in a combined stress.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "ROUTE_AVAILABLE_UNEXECUTED",
+      "currentAssessmentStatus": "NO_VALIDATED_CUTOFF_BAND",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": null,
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/6"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "Phép thử H1 RWA +6% và lỗ 4.846 tỷ cho dư CAR riêng 916 tỷ dưới floor giả định; mất đệm ở mức quản trị.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_RESILIENCE_AND_CAPITAL_REVERSE_STRESS.md",
+          "sha256": "4386bdb654d9ca83c8b0c2191a608c0ab52b2cd67d928d2f011501fd662afc97"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_OWNER_EVIDENCE_REVIEW_V11.md",
+          "sha256": "9bd89451f55bc273ae7a84f6ed24a020254e5d1c35f04622102e0ab6899c3f62",
+          "publicationDate": null
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_RESILIENCE_AND_CAPITAL_REVERSE_STRESS.md",
+          "sha256": "4386bdb654d9ca83c8b0c2191a608c0ab52b2cd67d928d2f011501fd662afc97",
+          "publicationDate": null
+        },
+        {
+          "path": "data/manual-download/ACB/2026-11-20-liquidity-review/ACB_9M2026_RESULTS_2026-10-27.html",
+          "sha256": "af3b47c6cc516cb01ec45c837d36f9ae8d702dc4094c9251d0551570c73c2ffe",
+          "publicationDate": "2026-10-27"
+        }
+      ],
+      "locationOfInformation": "Reverse stress có trong repo; phản ứng nguồn vốn quan sát trong stress chưa xác lập.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Kịch bản tín dụng và funding đồng thời, chi phí thay thế vốn, haircut và RWA trên cùng cơ sở vốn.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_fh_analyst_risk.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "ANALYST_ASSUMPTION_REQUIRED",
+      "secondaryCauses": [
+        "INTERNAL_DATA_REQUIREMENT"
+      ],
+      "minimumResolution": "Kết hợp D02/D03 trong khoảng stress cùng scope; kiểm có band nào đứng vững khi dịch floor và runoff.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "F",
+          "label": "dùng giả định và độ nhạy có giải trình"
+        },
+        {
+          "code": "G",
+          "label": "lấy trường tài liệu cụ thể"
+        },
+        {
+          "code": "I",
+          "label": "giữ N/R nếu không có band bảo vệ được"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D02",
+        "D03"
+      ],
+      "remainingUncertainty": "Severe but plausible funding response, stress costs and same-scope post-stress capital.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "FH-STRESS",
+      "potentialRatedWeight": 5,
+      "newCoverageAboveV4Ceiling": 5
+    },
+    {
+      "rubricId": "GQ-HIST",
+      "economicObjective": "Historical growth quality",
+      "maximum": 5,
+      "v4Score": 2,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Limited/low-quality trend band.",
+      "historicalAssessmentStatus": "ANALYST_ESTIMATE_REQUIRES_QUALIFICATION",
+      "fy2025HistoricalBaselineScore": 2,
+      "economicAssessmentStatus": "HISTORICAL_PENDING",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "2",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/7"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "EPS chuẩn hóa trên cùng mẫu số 1.886/2.462/2.464/2.417 VND FY2022–25; FY2023–25 giảm.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_CA_PSV_NORMALIZED_VALUE_REVIEW.md",
+          "sha256": "70e744de7321acca2ce99d793b1b372f6c8fea05943949bc17d776bf18f94ada"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_HISTORICAL_ROE_SHARE_AND_CAPITAL_REVIEW.md",
+          "sha256": "3699dda9a6e31bbcd9b4ad6961e0a5d11b4df9718f440570adb477b45f9321a5",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "FY normalized bridge và Q3 có trong repo; chuỗi update chưa khóa.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Tử số 9T, cơ sở quỹ, dự phòng và cầu nối quyền cổ phần tương thích với chuỗi FY.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_gq_successor.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "DATA_TRANSFORMATION_GAP",
+      "secondaryCauses": [],
+      "minimumResolution": "Tính chuỗi 9T so sánh cùng cơ sở, rồi review hiệu lực lịch sử 2/5.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "D",
+          "label": "xét lịch sử theo điều kiện hiệu lực"
+        }
+      ],
+      "documentRegisterRefs": [],
+      "remainingUncertainty": "Retain the limited adjusted EPS trend after pinning the audited comparable series, bonus-share adjustment and provision assumptions. Preserve BVPS growth counterevidence.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "GQ-HIST",
+      "potentialRatedWeight": 5,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "GQ-FWD",
+      "economicObjective": "Forward growth durability",
+      "maximum": 5,
+      "v4Score": null,
+      "v4Rationale": "Credit growth and improved quarterly NIM inform direction. The modeled 6% profit growth remains an assumption without a consistently bounded credit/NIM/provision/RWA path.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "ROUTE_AVAILABLE_UNEXECUTED",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "2",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/8"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "Tín dụng +11,5% và NIM Q3 3,08%; nợ nhóm 2 và bao phủ yếu hơn.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_SOURCE_RULE_REVIEW_2026-11-21.md",
+          "sha256": "cd23233ce165c5b38fa91a1c067c93c757909cae5f810b252db9962b60addd47"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_SOURCE_RULE_REVIEW_2026-11-21.md",
+          "sha256": "cd23233ce165c5b38fa91a1c067c93c757909cae5f810b252db9962b60addd47",
+          "publicationDate": null
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_CAPITAL_HEADROOM_AND_EXIT_TEST.md",
+          "sha256": "0ef17f25f68f9a8d79c67bc018b2d8711fb17fdcccaebfad94c2e0153b6191f9",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Các mốc Q3 trong repo; chưa có mô hình liên kết được challenge.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Kịch bản cơ sở và bất lợi kết nối tăng dư nợ, NIM, phí, credit cost, RWA và vốn giữ lại.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_gq_successor.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "ANALYST_ASSUMPTION_REQUIRED",
+      "secondaryCauses": [
+        "BANK_METHODOLOGY_GAP"
+      ],
+      "minimumResolution": "Lập hai kịch bản đồng nhất, thử band hiện hành trước; trình đúng diễn giải nếu cần.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "F",
+          "label": "dùng giả định và độ nhạy có giải trình"
+        },
+        {
+          "code": "H",
+          "label": "xin duyệt diễn giải BANK có giới hạn"
+        },
+        {
+          "code": "I",
+          "label": "giữ N/R nếu không có band bảo vệ được"
+        }
+      ],
+      "documentRegisterRefs": [],
+      "remainingUncertainty": "Same-scope growth, margin, credit costs and capital/RWA assumptions sufficient to distinguish bands.",
+      "ownerDecision": "Chỉ khi cần dùng diễn giải BANK đang chờ duyệt; quyền phát hành kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "GQ-FWD",
+      "potentialRatedWeight": 5,
+      "newCoverageAboveV4Ceiling": 5
+    },
+    {
+      "rubricId": "GQ-INC",
+      "economicObjective": "Incremental returns",
+      "maximum": 5,
+      "v4Score": 1,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Weak incremental economics band.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "V4_REASSESSMENT_UNEXECUTED",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "1",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/9"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "Suất sinh lời tăng thêm đổi dấu khi đổi mốc từ FY2022 sang FY2023.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_HISTORICAL_ROE_SHARE_AND_CAPITAL_REVIEW.md",
+          "sha256": "3699dda9a6e31bbcd9b4ad6961e0a5d11b4df9718f440570adb477b45f9321a5"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_AVAILABLE_EVIDENCE_ASSESSMENT.md",
+          "sha256": "c710e24100df5b4d9e27cc5620d68d70721e83cff0f76e4d1b66128f108a584e",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Operands FY có trong repo; chưa ghép cùng chu kỳ và chưa validate PX02.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Tăng lợi nhuận đã chuẩn hóa credit cost trên mức tăng common equity/RWA cùng cửa sổ và thay đổi scope.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_gq_successor.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "DATA_TRANSFORMATION_GAP",
+      "secondaryCauses": [],
+      "minimumResolution": "Thử direct rồi PX02 hoặc BANK profile; kiểm mốc thay thế trước khi carry.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "C",
+          "label": "thử proxy được duyệt"
+        },
+        {
+          "code": "D",
+          "label": "xét lịch sử theo điều kiện hiệu lực"
+        },
+        {
+          "code": "F",
+          "label": "dùng giả định và độ nhạy có giải trình"
+        }
+      ],
+      "documentRegisterRefs": [],
+      "remainingUncertainty": "The historical weak increment has a positive alternate starting point. Apply WP3 BANK capital productivity route precedence and reconcile credit-cost regime and equity/RWA comparability before reusing a band.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "GQ-INC",
+      "potentialRatedWeight": 5,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "IC-IND",
+      "economicObjective": "Industry structure",
+      "maximum": 4,
+      "v4Score": 2,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Mixed/cyclical/average band.",
+      "historicalAssessmentStatus": "ANALYST_ESTIMATE_REQUIRES_QUALIFICATION",
+      "fy2025HistoricalBaselineScore": 2,
+      "economicAssessmentStatus": "HISTORICAL_PENDING",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "2",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/10"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "Rào cản cấp phép và vốn hỗ trợ incumbents; cạnh tranh nguồn vốn hạn chế pricing power.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BAND_SELECTION_2026-11-21.md",
+          "sha256": "08f314e8d27de3db436691336cfcc112022d3ff8613639d1232be60fdff94fab"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BAND_SELECTION_2026-11-21.md",
+          "sha256": "08f314e8d27de3db436691336cfcc112022d3ff8613639d1232be60fdff94fab",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Luận điểm và so sánh được lưu; chưa có cutoff review sealed.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Xác nhận thông tin ngành và sự kiện pháp lý qua cutoff; chưa xác định thiếu tài liệu kinh tế quyết định.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_ic_successor.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "NO_BLOCKER",
+      "secondaryCauses": [],
+      "minimumResolution": "Tái xác nhận phạm vi ngành, điều kiện cạnh tranh và không đếm lại với BQ.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "D",
+          "label": "xét lịch sử theo điều kiện hiệu lực"
+        }
+      ],
+      "documentRegisterRefs": [],
+      "remainingUncertainty": "Licensing and capital barriers versus digital contestability remain a stable industry thesis. Qualify peer and period scope without inferring rank.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "IC-IND",
+      "potentialRatedWeight": 4,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "IC-POS",
+      "economicObjective": "Company position",
+      "maximum": 4,
+      "v4Score": null,
+      "v4Rationale": "The same-basis funding-cost proxies place ACB between TCB and VIB. This does not bound segment share or distribution strength.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "ROUTE_AVAILABLE_UNEXECUTED",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "2",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/11"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "So sánh chi phí vốn ACB/TCB/VIB cho thứ hạng mẫu; thiếu mẫu số thị phần hoặc hiệu quả kênh.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BANK_RUBRIC_EVIDENCE_DISPOSITION.md",
+          "sha256": "8a3a790a35c82c0ff7d21ff8d1bf341a6b8c6bfcbfd1766df7ebeab6d82cb859"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BAND_SELECTION_2026-11-21.md",
+          "sha256": "08f314e8d27de3db436691336cfcc112022d3ff8613639d1232be60fdff94fab",
+          "publicationDate": null
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_V3_FOUR_TOPIC_EVIDENCE.md",
+          "sha256": "ca32bb3df9e6188db576e091b1d8d332180330e60db95b694d342a1d78579311",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Số minh họa có trong repo; bộ mẫu số chung chưa ghép.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Mẫu số xác định phân khúc, kỳ và quy mô phân phối/usage có thể so sánh, hoặc kết quả capability độc lập.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_ic_successor.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "DATA_MAPPING_GAP",
+      "secondaryCauses": [
+        "SOURCE_METADATA_GAP"
+      ],
+      "minimumResolution": "Ghép một nhóm peer/segment đồng nhất; nếu PX03 không đạt, thử capability theo WP4.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "C",
+          "label": "thử proxy được duyệt"
+        },
+        {
+          "code": "G",
+          "label": "lấy trường tài liệu cụ thể"
+        },
+        {
+          "code": "I",
+          "label": "giữ N/R nếu không có band bảo vệ được"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D04"
+      ],
+      "remainingUncertainty": "Comparable segment market share or defensible distribution-scale proxy with a common denominator.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "IC-POS",
+      "potentialRatedWeight": 4,
+      "newCoverageAboveV4Ceiling": 4
+    },
+    {
+      "rubricId": "IC-CYCLE",
+      "economicObjective": "Cycle position",
+      "maximum": 2,
+      "v4Score": 1,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Balanced normalized forward asymmetry band.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "V4_REASSESSMENT_UNEXECUTED",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "1",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/12"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "PPOP tăng cùng NIM Q3 tốt hơn, nhưng nợ vấn đề và funding xấu đi.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BAND_SELECTION_2026-11-21.md",
+          "sha256": "08f314e8d27de3db436691336cfcc112022d3ff8613639d1232be60fdff94fab"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BAND_SELECTION_2026-11-21.md",
+          "sha256": "08f314e8d27de3db436691336cfcc112022d3ff8613639d1232be60fdff94fab",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Có dữ liệu Q3 và nhận định V4; không thấy xác nhận cập nhật đủ cutoff.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Bằng chứng bất đối xứng forward của chu kỳ đã cập nhật tới cutoff; rà sự kiện funding tháng 11.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_ic_successor.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "TEMPORAL_ELIGIBILITY_GAP",
+      "secondaryCauses": [],
+      "minimumResolution": "Rà diễn biến sau Q3, challenge tác động quý tới; tránh carry profile chu kỳ đã cũ.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "F",
+          "label": "dùng giả định và độ nhạy có giải trình"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D03"
+      ],
+      "remainingUncertainty": "NIM/PPOP improvement and deteriorating problem loans support the balanced cycle thesis if independently sustained by eligible observations. Remove later-confirmed inputs unless their availability is established.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "IC-CYCLE",
+      "potentialRatedWeight": 2,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "VAL-PRIMARY",
+      "economicObjective": "Primary valuation",
+      "maximum": 8,
+      "v4Score": null,
+      "v4Rationale": "The approved BANK method is justified P/B. The tested price premium is roughly 4–48%, with adjacent bands still plausible because sustainable ROE and Ke vary.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "CROSS_BAND_SCREEN",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "2",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/13"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "Giá tham chiếu 19.600 nằm trong dải 14.191–20.205, justified P/B trung tâm xấp xỉ 17.502.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BAND_SELECTION_2026-11-21.md",
+          "sha256": "08f314e8d27de3db436691336cfcc112022d3ff8613639d1232be60fdff94fab"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BAND_SELECTION_2026-11-21.md",
+          "sha256": "08f314e8d27de3db436691336cfcc112022d3ff8613639d1232be60fdff94fab",
+          "publicationDate": null
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_HISTORICAL_ROE_SHARE_AND_CAPITAL_REVIEW.md",
+          "sha256": "3699dda9a6e31bbcd9b4ad6961e0a5d11b4df9718f440570adb477b45f9321a5",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Mô hình và equity Q3 trong repo; close cutoff chỉ đối chiếu công khai trong pass trước.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "ROE bền vững và Ke có biên chứng minh; pin raw close, cổ phần, tài sản thuần; cross-check P/E/ROTE phù hợp.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_analyst_valuation_successor.py",
+        "function": "execute",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "ANALYST_ASSUMPTION_REQUIRED",
+      "secondaryCauses": [
+        "BANK_METHODOLOGY_GAP"
+      ],
+      "minimumResolution": "Hoàn tất D05 và thử dải ROE/Ke tránh chọn điểm tùy ý; trình diễn giải nếu kết luận phụ thuộc nó.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "F",
+          "label": "dùng giả định và độ nhạy có giải trình"
+        },
+        {
+          "code": "H",
+          "label": "xin duyệt diễn giải BANK có giới hạn"
+        },
+        {
+          "code": "I",
+          "label": "giữ N/R nếu không có band bảo vệ được"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D05"
+      ],
+      "remainingUncertainty": "Defensible normalized ROE and equity-risk premium or a comparable long-run pricing cross-check.",
+      "ownerDecision": "Chỉ khi cần dùng diễn giải BANK đang chờ duyệt; quyền phát hành kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "VAL-PRIMARY",
+      "potentialRatedWeight": 8,
+      "newCoverageAboveV4Ceiling": 8
+    },
+    {
+      "rubricId": "VAL-RET",
+      "economicObjective": "Expected 5Y return",
+      "maximum": 8,
+      "v4Score": 0,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Below 8% band.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "CROSS_BAND_SCREEN",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "Below 8%",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/14"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "V4 zero dưới 8%; giá tham chiếu mới cho IRR cơ sở 4,73% và phản chứng 10,28%.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_CAPITAL_HEADROOM_AND_EXIT_TEST.md",
+          "sha256": "0ef17f25f68f9a8d79c67bc018b2d8711fb17fdcccaebfad94c2e0153b6191f9"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_CAPITAL_HEADROOM_AND_EXIT_TEST.md",
+          "sha256": "0ef17f25f68f9a8d79c67bc018b2d8711fb17fdcccaebfad94c2e0153b6191f9",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "IRR và operands giả định có trong repo; chưa xác minh entitlement và capital payout cutoff.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Dòng cổ tức phù hợp vốn pháp định, quyền và horizon, ROE cuối kỳ/exit, raw close và kịch bản đồng nhất.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_analyst_valuation_successor.py",
+        "function": "execute",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "ANALYST_ASSUMPTION_REQUIRED",
+      "secondaryCauses": [
+        "EVIDENCE_ADMISSION_GAP"
+      ],
+      "minimumResolution": "Qualify giá và cả tập kịch bản; chỉ chọn zero nếu conclusion đứng vững.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "F",
+          "label": "dùng giả định và độ nhạy có giải trình"
+        },
+        {
+          "code": "I",
+          "label": "giữ N/R nếu không có band bảo vệ được"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D05"
+      ],
+      "remainingUncertainty": "Formal zero reflects a 3.25% Base case with 8.37% countercase. Revalidate independent WP5 BANK return route, price/actions, eligible capital, terminal P/B and scenarios before any band.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "VAL-RET",
+      "potentialRatedWeight": 8,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "VAL-MOS",
+      "economicObjective": "Margin of safety",
+      "maximum": 4,
+      "v4Score": 0,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Poor asymmetry band.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "CROSS_BAND_SCREEN",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "0",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/15"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "V4 zero; độ nhạy dùng VND 14.191 cho MOS bảo thủ −38,1%.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_AVAILABLE_EVIDENCE_ASSESSMENT.md",
+          "sha256": "c710e24100df5b4d9e27cc5620d68d70721e83cff0f76e4d1b66128f108a584e"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_AVAILABLE_EVIDENCE_ASSESSMENT.md",
+          "sha256": "c710e24100df5b4d9e27cc5620d68d70721e83cff0f76e4d1b66128f108a584e",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Có V4 valuation và bảng giá công khai đối chiếu; chưa pin cutoff/action và conservative scope.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Giá raw chính xác tại cutoff và giá trị bảo thủ độc lập có downside capital/credit đã challenge.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_analyst_valuation_successor.py",
+        "function": "execute",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "EVIDENCE_ADMISSION_GAP",
+      "secondaryCauses": [],
+      "minimumResolution": "Xác nhận D05 rồi lập conservative value độc lập; nếu robust xét lại band zero.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "F",
+          "label": "dùng giả định và độ nhạy có giải trình"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D05"
+      ],
+      "remainingUncertainty": "Formal zero uses the retained value-versus-price range. WP5 requires an independently qualified conservative value and downside basis with eligible equity/share inputs.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "VAL-MOS",
+      "potentialRatedWeight": 4,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "RG-GOV",
+      "economicObjective": "Governance",
+      "maximum": 4,
+      "v4Score": null,
+      "v4Rationale": "Resolution 4490 establishes the approval channel and general oversight. It does not resolve transaction-specific execution of controls.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "BAND_UNESTABLISHED",
+      "currentAssessmentStatus": "NO_VALIDATED_CUTOFF_BAND",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": null,
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/16"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "Nghị quyết 4490 xác lập tuyến phê duyệt; minh chứng tổng quát không xác nhận thực thi kiểm soát của giao dịch ACBI.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_PUBLIC_EVIDENCE_FOLLOWUP_V12.md",
+          "sha256": "7b2cfc3aeced2d2aa207bcc436cf51445f85277da08c334147ae0d7601115142"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_USER_PDF_REVIEW.md",
+          "sha256": "d546a06de44422a2996756f3f0a7e06d4909703bc39052be3444dcb02bc43c0d",
+          "publicationDate": null
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_BANK_FORMAL_ASSESSMENT_REVIEW.md",
+          "sha256": "4514ef236a380112f956956d89060c022f5fbbe6261611deec288b925b729da6",
+          "publicationDate": null
+        },
+        {
+          "path": "data/manual-download/ACB/2026-11-19-s4-review/ACB__RELATED_PARTY_RESOLUTION__2026-10-07__ISSUER__1118c918fb7f.pdf",
+          "sha256": "1118c918fb7f89d02dc383a96f8ebd4584f1f55fdb0199d89560f29efef8e554",
+          "publicationDate": "2026-10-08"
+        }
+      ],
+      "locationOfInformation": "Nghị quyết và báo cáo H1 có trong repo; nội dung thực thi chưa xác định là công khai.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Bằng chứng tương đương về công bố xung đột, recusal, định giá hoặc giám sát độc lập cho giao dịch cụ thể.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_risk_governance_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "GENUINE_EVIDENCE_GAP",
+      "secondaryCauses": [],
+      "minimumResolution": "Thử kết luận thủ tục có giới hạn trước; giữ N/R nếu chưa phân biệt band sau challenge.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "G",
+          "label": "lấy trường tài liệu cụ thể"
+        },
+        {
+          "code": "I",
+          "label": "giữ N/R nếu không có band bảo vệ được"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D06"
+      ],
+      "remainingUncertainty": "ACB Insurance conflict declaration, recusal, actual pricing or equivalent transaction-specific oversight.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "RG-GOV",
+      "potentialRatedWeight": 4,
+      "newCoverageAboveV4Ceiling": 4
+    },
+    {
+      "rubricId": "RG-RISK",
+      "economicObjective": "Residual risk",
+      "maximum": 4,
+      "v4Score": null,
+      "v4Rationale": "A separate related-party channel was identified. Actual exposure and mitigation effectiveness cannot be classified reliably.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "BAND_UNESTABLISHED",
+      "currentAssessmentStatus": "NO_VALIDATED_CUTOFF_BAND",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": null,
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/17"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "ACBI là kênh riêng; vốn, funding và credit đã thuộc FH.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_PUBLIC_EVIDENCE_FOLLOWUP_V12.md",
+          "sha256": "7b2cfc3aeced2d2aa207bcc436cf51445f85277da08c334147ae0d7601115142"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_SOURCE_POLICY_CLOSURE_V12.md",
+          "sha256": "9ca19da08f21e6aed5127c10f17a3429221574dc830e0367f40159a0ca47b2d6",
+          "publicationDate": null
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_USER_PDF_REVIEW.md",
+          "sha256": "d546a06de44422a2996756f3f0a7e06d4909703bc39052be3444dcb02bc43c0d",
+          "publicationDate": null
+        },
+        {
+          "path": "data/manual-download/ACB/2026-11-19-s4-review/ACB__RELATED_PARTY_RESOLUTION__2026-10-07__ISSUER__1118c918fb7f.pdf",
+          "sha256": "1118c918fb7f89d02dc383a96f8ebd4584f1f55fdb0199d89560f29efef8e554",
+          "publicationDate": "2026-10-08"
+        }
+      ],
+      "locationOfInformation": "Có nhận diện trong repo; quy mô/biện pháp thực thi chưa có trong bằng chứng đã review.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Exposure gộp/ròng, điều khoản kinh tế và hiệu lực safeguard cho kênh ACBI.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_risk_governance_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "GENUINE_EVIDENCE_GAP",
+      "secondaryCauses": [],
+      "minimumResolution": "Dùng D06 xác định biên rủi ro độc lập; giữ N/R khi quy mô đủ đổi band.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "G",
+          "label": "lấy trường tài liệu cụ thể"
+        },
+        {
+          "code": "I",
+          "label": "giữ N/R nếu không có band bảo vệ được"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D06"
+      ],
+      "remainingUncertainty": "Actual gross and net exposure, commercial terms and safeguards.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "RG-RISK",
+      "potentialRatedWeight": 4,
+      "newCoverageAboveV4Ceiling": 4
+    },
+    {
+      "rubricId": "RG-UNC",
+      "economicObjective": "Thesis uncertainty",
+      "maximum": 2,
+      "v4Score": 0,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the High uncertainty band.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "V4_REASSESSMENT_UNEXECUTED",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "0",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/18"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "V4 zero vì độ nhạy vốn và terminal assumption; screen hiện tại vẫn nhạy.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_CAPITAL_HEADROOM_AND_EXIT_TEST.md",
+          "sha256": "0ef17f25f68f9a8d79c67bc018b2d8711fb17fdcccaebfad94c2e0153b6191f9"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_CAPITAL_HEADROOM_AND_EXIT_TEST.md",
+          "sha256": "0ef17f25f68f9a8d79c67bc018b2d8711fb17fdcccaebfad94c2e0153b6191f9",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Có tình huống V4/sensitivity hiện tại; chưa có WP5 đủ điều kiện.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Biến thiên của WP5 đã qualify và kênh bất định độc lập, với scenario có lineage.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_risk_governance_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "DATA_TRANSFORMATION_GAP",
+      "secondaryCauses": [],
+      "minimumResolution": "Reconcile một lần sau WP5; zero phải dựa trên độ phân tán có căn cứ.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "F",
+          "label": "dùng giả định và độ nhạy có giải trình"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D05"
+      ],
+      "remainingUncertainty": "Capital and terminal assumption sensitivities establish genuine uncertainty in the retained analysis. Carry requires verifying the conclusion remains supported after the eligible WP5 input review.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "RG-UNC",
+      "potentialRatedWeight": 2,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "CA-REINV",
+      "economicObjective": "Reinvestment",
+      "maximum": 2,
+      "v4Score": null,
+      "v4Rationale": "Extent of capital increases and historical LNTT is documented. The ACBS comparison and productive deployment timing, including the AMC component, do not bound the resulting owner return.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "ROUTE_AVAILABLE_UNEXECUTED",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "1",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/19"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "ACBA có hoạt động mới FY2025 và vốn sổ sách tăng; ACBS 9T LNST giảm 13,8%. Hồ sơ follow-up nêu 1 nghiên cứu.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_CA_REINV_FOLLOWUP_2026-11-21.md",
+          "sha256": "475bf3b214d7a91306ef129f117912f60a078a5a533504c7f39d2c0bfab87347"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_CA_REINV_FOLLOWUP_2026-11-21.md",
+          "sha256": "475bf3b214d7a91306ef129f117912f60a078a5a533504c7f39d2c0bfab87347",
+          "publicationDate": null
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_OPEN_RUBRIC_REVIEW_V10.md",
+          "sha256": "6a0a8a9b66ebe57ca02049c85793a73deb7fa871ad2922eb21fce936c5ea13d9",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Có số vốn, PBT ACBA và LNST ACBS trong repo; timing/kết quả phần tăng vốn chưa tách.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Dấu nối tiền thực triển khai, hoạt động đã vận hành và kết quả quan sát cho danh mục, đúng phạm vi ACBA/ACBS.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_capital_allocation_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "ECONOMIC_JUDGMENT_REQUIRED",
+      "secondaryCauses": [],
+      "minimumResolution": "Tách FY2025 và 2026; challenge liên kết vốn–triển khai–outcome trước khi xét band 1 hoặc provisional.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "C",
+          "label": "thử proxy được duyệt"
+        },
+        {
+          "code": "D",
+          "label": "xét lịch sử theo điều kiện hiệu lực"
+        },
+        {
+          "code": "E",
+          "label": "thử REJ được duyệt"
+        },
+        {
+          "code": "G",
+          "label": "lấy trường tài liệu cụ thể"
+        },
+        {
+          "code": "I",
+          "label": "giữ N/R nếu không có band bảo vệ được"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D07"
+      ],
+      "remainingUncertainty": "Same-period consolidated ACBS and ACBA LNST plus capital deployment dates and amounts.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "CA-REINV",
+      "potentialRatedWeight": 2,
+      "newCoverageAboveV4Ceiling": 2
+    },
+    {
+      "rubricId": "CA-DIST",
+      "economicObjective": "Distribution",
+      "maximum": 1,
+      "v4Score": 0,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Evidence does not demonstrate disciplined distribution band.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "V4_REASSESSMENT_UNEXECUTED",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "0",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/20"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "V4 zero theo giới hạn capital headroom. Cash distribution và khả năng chi là hai phép kiểm.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_HISTORICAL_ROE_SHARE_AND_CAPITAL_REVIEW.md",
+          "sha256": "3699dda9a6e31bbcd9b4ad6961e0a5d11b4df9718f440570adb477b45f9321a5"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_AVAILABLE_EVIDENCE_ASSESSMENT.md",
+          "sha256": "c710e24100df5b4d9e27cc5620d68d70721e83cff0f76e4d1b66128f108a584e",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Có cổ tức/VSDC và H1 vốn trong repo; bridge cash/paid kỳ mới chưa đủ.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Chi tiền công ty mẹ theo ngày hiệu lực và CAR/CET1/RWA đồng kỳ sau chi, riêng/hợp nhất.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_capital_allocation_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "DATA_MAPPING_GAP",
+      "secondaryCauses": [],
+      "minimumResolution": "Rà sự kiện sau H1 và ghép cash/capital scope, chỉ carry khi đủ điều kiện.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "D",
+          "label": "xét lịch sử theo điều kiện hiệu lực"
+        },
+        {
+          "code": "F",
+          "label": "dùng giả định và độ nhạy có giải trình"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D02"
+      ],
+      "remainingUncertainty": "Retained cash distributions and H1 headroom sensitivity support evaluating the adverse binary judgment. Bind paid dates, capital constraints and parent/common distribution scope.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "CA-DIST",
+      "potentialRatedWeight": 1,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "CA-DIL",
+      "economicObjective": "Dilution",
+      "maximum": 1,
+      "v4Score": 1,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Disciplined neutral/accretive issuance band.",
+      "historicalAssessmentStatus": "UNESTABLISHED_IN_CAMPAIGN",
+      "fy2025HistoricalBaselineScore": null,
+      "economicAssessmentStatus": "V4_REASSESSMENT_UNEXECUTED",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "1",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/21"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "V4 maximum cho neutral/accretive; cổ tức pro-rata đã có cầu nối.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_CORPORATE_ACTIONS_AND_REMAINING_RUBRICS.md",
+          "sha256": "60201c28bba3b3b2783da582b7e4566018ba06228572ee946a6d1399601aaed4"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_CORPORATE_ACTIONS_AND_REMAINING_RUBRICS.md",
+          "sha256": "60201c28bba3b3b2783da582b7e4566018ba06228572ee946a6d1399601aaed4",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "V4 S4 có cửa sổ tháng 10; tháng 11 chưa qualify.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Inventory effective-date qua 30/11 cho issuance/rights/treasury, terms và cơ sở giá nếu có non-pro-rata.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_capital_allocation_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "TEMPORAL_ELIGIBILITY_GAP",
+      "secondaryCauses": [
+        "EVIDENCE_ADMISSION_GAP"
+      ],
+      "minimumResolution": "Rà cửa sổ tháng 11 và chỉ dựng transfer nếu có non-pro-rata, giữ riêng semantics.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "C",
+          "label": "thử proxy được duyệt"
+        },
+        {
+          "code": "E",
+          "label": "thử REJ được duyệt"
+        },
+        {
+          "code": "G",
+          "label": "lấy trường tài liệu cụ thể"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D05"
+      ],
+      "remainingUncertainty": "Observed FY2022–FY2025 pro-rata stock dividends and share bridges are reusable. Qualify WP7 detailed/PX05 precedence, review transaction coverage and economic discipline before relying on the formal binary maximum.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "CA-DIL",
+      "potentialRatedWeight": 1,
+      "newCoverageAboveV4Ceiling": 0
+    },
+    {
+      "rubricId": "CA-PSV",
+      "economicObjective": "Per-share value",
+      "maximum": 1,
+      "v4Score": 0,
+      "v4Rationale": "Carry forward the reviewed V3 lower supported point in the Evidence does not demonstrate real compounding band.",
+      "historicalAssessmentStatus": "ANALYST_ESTIMATE_REQUIRES_QUALIFICATION",
+      "fy2025HistoricalBaselineScore": 0,
+      "economicAssessmentStatus": "HISTORICAL_PENDING",
+      "currentAssessmentStatus": "SCREEN_OR_RETAINED_DRAFT_ONLY_NO_CUTOFF_VALIDATION",
+      "latestCurrentAssessmentScore": null,
+      "retainedDraftResearchBand": "0",
+      "retainedDraftSource": {
+        "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_ASSESSMENT_REVIEW_DRAFT_V12.json",
+        "sha256": "c63920b92ed734a770c962ffb40c94f2a6f08a68cc13861dc2a7b7a3be79a5cd",
+        "pointer": "/rubrics/22"
+      },
+      "effectiveScore": null,
+      "effectiveScoreEligibility": "NOT_VERIFIED_DIRECT_OR_PROVISIONAL",
+      "formalScoringEligibility": "BLOCKED_CAMPAIGN_G1_G2",
+      "publicationEligibility": "NOT_ELIGIBLE_NO_SUCCESSOR_G6",
+      "existingEvidence": "FY2023–25 EPS chuẩn hóa giảm; giá trị mô hình cộng cổ tức biến thiên −1,60% đến +1,44%.",
+      "evidencePins": [
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_CA_PSV_NORMALIZED_VALUE_REVIEW.md",
+          "sha256": "70e744de7321acca2ce99d793b1b372f6c8fea05943949bc17d776bf18f94ada"
+        },
+        {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/assessment/ACB_CA_PSV_NORMALIZED_VALUE_REVIEW.md",
+          "sha256": "70e744de7321acca2ce99d793b1b372f6c8fea05943949bc17d776bf18f94ada",
+          "publicationDate": null
+        }
+      ],
+      "locationOfInformation": "Chuỗi FY và cash bridge trong repo; không có FY2026 audited tại cutoff.",
+      "sqliteAvailability": "ACB_LEGACY_DATASET_ONLY; INDIVIDUAL_RAW_FIELDS_NOT_EXHAUSTIVELY_QUERIED",
+      "exactMissingDependency": "Xác minh cửa sổ quyền/tiền và subsequent-event review của historical zero; nguồn FY2026 dùng khi phát hành.",
+      "independentEconomicPredicateFailure": null,
+      "rubricValidatorStatus": "NOT_EXECUTED_NO_RUNTIME_RUBRIC_FAILURE_ASSERTED",
+      "sharedFailedPredicateRefs": [
+        "G1",
+        "G2"
+      ],
+      "downstreamPredicateRefs": [
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "technicalReference": {
+        "path": "tools/scoring/vn30_capital_allocation_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "primaryCause": "NO_BLOCKER",
+      "secondaryCauses": [],
+      "minimumResolution": "Challenge mốc FY2022 và credit cycle trước khi xét giữ zero lịch sử.",
+      "resolutionOptions": [
+        {
+          "code": "A",
+          "label": "dùng bằng chứng lưu"
+        },
+        {
+          "code": "B",
+          "label": "sửa mapping, metadata hoặc triển khai"
+        },
+        {
+          "code": "D",
+          "label": "xét lịch sử theo điều kiện hiệu lực"
+        }
+      ],
+      "documentRegisterRefs": [
+        "D05"
+      ],
+      "remainingUncertainty": "Action-aligned EPS, BVPS, cash dividends and provision sensitivities support testing the unchanged adverse binary judgment. Keep model value distinct from observed owner returns.",
+      "ownerDecision": "Chưa cần quyết định riêng cho nghiên cứu; quyền kế nhiệm xử lý qua gate chung.",
+      "fptSolutionRef": "CA-PSV",
+      "potentialRatedWeight": 1,
+      "newCoverageAboveV4Ceiling": 0
+    }
+  ]
+}

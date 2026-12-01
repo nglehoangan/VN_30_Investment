@@ -1,0 +1,52 @@
+{
+  "head": "558615bb7e66f90e540b188b07f2dff296e3853e",
+  "sqliteIntegrity": "ok",
+  "sqliteBeforeAndAfterSha256": "6a704557f118b49204486aa1c4296f6bbba5c4298618d8656bd510ee0b45e9e7",
+  "acbV4": {
+    "id": "acb-official-limited-v4-20261030-60771d30b8aa",
+    "scoreBundleHash": "dabb1d9939ae0f126bcb591241779acdcd07db5343a4a13386b4078c673338ed",
+    "publicationHash": "d7bf7095aa984decbf521df18290f841dd7e502521a7192d4833767226059c88",
+    "websitePath": "/acb-scoring",
+    "http": 200,
+    "renderedCutoff": "2026-10-30",
+    "renderedRatedWeight": 58,
+    "renderedPoints": 18
+  },
+  "fpt": {
+    "frozenFilesVerified": 25,
+    "publicationHash": "1aa03435093bd9764d80fcb2b2ff83da63e66c96d9458a1136668449b021c733",
+    "websitePath": "/api/company-assessment/FPT",
+    "http": 200,
+    "score": 47
+  },
+  "prepare": "REFERENCE_DATE_COVERAGE_UNVERIFIED_NOT_MEMBERSHIP_EXIT",
+  "companyCandidate": "COMPANY_PILOT_SCOPE",
+  "successorMaterialization": "BLOCKED",
+  "successorPublication": "BLOCKED",
+  "successorWebsiteReadback": "PENDING",
+  "researchCalculation": {
+    "repeatedByteIdentical": true,
+    "scorecardSha256": "5f69f6238509ad9b2dd4039393d33fc8b1be2382997c954975ae39ffd3a2dc9f",
+    "signedScorerIdempotency": "UNTESTED"
+  },
+  "tests": [
+    {
+      "command": "node_modules/.bin/vitest run tests/unit/scoring.test.ts tests/unit/scoring-golden.test.ts tests/unit/scoring-evidence-time.test.ts",
+      "passed": 95
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/unit -p 'test_acb_future_evidence.py'",
+      "passed": 4
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/unit -p 'test_vn30_company_assessment*.py'",
+      "passed": 5,
+      "failed": 1,
+      "errors": 1,
+      "issues": [
+        "Active FPT registry fixture assertion",
+        "COMPANY_METHODOLOGY_CONFLICT"
+      ]
+    }
+  ]
+}
