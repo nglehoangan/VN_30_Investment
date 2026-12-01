@@ -43,7 +43,9 @@ class FinancialHealthWorkflow(unittest.TestCase):
                  'vn30-rollout-orchestrator', 'vn30-structural-nr-remediation', 'vn30-scoring-publication-hygiene')
         for name in names:
             path = wp2.ROOT / 'skills' / name / 'SKILL.md'
-            section = path.read_text().split('## Governed category rollout')[-1]
+            _, heading, remainder = path.read_text().partition('## Governed category rollout\n')
+            self.assertTrue(heading)
+            section = remainder.split('\n## ', 1)[0]
             self.assertTrue(all(param in section for param in ('ticker', 'category', 'cutoff', 'methodologyVersion',
                                                                'priorAcceptedCategories', 'executionScope')))
             self.assertTrue((path.parent / '../../docs/03 SCORING/WP2_FINANCIAL_HEALTH_AMENDMENT_v1.0.json').is_file())
