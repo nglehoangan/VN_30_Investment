@@ -47,7 +47,10 @@ class GrowthWorkflow(unittest.TestCase):
         for skill in ('equity-s1-s5-assessment', 'vn30-evidence-coverage-closure', 'vn30-incremental-scoring',
                       'vn30-rollout-orchestrator', 'vn30-structural-nr-remediation', 'vn30-scoring-publication-hygiene'):
             parent = wp3.ROOT / 'skills' / skill
-            guidance = (parent / 'SKILL.md').read_text().split('### Approved Growth Quality research routes')[-1]
+            _, heading, remainder = (parent / 'SKILL.md').read_text().partition(
+                '### Approved Growth Quality research routes\n')
+            self.assertTrue(heading)
+            guidance = remainder.split('\n### ', 1)[0].split('\n## ', 1)[0]
             self.assertIn('WP3_GROWTH_QUALITY_AMENDMENT_v1.0.json', guidance)
             self.assertNotIn('FPT', guidance)
             self.assertTrue((parent / '../../docs/03 SCORING/WP3_GROWTH_QUALITY_AMENDMENT_v1.0.json').is_file())
