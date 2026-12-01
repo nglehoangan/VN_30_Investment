@@ -26,6 +26,18 @@ class CompanyRelease(unittest.TestCase):
         self.before = sha256(self.live.read_bytes()).hexdigest()
         with closing(release.open_db(self.live)) as original, closing(sqlite3.connect(self.database)) as clone:
             original.backup(clone)
+            # Rehearse a first release with fresh test receipts. The real release
+            # has immutable methodology and authority rows with different pins.
+            with clone:
+                for table, key in (('analytical_artifact', 'methodology_id'),
+                                   ('current_score_artifact', "json_extract(body,'$.methodologyId')"),
+                                   ('methodology_record', 'methodology_id')):
+                    trigger = clone.execute(
+                        'SELECT name, sql FROM sqlite_master WHERE type=? AND tbl_name=? AND name LIKE ?',
+                        ('trigger', table, '%no_delete')).fetchone()
+                    clone.execute(f'DROP TRIGGER "{trigger[0]}"')
+                    clone.execute(f'DELETE FROM {table} WHERE {key}=?', (ca.METHODOLOGY,))
+                    clone.execute(trigger[1])
         self.packet = ca.candidate('FPT', '2026-11-13', release.UNIVERSE)
         review_path = release.DIRECTORY / 'FPT_COMPANY_ASSESSMENT_REVIEW.json'
         self.review = ca.read(review_path)
@@ -61,8 +73,11 @@ class CompanyRelease(unittest.TestCase):
                         recordedAt=at, statement=statement, ownerSource=src, **fields)))
 
     def test_actual_packet_storage_catalog_read_and_revocation(self):
-        self.assertIsNone(release.registry_entry('FPT'))
         self.assertIsNone(release.published(None, self.live))
+        registered = release.registry_entry('FPT')
+        published = release.published(registered, self.live)
+        self.assertEqual(published['card']['identity'], self.packet['identity'])
+        self.assertEqual(published['card']['companyAssessmentScore'], 47)
         self.assertEqual(self.card['companyAssessmentScore'], 47)
         self.assertEqual(self.card['riskAssessment']['hardVeto'], 'PENDING')
         self.assertEqual(self.card['riskAssessment']['formalResidualRisk'], 'NOT_RATED')

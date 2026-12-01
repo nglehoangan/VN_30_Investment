@@ -42,3 +42,7 @@ AAS cũng nêu trường hợp cơ cấu bất thường/điều chỉnh đặc 
 ## Qualified F1 successor15/11/2026
 
 Membership F1 tại cutoff30/10 đã CLOSED bằng lịch công bố chính thức HOSE mới (4081records/5pages,13notices đều effective16Nov), nối prior certified history. Profile kế nhiệm coverage03/08–15/11 và actual RAW_CLOSE admission/consumption được kiểm chứng trong `docs/fundamental-data-engine/vnm-f1-membership-closure/2026-11-15/`. Xem F1_MEMBERSHIP_ACCEPTANCE.json và VALIDATION.json (47regressions,6negative runtime checks). Không tiếp tục coi gap17–30Oct là blocker hiện hành; F2/consumer/scoring gates và production vẫn riêng.
+
+## Quy tắc HOSE ban hành 29/09/2026
+
+Quyết định 739 §2.4 quy định xét thành phần bán niên kỳ tháng 1 và 7. Kỳ 4 và 10 cập nhật tham số và có thể loại mã theo điều kiện free-float và vốn hóa điều chỉnh. Quyết định 736 §4.1 quy định kỳ 10 công bố thứ Hai đầu tiên tháng 11 và có hiệu lực thứ Hai thứ ba. Kỳ thực tế 2026 công bố 02/11, hiệu lực 16/11. Trong bảng chính 30 mã VN30, tập mã giữ nguyên; cập nhật cuối 16/11 thay đổi số cổ phiếu tính chỉ số của các mã được liệt kê. Khoảng thành viên ACB vẫn bắt đầu 03/08, chưa có ngày kết thúc đã xác minh. [Quyết định HOSE/VNX](https://www.vnx.vn/vi/thong-tin-tu-sgdck/VNX_QLHD/10005642) · [Hồ sơ sự kiện](../fundamental-data-engine/vn30-membership-lifecycle/2026-12-01/OFFICIAL_EVENT_REVIEW.json)

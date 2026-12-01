@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from control import ROOT, SKILLS, PURPOSES, Universe, Rollout, prepare, read
+from membership_lifecycle import resolve_universe
 
 
 def main(argv=None):
@@ -28,7 +29,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.operation == 'prepare' and len(args.ticker) != 1:
         parser.error('EXACTLY_ONE_TICKER_REQUIRED; repeated --ticker is rejected')
-    universe = Universe(args.universe_version, ROOT)
+    universe = (resolve_universe(args.universe_version, args.reference_date, ROOT)
+                if args.operation in ('prepare', 'inventory') else Universe(args.universe_version, ROOT))
     if args.operation == 'prepare':
         request = {'ticker': args.ticker[0], 'skill': args.skill, 'referenceDate': args.reference_date,
                    'purpose': args.purpose, 'parameters': read(args.parameters_json) if args.parameters_json else {}}

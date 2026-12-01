@@ -12,8 +12,10 @@ import sys
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'skills/vn30-rollout-orchestrator/scripts'))
-from control import (PERMISSIONS, Rollout, Universe, Worker, digest, pinned,  # noqa: E402
+from control import (PERMISSIONS, Rollout, Worker, digest, pinned,  # noqa: E402
                      prepare, read, require_input_identity, ticker, day)
+
+from membership_lifecycle import resolve_universe  # noqa: E402
 
 STORE = ROOT / 'outputs/vn30-rollout'
 DB = ROOT / 'data/vn30.sqlite'
@@ -36,7 +38,7 @@ class Once(argparse.Action):
 
 
 def scope(args):
-    universe = Universe(args.universe_version)
+    universe = resolve_universe(args.universe_version, args.cutoff)
     member = universe.eligible(args.ticker, args.cutoff)
     symbol = member['ticker']
     head = json.loads(pinned(ROOT, SECTORS))
@@ -48,7 +50,7 @@ def scope(args):
     if catalog['contract'] != 'vn30-current-scoring-routes-v1':
         raise ValueError('SCORING_ROUTE_REGISTRY_CONTRACT')
     subject = dict(ticker=symbol, securityId=member['securityId'], exchange=member['exchange'],
-                   sector=sectors[0], universeVersion=args.universe_version,
+                   sector=sectors[0], universeVersion=universe.pin['version'],
                    universeHash=universe.pin['registryEntryHash'],
                    cutoff=args.cutoff, purpose='CURRENT_FORMAL_VALUATION')
     routes = [row for row in catalog['routes'] if row['subject'] == subject]
@@ -161,10 +163,8 @@ def prepare_route(args):
                              'reason': str(error)})
             return None
 
-    versions = read(ROOT / 'skills/vn30-rollout-orchestrator/references/universe-registry.json')['versions']
-    version = next((row for row in versions if row['id'] == args.universe_version), None)
-    if version is None:
-        raise ValueError('UNKNOWN_OR_AMBIGUOUS_UNIVERSE_VERSION')
+    universe = resolve_universe(args.universe_version, cutoff)
+    version = universe.version
     if not version['coverageFrom'] <= cutoff <= version['coverageThrough']:
         raise ValueError('REFERENCE_DATE_COVERAGE_UNVERIFIED_NOT_MEMBERSHIP_EXIT')
     profile = inspect_pin(version['profile'], 'universeProfile')
@@ -199,7 +199,7 @@ def prepare_route(args):
         except (ValueError, OSError, KeyError, sqlite3.Error) as error:
             blockers.append({'role': 'scope', 'reason': str(error)})
 
-    report = dict(ticker=symbol, cutoff=cutoff, universeVersion=args.universe_version,
+    report = dict(ticker=symbol, cutoff=cutoff, universeVersion=universe.pin['version'],
                   inventory=inventory, scoringAuthorized=False)
     if blockers:
         return {**report, 'status': 'BLOCKED', 'blockers': blockers}

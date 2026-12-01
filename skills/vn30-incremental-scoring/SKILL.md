@@ -110,3 +110,9 @@ Reopen the M1 gate only where dated new evidence or a changed material assumptio
 ## Company Assessment purpose
 
 Retain historical origin, direct N/R, dated applicability and review triggers for provisional Company Assessment credit. A research carry does not automatically grant a formal carry. [Separation contract](../../docs/fundamental-data-engine/scoring-investment-eligibility-separation/v1.0/SCORING_INVESTMENT_ELIGIBILITY_SEPARATION_v1.0.md)
+
+### Shared membership and BANK refresh
+
+Resolve the centrally maintained effective membership version from native Prepare. A cutoff inside qualified coverage reuses the same universe and authority. Use the concrete returned version on an exact candidate or replay. Verify constituent changes in the shared register once per effective event.
+
+For a BANK successor, read back the exact predecessor dataset and preserve original fact IDs, hashes, reporting periods, source clocks and authorizations. Review the delta window, qualify the new raw close and share/action bridge, and bind unchanged facts by reference. Keep original validity on the predecessor evidence. A successor eligibility bridge must be verified by the consuming adapter before the new cutoff can use those facts. Company Assessment has independent dataset, method, substantive review, executable and publication bindings.
