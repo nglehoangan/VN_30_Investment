@@ -30,3 +30,17 @@ Bad/missing issuer checkpoints/results/requests are INTEGRITY_BLOCKED for that i
 `run_next` returning None means no dispatchable job, not that every job succeeded. Inspect status and preserve unresolved FAILED/BLOCKED/INTEGRITY_BLOCKED outcomes. A worker for another Skill stage is rejected rather than consuming a different stage's completed receipt.
 
 Current task validation uses only synthetic callbacks and temporary stores. No download, analyst assessment, scoring, production deployment, publication or live database mutation is allowed by creating or testing this foundation.
+
+## Lifecycle entry point
+
+Use `python3 -B -m tools.scoring.vn30_lifecycle` from the repository root for
+ticker-level status and governed ACB/FPT retained-publication replay. Pass one
+`--ticker`, `--cutoff` and `--mode`. Membership uses the existing universe
+resolver and a publication replay requires the exact retained universe version.
+
+The lifecycle front door can also dispatch the existing WR01 isolated staged
+research worker at `--target-stage effective_scores`, with a registered exact
+owner research grant and an isolated store. WR01 keeps its existing queue,
+lock, checkpoints, analyst/reviewer submissions and retry rules. Production
+mutation modes require qualified stage adapters. The stage graph is a
+navigation contract. See the [consolidated system report](../../../docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_SCORING_SYSTEM_CONSOLIDATION_FINAL_REPORT.md) for executable commands and gate coverage.

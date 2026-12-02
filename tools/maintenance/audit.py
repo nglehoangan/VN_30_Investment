@@ -51,7 +51,8 @@ def scan(source_only=True):
     # Independent local reads may hydrate placeholders; ticker execution remains sequential.
     def readable(name,path):
         if path.suffix.lower() not in TEXT:return False
-        if name.startswith(('data/','backups/')) and not name.startswith('data/manual-download/'):return False
+        if name.startswith(('data/','backups/')) and not name.startswith('data/manual-download/'):
+            if source_only or path.stat().st_size > 8_000_000:return False
         if source_only and path.suffix.lower() in {'.log','.csv'}:return False
         if source_only and name.startswith('docs/fundamental-data-engine/evidence/') and path.suffix.lower() not in {'.py','.mjs','.js','.ts','.tsx','.mts','.md','.sql','.m'}:return False
         if source_only and name.startswith('docs/') and path.suffix.lower()=='.json':
@@ -59,7 +60,6 @@ def scan(source_only=True):
             if path.stat().st_size>8_000_000:return False
         return True
     pool=ThreadPoolExecutor(max_workers=32)
-    reads={name:pool.submit(path.read_text,errors='replace') for name,path in paths.items() if readable(name,path)}
 
     def resolve(value,origin):
         if not isinstance(value,str) or len(value)>1000:return None
@@ -86,7 +86,11 @@ def scan(source_only=True):
             target=resolve(value,origin)
             if target:edges.add(target)
     ordered=sorted(paths.items(),key=lambda item:(0 if item[0].startswith(('app/','src/','api/','scripts/','tests/','skills/','tools/')) else 2 if item[0].startswith(('data/','backups/')) else 1,item[0]))
+    reads={}
     for index,(name,path) in enumerate(ordered):
+        if index % 32 == 0:
+            reads = {item:pool.submit(candidate.read_text,errors='replace')
+                     for item,candidate in ordered[index:index+32] if readable(item,candidate)}
         if index%250==0:print(json.dumps({'audited':index,'total':len(paths),'current':name}),flush=True)
         try:stat=path.stat()
         except FileNotFoundError:
