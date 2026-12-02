@@ -38,13 +38,13 @@ class TokenParser(HTMLParser):
             self.token = a.get('value')
 
 
-def request(url, temp, form=None):
+def request(url, temp, form=None, referer='https://finance.vietstock.vn/lich-su-kien.htm'):
     original = url
     for _ in range(6):
         url = safe_url(url)
         cmd = ['curl', '--silent', '--show-error', '--max-time', '45', '--retry', '2', '--retry-delay', '1',
                '--retry-max-time', '100', '-b', str(temp / 'cookies'), '-c', str(temp / 'cookies'),
-               '-H', 'Referer: https://finance.vietstock.vn/lich-su-kien.htm',
+               '-H', 'Referer: ' + safe_url(referer),
                '-H', 'X-Requested-With: XMLHttpRequest', '-D', str(temp / 'headers'),
                '-o', str(temp / 'body'), '-w', '%{http_code}', url]
         if form is not None:
@@ -120,6 +120,8 @@ def _collect(symbol, start, end, page_size, result):
                           page=page,pageSize=page_size,orderBy='Date1',orderDir='DESC')
             body, receipt = request(API, temp, {**params, '__RequestVerificationToken':parser.token})
             result['requests'].append({**receipt,'parameters':params,'rawResponse':body.decode('utf-8')})
+            if not body.strip():
+                raise ValueError('EMPTY_RESPONSE: dividend calendar did not return an event register')
             payload = json.loads(body.decode('utf-8-sig'))
             if not isinstance(payload,list) or len(payload)!=2 or not isinstance(payload[0],list):
                 raise ValueError('Invalid API schema')
@@ -198,13 +200,81 @@ def collect(symbol, start, end, page_size=20):
         raise
 
 
+
+def treasury_page(body, symbol, page, size):
+    if not body.strip():
+        raise ValueError('EMPTY_RESPONSE: treasury endpoint returned no register')
+    rows = json.loads(body.decode('utf-8-sig'))
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        raise ValueError('Invalid treasury response schema')
+    if not rows:
+        if page != 1:
+            raise ValueError('Treasury pagination ended before advertised total')
+        return rows, None
+    total = rows[0].get('TotalRecord')
+    if type(total) is not int or total < 1 or len(rows) != min(size, max(0, total - (page - 1) * size)):
+        raise ValueError('Invalid treasury pagination')
+    if any(str(row.get('TransferTypeID', 5)) != '5' for row in rows):
+        raise ValueError('Wrong treasury event category')
+    if any(row.get('StockCode', row.get('Code')) != symbol or row.get('TotalRecord', total) != total for row in rows):
+        raise ValueError('Wrong treasury ticker or inconsistent total')
+    return rows, total
+
+
+def collect_treasury(symbol, start, end, size=20):
+    if start > end:
+        raise ValueError('Invalid date range')
+    base = 'https://finance.vietstock.vn'
+    source = base + '/giao-dich-noi-bo?' + urlparse.urlencode(
+        dict(page=1, tab=5, code=symbol, **{'from': str(start), 'to': str(end)}))
+    result = dict(symbol=symbol, sourcePage=source, endpoint=base+'/data/eventstransferdata',
+                  start=str(start), end=str(end), transferTypeID=5, pages=[], events=[],
+                  coverage='TREASURY_TRANSFER_CATEGORY_ONLY', coverageComplete=False)
+    with tempfile.TemporaryDirectory(prefix='vietstock-treasury-') as work:
+        try:
+            temp = Path(work)
+            page, result['landingReceipt'] = request(source, temp)
+            parser = TokenParser()
+            parser.feed(page.decode('utf-8-sig'))
+            if not parser.token:
+                raise ValueError('No treasury anti-forgery token')
+            page, expected, seen = 1, None, set()
+            while True:
+                params = dict(transferTypeID=5, stockCode=symbol, fDate=str(start), tDate=str(end),
+                              page=page, pageSize=size, orderBy='EventID', orderDir='DESC')
+                raw, receipt = request(result['endpoint'], temp,
+                    {**params, '__RequestVerificationToken': parser.token}, referer=source)
+                result['pages'].append({**receipt, 'parameters':params, 'bytes':len(raw)})
+                rows, total = treasury_page(raw, symbol, page, size)
+                if expected is not None and total != expected:
+                    raise ValueError('Treasury total changed during pagination')
+                for row in rows:
+                    identity = json.dumps(row, sort_keys=True, ensure_ascii=False)
+                    if identity in seen:
+                        raise ValueError('Duplicate treasury event across pages')
+                    seen.add(identity)
+                result['events'].extend(rows)
+                if total is None or page * size >= total:
+                    break
+                expected = total
+                page += 1
+            result['status'] = 'PAGINATED' if total is not None else 'EMPTY_ARRAY_WITHOUT_FILTERED_TOTAL'
+        except (ValueError, RuntimeError) as error:
+            result.update(status='FAILED', error=str(error))
+    return result
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--symbol',required=True);p.add_argument('--start',type=dt.date.fromisoformat,required=True)
     p.add_argument('--end',type=dt.date.fromisoformat,required=True)
     p.add_argument('--page-size',type=int,choices=[10,20,50],default=20)
+    p.add_argument('--scope', choices=('dividend','treasury'), default='dividend')
     a=p.parse_args();symbol=a.symbol.upper()
     if not re.fullmatch(r'[A-Z0-9]{1,20}',symbol):p.error('Invalid symbol')
+    if a.scope == 'treasury':
+        result = collect_treasury(symbol, a.start, a.end, a.page_size)
+        print(json.dumps(result, ensure_ascii=False))
+        return 1 if result['status'] == 'FAILED' else 0
     try:
         result,path=collect(symbol,a.start,a.end,a.page_size)
         failures=[f for f in result['files'] if f['status'] in ('FAILED','BLOCKED_SOURCE_POLICY')]
@@ -216,4 +286,4 @@ def main():
         sys.exit(1)
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':sys.exit(main())

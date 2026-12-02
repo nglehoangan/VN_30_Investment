@@ -27,3 +27,9 @@ Bundle triển khai được tham chiếu từ HTML bằng `/bundles/eventcalend
 - Manifest: `data/manual-download/VNM/events-2016-02-01_2026-12-11/manifest.json`.
 - 35 sự kiện, 2 trang, 28 URL đính kèm riêng biệt; 27 PDF đã tải và kiểm tra SHA-256. Một URL HOSE của EventID `85664` nằm ngoài nguồn cho phép nên chưa tải. Đây là kết quả lần thu thập đó, không phải số lượng cố định cho lần chạy sau.
 - Một số URL cũ có khoảng trắng và HTTP; cần HTTPS và percent encoding. Nhiều sự kiện có chung `FileUrl`, ví dụ hai kỳ cổ tức trong một thông báo; không xóa mất một sự kiện khi khử trùng tệp.
+
+## Separate treasury-share category · 2026-12-02
+
+The site links treasury shares under `/giao-dich-noi-bo?page=1&tab=5`. The current internal-trading bundle maps this tab to `transferTypeID=5` and posts to `https://finance.vietstock.vn/data/eventstransferdata`. Use `stockCode`, `fDate`, `tDate`, `page`, the selected `pageSize`, `orderBy=EventID` and `orderDir=DESC`. Fetch the treasury landing page first and keep the cookie jar and anti-forgery token in that session. Use the scoped landing page as Referer.
+
+`fetch.py --scope treasury --symbol ACB --start 2026-10-01 --end 2026-11-30` uses that contract. The archive returns an array, with `TotalRecord` in the first populated result. Check totals, issuer, category and page completeness. A zero-byte response is an error. A valid empty array without a filtered total records an empty-category observation with incomplete coverage. Treasury transfers do not exhaust issuer and exchange announcements, cancellations or changes in registered shares. The dividend calendar and its response schema remain separate.
