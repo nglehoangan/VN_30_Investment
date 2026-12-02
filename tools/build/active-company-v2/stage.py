@@ -43,4 +43,35 @@ replace('app/server/company-assessment.ts', 'const root = process.cwd();',
         f'const root = {json.dumps(str(root))};')
 replace('next.config.ts', 'const config: NextConfig = {',
         'const config: NextConfig = {\n  turbopack: { root: "/" },')
+if len(sys.argv) == 3:
+    historical = Path(sys.argv[2]).resolve(strict=True)
+    if not (historical / 'tools/build/historical-publication/read.mjs').is_file():
+        raise SystemExit('Historical publication runtime is missing')
+    (stage / 'app/server/acb-published-score.ts').write_text(
+        'import "server-only";\n'
+        'import {execFile} from "node:child_process";\n'
+        'import {promisify} from "node:util";\n'
+        'import {loadDatabaseConfig} from "@/infrastructure/config/database";\n'
+        'import type {CurrentPublishedCard} from "@/ports/current-publication";\n'
+        'export async function readAcbPublishedScore(): Promise<CurrentPublishedCard> {\n'
+        f' const historical = {json.dumps(str(historical))};\n'
+        f' const database = loadDatabaseConfig(process.env, {json.dumps(str(root))});\n'
+        ' const {stdout} = await promisify(execFile)(process.execPath, ["--experimental-transform-types", '
+        '"tools/build/historical-publication/read.mjs", database.filePath], {cwd:historical, timeout:15000});\n'
+        ' return JSON.parse(stdout);\n'
+        '}\n'
+    )
+    host = stage / 'app/server/company-assessment.ts'
+    source = host.read_text()
+    anchor = '  const script = resolve'
+    start = source.index(anchor)
+    end = source.index('  const result =', start)
+    source = source[:start] + (
+        '  const script = resolve(/* turbopackIgnore: true */ root, "tools/scoring/vn30_company_assessment_release.py");\n'
+        '  const args = symbol === "ACB" ? ["-B", "-m", "tools.scoring.bank_company_publication", "--mode", "read", '
+        '"--database", database.filePath] : ["-B", script, "--mode", "read", "--ticker", symbol, "--database", database.filePath];\n'
+        '  const { stdout } = await execute("python3", args, { cwd: root, encoding: "utf8", '
+        'maxBuffer: 2_000_000, timeout: 10_000, env: {...process.env, PYTHONPATH: "tools/scoring:."} });\n'
+    ) + source[end:]
+    host.write_text(source)
 print(stage)

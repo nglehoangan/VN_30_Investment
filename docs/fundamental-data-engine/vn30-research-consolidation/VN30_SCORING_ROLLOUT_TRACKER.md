@@ -10,6 +10,6 @@ TD01–TD04 are individually routed to [System Maintenance](../../maintenance/SY
 
 | Ticker | Economic cutoff | Owner approval | Isolated research baseline | Economic research lifecycle | Current publication |
 | --- | --- | --- | --- | --- | --- |
-| ACB | 2026-11-30 | 2026-12-02 | [Approved Research Baseline v1.0](../acb-public-information-resolution/2026-11-30/ACB_FINAL_RESEARCH_APPROVED_BASELINE_v1.0.json), 40/100 | CLOSED, WP1–WP7 | ACB V4 |
+| ACB | 2026-11-30 | 2026-12-02 | [Approved Research Baseline v1.0](../acb-public-information-resolution/2026-11-30/ACB_FINAL_RESEARCH_APPROVED_BASELINE_v1.0.json), 40/100 | CLOSED, WP1–WP7 | [PRODUCTION_CLOSED, 40/100](../acb-autonomous-production/2026-11-30/ACB_AUTONOMOUS_PRODUCTION_FINAL_CLOSURE_REPORT.md) |
 
-The [successor methodology registry v1.3](fa01-fa05-v1.0/VN30_RESEARCH_METHODOLOGY_REGISTRY_v1.3.json) records prospective BANK research acceptance. Formal ACB Company Assessment remains unset. M1 is PENDING and Investment Actionability is BLOCKED. Repository typecheck is tracked as ACB-FINAL-RESEARCH-TYPECHECK in [System Maintenance](../../maintenance/SYSTEM_MAINTENANCE_BACKLOG.json).
+The [successor methodology registry v1.3](fa01-fa05-v1.0/VN30_RESEARCH_METHODOLOGY_REGISTRY_v1.3.json) records prospective BANK research acceptance. Formal ACB Company Assessment is published at 40/100. M1 is PENDING and Investment Actionability is BLOCKED. Repository typecheck is tracked as ACB-FINAL-RESEARCH-TYPECHECK in [System Maintenance](../../maintenance/SYSTEM_MAINTENANCE_BACKLOG.json).

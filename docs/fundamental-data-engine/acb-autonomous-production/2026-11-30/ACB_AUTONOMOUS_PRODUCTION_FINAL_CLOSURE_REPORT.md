@@ -1,28 +1,19 @@
 # ACB autonomous production final closure
 
-**BLOCKED_WITH_EXACT_DEPENDENCIES**
+**PRODUCTION_CLOSED**
 
-ACB BANK at cutoff 2026-11-30. Approved research and the Company Assessment rehearsal both report **40/100 across 23/23**. No official score or successor publication exists. The original V4 catalog record remains preserved.
+ACB BANK, cutoff 2026-11-30. The live dataset is admitted. Company Assessment Prepare resolves its exact consumer and purpose and returns CA01_REVIEW_CANDIDATE. The 23-rubric content review passed mechanical validation at 40/100. Formal scoring, publication and production readback are complete.
 
 ## Execution ledger
 
-| Stage | Initial and final status | Actual validation | Exact digest |
-|---|---|---|---|
-| Live Market Admission | BLOCKED | Qualification exit 0. Admission exit 1, CAFEF_V2_EXACT_VERSION_AUTHORITY_REQUIRED. | 24df33f6b064d92b5b350a6b53279f9a33b0df2866ed5f9d27921603a376112f |
-| Share-action Acceptance | BLOCKED | Exact digest verified. Owner-source receipt absent. | ebab88d1d576a9bb4b052734488a92b18627c9cd14983522f36559158777847e |
-| BANK Dataset Admission | BLOCKED | Admission exit 1, COMPANY_BANK_EXACT_ADMISSION_REQUIRED. No live November dataset. | d9d1d4d8b5bc80ab60386c7fff7933ce955359fedf56455fdf75e2609f4e4ab8 |
-| Historical Runtime Closure | BLOCKED | Seven archived Git blobs recovered and verified. Historical website replay remains unqualified. | Pending or prior receipt |
-| Active Build Qualification | COMPLETED | Prior active typecheck and standard build exit 0 verified from receipt. | Pending or prior receipt |
-| CA01 Content Review | BLOCKED | Prepare reached BANK binding. Formal review subject cannot bind without live dataset. | Pending or prior receipt |
-| CA02 Formal Execution Authority | NOT_STARTED | Upstream gates remain unsatisfied. | Pending or prior receipt |
-| Official Scoring | NOT_STARTED | Upstream gates remain unsatisfied. | Pending or prior receipt |
-| Production Materialization | NOT_STARTED | Upstream gates remain unsatisfied. | Pending or prior receipt |
-| CA03 Publication Authority | NOT_STARTED | Upstream gates remain unsatisfied. | Pending or prior receipt |
-| Deployment | NOT_STARTED | Upstream gates remain unsatisfied. | Pending or prior receipt |
-| Production Readback | NOT_STARTED | Upstream gates remain unsatisfied. | Pending or prior receipt |
-| Lifecycle Closure | NOT_STARTED | Upstream gates remain unsatisfied. | Pending or prior receipt |
-
-No delegated approval receipt was recorded. The master delegation identifies the exact subjects and retains mandatory governance. The current admission validators require verbatim owner-authored statements and have no delegated-approval input. The existing release architecture supports owner-authorized AI self-review, but no actual admitted dataset or registered ACB release is available for CA01.
+| Stage | Result |
+|---|---|
+| Live market, share action and BANK admission | Prior approved writes preserved. Exact live BANK and market readback validated for CA01 without repeating admission. |
+| Purpose and consumer binding | Prepare binds the actual COMPANY_ASSESSMENT_ONLY dataset and approved research ledger. |
+| CA01 | Preparation and challenge candidate passed the existing review validator. Both passes are by the same AI. Exact owner authorization was recorded and validated. |
+| Active build | Standard pnpm typecheck and pnpm build exited 0 in the staged active project. |
+| Historical readback | Staged FPT API returned 47. ACB V4 verified publication rendered from the isolated historical runtime. |
+| CA02 through closure | Exact CA02 and CA03 approved. Live scoring, publication and readback completed. |
 
 ## Approved score ledger
 
@@ -56,22 +47,22 @@ Work packages WP1 12/25, WP2 7/15, WP3 6/15, WP4 5/10, WP5 4/20, WP6 4/10, WP7 2
 
 Nineteen confirmed-current rubrics contributed 34/86 and four provisional rubrics contributed 6/14. CA-DIST Direct Current remains N/R with Effective 0/1 provisional. Treasury coverage remains COVERAGE_INCOMPLETE and ACBI remains EMERGING_RISK_MONITOR. The machine receipt retains route, confidence, evidence and future reassessment triggers. WP1–WP7 remain CLOSED.
 
-## Validation and preservation
 
-- Nine Python tests passed this invocation. The prior active build receipt records 85 passing TypeScript tests and exit 0 for active typecheck and standard build. Actual Company Assessment Prepare stopped on NO_ADMITTED_CURRENT_DATASET_AT_CUTOFF and COMPANY_BANK_PURPOSE_BINDING_REQUIRED. The rehearsal retained 40/100 and its prior byte identity.
-- Seven exact ACB V4 runtime files were restored from Git into an isolated directory and matched their approved hashes. No active files were replaced. The staged ACB V4 site previously returned the fallback after a historical scorecard pin mismatch. Historical replay deployment and verified readback remain open. The prior staged FPT API returned 47. No new production deployment or live website verification occurred.
-- SQLite integrity passed. No live writes occurred. FPT remains CLOSED at 47/100, RG-RISK 1/4 and CA-DIST 1/1. All 25 frozen hashes matched. ACB V4 and FPT catalog identities are recorded in the machine receipt. The approved ACB baseline remains 05082500545f71a4d89709392a3a822d5dabd9113d5170d72a8ff39c3dda2985.
+## Validation and remaining gates
 
-## Mandatory gate and safe resume
+- Live dataset: company-bank-dataset:be653c46bf9ca314ed5a37b58c35ce1fd218733b4ac6d7c40844535a22180308. Prepare verified its SQLite body, market link, VND 19,600 raw close, 14 fact references and exact consumer receipt. SQLite integrity passed and its post-admission file hash remained unchanged this turn.
+- CA01 subject: 8b9306b49271e2355e0737747479c564c104858c955b5c2a906b77a522b9c205. The existing FPT release validator accepted the packet's review shape, hashes, two passes, all 23 assessments and evidence bindings. The frozen release registry still has no qualified ACB registration. Candidate binding does not confer formal scoring authority.
+- Nine Python release and preservation tests passed. All 25 frozen FPT hashes match. FPT remains CLOSED. ACB V4 retains its published catalog identity; its verified staged website readback now passes through the isolated historical runtime.
+- WP1–WP7 remain CLOSED. Treasury coverage remains COVERAGE_INCOMPLETE. ACBI remains EMERGING_RISK_MONITOR. Formal liquidity and stress remain NOT_ASSESSED, residual risk NOT_RATED, M1 PENDING, ranking INELIGIBLE and Investment Actionability BLOCKED.
 
-One owner-authored response containing the following exact lines satisfies the live admission source format. BANK execution remains contingent on accepted live market readback.
+## CA02 execution and publication gate
 
-    Approve exact CaféF additive schema version 24df33f6b064d92b5b350a6b53279f9a33b0df2866ed5f9d27921603a376112f for CAFEF_RAW_CLOSE_VALUATION_ADDITIVE_SCHEMA_V2
-    Approve exact ACB BANK share-action acceptance ebab88d1d576a9bb4b052734488a92b18627c9cd14983522f36559158777847e for 2026-11-30 under COMPANY_ASSESSMENT_ONLY.
-    Approve exact BANK Company Assessment dataset admission d9d1d4d8b5bc80ab60386c7fff7933ce955359fedf56455fdf75e2609f4e4ab8
+The owner’s exact CA02 approval was recorded and verified. The registered Score command persisted **40/100 across 23/23** under acb-company-2026-11-30-cd27478be33df642. The SQLite body hash is a817615b361b2e4143a013f8600383f0ad4243441015a8781f2ed36256e6b996. The second execution returned the identical receipt. The successor was subsequently published under exact CA03 authority. SQLite integrity and both FPT preservation tests passed.
 
-Resume with live market admission, idempotent readback and then BANK admission. Independently qualify the isolated ACB V4 runtime through verified website replay before deploying the active release. Derive CA01 and subsequent subjects from actual registered and persisted results.
+## CA03 publication and production closure
 
-Investment Actionability remains BLOCKED, ranking INELIGIBLE, M1 PENDING, residual risk NOT_RATED, and liquidity and stress NOT_ASSESSED. No official Company Assessment, publication, investment eligibility or lifecycle closure was entered.
+The exact owner approval passed. Live publication returned the same receipt on retry. Production at http://127.0.0.1:3000 returned ACB 40/100 and FPT 47/100 through the API and website. All 23 ACB rubric rows matched the persisted card, including CA-DIST 0/1 provisional with Direct Current N/R and RG-RISK 2/4 confirmed current. There is one active ACB Company Assessment catalog row. The verified V4 historical page and its original catalog entry are preserved. SQLite integrity and the 25 frozen FPT hashes passed.
 
-[Machine closure receipt](ACB_AUTONOMOUS_PRODUCTION_FINAL_CLOSURE_RECEIPT.json)
+The launch job initially picked up Python 3.9. The active job explicitly selects Python 3.14 and serves the same qualified build. Investment Actionability remains BLOCKED, ranking INELIGIBLE and M1 PENDING.
+
+[Publication receipt](ACB_CA03_PUBLICATION_RECEIPT.json) · [Deployment receipt](ACB_CA03_DEPLOYMENT_RECEIPT.json) · [Machine closure receipt](ACB_AUTONOMOUS_PRODUCTION_FINAL_CLOSURE_RECEIPT.json)

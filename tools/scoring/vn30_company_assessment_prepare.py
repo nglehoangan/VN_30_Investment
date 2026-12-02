@@ -46,6 +46,20 @@ def prepare_company(args):
             'ticker', 'cutoff', 'universeVersion', 'securityId', 'sector', 'exchange', 'universe')}, inventory)
     else:
         proposed = None
+    if proposed is not None and (symbol, cutoff) == ('ACB', '2026-11-30'):
+        from acb_live_company_prepare import CANDIDATE, bind
+        if CANDIDATE.is_file():
+            bound = bind(proposed, inventory)
+            from acb_live_company_prepare import verify_ca01_owner
+            owner = verify_ca01_owner(bound['packet'])
+            return {**identity, 'status': 'CA01_REVIEW_CANDIDATE', 'stage': 'REVIEW', 'profile': profile,
+                    'candidate': bound['packet'], 'reviewRequest': bound['reviewRequest'],
+                    'candidateSource': bound['candidateSource'],
+                    'bindings': {'dataset': bound['binding'], 'methodology': bound['packet']['methodologyId'],
+                                 'review': owner or 'OWNER_EXACT_CA01_PENDING', 'executableAuthority': 'UNBOUND',
+                                 'publicationAuthority': 'UNBOUND'},
+                    'blockers': ([] if owner else ['COMPANY_EXACT_CA01_OWNER_APPROVAL_REQUIRED']) +
+                                ['COMPANY_BANK_SERVER_RELEASE_REGISTRATION_REQUIRED']}
     return {**identity, 'status': 'BLOCKED', 'stage': 'BINDING', 'profile': profile,
             **({'readiness': proposed} if proposed is not None else {}),
             'inventory': inventory, 'legacyRouteRegistered': legacy is not None,
