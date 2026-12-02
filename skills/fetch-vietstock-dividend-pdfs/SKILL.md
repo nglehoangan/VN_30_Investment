@@ -73,3 +73,7 @@ Thay URL bằng link thật đã xác định; ví dụ không phải URL để 
 Tài liệu cũ đang có source pin giữ đường dẫn nguyên trạng. Cleanup có thể thay bản sao trùng bằng hardlink alias, không sửa nội dung tại alias; mọi cập nhật phải tạo revision mới. Không xóa alias đang được receipt/canonical fact/approval tham chiếu. Tên giống nhau không chứng minh trùng; chỉ dedup khi SHA-256 bytes khớp. Cùng bytes nhưng nhãn hợp nhất/riêng khác nhau phải giữ conflict để review, không tự kết luận scope.
 
 Tạo lại index cho đúng một mã: `python3 -B tools/maintenance/catalog.py --ticker VNM`. Đây là index từ receipt đã giữ, không phải admission hay xác nhận nội dung. Thiếu receipt/hash/kỳ/scope giữ rõ UNKNOWN. Xem [hướng dẫn maintenance](../../tools/maintenance/README.md).
+
+## Targeted BANK evidence acquisition
+
+For IC-POS, RG-RISK and CA-DIST, apply the [BANK evidence checklist](../../docs/fundamental-data-engine/acb-three-rubric-evidence/2026-11-30/BANK_TARGETED_EVIDENCE_CHECKLIST.md). Reuse retained documents and comparator definitions, retrieve only eligible missing sources, and resolve extraction gaps before evaluating the economics. Keep registered and outstanding shares separate and distinguish qualified no-event evidence from incomplete coverage. Execute eligible existing routes before using the authorized reasoned research fallback or retaining N/R.

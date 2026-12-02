@@ -1,0 +1,331 @@
+{
+  "successor": {
+    "baseFreeze": "06a385329c1e5ebca5618c69562d5c1dfda4f9c4fab150e53219eeada4965a78",
+    "evidence": [
+      {
+        "id": "vsdc-rp046",
+        "issuer": "ACB",
+        "scope": "Registered securities and foreign ownership, effective 2026-11-27",
+        "publicBy": "2026-11-27",
+        "url": "https://static2.vietstock.vn/vietstock/2026/11/27/1_20261126_rp046_2.pdf",
+        "pages": [
+          1,
+          15
+        ],
+        "status": "DOWNLOADED_REVIEWED",
+        "path": "data/manual-download/ACB/2026-12-02-targeted/vsdc-rp046.pdf",
+        "bytes": 751006,
+        "sha256": "ee12a321c273d4ebf22d4d6f9c53974781ad77f6f85d69650c5bd6e1c54b94dd",
+        "retrievedAt": "2026-12-02T02:07:51.444854+00:00",
+        "extraction": "PDFKit physical pages, publisher text corroboration where scanned"
+      },
+      {
+        "id": "h1-car",
+        "issuer": "ACB",
+        "status": "REUSED_REVIEWED",
+        "scope": "H1 prudential parent versus consolidated",
+        "path": "data/manual-download/ACB/ACB_BaocaoTyleAnToanVon_6T_2026.pdf",
+        "sha256": "a438d4491ebafde55dac4781f901b38efed802b1113421e5469dc2333b7a1dc0",
+        "publicBy": "2026-10-19",
+        "pages": [
+          6,
+          7
+        ],
+        "retrievedAt": null,
+        "extraction": "Existing retained extraction and pinpoint review"
+      }
+    ],
+    "derived": {
+      "treasury": {
+        "from": "2026-10-01",
+        "through": "2026-11-30",
+        "confirmedEvent": false,
+        "formalNoEvent": false,
+        "coverageComplete": false,
+        "dateConventions": "No cross-substitution of issued, outstanding, treasury, voting or registered shares.",
+        "FY2025": {
+          "issuerOrdinaryTreasuryShares": 0,
+          "source": "annual",
+          "page": 43,
+          "statement": "Issuer documents absence since 1 April 2020 within annual-report coverage."
+        },
+        "Q3": {
+          "issued": 5804421957,
+          "outstanding": 5804421957,
+          "source": "q3-parent",
+          "page": 24
+        },
+        "November": {
+          "registered": 5804421957,
+          "effectiveDate": "2026-11-27",
+          "source": "vsdc-rp046",
+          "page": 15,
+          "outstanding": null,
+          "treasury": null
+        },
+        "intervalChecks": [
+          {
+            "source": "ACB IR and HOSE/public indexed notices",
+            "scope": "October–November search for repurchase, disposal, cancellation, voting and ownership changes",
+            "qualifiedComplete": false
+          },
+          {
+            "source": "VSDC",
+            "scope": "Issuer registration plus daily RP046 snapshot, no treasury ledger",
+            "qualifiedComplete": false
+          },
+          {
+            "source": "Vietstock",
+            "scope": "Recovered exact URL template and requested both months; HTTP 200 returned empty response before pagination",
+            "qualifiedComplete": false
+          }
+        ],
+        "missing": "October–November acquisition/disposal/cancellation and completion filings or a qualified full issuer/exchange no-event register.",
+        "recoveredEventTemplate": "https://finance.vietstock.vn/lich-su-kien.htm?page=1&from=<YYYY-MM-DD>&to=<YYYY-MM-DD>&code=<TICKER>&tab=1",
+        "eventReceipt": {
+          "path": "data/manual-download/ACB/events-2026-10-01_2026-11-30/manifest-failed-20261202T020900584679Z.json",
+          "sha256": "0e3cd7ee6e016b93a861d7e99df78c6b799a171c6bc42c82217fee04c40e0e45"
+        },
+        "disposition": "COVERAGE_INCOMPLETE"
+      },
+      "capital": {
+        "unit": "VND billion except ratios",
+        "opening": {
+          "capital": 86774.234,
+          "rwa": 826234.583,
+          "tier1": 83425.178,
+          "tier2": 3349.055,
+          "tier2BeforeDeductions": 4449.611,
+          "tier2Deductions": 1100.556,
+          "capitalLessTier1": 3349.055999999997,
+          "q3StandaloneNpat": 4490.823,
+          "reportedCarComputed": 0.10502372544723174
+        },
+        "sources": [
+          "h1-car physical pp.6–7",
+          "q3-parent physical pp.6, 8 and 24",
+          "approved WP2 standalone anchors"
+        ],
+        "distributions": {
+          "cashActuallyPaidH1": 3595.66,
+          "cashActuallyPaid9M": 3595.66,
+          "incrementalCashPaidQ3": 0,
+          "stockDividendNominal": 6677.654,
+          "treatment": "Cash appears in H1 opening stock and is not deducted again. Stock dividend is a reclassification."
+        },
+        "consolidatedCapitalSeparate": 100347.094,
+        "consolidatedRwaSeparate": 845674.174,
+        "capitalAdjustments": "Post-H1 deductions and Tier 1/Tier 2 eligible changes unknown. Supplemental AT1/T2 or prospective funding not credited. Published standalone Tier 2 is reported separately. The VND 0.001bn Tier 1 plus Tier 2 residual reflects statement rounding.",
+        "scenarioAssumptions": "Profit recognition and RWA factors are sensitivities tied to retained parent Q3 earnings and prior capital review; no later November observation presumed.",
+        "scenarios": [
+          {
+            "name": "Conservative",
+            "recognition": 0,
+            "rwaGrowth": 0.06,
+            "capital": 86774.234,
+            "rwa": 875808.65798,
+            "modeledCar": 0.09907898627097332,
+            "headroomAt925": 5761.933136849999,
+            "headroomAt1025": -2996.1534429500025
+          },
+          {
+            "name": "Representative",
+            "recognition": 0.5,
+            "rwaGrowth": 0.03,
+            "capital": 89019.6455,
+            "rwa": 851021.62049,
+            "modeledCar": 0.1046032713584226,
+            "headroomAt925": 10300.145604674995,
+            "headroomAt1025": 1789.9293997750065
+          },
+          {
+            "name": "Favorable",
+            "recognition": 1,
+            "rwaGrowth": 0,
+            "capital": 91265.057,
+            "rwa": 826234.583,
+            "modeledCar": 0.11045901355111881,
+            "headroomAt925": 14838.358072500007,
+            "headroomAt1025": 6576.012242500001
+          }
+        ],
+        "formalCapacity": "NOT_ASSESSED"
+      }
+    }
+  },
+  "initial": {
+    "rubric": "CA-DIST",
+    "ticker": "ACB",
+    "cutoff": "2026-11-30",
+    "sector": "BANK",
+    "freeze": "7826f2ca96d53020fe750b7f3a939186aa88a075d89ea1c5b67049489d4a2c01",
+    "revision": 0,
+    "points": null,
+    "band": null,
+    "support": [
+      {
+        "kind": "FACT",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions"
+        ],
+        "statement": "Cash and stock distributions reconcile to the parent share base."
+      },
+      {
+        "kind": "FACT",
+        "refs": [
+          "vsdc-rp046"
+        ],
+        "statement": "VSDC at 27 November shows 5,804,421,957 registered shares only."
+      }
+    ],
+    "counterevidence": [
+      {
+        "kind": "FACT",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions"
+        ],
+        "statement": "Actual cash payment and positive standalone CAR counter an automatic poor-discipline band."
+      },
+      {
+        "kind": "ANALYST_ESTIMATE",
+        "refs": [
+          "h1-car",
+          "parentCapital"
+        ],
+        "statement": "Conservative, representative and favorable modeled capital outcomes straddle the prior management-buffer reference."
+      }
+    ],
+    "uncertainties": [
+      {
+        "evidence": {
+          "kind": "UNKNOWN",
+          "refs": [
+            "reviewedActions",
+            "parentCapital"
+          ],
+          "statement": "Capital trajectory and treasury coverage remain incomplete for the new period."
+        },
+        "materiality": "COULD_REVERSE",
+        "reasoning": "Incomplete issuer buyback coverage and prudential capital adjustments can reverse the economic conclusion."
+      }
+    ],
+    "rationale": "Parent cash reconciliation is observed. Reported prudential capital and modeled post-distribution sensitivities bracket different economic outcomes without confirming an independently supported current discipline band.",
+    "higher": "Qualified current retention economics and treasury coverage required.",
+    "lower": "Affirmative weak distribution/retention decision economics required.",
+    "confidence": [
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "actualDistribution": {
+      "kind": "FACT",
+      "refs": [
+        "parentCash",
+        "parentShares",
+        "parentCapital"
+      ],
+      "statement": "Parent cash actually paid and treasury/share movement reconciled through the dated statement population."
+    },
+    "estimatedCapital": {
+      "kind": "ANALYST_ESTIMATE",
+      "refs": [
+        "parentCapital"
+      ],
+      "statement": "Stand-alone recognized-retention and RWA sensitivities; reported CAR is separate."
+    }
+  },
+  "review": {
+    "proposal": "29724696b296b619ecec4a3b369f1da685f449717457377c9987330f46394ec7",
+    "freeze": "7826f2ca96d53020fe750b7f3a939186aa88a075d89ea1c5b67049489d4a2c01",
+    "revision": 0,
+    "disposition": "RETAIN_NR",
+    "checks": [
+      {
+        "id": "RV01",
+        "finding": "Dated foundation verified",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions",
+          "vsdc-rp046",
+          "h1-car"
+        ]
+      },
+      {
+        "id": "RV02",
+        "finding": "No qualifying additional source",
+        "refs": []
+      },
+      {
+        "id": "RV03",
+        "finding": "Observed versus estimated risks and cash separated",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions",
+          "vsdc-rp046",
+          "h1-car"
+        ]
+      },
+      {
+        "id": "RV04",
+        "finding": "No duplicate WP2 consequences",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions",
+          "vsdc-rp046",
+          "h1-car"
+        ]
+      },
+      {
+        "id": "RV05",
+        "finding": "Potential band reversal reviewed",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions",
+          "vsdc-rp046",
+          "h1-car"
+        ]
+      },
+      {
+        "id": "RV06",
+        "finding": "Adjacent bands rejected without affirmative evidence",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions",
+          "vsdc-rp046",
+          "h1-car"
+        ]
+      }
+    ],
+    "blockers": [
+      {
+        "code": "RB03",
+        "reason": "Incomplete issuer buyback coverage and prudential capital adjustments can reverse the economic conclusion."
+      }
+    ]
+  }
+}

@@ -49,3 +49,7 @@ Evidence coverage owns the retained-data-first gate. Treat a lead as a lead unti
 ## M1 reasoned risk assessment
 
 For an M1 retained-only assignment, qualify already retained sources and availability bounds. Preserve external research as an attributed estimate or supporting observation. Any new intake requires separate authorization. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)
+
+## Targeted BANK evidence acquisition
+
+For IC-POS, RG-RISK and CA-DIST, apply the [BANK evidence checklist](../../docs/fundamental-data-engine/acb-three-rubric-evidence/2026-11-30/BANK_TARGETED_EVIDENCE_CHECKLIST.md). Reuse retained documents and comparator definitions, retrieve only eligible missing sources, and resolve extraction gaps before evaluating the economics. Keep registered and outstanding shares separate and distinguish qualified no-event evidence from incomplete coverage. Execute eligible existing routes before using the authorized reasoned research fallback or retaining N/R.
