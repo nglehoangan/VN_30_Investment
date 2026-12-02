@@ -7,7 +7,9 @@ from pathlib import Path
 
 from tools.maintenance.common import canonical_json, digest_json, require_ticker
 
-OPERATIONS = frozenset({"REVERSIBLE_CLEANUP"})
+ISOLATED_COMPANY_OPERATIONS = frozenset({"ISOLATED_COMPANY_MATERIALIZE", "ISOLATED_COMPANY_PUBLISH"})
+ISOLATED_RESEARCH_ACCEPT = "ISOLATED_RESEARCH_ACCEPT"
+OPERATIONS = frozenset({"REVERSIBLE_CLEANUP", ISOLATED_RESEARCH_ACCEPT}) | ISOLATED_COMPANY_OPERATIONS
 SCOPE = ("ticker", "sector", "universe", "cutoff", "purpose", "environment")
 HEX = re.compile(r"[0-9a-f]{64}")
 
@@ -58,6 +60,12 @@ def resolve_delegated(envelope, *, public_key, executor, request, criteria, revo
     allowed = parent["allowedOperations"]
     require(isinstance(allowed, list) and set(allowed) <= OPERATIONS, "AUTHORITY_EXPANSION")
     require(operation in allowed and operation not in parent["forbiddenOperations"], "OPERATION_NOT_DELEGATED")
+    if ISOLATED_RESEARCH_ACCEPT in allowed:
+        require(request["environment"] == "ISOLATED_FIXTURE" and set(allowed) == {ISOLATED_RESEARCH_ACCEPT},
+                "ISOLATED_RESEARCH_OPERATION_SCOPE_REQUIRED")
+    if set(allowed) & ISOLATED_COMPANY_OPERATIONS:
+        require(request["environment"] == "ISOLATED_FIXTURE" and set(allowed) <= ISOLATED_COMPANY_OPERATIONS,
+                "ISOLATED_COMPANY_OPERATION_SCOPE_REQUIRED")
     require(criteria["version"] == parent["acceptanceCriteriaVersion"], "CRITERIA_NOT_DELEGATED")
     require(request["methodology"] in parent["methodologyVersions"], "METHODOLOGY_NOT_DELEGATED")
     require(parent["materialChangePolicy"] == "EXACT_SUBJECT_REVALIDATION_REQUIRED", "MATERIAL_CHANGE_POLICY")

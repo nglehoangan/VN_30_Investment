@@ -9,12 +9,14 @@ import re
 import sqlite3
 import sys
 from types import SimpleNamespace
+from tempfile import gettempdir
+from tools.maintenance.campaign_retention import durable_store
 
 from tools.scoring import vn30_company_assessment_release as release
 from tools.scoring import vn30_rubric_registry
 from tools.scoring import vn30_research_readiness as research
 from tools.scoring.vn30_company_assessment import ROOT
-from control import day, pinned, ticker
+from control import Rollout, day, digest, pinned, ticker
 from membership_lifecycle import resolve_universe
 
 INDEX = ROOT / "docs/fundamental-data-engine/vn30-research-consolidation/VN30_TICKER_LIFECYCLE_INDEX.json"
@@ -119,7 +121,38 @@ def verify_http(port, entry, replayed):
     return result
 
 
-def staged_research(args, universe, symbol, cutoff):
+def codex_handoff(result, store, symbol):
+    phase = result["status"]
+    if phase not in ("AWAITING_ANALYST", "AWAITING_REVIEWER", "REVIEW_CHALLENGE_RECORDED"):
+        return None
+    execution = result["executionId"]
+    if not re.fullmatch(r"exec-[a-f0-9]{24}", execution):
+        raise ValueError("INVALID_WR01_EXECUTION_ID")
+    home = Path(store).resolve() / "executions" / symbol / execution
+    dispatch = json.loads((home / "DISPATCH.json").read_text())
+    if digest(dispatch) != result["dispatchHash"] or dispatch["identity"]["ticker"] != symbol:
+        raise ValueError("WR01_DISPATCH_HASH_MISMATCH")
+    freeze = json.loads(pinned(ROOT, dispatch["freeze"]))
+    if freeze["identity"] != dispatch["identity"]:
+        raise ValueError("WR01_FREEZE_SCOPE_MISMATCH")
+    reviewing = phase == "AWAITING_REVIEWER"
+    submission = {
+        "contract": "vn30-wr01-review-v1" if reviewing else "vn30-wr01-analyst-v1",
+        "dispatchHash": result["dispatchHash"], "identity": dispatch["identity"],
+        "author": dispatch["reviewer"] if reviewing else dispatch["analyst"],
+    }
+    if reviewing:
+        submission["analystHash"] = result["analystHash"]
+    elif phase == "REVIEW_CHALLENGE_RECORDED":
+        challenge = json.loads((home / "CHALLENGE.json").read_text())
+        submission["supersedes"] = challenge["analystHash"]
+    return {"contract": "vn30-codex-handoff-v1", "phase": phase, "rubrics": dispatch["rubricIds"],
+            "dispatch": dispatch, "evidence": freeze, "submissionHeader": submission,
+            "submitFlag": "--reviewer" if reviewing else "--analyst",
+            "independentReviewClaimed": False}
+
+
+def research_arguments(args, universe, symbol, cutoff):
     if args.research_mode is None:
         raise ValueError("EXPLICIT_RESEARCH_MODE_REQUIRED")
     if not args.research_authorization or not args.store:
@@ -132,12 +165,12 @@ def staged_research(args, universe, symbol, cutoff):
         raise ValueError("INCREMENTAL_LIFECYCLE_REQUIRES_INCREMENTAL_RESEARCH_MODE")
     mode = ("full-research-assessment" if args.research_mode == "full"
             else "incremental-research-assessment")
-    return research.run(SimpleNamespace(
+    return SimpleNamespace(
         ticker=[symbol], cutoff=cutoff, universe_version=universe.pin["version"], mode=mode,
         sector=args.sector, methodology_version=research.METHOD, authorization=args.research_authorization,
         store=args.store, analyst=args.analyst, reviewer=args.reviewer,
         result_readback=args.research_result_readback,
-    ))
+    )
 
 
 def main(argv=None):
@@ -158,6 +191,9 @@ def main(argv=None):
     parser.add_argument("--analyst", type=Path)
     parser.add_argument("--reviewer", type=Path)
     parser.add_argument("--research-result-readback", action="store_true")
+    parser.add_argument("--isolated-release-entry", type=Path)
+    parser.add_argument("--isolated-operator-store", type=Path)
+    parser.add_argument("--isolated-executor")
     parser.add_argument("--database", type=Path, default=ROOT / "data/vn30.sqlite")
     parser.add_argument("--verify-port", type=int, help="Verify an already running loopback deployment in replay mode")
     args = parser.parse_args(argv)
@@ -184,6 +220,56 @@ def main(argv=None):
                   "delegationId": args.delegation_id}
         research_options = any((args.research_authorization, args.research_mode, args.store, args.sector,
                                 args.analyst, args.reviewer, args.research_result_readback))
+        isolated_options = (args.isolated_release_entry, args.isolated_operator_store, args.isolated_executor)
+        if args.target_stage == "research_adoption" and any(isolated_options):
+            from tools.scoring import delegated_research_acceptance
+            from tools.scoring.vn30_delegation_operator import OperatorStore
+            scratch = Path(gettempdir()).resolve()
+            if (args.mode != "resume" or args.dry_run or args.safe_retry or args.isolated_release_entry
+                    or not args.isolated_operator_store or not args.isolated_executor or not args.delegation_id
+                    or not args.research_result_readback):
+                raise ValueError("EXACT_ISOLATED_RESEARCH_ACCEPTANCE_OPTIONS_REQUIRED")
+            operator_path = args.isolated_operator_store.resolve(strict=True)
+            retained = durable_store(ROOT, args.store) and operator_path.parent == Path(args.store).resolve()
+            if not retained and (operator_path == scratch or not operator_path.is_relative_to(scratch)):
+                raise ValueError("ISOLATED_OPERATOR_STORE_REQUIRED")
+            receipt = delegated_research_acceptance.accept(
+                args=research_arguments(args, universe, symbol, cutoff),
+                rollout=Rollout(args.store, universe), operator=OperatorStore(operator_path),
+                delegation_id=args.delegation_id, executor=args.isolated_executor,
+            )
+            report.update(status=receipt["state"], campaignId=receipt["campaignId"],
+                          researchAcceptance=receipt, resumeAt="source_admission")
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 0
+        if any(isolated_options):
+            from tools.scoring import delegated_company_release as delegated
+            from tools.scoring.vn30_delegation_operator import OperatorStore
+            if (not all(isolated_options) or args.mode != "resume" or args.target_stage != "publish"
+                    or args.dry_run or args.safe_retry or not args.store or not args.delegation_id
+                    or any((args.research_authorization, args.research_mode, args.sector,
+                            args.analyst, args.reviewer, args.research_result_readback))):
+                raise ValueError("EXACT_ISOLATED_RELEASE_OPTIONS_REQUIRED")
+            scratch = Path(gettempdir()).resolve()
+            operator_path = args.isolated_operator_store.resolve(strict=True)
+            entry_path = args.isolated_release_entry.resolve(strict=True)
+            store = Path(args.store).resolve()
+            retained = (durable_store(ROOT, args.store) and operator_path.parent == store
+                        and entry_path.is_relative_to(store))
+            if not retained and (operator_path == scratch or not operator_path.is_relative_to(scratch)
+                                 or not entry_path.is_relative_to(scratch)):
+                raise ValueError("ISOLATED_OPERATOR_AND_ENTRY_REQUIRED")
+            isolated = json.loads(entry_path.read_text())
+            if (isolated["ticker"], isolated["cutoff"], isolated["universeVersion"]) != (
+                    symbol, cutoff, universe.pin["version"]):
+                raise ValueError("ISOLATED_RELEASE_REQUEST_SCOPE_MISMATCH")
+            report.update(delegated.run_registered(
+                rollout=Rollout(args.store, universe), operator=OperatorStore(operator_path),
+                delegation_id=args.delegation_id, executor=args.isolated_executor,
+                entry=isolated, database=args.database,
+            ))
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 0
         if research_options and (args.mode not in ("new", "resume", "incremental")
                                  or args.target_stage != "effective_scores"):
             raise ValueError("RESEARCH_OPTIONS_REQUIRE_EFFECTIVE_SCORES_TARGET")
@@ -208,8 +294,11 @@ def main(argv=None):
         elif not entry and not args.dry_run and research_options:
             if args.delegation_id or args.safe_retry:
                 raise ValueError("WR01_REQUIRES_EXACT_DIRECT_RESEARCH_GRANT_AND_NATIVE_RETRY")
-            result = staged_research(args, universe, symbol, cutoff)
+            result = research.run(research_arguments(args, universe, symbol, cutoff))
             report.update(status=result["status"], research=result, outputScope="ISOLATED_RESEARCH_ONLY")
+            handoff = codex_handoff(result, args.store, symbol)
+            if handoff is not None:
+                report["codexHandoff"] = handoff
         else:
             report.update(status="BLOCKED_WITH_EXACT_DEPENDENCIES", resumeAt="reconcile",
                           blockers=["FROZEN_LIFECYCLE_REQUIRES_SEPARATE_REASSESSMENT_CAMPAIGN"]

@@ -250,3 +250,189 @@ Keep the system at **BLOCKED_WITH_EXACT_DEPENDENCIES**.
 | B02. Trusted production delegation | Existing write gates verify their original exact issuer approvals. Implemented signed issue, inspect, verify, list and revoke, with resolver integration at reversible cleanup. | Install owner-controlled trust and the authenticated executor boundary, then integrate and qualify each protected gate. Owner intervention is required for live trust provisioning and actual signing. Resume at `delegation`. |
 | B03. Qualified production orchestration | Existing services have purpose- and issuer-specific entry points, and WP1–WP7 require genuine analyst judgment. Reused WR01 for staged research and added actual publication verification to the common CLI. | Supply a supported analyst host and compose evidence, admission, review and publication adapters with exact receipts and recovery contracts. Operator intervention is needed for analyst-host configuration and any authority the corresponding gate requires. Resume at `reconcile`, or at the existing WR01 dispatch with an authorized staged scope. |
 | B04. Isolated lifecycle closure | Real isolated component tests cover different transaction boundaries. The full runner cannot yet cross those boundaries under a single authority and checkpoint chain. | Run the disposable initialization-through-closure campaign after B02 and B03, including stage interruptions and publication rollback. No new live issuer approval is needed for fixture validation. Resume with an isolated campaign at `initialize`. |
+
+## H. Codex-native delegation and lifecycle follow-up
+
+2026-12-02 · Starting revision `1073b020` · **BLOCKED_WITH_EXACT_DEPENDENCIES**
+
+Codex can perform the analyst handoff in the current session. The lifecycle CLI returns the hash-verified WR01 dispatch, pinned eligible evidence freeze, required rubric identities, submission contract and exact reviewer or analyst header. Its existing WR01 services validate the assessment and challenge, preserve evidence and economic lineage, and reject a changed subject or source. The host must use the role permitted by the grant. Independent review still requires the authorized independent reviewer. There is no additional AI application or API integration.
+
+### Actual delegation and adapter coverage
+
+| Stage | Current coverage |
+|---|---|
+| Market source admission, share actions, dataset admission and research baseline acceptance | Existing authority gates remain available on their registered routes. The signed resolver has yet to be integrated at these writes. |
+| CA01, executable registration and CA02 | The isolated release bridge runs the original pinned review and executable qualification and verifies the direct approvals. These prerequisite approval gates still need prospective delegation-aware successors. |
+| Materialization and publication | The [isolated Company Assessment bridge](../../../../tools/scoring/delegated_company_release.py) consumes operation-specific signed grants and binds the exact scorecard, dataset, review, database and publication authority. It calls the existing services, which continue to require their direct authorities, and writes pending and completed receipts under the rollout and operator locks. Publication consumes the materialization receipt. These operations are limited to disposable SQLite and test grants. Production materialization and CA03 delegation remain open. |
+| Deployment and readback | The existing active build and real Next.js API and pages were verified. The isolated deployment used real Next.js route code and a disposable registry and database. Delegated live deployment, release acceptance and lifecycle closure remain open. |
+| Reversible cleanup | The existing planner and archival gate remain wired to the signed resolver. The retained ACB candidates have no eligible approved plan. Additional files removed and bytes recovered were both zero. |
+
+The existing lifecycle CLI now dispatches the isolated formal release segment with `--mode resume --target-stage publish`, the fixture grant ID, and `--isolated-release-entry`, `--isolated-operator-store` and `--isolated-executor`. The entry, trust store, rollout store and database are disposable. A protected or repository-local database is rejected. Retry uses the same arguments and checkpoint identity. The bridge rereads completed stages from SQLite before reusing them. A pending stage repeats only through the original idempotent write service, subject to the signed retry limit and current revocation state.
+
+### Actual isolated release receipt
+
+The rehearsal used retained FPT evidence, separately identified direct test approvals and an ephemeral test signing key. It materialized the card, published to the isolated catalog, checked repeat execution and started the actual Next.js application on loopback. The API returned the exact governed card and the website displayed the result and provisional assessment in Chromium. The foreign ticker returned 404. A revocation in the disposable publication database blocked API readback with HTTP 500 and withheld the score payload. Review, executable and publication authority remained bound to the fixture scope throughout.
+
+| Receipt field | Verified value |
+|---|---|
+| Signed transaction ID | `d159510f6d566bfdc4821e337df42472755536a2ab225fa965d08bf963753e07` |
+| Isolated scorecard hash | `e2e0fc2e8e737cd2ff5f55f79db6275d93150b12e9aaa41a5174f5bd341c1577` |
+| Isolated publication hash | `36ddec951826f127611ff6403af1e47f2eebd61d8c5363564a30982401f5b919` |
+| Readback | API 200, page 200, Chromium PASS |
+
+Actual failure tests interrupted execution after materialization committed, interrupted before publication and revoked the grant before resume, and forced SQLite to roll back a publication insert. In the rollback test, the original materialized score remained and retry did not materialize it again. Completed repeat invocation performed neither write. There was also an isolated WR01 CLI dispatch, proposal, challenge and readback run using the approved synthetic fixture. These results cover a research transaction and a formal release segment. **Initialization through lifecycle closure under one checkpoint and authority chain remains unverified.** The [validation receipt](VN30_SYSTEM_VALIDATION_RECEIPT.json) records both the active and disposable outcomes.
+
+### Build, preservation and cleanup
+
+The canonical `python3 -B tools/build/active-company-v3/build.py --project "$VN30_ACTIVE_PROJECT" --historical-runtime /private/tmp/acb-v4-release.C7l9FMpB/runtime` completed with exit 0 in a fresh active project. Prisma generation, active typecheck and standard production build all passed. ACB and FPT replayed at 40/100 and 47/100, respectively, with HTTP 200 from the new active build. The V4 website verified the original historical scorecard link. All 25 FPT frozen artifacts matched and SQLite integrity returned `ok` with the same live file SHA-256 as section G. No protected issuer was rescored or republished. Governance status remains unchanged. The registry still validates 23 rubrics and 100 points. No repository-wide inventory was repeated.
+
+Seven Company Assessment tests, seven WR01 worker tests, five delegation tests, four operator tests, four lifecycle command tests, 18 rollout-controller tests and three cleanup tests passed in targeted runs. The initial isolated website check needed to remove React comment separators before comparing rendered text. The Chromium rerun waited for streamed content and passed.
+
+### Exact owner action and Codex prompt
+
+For the currently supported live cleanup grant, the owner uses their existing key. Run the following in an operator-controlled session. The configured executor must be able to read the trust directory and acquire its shared lock. Keep signing material and trust-record write access with the owner. Use the existing payload contract and exact scope in sections B and G.
+
+```sh
+install -d -m 0700 "$VN30_OPERATOR_STORE"
+install -m 0644 "$VN30_OWNER_PUBLIC_KEY" "$VN30_OPERATOR_STORE/owner-public.pem"
+python3 -B -m tools.scoring.vn30_delegation_operator --store "$VN30_OPERATOR_STORE" \
+  issue --payload "$VN30_UNSIGNED_OWNER_GRANT" --key "$VN30_OWNER_KEY"
+python3 -B -m tools.scoring.vn30_delegation_operator --store "$VN30_OPERATOR_STORE" \
+  verify --id "$VN30_GRANT_ID" --operation REVERSIBLE_CLEANUP
+python3 -B -m tools.scoring.vn30_delegation_operator --store "$VN30_OPERATOR_STORE" \
+  revoke --id "$VN30_GRANT_ID" --key "$VN30_OWNER_KEY" --reason "$VN30_REVOCATION_REASON"
+```
+
+The following is the short Codex prompt for the intended workflow. The current bindings can complete authorized WR01 research in one session and report the first unsupported production gate.
+
+> Use $vn30-rollout-orchestrator for TICKER at CUTOFF under GRANT_ID. Resume the exact checkpoint, use this Codex session for authorized analyst work, submit the pinned WR01 handoff through the lifecycle CLI, and continue through qualified deterministic stages. Use an authorized independent reviewer where required. Return one report with the first blocked stage and safe resume command.
+
+### Remaining dependencies
+
+- **B02 — Production delegation.** Add scoped successors at source, share and dataset admission, research baseline acceptance, CA01, executable registration, CA02, production materialization, CA03, deployment and closure. The existing pinned routes continue to require direct approvals. Live owner trust provisioning is necessary only when a production gate can consume the corresponding signed grant.
+- **B03 — Continuous production orchestration.** The Codex-native analyst protocol and isolated formal release segment are executable. Provision a continuous checkpoint chain from research adoption and admission through CA01, CA02, CA03, deployment and closure. Resume current research at WR01 with its exact registered grant, or resume the isolated formal segment with the same fixture parameters after failure.
+- **B04 — Full isolated lifecycle.** Run the consolidated path from initialization through closure on one disposable target and validate interruption and rollback across the joined stages. The signed release-to-website receipt covers the formal segment. No owner live signature is necessary for the remaining fixture integration.
+
+## I. Continuous checkpoint integration follow-up
+
+**BLOCKED_WITH_EXACT_DEPENDENCIES** · Fixture evidence and production regression
+
+### T01. Delegation at write gates
+
+The new [WR01 acceptance gate](../../../../tools/scoring/delegated_research_acceptance.py) reads back a completed worker result through the existing WR01 service and verifies the persisted queue and result, dispatch, analyst or revised proposal, reviewer packet, rubric coverage and frozen source bindings. The child authorization binds their exact hashes. It checks revocation and expiry immediately before writing an immutable acceptance receipt in the same WR01 execution directory. Its grant is limited to `RETROSPECTIVE_RESEARCH` in `ISOLATED_FIXTURE`. The receipt authorizes research acceptance only.
+
+| Gate | Actual validator, direct authority and delegation coverage |
+|---|---|
+| Source observation admission | Market Boundary and `app/server/acb-f1-runtime.ts` validate a registered source, raw payload hashes, identity and dates under the existing source approvals. No signed fixture successor consumes WR01 acceptance and emits the required observation receipt. |
+| Share-action acceptance | `skills/vn30-market-price-corporate-actions/scripts/owner-decision.ts` and BANK admission verify an exact owner share decision and date. This gate still needs a delegated successor bound to the actual action review. |
+| Dataset admission | `src/infrastructure/source-admission/company-bank-incremental.ts` binds the exact approved plan, market observation, share acceptance, code and Company Assessment purpose. Its registered owner statement remains required. |
+| Research baseline acceptance | The new signed fixture gate verifies the persisted worker, evidence and reviewer lineage and records the exact accepted subject. The original exact execution grant still governs WR01 dispatch. Live baseline acceptance remains outside this grant. |
+| Consumer registration and formal Prepare | The registered consumer and `vn30_company_assessment_prepare.py` use purpose-specific dataset and issuer bindings. FPT's `candidate()` reads the frozen `FPT_APPROVED_RESEARCH_RESULT_INDEX.json`. The ACB BANK branch expects its own admitted dataset, accepted research and exact code. Neither accepts a new WR01 result as the formal predecessor. |
+| CA01 content review | `acb_live_company_prepare.verify_ca01_owner` and the FPT registered review/policy bindings preserve exact content review and owner authorization. Signed research acceptance cannot supply either binding or independent review. |
+| Executable registration and CA02 | `acb_bank_company_release.py` and `vn30_company_assessment_release.qualify` require the exact executable payload, formal review and original owner grant. No delegated replacement gate has been qualified. |
+| Official scorecard persistence and materialization | The existing isolated signed release bridge calls the original validated write service and binds its exact scorecard, target database and prior direct approval. Production routing remains direct. |
+| CA03 and publication | The isolated bridge consumes the completed materialization receipt and qualifies the exact publication subject with its original fixture CA03 authorization. Live ACB and FPT continue through their existing exact owner gates. |
+| Deployment, production acceptance and lifecycle closure | The canonical active build and readback run independently. The existing closure records are historical exact authorities. The new WR01 chain has no protected-write adapters for deployment, production acceptance or closure. |
+| Reversible cleanup | Existing signed planner and archival adapter remains qualified in its tested scope. The retained ACB dry-run has no eligible plan, and this follow-up removed zero files. |
+
+The new acceptance gate passed positive issuance and duplicate readback, and rejected missing, invalid, expired or revoked grants, incorrect executor, operation, ticker, cutoff, purpose and environment, and tampering with the persisted scorecard. Existing signed release tests passed the unchanged interruption-after-commit, pre-publication revocation and publication rollback scenarios. Direct owner approvals and independent-review requirements were preserved.
+
+### T02 and T03. Continuous fixture extent and safe resume
+
+Campaign `exec-1f9c05bf4760eb68ceee78a0` ran WR01 preparation, the pinned synthetic evidence freeze, structured assessment and review through the existing deterministic validators. The existing lifecycle CLI then consumed the completed result and wrote signed `ACCEPTED_RESEARCH_ONLY` in the same execution directory. The acceptance receipt binds parent result hash `d9d066056813f9b2eeb6a2a93b7a30a13603aac78f9af1ab56bdfcd61023fb77` and scorecard hash `5d2b3d5f00574d60f4c9eef4cb6daddfa8f45e239d11e27d07912011eb757e3f`. The dispatch, proposal, review and worker result hashes are in the [existing validation receipt](VN30_SYSTEM_VALIDATION_RECEIPT.json). The fixture uses synthetic research inputs and did not produce a new economic assessment of a live issuer.
+
+Resume the accepted execution with the same WR01 scope, grant and temporary store. The following is a supported fixture command. It verifies the existing signed acceptance and reports `source_admission` as the next step.
+
+```sh
+python3 -B -m tools.scoring.vn30_lifecycle \
+  --ticker "$VN30_RESEARCH_TICKER" --cutoff "$VN30_RESEARCH_CUTOFF" \
+  --mode resume --target-stage research_adoption --research-mode full \
+  --research-authorization "$VN30_WR01_GRANT" --research-result-readback \
+  --store "$VN30_WR01_STORE" --delegation-id "$VN30_TEST_ACCEPTANCE_ID" \
+  --isolated-operator-store "$VN30_TEST_OPERATOR_STORE" --isolated-executor "$VN30_TEST_EXECUTOR"
+```
+
+**The next unavailable operation is `source_admission`.** The approved source, share and purpose-specific dataset paths require inputs and exact authority separate from WR01 acceptance. Even with those writes, formal Prepare cannot consume the accepted WR01 result as its exact predecessor. Reusing the frozen FPT release fixture would substitute a different research input and break continuity. Section H's independently verified formal scorecard, publication, Next.js API and Chromium evidence remain valid for that separate transaction. There is no `ISOLATED_PRODUCTION_CLOSED` receipt for this continuous campaign.
+
+### Technical regression and remaining dependency
+
+The canonical active project build command exited 0. Prisma generation, typecheck and standard Next.js production build passed. ACB replayed at 40/100, FPT at 47/100, and the ACB V4 website verified its historical scorecard link on the rebuilt local server. All 25 FPT frozen hashes matched. SQLite integrity returned `ok`; the live database SHA-256 remains `508ce3def4c161e2c6148d4639fb164620bfbaa883f786c99dd27276b0dae6a7`. No new live scoring, publication or issuer records were written. Targeted Python regression covered 49 tests across WR01, delegation, operator, repository cleanup, lifecycle CLI, queue and formal release. The 23-rubric registry still validates at 100 points.
+
+- **B02:** The new research acceptance write is implemented and qualified in isolation. The pending admission, registration, formal and lifecycle gates listed above need prospective adapters that consume exact sources, review and predecessor receipts. Original production authority stays in force.
+- **B03:** The continuous checkpoint chain reaches signed research acceptance. Source admission must consume the accepted artifact and build the purpose-specific dataset and consumer bindings. Formal Prepare must then consume that exact research and dataset lineage.
+- **B04:** Full isolated closure depends on those joined adapters. Start the full acceptance run before research acceptance once they exist, then verify interruption, resume and readback on the same disposable target. No live owner action is needed for this fixture work. Existing live cleanup operator commands remain in section H.
+
+## J. Original campaign resume at source admission
+
+**BLOCKED_WITH_EXACT_DEPENDENCIES**
+
+The original campaign `exec-1f9c05bf4760eb68ceee78a0` has a retained summary showing `ACCEPTED_RESEARCH_ONLY`, parent checkpoint hash `d9d066056813f9b2eeb6a2a93b7a30a13603aac78f9af1ab56bdfcd61023fb77`, and acceptance operation ID `4a51721637d7488cc788809bee95c6501baed9d40151aa7c5ece909ac81c603e`. The summary contains hashes and outcome metadata.
+
+**Failed operation:** Load and verify the original signed checkpoint before `source_admission`. The original execution directory, worker output, proposal, review, source freeze, signed acceptance and operator records were unavailable in the project and accessible temporary stores. The test that produced the summary registered cleanup for both temporary directories. The prior validation exported only selected metadata and hashes. The checked-in WR01 execution authorization registry contains zero grants. The summary cannot supply the missing bytes or verify the original signature by itself.
+
+**Independent scope blocker:** The fixture's retained code identifies its sources and judgments as synthetic. Its grant allowed only `ISOLATED_RESEARCH_ACCEPT` for retrospective research. Restoring the files would recover continuity but would still require proof of eligible factual observations, a share-action review, and test authority for the actual downstream operations. The unrelated frozen FPT publication does not bind this campaign.
+
+**Recovery attempted:** Searched by exact execution ID and acceptance filename in repository rollout outputs and accessible temporary stores. Checked the prior machine receipt, the fixture's cleanup behavior and the registry. No original checkpoint was recovered. The campaign was not recreated and the research was not rerun. No source admission, share acceptance, dataset, consumer, Formal Prepare, CA01, CA02, new scorecard, CA03, deployment, publication, fresh API or Chromium receipt, or closure receipt was produced for this campaign.
+
+**Safe resume:** `source_admission`, after restoring and verifying the original WR01 store and exact frozen input bytes, including the execution and review records, signed acceptance, original public verification key, signed grant and applicable revocation status. No private signing key is needed to verify the old checkpoint. A separate eligible evidence and isolated-authority binding is required for the next write. If those original bytes cannot be recovered, this campaign cannot meet the original-identity requirement. A separately authorized replacement would be a different campaign.
+
+Production read-only verification matched the prior ACB 40/100 and FPT 47/100 publication hashes, all 25 frozen FPT artifacts and the archived ACB V4 scorecard identity. SQLite `integrity_check` returned `ok`, with unchanged SHA-256 `508ce3def4c161e2c6148d4639fb164620bfbaa883f786c99dd27276b0dae6a7`. No live write, scoring or publication was performed.
+
+The canonical active build command exited 0. Prisma generation, typecheck and the standard Next.js production build passed. No admission or formal integration source was changed in this resume attempt.
+
+## K. Final bounded automation acceptance
+
+**BLOCKED_WITH_EXACT_DEPENDENCIES**
+
+### Original campaign disposition
+
+`exec-1f9c05bf4760eb68ceee78a0` is **ABANDONED_TEST_FIXTURE_ARTIFACTS_UNAVAILABLE**. The single targeted recovery check covered retained rollout outputs, backup locations, accessible temporary stores and reachable Git history. It found no original checkpoint or signed acceptance artifacts. The prior summary and hashes in sections I and J remain intact. No historical files or signatures were recreated.
+
+### Retention fix
+
+A durable isolated store can now be placed at `outputs/vn30-rollout/acceptance/<campaign>`. The existing WR01 worker, signed research acceptance and isolated formal-release commands recognize this store. Keep the original checkpoint, frozen inputs, factual evidence, recorded research and review artifacts, signed grant and public key, disposable target under `disposable/`, and subsequent receipts in this root. The signing command rejects a private key stored in this retained area. The scoring cleanup planner excludes its artifacts, and the apply path rejects a stale exact-hash plan targeting the same files. Keep post-closure disposable scratch outside this replay root so ordinary cleanup cannot invalidate the retained package. No real campaign uses test teardown for retention.
+
+The cleanup regression proved that explicit allowlisting and an otherwise eligible publication readback cannot remove a protected checkpoint artifact. A second regression exercised the existing WR01 and signed acceptance path on the durable directory layout using unit-test inputs. Those were isolated tests, with no replacement acceptance campaign initialized. Targeted cleanup, WR01, isolated formal release, operator, lifecycle CLI and delegation suites passed 32 tests.
+
+### Replacement preflight and exact blocker
+
+The owner's one replacement allowance remains unused. Preflight established two missing prerequisites:
+
+- **Continuous formal lineage.** The FPT formal candidate reads its frozen research index. The BANK admission and Prepare paths bind ACB's existing issuer-specific plan, source and share receipts. Neither path consumes a new WR01 accepted result, admits its eligible sources and shares, and passes that same lineage into a purpose-specific dataset and consumer for formal Prepare.
+- **Complete isolated authority.** The registry contains no active WR01 execution grants. The signed resolver supports isolated research acceptance, isolated materialization and publication, and reversible cleanup. It cannot issue or consume test scope for source, share and dataset admission, consumer registration, CA01, executable registration, CA02, deployment or closure. Combining the existing research and formal fixture receipts would also combine different subjects.
+
+The preflight checked both existing routes and the resolver's operation scope. Issuing a narrower grant or selecting the separately qualified frozen FPT release would fail the owner's prerequisite. No replacement campaign ID, continuous chain, isolated scorecard, publication, API, Chromium or closure receipt is claimed for this request. No post-closure cleanup was run.
+
+**Safe resume point:** prerequisite qualification, before initialization. The smallest viable completion path is one existing sector route, one retained issuer/cutoff and one exact chain of factual admission and formal Prepare receipts tied to the accepted WR01 subject, with a test grant qualified at each protected write. Live owner signing can wait. For currently supported operations, use the existing WR01 CLI for research and the issuer's registered direct-approval commands for a separately qualified formal release. Live ACB and FPT remain closed. There is currently no supported one-ticker production command that joins these stages for a new acceptance subject.
+
+### Production preservation
+
+The canonical active command completed Prisma generation, typecheck and standard Next.js production build. Governed readback preserved ACB at 40/100 and FPT at 47/100, with all 25 frozen FPT pins. Archived ACB V4 verification preserved its historical scorecard. SQLite integrity returned `ok`; the live database SHA-256 remained `508ce3def4c161e2c6148d4639fb164620bfbaa883f786c99dd27276b0dae6a7`. No live issuer was rescored or republished. M1 and Investment Actionability remain unchanged.
+
+## L. Practical Codex-native operational baseline
+
+**CODEX_NATIVE_WORKFLOW_READY** · Standalone production consolidation remains **BLOCKED_WITH_EXACT_DEPENDENCIES**.
+
+### Adopted operating model
+
+Use the existing [vn30-rollout-orchestrator queue contract](../../../../skills/vn30-rollout-orchestrator/references/queue-contract.md#practical-single-ticker-workflow) as the master single-ticker procedure. Codex coordinates the selected qualified services in the same session and runs each eligible stage through the requested target. The pinned primary Skill, economic rules, release code and historical approvals retain their original bytes.
+
+Accepted reusable capabilities include the 23-rubric execution index and approved sector methods, the WR01 structured handoff, signed delegation and its qualified operations, read-only lifecycle status and replay, durable checkpoints and cleanup guards, registered admission, Company Assessment scoring and publication services, and historical runtime verification. The [System Maintenance backlog](../../../maintenance/SYSTEM_MAINTENANCE_BACKLOG.json) records the unified WR01-to-formal admission adapter, remaining protected write-gate delegation, standalone continuous orchestration and continuous isolated closure as **DEFERRED**. The single replacement allowance remains unused.
+
+The following is the supported prompt.
+
+> Use $vn30-rollout-orchestrator for ticker TICKER at cutoff YYYY-MM-DD through TARGET_STAGE, with delegation DELEGATION_ID or none, and resume yes or no. Run every eligible stage in this session and return one report with any exact approvals still needed.
+
+Initialize and reconcile the exact ticker, cutoff and scope. Reuse qualified evidence and assess using canonical WP1–WP7 routes. Then review, accept research, qualify source and dataset admission and consumer registration, complete CA01 and CA02, execute formal scoring and materialize, obtain CA03, publish and verify production. For a closed scope, use read-only replay. Follow production closure with authorized eligible cleanup and retain the final scorecard, unique evidence, approval receipts and replay dependencies. The workflow reference lists runnable commands and their actual scopes.
+
+### Approval and operating limits
+
+Remaining exact approvals depend on the registered route and scope. Check research execution and baseline acceptance, source and share acceptance, dataset and consumer admission, CA01 and authorized independent review, executable registration and CA02, materialization, CA03 release and environment, local deployment, closure and any governed cleanup. Reuse existing matching direct approvals. The signed paths cover reversible cleanup and isolated research acceptance or release operations within their existing direct prerequisites. Complete independent work first, batch only exact statements already resolvable at the same checkpoint and resume with the same scope and artifact pins. Later statements may depend on the output of earlier authorized writes.
+
+The checked-in WR01 grant registry is empty. A new research execution needs an exact registered grant and evidence freeze. A registered issuer-specific formal route can operate on its own qualified inputs and approvals. Where no qualified route exists, record the missing dependency and preserve the checkpoint. No general production CLI or automatic research-to-formal promotion is included in this baseline. The queue contract defines durable checkpoint storage and protects incomplete scopes from cleanup.
+
+### Targeted validation and preservation
+
+The rubric resolver exited 0 with 23 rubrics and 100 points. The Skill's primary SHA-256 matched the retained pin. All linked resources in the practical reference resolved. Read-only ACB status returned `READ_ONLY`. FPT Formal Prepare returned `CANDIDATE`; ACB executable check returned `CA02_AUTHORIZED` and the persisted ACB CA03 subject check returned `published: true`. The ACB CaféF v2 preflight returned `QUALIFIED_PENDING_EXACT_VERSION_AUTHORITY` without admission. Formal scoring, delegation and cleanup CLI entry points responded to `--help`. Live write commands were inspected and left unexecuted. No new ticker scoring or isolated campaign was started.
+
+Governed replay preserved ACB 40/100 and FPT 47/100 with all 25 FPT frozen hashes. Archived V4 readback verified the historical scorecard. SQLite integrity returned `ok` with SHA-256 `508ce3def4c161e2c6148d4639fb164620bfbaa883f786c99dd27276b0dae6a7`. M1 remains PENDING and Investment Actionability BLOCKED. No scoring, admission, deployment, publication, or cleanup write was performed.

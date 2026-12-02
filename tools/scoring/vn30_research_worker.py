@@ -4,7 +4,7 @@ from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 from pathlib import Path
 import subprocess
-from tempfile import gettempdir
+from tools.maintenance.campaign_retention import isolated_store
 
 from control import Rollout, Worker, atomic, day, digest, pinned, prepare, read, require_input_identity
 from tools.scoring.vn30_research_readiness import DIRECTORY, METHOD, ROOT, require, validate_coverage
@@ -322,9 +322,7 @@ def execute(args, universe, request):
     pin, grant = authorization(args, context, worker)
     require(args.store is not None, 'ISOLATED_SCRATCH_STORE_REQUIRED')
     store = Path(args.store).resolve()
-    scratch = Path(gettempdir()).resolve()
-    require(store.is_relative_to(scratch) and store != scratch and not store.is_relative_to(ROOT),
-            'ISOLATED_SCRATCH_STORE_REQUIRED')
+    require(isolated_store(ROOT, args.store), 'ISOLATED_SCRATCH_STORE_REQUIRED')
     registry = read(DIRECTORY / 'VN30_RESEARCH_METHODOLOGY_REGISTRY.json')
     require(registry['id'] == METHOD, 'RESEARCH_METHODOLOGY_REGISTRY_MISMATCH')
     for method in registry['methods']:

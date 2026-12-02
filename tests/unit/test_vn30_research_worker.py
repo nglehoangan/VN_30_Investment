@@ -246,3 +246,141 @@ class WorkerTransaction(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, code):
                 validate_judgment('BQ-MOAT', changed, {**review, 'proposalHash': digest(changed)},
                                   {'s'}, self.matrix['BQ-MOAT'], {}, [])
+
+    def test_codex_cli_handoff_uses_pinned_dispatch_and_actual_review_submission(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from tools.scoring import vn30_lifecycle
+
+        command = ("--ticker", "VNM", "--cutoff", self.args.cutoff, "--mode", "resume",
+                   "--target-stage", "effective_scores", "--research-mode", "full",
+                   "--research-authorization", self.args.authorization, "--store", str(self.store))
+
+        def invoke(*flags):
+            output = StringIO()
+            with redirect_stdout(output):
+                code = vn30_lifecycle.main((*command, *flags))
+            packet = json.loads(output.getvalue())
+            self.assertEqual(code, 0, packet)
+            return packet
+
+        started = invoke()
+        analyst, reviewer = self.records(started["research"])
+        handoff = started["codexHandoff"]
+        self.assertEqual(handoff["submissionHeader"], {k: v for k, v in analyst.items() if k != "rows"})
+        self.assertEqual(handoff["evidence"]["identity"], analyst["identity"])
+        self.assertFalse(handoff["independentReviewClaimed"])
+        self.write("codex-analyst.json", analyst)
+        reviewed = invoke("--analyst", str(self.inputs / "codex-analyst.json"))
+        self.assertEqual(reviewed["codexHandoff"]["submissionHeader"],
+                         {k: v for k, v in reviewer.items() if k != "rows"})
+        self.write("codex-reviewer.json", reviewer)
+        done = invoke("--reviewer", str(self.inputs / "codex-reviewer.json"))
+        self.assertEqual(done["status"], "COMPLETED")
+        self.assertEqual(invoke("--research-result-readback")["research"], done["research"])
+
+    def test_signed_research_acceptance_uses_same_persisted_wr01_campaign(self):
+        from datetime import datetime, timedelta, timezone
+        import subprocess
+        from control import Rollout
+        from tools.scoring.delegated_research_acceptance import accept, CRITERIA, ISOLATED_RESEARCH_ACCEPT
+        from tools.scoring.vn30_delegation_operator import OperatorStore
+
+        from tools.maintenance.campaign_retention import CAMPAIGNS
+        base = readiness.ROOT / CAMPAIGNS
+        base.mkdir(parents=True, exist_ok=True)
+        retained = TemporaryDirectory(dir=base, prefix="VNM-retention-test-")
+        self.addCleanup(retained.cleanup)
+        self.store = Path(retained.name)
+        self.args.store = self.store
+        started = readiness.run(self.args)
+        card = self.submit(*self.records(started))
+        directory = self.store / "acceptance-operator"
+        directory.mkdir(mode=0o700)
+        key = self.inputs / "fixture-key.pem"
+        subprocess.run(["/usr/bin/openssl", "genrsa", "-out", str(key), "2048"],
+                       check=True, capture_output=True)
+        subprocess.run(["/usr/bin/openssl", "rsa", "-in", str(key), "-pubout", "-out",
+                        str(directory / "owner-public.pem")], check=True, capture_output=True)
+        operator = OperatorStore(directory)
+        identity = card["identity"]
+        now = datetime.now(timezone.utc)
+        payload = {"contract": "vn30-owner-delegation-v1", "id": "accept-fixture",
+                   "ownerAuthorizationReference": "test key only", "executor": "test-codex",
+                   "scope": {**{k: identity[k] for k in ("ticker", "sector", "cutoff", "universe")},
+                             "purpose": "RETROSPECTIVE_RESEARCH", "environment": "ISOLATED_FIXTURE"},
+                   "allowedOperations": [ISOLATED_RESEARCH_ACCEPT], "forbiddenOperations": [],
+                   "methodologyVersions": [identity["methodology"]], "acceptanceCriteriaVersion": CRITERIA,
+                   "validFrom": (now - timedelta(minutes=1)).isoformat(),
+                   "expiresAt": (now + timedelta(minutes=2)).isoformat(), "revoked": False, "maximumRetries": 0,
+                   "materialChangePolicy": "EXACT_SUBJECT_REVALIDATION_REQUIRED"}
+        self.args.result_readback = True
+        options = dict(args=self.args, rollout=Rollout(self.store, self.universe),
+                       operator=operator, executor="test-codex", delegation_id=payload["id"])
+        with self.assertRaises(FileNotFoundError):
+            accept(**options)
+        variants = (
+            ("wrong-purpose", {**payload["scope"], "purpose": "COMPANY_ASSESSMENT_ONLY"},
+             "SCOPE_MISMATCH_purpose", payload["expiresAt"], False),
+            ("wrong-ticker", {**payload["scope"], "ticker": "FPT"},
+             "SCOPE_MISMATCH_ticker", payload["expiresAt"], False),
+            ("wrong-cutoff", {**payload["scope"], "cutoff": "2026-10-29"},
+             "SCOPE_MISMATCH_cutoff", payload["expiresAt"], False),
+            ("expired", payload["scope"], "DELEGATION_INACTIVE", (now - timedelta(seconds=1)).isoformat(), False),
+            ("revoked", payload["scope"], "DELEGATION_REVOKED", payload["expiresAt"], True),
+        )
+        for name, scope, blocker, expiry, revoke in variants:
+            operator.issue({**payload, "id": name, "scope": scope, "expiresAt": expiry}, key)
+            if revoke:
+                operator.revoke(name, key, "fixture revocation before acceptance")
+            with self.assertRaisesRegex(ValueError, blocker):
+                accept(**(options | {"delegation_id": name}))
+        operator.issue({**payload, "id": "wrong-operation", "allowedOperations": ["REVERSIBLE_CLEANUP"]}, key)
+        with self.assertRaisesRegex(ValueError, "OPERATION_NOT_DELEGATED"):
+            accept(**(options | {"delegation_id": "wrong-operation"}))
+        with self.assertRaisesRegex(ValueError, "ISOLATED_RESEARCH_OPERATION_SCOPE_REQUIRED"):
+            operator.issue({**payload, "scope": {**payload["scope"], "environment": "LIVE"}}, key)
+        operator.issue(payload, key)
+        envelope_path = operator.path(payload["id"], "delegation")
+        signed_bytes = envelope_path.read_bytes()
+        altered = json.loads(signed_bytes)
+        altered["signature"] = "00"
+        envelope_path.write_text(json.dumps(altered))
+        with self.assertRaisesRegex(ValueError, "INVALID_OWNER_PROVENANCE"):
+            accept(**options)
+        envelope_path.write_bytes(signed_bytes)
+        with self.assertRaisesRegex(ValueError, "EXECUTOR_MISMATCH"):
+            accept(**(options | {"executor": "other"}))
+        rollout = options["rollout"]
+        job = rollout.jobs(started["queueId"])[0]
+        state = rollout.state(job)
+        result_path = rollout.home(job) / state["resultFile"]
+        saved_result = result_path.read_bytes()
+        changed_result = json.loads(saved_result)
+        changed_result["evidence"][-1]["result"]["researchScore"] += 1
+        result_path.write_text(json.dumps(changed_result))
+        with self.assertRaisesRegex(ValueError, "EXECUTION_RESULT_INTEGRITY"):
+            accept(**options)
+        result_path.write_bytes(saved_result)
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from tools.scoring import vn30_lifecycle
+
+        output = StringIO()
+        with redirect_stdout(output):
+            status = vn30_lifecycle.main((
+                "--ticker", self.args.ticker[0], "--cutoff", self.args.cutoff, "--mode", "resume",
+                "--target-stage", "research_adoption", "--research-mode", "full",
+                "--research-authorization", self.args.authorization, "--research-result-readback",
+                "--delegation-id", payload["id"], "--isolated-operator-store", str(directory),
+                "--isolated-executor", "test-codex", "--store", str(self.store),
+            ))
+        self.assertEqual(status, 0, output.getvalue())
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["resumeAt"], "source_admission")
+        receipt = report["researchAcceptance"]
+        self.acceptance_receipt = receipt
+        self.assertEqual(receipt["campaignId"], started["executionId"])
+        self.assertEqual(receipt["subject"]["scorecardHash"], digest(card))
+        self.assertFalse(receipt["formalAuthority"])
+        self.assertEqual(receipt, accept(**options))

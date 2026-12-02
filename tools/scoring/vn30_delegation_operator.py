@@ -9,8 +9,9 @@ import re
 import stat
 import subprocess
 
+from tools.maintenance.campaign_retention import protected
 from tools.maintenance.common import atomic_json, canonical_json, digest_json, require_ticker
-from tools.scoring.delegated_approval import OPERATIONS, SCOPE, instant, require, verify_signature
+from tools.scoring.delegated_approval import ISOLATED_COMPANY_OPERATIONS, ISOLATED_RESEARCH_ACCEPT, OPERATIONS, SCOPE, instant, require, verify_signature
 
 IDENTIFIER = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}")
 REVOCATION = "vn30-owner-delegation-revocation-v1"
@@ -22,6 +23,8 @@ def read(path):
 
 def envelope(payload, private_key):
     # The operator supplies a pre-existing key. This tool never generates or stores one.
+    repository = Path(__file__).resolve().parents[2]
+    require(not protected(repository, private_key), "PRIVATE_KEY_OUTSIDE_RETAINED_CAMPAIGN_REQUIRED")
     signed = subprocess.run(
         ["/usr/bin/openssl", "dgst", "-sha256", "-sign", str(private_key)],
         input=canonical_json(payload).encode(), stdout=subprocess.PIPE, check=True,
@@ -49,6 +52,12 @@ def qualify(payload):
                 and len(values) == len(set(values)), "INVALID_DELEGATION_LIST")
     allowed, forbidden = set(payload["allowedOperations"]), set(payload["forbiddenOperations"])
     require(bool(allowed) and allowed <= OPERATIONS and not allowed & forbidden, "UNSUPPORTED_OR_CONFLICTING_OPERATION")
+    if ISOLATED_RESEARCH_ACCEPT in allowed:
+        require(scope["environment"] == "ISOLATED_FIXTURE" and allowed == {ISOLATED_RESEARCH_ACCEPT},
+                "ISOLATED_RESEARCH_OPERATION_SCOPE_REQUIRED")
+    if allowed & ISOLATED_COMPANY_OPERATIONS:
+        require(scope["environment"] == "ISOLATED_FIXTURE" and allowed <= ISOLATED_COMPANY_OPERATIONS,
+                "ISOLATED_COMPANY_OPERATION_SCOPE_REQUIRED")
     require(payload["methodologyVersions"] and payload["revoked"] is False, "INVALID_GRANT_POLICY")
     require(type(payload["maximumRetries"]) is int and 0 <= payload["maximumRetries"] <= 2, "RETRY_LIMIT")
     require(payload["materialChangePolicy"] == "EXACT_SUBJECT_REVALIDATION_REQUIRED", "MATERIAL_CHANGE_POLICY")

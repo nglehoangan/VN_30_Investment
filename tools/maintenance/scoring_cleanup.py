@@ -9,6 +9,7 @@ import shutil
 import sqlite3
 import subprocess
 
+from tools.maintenance.campaign_retention import protected
 from tools.maintenance.common import atomic_json, digest_json, require_ticker, sha256_file
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -104,7 +105,9 @@ def plan(root, ticker, request, database):
         sha = sha256_file(file_at(root, relative))
         refs = []
         reason = "RETAINED"
-        if relative in allowlist:
+        if protected(root, path):
+            reason = "DURABLE_CAMPAIGN_REPLAY_ARTIFACT"
+        elif relative in allowlist:
             if sha != allowlist[relative]:
                 raise ValueError(f"ALLOWLIST_HASH_MISMATCH: {relative}")
             if not SCRATCH.search(path.name) or PROTECTED.search(path.name):
@@ -148,6 +151,8 @@ def restore(root, archive, report):
 def apply(root, archive, report, approval):
     if report["blocker"] or digest_json(report) != approval or not report["eligible"]:
         raise ValueError("EXACT_APPROVED_ELIGIBLE_PLAN_REQUIRED")
+    if any(protected(root, root / row["path"]) for row in report["eligible"]):
+        raise ValueError("DURABLE_CAMPAIGN_REPLAY_ARTIFACT")
     if archive.is_relative_to(root):
         raise ValueError("ARCHIVE_MUST_BE_OUTSIDE_REPOSITORY")
     archive.mkdir(mode=0o700, parents=True, exist_ok=True)

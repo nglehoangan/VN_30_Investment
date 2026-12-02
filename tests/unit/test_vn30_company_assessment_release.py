@@ -156,3 +156,107 @@ class CompanyRelease(unittest.TestCase):
                        self.card['methodologyId'], stale['asOf'], stale['calculatedAt']))
         with self.assertRaisesRegex(ValueError, 'COMPANY_ACTIVE_PUBLICATION_MISMATCH'):
             release.published(self.entry, self.database)
+
+    def delegated_fixture(self):
+        from datetime import timedelta
+        import subprocess
+        from control import Rollout, Universe
+        from tools.scoring import delegated_company_release as delegated
+        from tools.scoring.vn30_delegation_operator import OperatorStore
+
+        directory = self.database.parent / "operator"
+        directory.mkdir(mode=0o700)
+        key = directory / "test-only-private.pem"
+        subprocess.run(["/usr/bin/openssl", "genrsa", "-out", str(key), "2048"],
+                       capture_output=True, check=True)
+        subprocess.run(["/usr/bin/openssl", "rsa", "-in", str(key), "-pubout", "-out",
+                        str(directory / "owner-public.pem")], capture_output=True, check=True)
+        universe = Universe(release.UNIVERSE)
+        rollout = Rollout(self.database.parent / "rollout", universe)
+        now = release.now()
+        operator = OperatorStore(directory)
+        operator.issue({
+            "contract": "vn30-owner-delegation-v1", "id": "release-fixture",
+            "ownerAuthorizationReference": "TEST KEY ONLY", "executor": "fixture-codex",
+            "scope": {**{key: self.card["identity"][key] for key in ("ticker", "cutoff", "sector")},
+                      "universe": universe.pin, "purpose": ca.PURPOSE, "environment": "ISOLATED_FIXTURE"},
+            "allowedOperations": [delegated.MATERIALIZE, delegated.PUBLISH], "forbiddenOperations": ["TRADING"],
+            "methodologyVersions": [self.card["methodologyId"]], "acceptanceCriteriaVersion": delegated.CRITERIA,
+            "validFrom": (now - timedelta(minutes=1)).isoformat(),
+            "expiresAt": (now + timedelta(minutes=5)).isoformat(), "revoked": False, "maximumRetries": 2,
+            "materialChangePolicy": "EXACT_SUBJECT_REVALIDATION_REQUIRED",
+        }, key)
+        return delegated, key, dict(rollout=rollout, operator=operator, delegation_id="release-fixture",
+                    executor="fixture-codex", entry=self.entry, database=self.database)
+
+    def test_signed_isolated_release_resumes_after_commit_and_is_idempotent(self):
+        delegated, _, options = self.delegated_fixture()
+        materialize = release.materialize
+
+        def interrupt_after_commit(entry, path):
+            materialize(entry, path)
+            raise InterruptedError("after materialization commit")
+
+        with patch.object(release, "materialize", side_effect=interrupt_after_commit):
+            with self.assertRaises(InterruptedError):
+                delegated.run_registered(**options)
+        self.assertIsNone(release.published(self.entry, self.database))
+        verified = delegated.run_registered(**options)
+        self.assertEqual(verified["status"], "ISOLATED_RELEASE_VERIFIED")
+        self.assertEqual(verified["operations"][delegated.MATERIALIZE]["attempt"], 1)
+        self.assertEqual(verified["operations"][delegated.PUBLISH]["attempt"], 0)
+        with patch.object(release, "materialize", side_effect=AssertionError("scoring write repeated")), \
+                patch.object(release, "publish", side_effect=AssertionError("publication write repeated")):
+            self.assertEqual(delegated.run_registered(**options), verified)
+        with closing(release.open_db(self.database)) as db:
+            self.assertEqual(sum(row[0] == self.card["id"] for row in release.catalog_rows(db, self.card)), 1)
+        self.assertEqual(sha256(self.live.read_bytes()).hexdigest(), self.before)
+
+    def test_signed_revocation_blocks_pending_publication(self):
+        delegated, key, options = self.delegated_fixture()
+        with patch.object(release, "publish", side_effect=InterruptedError("before publication")):
+            with self.assertRaises(InterruptedError):
+                delegated.run_registered(**options)
+        options["operator"].revoke(options["delegation_id"], key, "fixture stop")
+        with self.assertRaisesRegex(ValueError, "DELEGATION_REVOKED"):
+            delegated.run_registered(**options)
+        self.assertIsNone(release.published(self.entry, self.database))
+        self.assertEqual(sha256(self.live.read_bytes()).hexdigest(), self.before)
+
+    def test_signed_publication_rolls_back_and_resumes_without_rescoring(self):
+        delegated, _, options = self.delegated_fixture()
+        with closing(release.open_db(self.database, True)) as db, db:
+            db.execute("""CREATE TRIGGER test_abort_publication BEFORE INSERT ON analytical_artifact
+                          WHEN NEW.id LIKE 'fpt-company-%'
+                          BEGIN SELECT RAISE(ABORT,'fixture publication rollback'); END""")
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "fixture publication rollback"):
+            delegated.run_registered(**options)
+        self.assertIsNone(release.published(self.entry, self.database))
+        with closing(release.open_db(self.database, True)) as db, db:
+            self.assertEqual(release.score_row(db, self.card), ca.digest(self.card))
+            db.execute("DROP TRIGGER test_abort_publication")
+        with patch.object(release, "materialize", side_effect=AssertionError("materialized again")):
+            result = delegated.run_registered(**options)
+        self.assertEqual(result["operations"][delegated.PUBLISH]["attempt"], 1)
+        self.assertEqual(result["status"], "ISOLATED_RELEASE_VERIFIED")
+
+    def test_existing_cli_dispatches_signed_isolated_release(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from tools.scoring import vn30_lifecycle
+
+        _, _, options = self.delegated_fixture()
+        entry = self.database.parent / "fixture-entry.json"
+        entry.write_text(json.dumps(self.entry))
+        output = StringIO()
+        with redirect_stdout(output):
+            status = vn30_lifecycle.main((
+                "--ticker", "FPT", "--cutoff", "2026-11-13", "--mode", "resume",
+                "--target-stage", "publish", "--delegation-id", options["delegation_id"],
+                "--isolated-release-entry", str(entry), "--isolated-operator-store",
+                str(options["operator"].directory), "--isolated-executor", options["executor"],
+                "--database", str(self.database), "--store", str(options["rollout"].store),
+            ))
+        self.assertEqual(status, 0, output.getvalue())
+        self.assertEqual(json.loads(output.getvalue())["status"], "ISOLATED_RELEASE_VERIFIED")
+        self.assertEqual(sha256(self.live.read_bytes()).hexdigest(), self.before)

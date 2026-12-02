@@ -95,3 +95,22 @@ class ScoringCleanupTests(unittest.TestCase):
         report = plan(self.root, "ACB", self.request, self.db)
         self.assertEqual(report["blocker"], "PUBLICATION_OR_LINEAGE_REVOKED")
         self.assertFalse(report["eligible"])
+
+    def test_campaign_replay_files_survive_planner_and_stale_apply(self):
+        campaign = self.root / "outputs/vn30-rollout/acceptance/ACB-fixture"
+        campaign.mkdir(parents=True)
+        path = campaign / "research-draft.json"
+        path.write_text('{"checkpoint":"retained"}')
+        relative = path.relative_to(self.root).as_posix()
+        checksum = sha256_file(path)
+        request = dict(ticker="ACB", scope=campaign.relative_to(self.root).as_posix(),
+                       allowlist={relative: checksum}, websiteReadback=self.readback)
+        report = plan(self.root, "ACB", request, self.db)
+        self.assertIsNone(report["blocker"])
+        self.assertEqual(report["eligible"], [])
+        self.assertEqual(report["inventory"][0]["reason"], "DURABLE_CAMPAIGN_REPLAY_ARTIFACT")
+        stale = {**report, "eligible": [{"path": relative, "sha256": checksum}]}
+        with self.assertRaisesRegex(ValueError, "DURABLE_CAMPAIGN_REPLAY_ARTIFACT"):
+            apply(self.root, self.archive, stale, digest_json(stale))
+        self.assertEqual(sha256_file(path), checksum)
+        self.assertFalse(self.archive.exists())
