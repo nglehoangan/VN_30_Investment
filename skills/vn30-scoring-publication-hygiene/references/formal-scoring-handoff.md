@@ -25,3 +25,7 @@ Bind the reviewed route, source operands and counterevidence to the one-ticker a
 - Run the real Company Assessment Prepare and Check after admission and consumer registration. Submit the exact admission and approved-ledger identities for CA01 review, the approved review and executable identities for CA02, and the materialized scorecard for CA03.
 
 The ACB example includes the exact source qualification, share-action and incremental registration payloads. [CIO closure package](../../../docs/fundamental-data-engine/acb-final-admission-infrastructure/2026-11-30/ACB_FINAL_ADMISSION_INFRASTRUCTURE_CLOSURE_CIO_PACKAGE.md)
+
+## Autonomous production resume
+
+Reconcile live rows with exact receipts before replaying a stage. Review actual outputs and record delegated self-review separately from approval recognized by the gate. Preserve historical runtime independently, retry idempotently, and bound remediation to two distinct attempts per blocker. Close the lifecycle after production API, website and catalog verification.
