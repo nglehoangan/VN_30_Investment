@@ -59,6 +59,64 @@
         "cutoff": "2026-11-13",
         "approvalDate": "2026-11-30"
       }
+    },
+    {
+      "id": "ACB-FINAL-RESEARCH-TYPECHECK",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "OPEN",
+      "description": "Resolve five reproduced repository typecheck diagnostics before claiming formal execution or deployment readiness.",
+      "origin": {
+        "ticker": "ACB",
+        "cutoff": "2026-11-30",
+        "approvalDate": "2026-12-02"
+      },
+      "routingAuthority": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/ACB_FINAL_RESEARCH_OWNER_APPROVAL.txt",
+      "reproductionCommand": "node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "nodeVersion": "22.12.0",
+      "diagnostics": [
+        {
+          "path": "app/server/acb-bank-admission.ts",
+          "line": 73,
+          "column": 40,
+          "code": "TS2345",
+          "message": "Argument of type '{ now(): string; }' is not assignable to parameter of type 'Clock'.\n  The types returned by 'now()' are incompatible between these types.\n    Type 'string' is not assignable to type 'Instant'.\n      Type 'string' is not assignable to type '{ readonly [instantBrand]: true; }'.",
+          "impact": "Formal ACB BANK admission compile/typecheck readiness; runtime failure not established"
+        },
+        {
+          "path": "app/server/acb-bank-admission.ts",
+          "line": 97,
+          "column": 14,
+          "code": "TS2322",
+          "message": "Type 'string' is not assignable to type 'Instant'.\n  Type 'string' is not assignable to type '{ readonly [instantBrand]: true; }'.",
+          "impact": "Formal ACB BANK admission compile/typecheck readiness; runtime failure not established"
+        },
+        {
+          "path": "tests/unit/debt-metric-contract-proposal.test.ts",
+          "line": 4,
+          "column": 192,
+          "code": "TS2307",
+          "message": "Cannot find module '../../scripts/lib/debt-metric-proposal' or its corresponding type declarations.",
+          "impact": "Repository-wide typecheck and validation/release readiness; missing legacy test dependency does not directly demonstrate an admission runtime defect"
+        },
+        {
+          "path": "tests/unit/di-governance-closure.test.ts",
+          "line": 14,
+          "column": 73,
+          "code": "TS2307",
+          "message": "Cannot find module '../../scripts/lib/hpg-durable-successor.mjs' or its corresponding type declarations.",
+          "impact": "Repository-wide typecheck and validation/release readiness; missing legacy test dependency does not directly demonstrate an admission runtime defect"
+        },
+        {
+          "path": "tests/unit/tcx-ket-vang-targeted.test.ts",
+          "line": 5,
+          "column": 82,
+          "code": "TS2307",
+          "message": "Cannot find module '../../scripts/lib/tcx-ket-vang-review.mjs' or its corresponding type declarations.",
+          "impact": "Repository-wide typecheck and validation/release readiness; missing legacy test dependency does not directly demonstrate an admission runtime defect"
+        }
+      ],
+      "readiness": "TYPECHECK_INCOMPLETE",
+      "economicResearchReopen": false
     }
   ]
 }
