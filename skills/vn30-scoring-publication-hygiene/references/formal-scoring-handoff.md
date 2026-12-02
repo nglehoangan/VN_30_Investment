@@ -16,3 +16,12 @@ When a bounded [evaluation feasibility audit](../../../docs/03%20SCORING/STRUCTU
 ## Public-data route handoff
 
 Bind the reviewed route, source operands and counterevidence to the one-ticker assessment. Reuse reviewed dispositions for optional metrics and record a precise reopening trigger for N/R. For PX04, retain action comparability whenever per-share, action-sensitive or materially scope-affected economics enter the assessment. Consult the [Approved Baseline v1.0](../../../docs/03%20SCORING/PUBLIC_DATA_PROXY_SPECIFICATION_23_RUBRICS.md) before preparing the exact executable and review bindings.
+
+## Incremental BANK Company Assessment
+
+- Preserve the original source bytes and transport receipt. The prospective additive schema policy qualifies unused metadata separately from identity, units, dates and economics. CaféF always uses `GiaDongCua × 1000`. `GiaThamChieu` and adjusted prices remain metadata. Register the exact standing adapter version before production admission. After that version is approved, routine changes inside its additive contract use automated validation.
+- Carry the latest eligible reported share anchor only under the exact assessment-purpose acceptance. Record registered versus outstanding shares and incomplete treasury coverage. Retain immutable predecessor fact IDs and hashes, then bind the newly admitted raw market link and accepted share action in a purpose-specific incremental dataset. Keep research judgments and score objects outside the factual tables.
+- Compare active imports before archiving a historical TypeScript entrypoint. Build the active graph in a separate project root with its own configuration and typecheck. Point historical readback at the original pinned root and check both the published payload and website readback before deployment.
+- Run the real Company Assessment Prepare and Check after admission and consumer registration. Submit the exact admission and approved-ledger identities for CA01 review, the approved review and executable identities for CA02, and the materialized scorecard for CA03.
+
+The ACB example includes the exact source qualification, share-action and incremental registration payloads. [CIO closure package](../../../docs/fundamental-data-engine/acb-final-admission-infrastructure/2026-11-30/ACB_FINAL_ADMISSION_INFRASTRUCTURE_CLOSURE_CIO_PACKAGE.md)

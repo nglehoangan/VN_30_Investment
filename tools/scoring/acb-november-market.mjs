@@ -32,6 +32,69 @@ const registry={path:'docs/fundamental-data-engine/standing-authority-version/20
 const {availability,assertStandingTrust,buildCafefCandidate,retained,cafefIngestIdentity}=await load('src/infrastructure/market-boundary/cafef-standing.ts');
 const {VersionStandingAuthority}=await load('src/infrastructure/source-admission/versioned-authority.ts');
 const modes=process.argv.slice(2);
+if(modes[0]==='--admit-bank') {
+ assert.equal(modes.length,1);
+ const root=process.cwd();
+ const path='docs/fundamental-data-engine/acb-final-admission-infrastructure/2026-11-30/ACB_BANK_REGISTERED_OWNER_DECISION.json';
+ assert(existsSync(resolve(root,path)),'COMPANY_BANK_EXACT_ADMISSION_REQUIRED');
+ const registration={path,sha256:createHash('sha256').update(readFileSync(resolve(root,path))).digest('hex')};
+ const {PrismaClient}=await load('src/infrastructure/db/generated/client.ts');
+ const {PrismaBetterSqlite3}=await import('@prisma/adapter-better-sqlite3');
+ const {companyBankIncremental}=await load('src/infrastructure/source-admission/company-bank-incremental.ts');
+ const db=new PrismaClient({adapter:new PrismaBetterSqlite3({url:resolve(root,'data/vn30.sqlite'),fileMustExist:true})});
+ try {
+  const consumer=companyBankIncremental(db,root,registration);
+  const dataset=await consumer.admit();
+  assert.deepEqual(await consumer.consume(dataset.id),dataset);
+  console.log(JSON.stringify({status:'ADMITTED_AND_READ_BACK',...dataset},null,2));
+ } finally {await db.$disconnect();}
+ process.exit(0);
+}
+if (['--qualify-v2','--admit-v2'].includes(modes[0])) {
+ assert.equal(modes.length,1);
+ const {buildCafefAdditiveCandidate}=await load('src/infrastructure/market-boundary/cafef-standing-v2.ts');
+ const root=process.cwd();
+ const profile=JSON.parse(retained(root,profilePin));
+ const capture=JSON.parse(retained(root,raw));
+ const row=capture.prices.find(price=>price.date==='2026-11-30');
+ const candidate=buildCafefAdditiveCandidate(root,profile,{raw,ticker:'ACB',exchange:'HOSE',
+  date:row.date,knownAt:availability(row.receivedAt)});
+ const replay=buildCafefAdditiveCandidate(root,profile,candidate.spec);
+ assert.deepEqual(replay,candidate);
+ const [observation]=candidate.market.body.observations;
+ assert.equal(observation.value,'19600');
+ assert.equal(observation.securityId,'658fafbe-65b3-4176-999f-d4d32e1bd838');
+ if(modes[0]==='--admit-v2') {
+  const base='docs/fundamental-data-engine/acb-final-admission-infrastructure/2026-11-30';
+  const registrationPath=base+'/CAFEF_V2_REGISTERED_OWNER_DECISION.json';
+  assert(existsSync(resolve(root,registrationPath)),'CAFEF_V2_EXACT_VERSION_AUTHORITY_REQUIRED');
+  const authorityPin={path:registrationPath,sha256:createHash('sha256').update(readFileSync(resolve(root,registrationPath))).digest('hex')};
+  const {payload}=JSON.parse(readFileSync(resolve(root,base,'CAFEF_ADDITIVE_V2_AUTHORITY_PROPOSAL.json'),'utf8'));
+  assert.deepEqual(payload.predecessorRegistry,registry);
+  const authority=new VersionStandingAuthority(root,()=>registry,{
+   catalogs:{cafef:[raw],apiReceipts:[],pdfReceipts:[],pdfExtractions:[],financialSemantics:[]},
+   marketReferences:{membership:profile.membership,identities:profile.membership.identitySource,
+    unitSource:profile.unitSource,unitReceipt:profile.unitReceipt,calendarSources:profile.calendarSources},
+  });
+  const verifyCapture=()=>assert.equal(authority.classifyEvidence({bytes:Buffer.from(candidate.rawText),
+   url:candidate.provenance.sourceUrl,claimedHash:raw.sha256,domain:'F1',knownAt:candidate.spec.knownAt}).classification,
+   'APPROVED_STANDING_SOURCE');
+  const {PrismaClient}=await load('src/infrastructure/db/generated/client.ts');
+  const {PrismaBetterSqlite3}=await import('@prisma/adapter-better-sqlite3');
+  const {PrismaBoundaryStore}=await load('src/infrastructure/repositories/market-boundary.ts');
+  const {admitCafefAdditiveObservation}=await load('src/infrastructure/market-boundary/cafef-standing-v2-admission.ts');
+  const db=new PrismaClient({adapter:new PrismaBetterSqlite3({url:resolve(root,'data/vn30.sqlite'),fileMustExist:true})});
+  try {
+   const admitted=await admitCafefAdditiveObservation(root,new PrismaBoundaryStore(db),candidate,payload,authorityPin,verifyCapture);
+   console.log(JSON.stringify({status:'ADMITTED_STANDING_RAW_CLOSE',...admitted},null,2));
+  } finally {await db.$disconnect();}
+  process.exit(0);
+ }
+ console.log(JSON.stringify({status:'QUALIFIED_PENDING_EXACT_VERSION_AUTHORITY',marketId:candidate.market.id,
+  marketHash:candidate.market.contentHash,market:observation,provenance:candidate.provenance,
+  raw,profile:profilePin,historicalPITQualified:false,admitted:false},null,2));
+ process.exit(0);
+}
 assert(modes.length===0||modes.length===1&&modes[0]==='--admit');
 const root=process.cwd(),date='2026-11-30',ticker='ACB',exchange='HOSE';
 const profile=JSON.parse(retained(root,profilePin));

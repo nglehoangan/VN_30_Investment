@@ -1,0 +1,16 @@
+{
+  "version": "additive-source-schema-compatibility-v1",
+  "defaultScope": "PROSPECTIVE_VERSIONED_SOURCE_APPROVAL_REQUIRED",
+  "unknownFields": "RETAIN_RAW_IGNORE_FOR_ECONOMICS_UNLESS_CONTRACT_SENSITIVE",
+  "contractSensitiveNameTokens": ["unit", "currency", "semantic", "adjust", "raw", "close", "giadongcua", "giadieuchinh", "ticker", "symbol", "exchange", "date", "timestamp", "timezone", "purpose", "multiplier", "scale", "basis", "precision", "instrument"],
+  "cafef": {
+    "adapterVersion": "cafef-retained-collection-adapter-v2",
+    "requiredIdentity": ["Symbol", "Ngay"],
+    "requiredEconomics": ["GiaDongCua"],
+    "requiredTransport": ["url", "parameters", "receivedAt", "httpStatus", "sha256", "rawResponse"],
+    "knownOptional": ["GiaThamChieu", "GiaDieuChinh", "ThayDoi", "KhoiLuongKhopLenh", "GiaTriKhopLenh", "KLThoaThuan", "GtThoaThuan", "GiaMoCua", "GiaCaoNhat", "GiaThapNhat"],
+    "priceField": "GiaDongCua",
+    "sourceUnit": "THOUSAND_VND_PER_SHARE",
+    "transformation": "MULTIPLY_BY_1000"
+  }
+}
