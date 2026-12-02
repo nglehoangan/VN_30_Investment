@@ -40,7 +40,14 @@ def prepare_company(args):
     # The legacy CURRENT_FORMAL_VALUATION receipt is evidence of a different purpose.
     # An inventory hit alone cannot bind an assessment, a methodology or executable authority.
     blockers.append('COMPANY_BANK_PURPOSE_BINDING_REQUIRED')
+    if getattr(args, 'approved_bank_research', False):
+        from vn30_bank_company_readiness import reconcile
+        proposed = reconcile({key: identity[key] for key in (
+            'ticker', 'cutoff', 'universeVersion', 'securityId', 'sector', 'exchange', 'universe')}, inventory)
+    else:
+        proposed = None
     return {**identity, 'status': 'BLOCKED', 'stage': 'BINDING', 'profile': profile,
+            **({'readiness': proposed} if proposed is not None else {}),
             'inventory': inventory, 'legacyRouteRegistered': legacy is not None,
             'bindings': {'dataset': 'UNQUALIFIED', 'methodology': 'UNBOUND', 'review': 'UNBOUND',
                          'executableAuthority': 'UNBOUND', 'publicationAuthority': 'UNBOUND'},
@@ -52,6 +59,7 @@ def main():
     parser.add_argument('--ticker', required=True, action=Once)
     parser.add_argument('--cutoff', required=True, action=Once)
     parser.add_argument('--universe-version', required=True, action=Once)
+    parser.add_argument('--approved-bank-research', action='store_true', help='Read-only ACB approved-ledger rehearsal')
     try:
         result = prepare_company(parser.parse_args())
     except (ValueError, OSError, KeyError) as error:
