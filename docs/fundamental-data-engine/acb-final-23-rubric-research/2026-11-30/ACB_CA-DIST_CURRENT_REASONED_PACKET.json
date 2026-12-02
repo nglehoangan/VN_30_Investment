@@ -1,0 +1,156 @@
+{
+  "freeze": {
+    "path": "docs/fundamental-data-engine/acb-wp5-wp6-wp7/2026-11-30/targeted-v1.1/freeze-CURRENT.json",
+    "sha256": "e885dc8219b042e138eb7de3ef263e50b149efababdbf3a9f32312dd5234502c"
+  },
+  "initial": {
+    "rubric": "CA-DIST",
+    "ticker": "ACB",
+    "cutoff": "2026-11-30",
+    "sector": "BANK",
+    "freeze": "06a385329c1e5ebca5618c69562d5c1dfda4f9c4fab150e53219eeada4965a78",
+    "revision": 0,
+    "points": null,
+    "band": null,
+    "support": [
+      {
+        "kind": "FACT",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions"
+        ],
+        "statement": "Cash and stock distributions reconcile to the parent share base."
+      }
+    ],
+    "counterevidence": [
+      {
+        "kind": "FACT",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions"
+        ],
+        "statement": "Actual cash payment and positive standalone CAR counter an automatic poor-discipline band."
+      }
+    ],
+    "uncertainties": [
+      {
+        "evidence": {
+          "kind": "UNKNOWN",
+          "refs": [
+            "reviewedActions",
+            "parentCapital"
+          ],
+          "statement": "Capital trajectory and treasury coverage remain incomplete for the new period."
+        },
+        "materiality": "COULD_REVERSE",
+        "reasoning": "Actual paid cash and positive observed capital allow both a disciplined payout path and a challenged retention/expansion path; current turnover and buffers could reverse the band."
+      }
+    ],
+    "rationale": "Parent cash reconciliation is observed. Reported prudential capital and modeled post-distribution sensitivities bracket different economic outcomes without confirming an independently supported current discipline band.",
+    "higher": "Qualified current retention economics and treasury coverage required.",
+    "lower": "Affirmative weak distribution/retention decision economics required.",
+    "confidence": [
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "actualDistribution": {
+      "kind": "FACT",
+      "refs": [
+        "parentCash",
+        "parentShares",
+        "parentCapital"
+      ],
+      "statement": "Parent cash actually paid and treasury/share movement reconciled through the dated statement population."
+    },
+    "estimatedCapital": {
+      "kind": "ANALYST_ESTIMATE",
+      "refs": [
+        "parentCapital"
+      ],
+      "statement": "Stand-alone recognized-retention and RWA sensitivities; reported CAR is separate."
+    }
+  },
+  "finalReview": {
+    "proposal": "21c07ab8171a8e419f4248ac0e957cadc62b6368109c2e417bda239a41a80f6f",
+    "freeze": "06a385329c1e5ebca5618c69562d5c1dfda4f9c4fab150e53219eeada4965a78",
+    "revision": 0,
+    "disposition": "RETAIN_NR",
+    "checks": [
+      {
+        "id": "RV01",
+        "finding": "Dated foundation verified",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions"
+        ]
+      },
+      {
+        "id": "RV02",
+        "finding": "No qualifying additional source",
+        "refs": []
+      },
+      {
+        "id": "RV03",
+        "finding": "Observed versus estimated risks and cash separated",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions"
+        ]
+      },
+      {
+        "id": "RV04",
+        "finding": "No duplicate WP2 consequences",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions"
+        ]
+      },
+      {
+        "id": "RV05",
+        "finding": "Potential band reversal reviewed",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions"
+        ]
+      },
+      {
+        "id": "RV06",
+        "finding": "Adjacent bands rejected without affirmative evidence",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital",
+          "q3Parent",
+          "reviewedActions"
+        ]
+      }
+    ],
+    "blockers": [
+      {
+        "code": "RB03",
+        "reason": "Actual paid cash and positive observed capital allow both a disciplined payout path and a challenged retention/expansion path; current turnover and buffers could reverse the band."
+      }
+    ]
+  }
+}

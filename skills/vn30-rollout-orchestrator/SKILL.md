@@ -125,3 +125,7 @@ A Company Assessment candidate requires the exact trusted Company Assessment Rev
 ## Company Assessment release handoff
 
 For a scoped Company Assessment release, inventory review mode, trusted passes, exact executable identity, SQLite, catalog, reader, UI and investment isolation in one pass. Rehearse on a disposable copy before obtaining exact approval. Use registered ticker scope for materialize, publish and read. [FPT consolidated example](../../docs/fundamental-data-engine/fpt-consolidated-blocker-resolution/v1.0/FPT_CONSOLIDATED_BLOCKER_RESOLUTION_FINAL_REPORT.md)
+
+## Prospective reasoned risk and distribution research
+
+For RG-RISK and CA-DIST, keep detailed and existing Method A results ahead of the isolated reasoned fallback. Preserve the full eligible predecessor result even when the fallback suggests more points. Bind the exact prospective research scope, dated evidence, separate proposal and review, materiality and historical applicability. Unknown exposure and missing disclosures cannot establish safety, harm or discipline. Keep genuine N/R if uncertainty could reverse the band. This candidate starts with isolated BANK validation. Preserve approved issuers and historical hashes, decline automatic rescoring, and escalate material correctness findings to CIO. Formal scoring and publication retain their separate authority requirements. [Methodology precedence v1.1](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_METHODOLOGY_PRECEDENCE_AND_CONFLICT_REGISTER_v1.1.md)

@@ -10,6 +10,7 @@ type Proposal = {
   points: number | null; band: string | null; support: Evidence[]; counterevidence: Evidence[];
   uncertainties: { evidence: Evidence; materiality: "BOUNDED" | "COULD_REVERSE"; reasoning: string }[];
   exposedControl?: { state: "UNKNOWN" | "DISCLOSED" | "IMPLEMENTED" | "VERIFIED_EFFECTIVE"; evidence: Evidence };
+  exposureBound?: { minimum: number; maximum: number; unit: string; treatment: Evidence };
   actualDistribution?: Evidence; estimatedCapital?: Evidence; adverseRiskEvidence?: Evidence;
   rationale: string; higher: string; lower: string; confidence: number[];
 };
@@ -64,6 +65,14 @@ export function assessReasonedRiskDistribution(request: Request, detailed: Exist
     row.evidence.kind === "UNKNOWN" && !row.evidence.refs.some(ref =>
       p.counterevidence.some(item => item.kind !== "UNKNOWN" && item.refs.includes(ref)))))
     gaps.push("MATERIAL_UNCERTAINTY_COULD_REVERSE");
+  const exposureBound = p.exposureBound;
+  const boundedExposure = !!exposureBound && Number.isFinite(exposureBound.minimum) &&
+    Number.isFinite(exposureBound.maximum) && exposureBound.minimum >= 0 &&
+    exposureBound.maximum >= exposureBound.minimum && filled(exposureBound.unit) &&
+    ["CALCULATED","ANALYST_ESTIMATE"].includes(exposureBound.treatment.kind) &&
+    qualifiedEvidence(exposureBound.treatment);
+  if (p.uncertainties.some(row => row.evidence.kind === "UNKNOWN" && row.materiality === "BOUNDED") &&
+      (request.rubric === "RG-RISK" && !boundedExposure)) gaps.push("UNKNOWN_EXPOSURE_BOUND_REQUIRED");
   const control = p.exposedControl;
   if (control && (!qualifiedEvidence(control.evidence) || (["IMPLEMENTED","VERIFIED_EFFECTIVE"].includes(control.state) &&
     !factual(control.evidence)))) gaps.push("CONTROL_CLAIM_UNQUALIFIED");
@@ -78,7 +87,7 @@ export function assessReasonedRiskDistribution(request: Request, detailed: Exist
     if (request.rubric === "RG-RISK" && p.points <= 1 && !factual(p.adverseRiskEvidence))
       gaps.push("AFFIRMATIVE_ADVERSE_RISK_REQUIRED");
     if (request.rubric === "RG-RISK" && p.points >= 2 &&
-      (!control || control.state !== "IMPLEMENTED" || !p.support.some(item => item.kind === "CALCULATED" && qualifiedEvidence(item))))
+      (!control || control.state !== "IMPLEMENTED" || !boundedExposure))
       gaps.push("MITIGATION_AND_BOUNDED_EXPOSURE_REQUIRED");
     if (request.rubric === "CA-DIST" && (!factual(p.actualDistribution) ||
       !p.support.some(item => item.kind === "CALCULATED" && qualifiedEvidence(item))))
