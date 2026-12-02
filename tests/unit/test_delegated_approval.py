@@ -13,6 +13,7 @@ from tools.maintenance.common import canonical_json, digest_json
 from tools.maintenance import delegated_scoring_cleanup as successor
 from tools.maintenance.scoring_cleanup import plan, restore
 from tools.scoring.delegated_approval import resolve_delegated
+from tools.scoring.vn30_delegation_operator import OperatorStore
 from tools.scoring import vn30_company_assessment  # Installs the existing rollout module path.
 from control import Rollout
 import test_scoring_cleanup
@@ -142,7 +143,16 @@ class DelegatedCleanupTests(DelegationFixture, unittest.TestCase):
         with patch.object(successor.cleanup, "ROOT", fixture.root):
             with self.assertRaisesRegex(ValueError, "ACCEPTANCE_CHECK_FAILED"):
                 successor.apply_delegated(**(options | {"expected_plan_hash": "0" * 64}))
-            receipt = successor.apply_delegated(**options)
+            operator_directory = fixture.root.parent / "owner-store"
+            operator_directory.mkdir(mode=0o700)
+            (operator_directory / "owner-public.pem").write_bytes(self.key.read_bytes())
+            operator = OperatorStore(operator_directory)
+            operator.issue(self.parent, self.private_key)
+            host_options = {key: value for key, value in options.items()
+                            if key not in ("envelope", "public_key", "revocation_lookup")}
+            receipt = successor.apply_registered(
+                operator_store=operator, delegation_id=self.parent["id"], **host_options,
+            )
             self.assertEqual(receipt["executionOutcome"], "APPLIED")
             self.assertFalse(fixture.scratch.exists())
             restore(fixture.root, fixture.archive, report)

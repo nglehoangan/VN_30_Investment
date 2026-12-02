@@ -1,8 +1,11 @@
 """Single-ticker lifecycle entry point with governed retained-publication replay."""
 import argparse
 from contextlib import closing
+from hashlib import sha256
+from http.client import HTTPConnection, HTTPException
 import json
 from pathlib import Path
+import re
 import sqlite3
 import sys
 from types import SimpleNamespace
@@ -57,9 +60,63 @@ def replay(entry, database, member):
     with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as db:
         if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
             raise ValueError("DATABASE_INTEGRITY_FAILURE")
+    frozen_count = 0
+    if entry["ticker"] == "FPT":
+        frozen = json.loads(pinned(ROOT, entry["artifacts"]["closureReceipt"]))["frozenArtifacts"]
+        if len(frozen) != 25 or len({ref["path"] for ref in frozen}) != 25:
+            raise ValueError("FPT_FROZEN_ARTIFACT_COUNT")
+        for ref in frozen:
+            pinned(ROOT, ref)
+        frozen_count = len(frozen)
     return {"status": "PASS", "lifecycle": entry["lifecycle"], "card": card,
+            "frozenArtifactsVerified": frozen_count,
             "publication": result["publication"], "publicationHash": result["publicationHash"],
             "databaseIntegrity": "ok", "artifacts": entry["artifacts"]}
+
+
+class ReadbackFailure(ValueError):
+    def __init__(self, stage, reason):
+        super().__init__(reason)
+        self.stage = stage
+
+
+def loopback_read(port, path, stage):
+    try:
+        with closing(HTTPConnection("127.0.0.1", port, timeout=15)) as connection:
+            connection.request("GET", path)
+            response = connection.getresponse()
+            body = response.read(2_000_001)
+            if response.status != 200 or len(body) > 2_000_000:
+                raise ReadbackFailure(stage, f"HTTP_READBACK_FAILURE: {path} ({response.status})")
+    except (OSError, HTTPException) as error:
+        raise ReadbackFailure(stage, f"HTTP_READBACK_UNAVAILABLE: {path}: {error}") from error
+    return body, {"path": path, "status": 200, "sha256": sha256(body).hexdigest()}
+
+
+def verify_http(port, entry, replayed):
+    symbol = entry["ticker"]
+    card = replayed["card"]
+    api, api_receipt = loopback_read(port, f"/api/company-assessment/{symbol}", "api_verify")
+    try:
+        content = json.loads(api)
+    except (UnicodeError, json.JSONDecodeError) as error:
+        raise ReadbackFailure("api_verify", "PUBLICATION_API_INVALID_JSON") from error
+    if content != {key: replayed[key] for key in ("card", "publication", "publicationHash")}:
+        raise ReadbackFailure("api_verify", "PUBLICATION_API_READBACK_MISMATCH")
+    page, website_receipt = loopback_read(port, f"/company-assessment/{symbol}", "website_verify")
+    text = re.sub(r"<!--.*?-->", "", page.decode(), flags=re.S)
+    if (f"<h1>{symbol} — Company Assessment Score</h1>" not in text
+            or f"<strong>{card['companyAssessmentScore']}/100</strong>" not in text
+            or card["identity"]["cutoff"] not in text):
+        raise ReadbackFailure("website_verify", "PUBLICATION_WEBSITE_READBACK_MISMATCH")
+    result = {"api": api_receipt, "website": website_receipt}
+    if symbol == "ACB":
+        legacy = json.loads(pinned(ROOT, entry["artifacts"]["historicalRelease"]))["published"]["id"]
+        page, historical_receipt = loopback_read(port, "/acb-scoring", "historical_verify")
+        if f'href="/scoring/{legacy}">Published V4 scorecard</a>'.encode() not in page:
+            raise ReadbackFailure("historical_verify", "HISTORICAL_WEBSITE_READBACK_MISMATCH")
+        result["historical"] = historical_receipt
+    return result
 
 
 def staged_research(args, universe, symbol, cutoff):
@@ -102,8 +159,12 @@ def main(argv=None):
     parser.add_argument("--reviewer", type=Path)
     parser.add_argument("--research-result-readback", action="store_true")
     parser.add_argument("--database", type=Path, default=ROOT / "data/vn30.sqlite")
+    parser.add_argument("--verify-port", type=int, help="Verify an already running loopback deployment in replay mode")
     args = parser.parse_args(argv)
     try:
+        if args.verify_port is not None and (args.mode != "replay" or args.dry_run
+                                              or not 1 <= args.verify_port <= 65535):
+            raise ValueError("LOOPBACK_VERIFICATION_REQUIRES_REPLAY")
         if len(args.ticker) != 1:
             raise ValueError("EXACTLY_ONE_TICKER_REQUIRED")
         symbol, cutoff = ticker(args.ticker[0]), day(args.cutoff)
@@ -135,6 +196,8 @@ def main(argv=None):
                 if entry["universeVersion"] != universe.pin["version"]:
                     raise ValueError("PINNED_PUBLICATION_UNIVERSE_REQUIRED")
                 report.update(replay(entry, args.database.resolve(), member))
+                if args.verify_port is not None:
+                    report["httpVerification"] = verify_http(args.verify_port, entry, report)
             else:
                 history = [row for row in index["historicalRecords"]
                            if (row["ticker"], row["cutoff"]) == (symbol, cutoff)]
@@ -154,6 +217,10 @@ def main(argv=None):
                           dryRun=args.dry_run)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return int(report["status"].startswith("BLOCKED") and not args.dry_run)
+    except ReadbackFailure as error:
+        print(json.dumps({"status": "BLOCKED_WITH_EXACT_DEPENDENCIES", "ticker": symbol,
+                          "cutoff": cutoff, "resumeAt": error.stage, "reason": str(error)}))
+        return 1
     except (KeyError, OSError, TypeError, ValueError, sqlite3.Error, AttributeError) as error:
         print(json.dumps({"status": "BLOCKED_WITH_EXACT_DEPENDENCIES", "reason": str(error)}))
         return 1

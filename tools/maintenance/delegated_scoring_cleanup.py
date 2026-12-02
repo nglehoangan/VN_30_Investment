@@ -94,3 +94,15 @@ def apply_delegated(*, rollout, scope, inventory, database, archive, envelope, p
                    "archive": str(archive)}
         atomic_json(path, outcome)
         return outcome
+
+
+def apply_registered(*, operator_store, delegation_id, **kwargs):
+    """Use the host-configured store; serialize protected writes with revocation."""
+    with operator_store.lock():
+        signed = operator_store.load(delegation_id)
+        return apply_delegated(
+            envelope=signed,
+            public_key=operator_store.key,
+            revocation_lookup=operator_store.revoked,
+            **kwargs,
+        )

@@ -4,6 +4,8 @@
 
 ACB remains CLOSED at **40/100**, FPT remains CLOSED at **47/100**, and the ACB V4 publication was retrieved through its archived runtime and website. The campaign added a validated 23-rubric execution index, a signed delegation path for reversible cleanup, and a single-ticker entry point for status, retained-publication replay and authorized isolated WR01 research. Full production automation requires qualified live stage adapters and additional gate integrations. The standard checkout build and typecheck still fail on two errors in a frozen ACB adapter.
 
+The [final automation closure follow-up](#g-final-autonomous-production-automation-closure) records the active build PASS and remaining lifecycle dependencies against local baseline `d7bb42b8`.
+
 ## A. Rubric completeness
 
 The [execution index](../fa01-fa05-v1.0/VN30_RUBRIC_EXECUTION_INDEX.json) resolves the existing [methodology registry v1.3](../fa01-fa05-v1.0/VN30_RESEARCH_METHODOLOGY_REGISTRY_v1.3.json), [assessment matrix](../fa01-fa05-v1.0/VN30_23_RUBRIC_ASSESSMENT_MATRIX.json), [canonical scoring model](../../../../src/domain/scoring/methodology.ts) and [sector registry](../../../../src/domain/scoring/methodology/sectors.ts). The index points to implementation, tests and the owning Skill. The resolver checks exactly 23 distinct identities, 100 maximum points, matching canonical bands, method and predecessor pins, executable and acceptance pins, structured predecessor order, supported rubric mappings and file references. Route-specific data, ceilings, confidence, counterevidence, applicability and reassessment criteria resolve through the original contracts. Eligibility for each alternate route still depends on the exact method and observation.
@@ -149,3 +151,102 @@ Test results by run are 187 passing out of 190 baseline Python tests, with two f
 | Release preservation | **PASS_WITH_LIMITATIONS.** Protected readbacks, frozen hashes and SQLite passed. The standard checkout typecheck and build remain blocked by the frozen adapter errors. |
 
 Overall disposition **BLOCKED_WITH_EXACT_DEPENDENCIES**. The production rollout requires a reproducible successor build, operator-managed delegation trust, the remaining stage adapters and a passing isolated lifecycle from initialization through closure.
+
+## G. Final autonomous production automation closure
+
+2026-12-02 · Starting revision `d7bb42b8` · **BLOCKED_WITH_EXACT_DEPENDENCIES**
+
+The follow-up reused the original rubric registry, cleanup receipt and production indexes. The active project built and served all protected publications. New owner commands manage signed reversible-cleanup grants, and the existing lifecycle CLI can verify actual API and website responses. Production write gates still need delegation-aware successors, and the integrated isolated lifecycle has yet to reach closure.
+
+### B01. Active build and historical replay
+
+**PASS for the versioned active project.** The historical checkout independently reproduced `TS2345` at `app/server/acb-bank-admission.ts:73:40` and `TS2322` at `97:14`. The original adapter passes plain strings to `Clock.now()` and valuation time arguments requiring branded `Instant` values. The active publication composition binds the existing generated `acb-bank-active-adapter.ts` to `app/server/acb-bank-admission-v2.ts`. The active compiler file list contains both successor files and the v2 admission integration test. The legacy adapter and its historical fixture stay in their historical runtime. Its verified website view calls the archived reader. FPT and ACB current publication readers resolve the original checkout and its existing pins.
+
+The [active build command](../../../../tools/build/active-company-v3/build.py) uses the previously qualified staging composition, verifies ACB V4 override and runtime pins, and runs unmodified `pnpm typecheck` and `pnpm build` in a fresh project. No historical approval hash was changed. Use installed Node 22.23.2, pnpm 10.34.5 and Python 3.14. The historical runtime argument is an already provisioned archive. This build is qualified for the observed local environment and needs that archive for V4 replay.
+
+```sh
+VN30_ACTIVE_PROJECT="$(mktemp -d /tmp/vn30-active-v3.XXXXXXXX)"
+python3 -B tools/build/active-company-v3/build.py \
+  --project "$VN30_ACTIVE_PROJECT" \
+  --historical-runtime /private/tmp/acb-v4-release.C7l9FMpB/runtime
+pnpm --dir "$VN30_ACTIVE_PROJECT" start --port 3018
+```
+
+Active Prisma generation, active typecheck and active standard production build each completed successfully in `/private/tmp/vn30-active-v3.0PTeKXPD`. The historical checkout command `pnpm exec tsc --noEmit --incremental false` exited 2 on the retained diagnostics. The staged build emitted Turbopack file-tracing warnings and exited 0.
+
+### B02. Operator trust and gate coverage
+
+The [operator CLI](../../../../tools/scoring/vn30_delegation_operator.py) uses the existing signed delegation format and verifies issuance against a provisioned `owner-public.pem`. Revocation is a separate signed record scoped to the exact parent ID and hash. Issued IDs are immutable, and inspection reports validity and operation decisions. The [registered cleanup integration](../../../../tools/maintenance/delegated_scoring_cleanup.py) holds the operator lock across loading the grant, rechecking revocation and consuming the write. The existing exact owner validators continue on their original routes.
+
+The owner must provision the trust directory using an account that controls its contents, install their existing public key as `owner-public.pem`, and run issue and revoke with their corresponding private key. Make the public key, signed records and shared lock available to the trusted host with appropriate local filesystem permissions. Keep the private key and trust directory write access under the operator's control. The host must use the provisioned directory and authenticated executor identity from its configuration. A caller-selected directory or self-signed key provides no production trust. The tests used disposable keys. No live owner key or grant was provisioned.
+
+The unsigned JSON input uses the contract in section B. Set one ticker, cutoff and exact resolved universe pin, plus the actual executor, sector, purpose and local environment. Set `allowedOperations` to `["REVERSIBLE_CLEANUP"]`, and the acceptance and permitted methodology version to `scoring-cleanup-v1`. The gate derives the exact subject when it plans the cleanup. These commands are supported for that operation.
+
+```sh
+python3 -B -m tools.scoring.vn30_delegation_operator --store "$VN30_OPERATOR_STORE" \
+  issue --payload "$VN30_UNSIGNED_OWNER_GRANT" --key "$VN30_OWNER_KEY"
+python3 -B -m tools.scoring.vn30_delegation_operator --store "$VN30_OPERATOR_STORE" \
+  inspect --id "$VN30_GRANT_ID"
+python3 -B -m tools.scoring.vn30_delegation_operator --store "$VN30_OPERATOR_STORE" \
+  verify --id "$VN30_GRANT_ID" --operation REVERSIBLE_CLEANUP
+python3 -B -m tools.scoring.vn30_delegation_operator --store "$VN30_OPERATOR_STORE" list
+python3 -B -m tools.scoring.vn30_delegation_operator --store "$VN30_OPERATOR_STORE" \
+  revoke --id "$VN30_GRANT_ID" --key "$VN30_OWNER_KEY" --reason "$VN30_REVOCATION_REASON"
+```
+
+| Gate | Existing service and delegation disposition |
+|---|---|
+| Source observations | Market Boundary and `app/server/acb-f1-runtime.ts` check retained market authorities. Shared resolver integration remains open. |
+| Share actions | `vn30-market-price-corporate-actions/scripts/owner-decision.ts` consumes exact owner decisions. Delegation remains open. |
+| Dataset admission | `app/server/acb-bank-admission-v2.ts` and `company-bank-incremental.ts` bind BANK market, source and dataset identities. Delegation remains open. |
+| Research baseline | WR01 checks exact registered grants and staged review. General delegated research adoption remains open. |
+| Formal Prepare and CA01 | `vn30_company_assessment_prepare.py` and registered issuer bindings check exact inputs, review and approval. Delegation remains open. |
+| Executable registration, CA02, persistence and materialization | Existing `acb_bank_company_release.py` and `vn30_company_assessment_release.py` preserve exact executable approval and card lineage. Delegation remains open. |
+| CA03 and publication | Existing `bank_company_publication.py` and `vn30_company_assessment_release.py` validate exact release subjects and publication authority. Delegation remains open. |
+| Deployment, production acceptance and closure | Existing qualified releases and owner closure receipts remain the authority. Reusable protected write adapters and delegated acceptance remain open. |
+| Reversible cleanup | Shared resolver and operator-managed signed store integrated with the actual planner and archive operation. Isolated gate validation passed. Live use requires owner provisioning and a separately eligible plan. |
+
+Trading, allocation, margin, M1, investment actionability, historical PIT, backtesting, destructive cleanup and authority expansion remain outside the supported delegated scope. Tests covered unknown or denied operations, signature and payload integrity, scope, expiry, revocation after validation, and existing direct approvals.
+
+### B03 and B04. Actual adapters, integrated execution and resume
+
+| Stages | Current qualification, inputs, authority, receipt and retry |
+|---|---|
+| Initialize, membership, security and sector | **QUALIFIED_ACTUAL_ADAPTER** for retained replay via the pinned universe, ticker, cutoff and registered publication identity. Replay is read-only and repeatable. |
+| Inventory, targeted acquisition, extraction, normalization, market and corporate actions | **IMPLEMENTED_NOT_QUALIFIED** as a common lifecycle adapter. Existing collectors and admission services have distinct input and source authority contracts. A common checkpointed stage that consumes their exact receipts is still required. |
+| WP1–WP7, Effective Scores, bounded improvement, preparation and challenge | **EXTERNAL_HOST_REQUIRED.** WR01 validates a frozen packet and structured analyst/reviewer submissions via the existing registered research grant, queue lock, immutable checkpoints and bounded revision. The current CLI can resume that staged workflow. An installed trusted analyst host must produce actual proposals and challenges before an autonomous allocation of these tasks can be qualified. |
+| Research adoption, source and dataset admission, consumer registration, formal Prepare, CA01 | **IMPLEMENTED_NOT_QUALIFIED** across arbitrary ticker lifecycles. Existing ACB and FPT artifacts demonstrate exact issuer-scoped inputs and receipts. Generic equivalent bindings and transaction reconciliation need integration. |
+| Executable registration, CA02, official scoring, formal persistence, production materialization | **IMPLEMENTED_NOT_QUALIFIED** for common autonomous dispatch. Existing exact-owner paths and disposable FPT release fixtures passed repeatability and mutation guards within their tested scope. |
+| Active build qualification | **QUALIFIED_ACTUAL_ADAPTER** for the existing supported local build composition and pinned historical runtime. Fresh project input and exit status determine qualification. |
+| CA03, publication and local deployment | **IMPLEMENTED_NOT_QUALIFIED** for common autonomous dispatch. Existing qualified issuer gates accept exact subjects. A reusable authorized deployment and publication adapter with rollback and persisted operation identity remains required. |
+| API, website, historical publication and SQLite checks | **QUALIFIED_ACTUAL_ADAPTER** for retained ACB/FPT replay against an already-running loopback deployment. The API is compared with the complete governed readback. The website is checked for ticker, score and cutoff. ACB V4 checks the exact historical scorecard link. SQLite integrity and FPT frozen-artifact hashes are checked in the same invocation. |
+| Reversible cleanup, closure and consolidated reporting | Cleanup is **FIXTURE_ONLY** for the newly composed operator path until the live trust boundary and eligible plan exist. Closure remains a **MANDATORY_OWNER_GATE** on the existing route. The CLI emits one JSON report for replay or staged research. |
+
+The existing runner exposes the graph and remains single-ticker. For current ACB and FPT, use the actual verified replay command or status. A connection failure reports `api_verify` as the safe resume point. Restore access to the already authorized local deployment and reissue the read-only replay. For isolated WR01, use the section C resume command with the same store and exact grant. The full production mutation invocation is blocked at reconciliation until the protected stage adapters are registered. Interrupted production write recovery at CA01, CA02, CA03, publication and deployment remains unqualified.
+
+```sh
+python3 -B -m tools.scoring.vn30_lifecycle --ticker ACB --cutoff 2026-11-30 \
+  --mode replay --verify-port 3018
+python3 -B -m tools.scoring.vn30_lifecycle --ticker FPT --cutoff 2026-11-13 \
+  --mode replay --verify-port 3018
+python3 -B -m tools.scoring.vn30_lifecycle --ticker ACB --cutoff 2026-11-30 --mode status
+```
+
+The isolated tests exercised real WR01 full and incremental fixtures, queue resume and duplicate protection, signed grant management, existing exact-owner Company Assessment persistence and catalog operations in disposable SQLite, and reversible archive cleanup. The actual local deployment verified readback of the already published ACB and FPT records. These executions produced **no integrated initialization-through-closure receipt**. Dataset admission, CA01 through CA03 and publication still need a cohesive isolated run whose replay, rollback and interruption behavior is exercised through one runner.
+
+### Preservation, cleanup and test record
+
+- The active server returned HTTP 200 for both ACB and FPT APIs and websites and the archived ACB V4 website. Lifecycle replay exited 0 for both issuers. A closed loopback port failed with `HTTP_READBACK_UNAVAILABLE` and `api_verify` as the safe resume point. ACB retained 40/100, 23 Effective Scores and four provisional results. FPT retained 47/100 and all 25 frozen pins. Direct archived V4 readback returned `acb-official-limited-v4-20261030-60771d30b8aa`, 18 points and 14 rated rubrics.
+- SQLite `PRAGMA integrity_check` returned `ok` with file SHA-256 `508ce3def4c161e2c6148d4639fb164620bfbaa883f786c99dd27276b0dae6a7`, matching the prior consolidation receipt. No new live assessment, publication or issuer record write was performed.
+- The targeted `scoring_cleanup --ticker ACB --inventory …/SCORING_CLEANUP_INVENTORY.json` dry-run exited 2 on `UNSAFE_FILE`. The first retained draft still has two hard links. The previous 25 referenced candidates remain protected. There was no eligible additional plan. Additional removals, recovered bytes and archived bytes were each zero. The isolated cleanup rollback passed.
+- `python3 -B -m tools.scoring.vn30_rubric_registry` exited 0, confirming 23 canonical rubrics, 100 points and the existing sector registry. The targeted `python3 -B -m unittest discover -s tests/unit -p <pattern>` runs passed 43 tests across `test_delegated_approval.py` (5), `test_vn30_delegation_operator.py` (4), `test_vn30_lifecycle_consolidation.py` (4), `test_single_ticker_rollout.py` (18), `test_vn30_research_worker.py` (6), `test_scoring_cleanup.py` (3) and `test_vn30_company_assessment_release.py` (3). All seven runs exited 0. `pnpm exec vitest run --environment node tests/integration/acb-bank-admission-v2.test.ts tests/integration/acb-r1-rubric-replay.test.ts` exited 0 with 9/9 tests. Unqualified integrated stages receive no passing test credit.
+
+### Final acceptance recommendation
+
+Keep the system at **BLOCKED_WITH_EXACT_DEPENDENCIES**.
+
+| Dependency | Root cause and remediation attempted | Remaining operation, operator action and safe resume point |
+|---|---|---|
+| B02. Trusted production delegation | Existing write gates verify their original exact issuer approvals. Implemented signed issue, inspect, verify, list and revoke, with resolver integration at reversible cleanup. | Install owner-controlled trust and the authenticated executor boundary, then integrate and qualify each protected gate. Owner intervention is required for live trust provisioning and actual signing. Resume at `delegation`. |
+| B03. Qualified production orchestration | Existing services have purpose- and issuer-specific entry points, and WP1–WP7 require genuine analyst judgment. Reused WR01 for staged research and added actual publication verification to the common CLI. | Supply a supported analyst host and compose evidence, admission, review and publication adapters with exact receipts and recovery contracts. Operator intervention is needed for analyst-host configuration and any authority the corresponding gate requires. Resume at `reconcile`, or at the existing WR01 dispatch with an authorized staged scope. |
+| B04. Isolated lifecycle closure | Real isolated component tests cover different transaction boundaries. The full runner cannot yet cross those boundaries under a single authority and checkpoint chain. | Run the disposable initialization-through-closure campaign after B02 and B03, including stage interruptions and publication rollback. No new live issuer approval is needed for fixture validation. Resume with an isolated campaign at `initialize`. |
