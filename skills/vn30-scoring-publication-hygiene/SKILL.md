@@ -117,3 +117,7 @@ Keep Company Assessment publication authority separate from both legacy Investme
 ## Company Assessment release handoff
 
 Before requesting approval, bind the exact candidate, reviewed evidence, code manifest and configured SQLite target. A Company Assessment subject is constructed from the persisted card and its immutable hashes. Obtain scoped READ/PUBLISH on that subject, then verify actual API and website; revocation fails closed. [FPT consolidated example](../../docs/fundamental-data-engine/fpt-consolidated-blocker-resolution/v1.0/FPT_CONSOLIDATED_BLOCKER_RESOLUTION_FINAL_REPORT.md)
+
+### Partial-coverage Company Assessment preparation
+
+Verify the latest accepted issuer research and admitted Company Assessment dataset separately from WR01. Bind all rubric dispositions and per-row provenance in an unsigned review packet. Preserve genuine N/R as null, provisional status and history, assessed points and weight, and a null full score under partial coverage. The shared coverage validator verifies representation. It does not qualify an issuer-specific formal profile. Require exact compatible CA01 review, CA02 scoring and CA03 release paths that can carry and display the same partial representation. [TCB validated draft and formal boundary](../../docs/fundamental-data-engine/tcb-partial-company-assessment/2026-11-30/TCB_PARTIAL_CA01_QUALIFICATION_REPORT.md)

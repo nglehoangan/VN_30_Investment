@@ -191,3 +191,11 @@ For IC-POS, RG-RISK and CA-DIST, apply the [BANK evidence checklist](../../docs/
 ## Public Information Financial Analyst Standard
 
 Apply [PA01–PA05](../../docs/03%20SCORING/PUBLIC_INFORMATION_FINANCIAL_ANALYST_STANDARD_v1.0.json) inside the exact isolated research scope. Use latest eligible public statements and subsequent-event review. For treasury, use the separate documented treasury transfer category with disclosure and cancellation cross-checks. Evaluate whether a remaining gap can reverse the economic band. Keep observable emerging risk separate from actual loss. Preserve detailed, existing Method A and reasoned route priority, confidence, eligible zero and versioned historical carry. Keep formal and publication authority separate.
+
+## BANK RG-RISK freshness-only research carry
+
+Keep the new branch inactive until exact executable registration and a separate ticker-scoped execution grant are in effect. Then use the [RG19a–h implementation and eligibility reference](../../docs/fundamental-data-engine/bank-rg-risk-freshness-amendment/2026-12-04/BANK_RG_RISK_IMPLEMENTATION_REPORT.md). Run existing direct routes first. Preserve CA-DIST and CA-DIL under their existing WP7 routes.
+
+## Annual retention planning
+
+Consult the [existing 23-rubric dependency map](../../docs/fundamental-data-engine/annual-baseline-continuity/2026-12-04/VN30_ANNUAL_BASELINE_CONTINUITY_REPORT.md) before commissioning a full reassessment. For a BANK RG-RISK retention-only packet, require affirmative enterprise comparability, material control implementation and scoped counterevidence. Document specific band-reversing mechanisms and preserve unresolved uncertainty. Keep the new executor inactive until separately registered and authorized.

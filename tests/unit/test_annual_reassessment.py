@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from tools.scoring import annual_reassessment as engine
 from tools.scoring.structural_nr import digest
+from tools.scoring.vn30_prepare_evaluation import annual_continuity_plan
 
 SUBJECT = {'ticker': 'FPT', 'securityId': 'security-fpt', 'sector': 'TECHNOLOGY'}
 METHOD = {'path': 'method', 'sha256': 'a' * 64}
@@ -133,6 +134,12 @@ class AnnualReassessmentTests(TestCase):
         self.assertTrue(result['valuation']['reassess'])
         self.assertEqual(result['rubrics']['BQ-EQ']['outcome'], 'KEEP')
         self.assertEqual(result['rubrics']['VAL-MOS']['outcome'], 'REVIEW_REQUIRED')
+        plan = annual_continuity_plan(result)
+        self.assertTrue(plan['valuationRecalculationRequired'])
+        self.assertEqual(plan['rubrics']['VAL-MOS']['nextStep'], 'REASSESS')
+        self.assertEqual(plan['rubrics']['BQ-EQ']['nextStep'], 'KEEP')
+        self.assertTrue(plan['rubrics']['BQ-EQ']['retentionRequiresRubricQualification'])
+        self.assertEqual(plan['authorityEffect'], 'NONE')
 
     def test_j_missing_critical_does_not_stop_independent_review(self):
         self.new['annualReports'] = []

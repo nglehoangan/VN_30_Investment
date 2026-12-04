@@ -137,3 +137,17 @@ For IC-POS, RG-RISK and CA-DIST, apply the [BANK evidence checklist](../../docs/
 ## Public Information Financial Analyst Standard
 
 Apply [PA01–PA05](../../docs/03%20SCORING/PUBLIC_INFORMATION_FINANCIAL_ANALYST_STANDARD_v1.0.json) inside the exact isolated research scope. Use latest eligible public statements and subsequent-event review. For treasury, use the separate documented treasury transfer category with disclosure and cancellation cross-checks. Evaluate whether a remaining gap can reverse the economic band. Keep observable emerging risk separate from actual loss. Preserve detailed, existing Method A and reasoned route priority, confidence, eligible zero and versioned historical carry. Keep formal and publication authority separate.
+
+## BANK RG-RISK freshness-only successor
+
+Use the [isolated successor procedure](../../docs/fundamental-data-engine/bank-rg-risk-freshness-amendment/2026-12-04/BANK_RG_RISK_IMPLEMENTATION_REPORT.md) only after exact executable registration and a separate one-ticker, security, cutoff, source-manifest and purpose grant. Preserve the accepted predecessor and WR01. Submit an isolated result for separate acceptance before any research integration. Existing WP7 routes and production authority remain separately governed.
+
+## Annual retention handoff
+
+Use the opt-in SEGM Prepare routing output to plan one ticker. The route-specific consumer determines effective score eligibility. For a BANK RG-RISK retention-only request, pin the [approved annual continuity clauses](../../docs/fundamental-data-engine/annual-baseline-continuity/2026-12-04/VN30_ANNUAL_BASELINE_CONTINUITY_AMENDMENT_PROPOSAL.md), accepted annual receipt, original clocks, retained manifest, exact registration and separate execution grant. Keep the independent review and dated reassessment triggers with the provisional result. Candidate acceptance remains separate.
+
+### Closing a blocked annual recovery
+
+Reuse the [annual receipt recovery handoff](../vn30-incremental-scoring/SKILL.md#annual-receipt-recovery). Keep the approved annual artifact separate from any later effective assessment and issue no grant for an unqualified evidence subject. When bounded review ends in genuine N/R, keep the accepted research result and check the issuer-specific partial-coverage Company Assessment Prepare route independently. A missing CA01 subject is a route blocker. It cannot be cured by repeating research approval or carrying points across purposes.
+
+For prospective annual evidence recovery, run the one-ticker Prepare guard, preserve the historical checkpoint and verify source and outcome pins before preparing any new lineage. Resume only at the first unfulfilled admission, independent equivalence, acceptance or issuer authority gate. Use the exact new manifest after qualifying intake. Preserve receipt chronology and close a genuine N/R through the existing partial-coverage handoff when substantive eligibility remains unproved.

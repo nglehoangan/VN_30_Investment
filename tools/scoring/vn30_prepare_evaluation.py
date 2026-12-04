@@ -16,6 +16,26 @@ from tools.scoring.research_scoring_bridge import reconcile  # noqa: E402
 from tools.scoring.structural_nr import SKILL, Universe, diagnose, digest, prepare  # noqa: E402
 
 
+def annual_continuity_plan(annual):
+    """Routing only. Existing rubric consumers still own carry and scoring decisions."""
+    return {
+        'status': 'PLAN_ONLY',
+        'authorityEffect': 'NONE',
+        'rubrics': {
+            rubric: {
+                'nextStep': ('REASSESS' if row['impacted'] else
+                             'KEEP' if row['outcome'] == 'KEEP' and row['assessment'] is not None
+                             else 'SUSPEND'),
+                'segmOutcome': row['outcome'],
+                'changedDependencies': row['changedDependencies'],
+                'retentionRequiresRubricQualification': True,
+            }
+            for rubric, row in annual['rubrics'].items()
+        },
+        'valuationRecalculationRequired': annual['valuation']['reassess'],
+    }
+
+
 def prepare_with_evaluation(args):
     # The native result, route and hashes remain authoritative and byte-compatible.
     report = execute(args)
@@ -35,6 +55,8 @@ def prepare_with_evaluation(args):
             _, _, job, _ = scope(args)
             annual_input = read(annual_packet)
             result['annualReassessment'] = evaluate_annual(job, annual_input)
+            if getattr(args, 'annual_continuity_plan', False):
+                result['annualContinuityPlan'] = annual_continuity_plan(result['annualReassessment'])
         except (ValueError, OSError, KeyError, IndexError, TypeError, AttributeError) as error:
             result['annualReassessment'] = {'status': 'BLOCKED', 'reason': str(error), 'authorityEffect': 'NONE'}
     completion_packet = getattr(args, 'rubric_completion', None)
@@ -79,9 +101,13 @@ def main(argv=None):
     parser.add_argument('--previous-proposal', action=Once, type=Path)
     parser.add_argument('--evaluation-feasibility', action=Once, type=Path)
     parser.add_argument('--annual-reassessment', action=Once, type=Path)
+    parser.add_argument('--annual-continuity-plan', action='store_true',
+                        help='show read-only annual-first work routing from the SEGM packet')
     parser.add_argument('--rubric-completion', action=Once, type=Path)
     parser.add_argument('--research-bridge', action='store_true')
     args = parser.parse_args(argv)
+    if args.annual_continuity_plan and not args.annual_reassessment:
+        parser.error('--annual-continuity-plan requires --annual-reassessment')
     if args.research_bridge and not (args.annual_reassessment and args.rubric_completion):
         parser.error('--research-bridge requires both annual reassessment and rubric completion packets')
     if not (args.evaluation_feasibility or args.annual_reassessment or args.rubric_completion):

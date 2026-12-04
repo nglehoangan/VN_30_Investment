@@ -134,3 +134,19 @@ For IC-POS, RG-RISK and CA-DIST, apply the [BANK evidence checklist](../../docs/
 ## Public Information Financial Analyst Standard
 
 Apply [PA01–PA05](../../docs/03%20SCORING/PUBLIC_INFORMATION_FINANCIAL_ANALYST_STANDARD_v1.0.json) inside the exact isolated research scope. Use latest eligible public statements and subsequent-event review. For treasury, use the separate documented treasury transfer category with disclosure and cancellation cross-checks. Evaluate whether a remaining gap can reverse the economic band. Keep observable emerging risk separate from actual loss. Preserve detailed, existing Method A and reasoned route priority, confidence, eligible zero and versioned historical carry. Keep formal and publication authority separate.
+
+## BANK RG-RISK freshness-only research carry
+
+After exact registration and execution authorization, use the [RG19a–h eligibility reference](../../docs/fundamental-data-engine/bank-rg-risk-freshness-amendment/2026-12-04/BANK_RG_RISK_IMPLEMENTATION_REPORT.md). Use an accepted, unexpired annual assessment, bound PA05, independently validated freshness-only finding and evidence-backed risk-perimeter continuity. Keep direct N/R, historical points, provisional effective classification, both confidence measures and original clocks. Suspend or invalidate reliance on the documented triggers. Keep WP7 distribution and dilution routes intact.
+
+## Annual Baseline Continuity
+
+Use the existing SEGM Prepare companion with `--annual-reassessment <packet> --annual-continuity-plan` to see KEEP, REASSESS or SUSPEND by dependency. A plan is read-only. Apply the existing rubric consumer, original validity and WR01 scope before any carry. Refresh cutoff-sensitive outcomes with the approved sector model when market, entitlement or model inputs change.
+
+For BANK RG-RISK, the [approved retention-only clauses](../../docs/fundamental-data-engine/annual-baseline-continuity/2026-12-04/VN30_ANNUAL_BASELINE_CONTINUITY_AMENDMENT_PROPOSAL.md) require separate executable registration and issuer authorization. Bind the accepted annual assessment and scoped independent PA05 review. Authenticate original availability and clock precision, test ordering across date-only intervals and keep UNKNOWN explicit. Preserve direct N/R or NOT_RUN, provisional effective points, both confidence values and reassessment triggers.
+
+### Annual receipt recovery
+
+Keep an approved annual result as historical evidence when a later retention route cannot authenticate original receipt-to-approval ordering. Apply the route's existing DATE_ONLY and causal-proof rules to the exact records. A new verification timestamp cannot substitute for original receipt. A distinct retrospective annual lineage may reuse equivalent economics only after genuinely qualified new intake, independent equivalence review and exact new acceptance under the governing rubric. Preserve the original result and clocks. If eligibility remains substantively blocked after the authorized bounded review, close the remediation as genuine N/R and preserve partial research coverage. [TCB recovery example](../../docs/fundamental-data-engine/tcb-rg-risk-final-evidence/2026-12-04/TCB_RG_RISK_FINAL_ANNUAL_BASELINE_RECOVERY_REPORT.md)
+
+For an owner-approved recovery preparation, pin the original accepted outcome, evidence and authority and distinguish retained-byte verification from an actual new source receipt. Prepare a separate equivalent annual lineage only with a qualified intake, independently checked fiscal period, control scope, facts, method, points and confidence, and actual receipt, admission, review and approval clocks. The owner's in-principle policy does not supply those receipts or an issuer grant. Then apply the existing rubric-specific continuation review to incremental changes. [Recorded recovery application](../../docs/fundamental-data-engine/tcb-rg-risk-final-evidence/2026-12-04/TCB_RG_RISK_APPROVED_RECOVERY_EXECUTION_REPORT.md)

@@ -1,0 +1,4571 @@
+{
+  "contract": "company-assessment-candidate-v1",
+  "status": "CA01_REVIEW_REQUIRED",
+  "identity": {
+    "ticker": "TCB",
+    "securityId": "2a3c69b1-08aa-473c-bbd5-92d096a0d23a",
+    "exchange": "HOSE",
+    "sector": "BANK",
+    "cutoff": "2026-11-30",
+    "universeVersion": "vn30-20260803-lifecycle-20261130",
+    "universe": {
+      "profile": {
+        "path": "docs/fundamental-data-engine/vn30-membership-lifecycle/2026-12-01/MARKET_PROFILE.json",
+        "sha256": "b5fa339cbfb0facd91159726f3465851d61dcd84cf2acd5eb8554abaa29a5d48"
+      },
+      "registryEntryHash": "156a7a11913374b1d4c7e6c783f20babc73dcbb7bc8349b576f3de84b244bf1a",
+      "version": "vn30-20260803-lifecycle-20261130"
+    }
+  },
+  "purpose": "COMPANY_ASSESSMENT_ONLY",
+  "sourceResearchPurpose": "RETROSPECTIVE_RESEARCH",
+  "researchMethodology": "vn30-unified-research-methodology-v1.0",
+  "methodologyId": "current-company-assessment-tcb-partial-v1",
+  "methodologyVersion": "1.0.0",
+  "admittedDataset": {
+    "id": "company-bank-dataset:0f59b61bce2750d98ed808741039fb205bc99e782fbb9723dd0cf7247e518c6c",
+    "hash": "0f59b61bce2750d98ed808741039fb205bc99e782fbb9723dd0cf7247e518c6c",
+    "receipt": {
+      "path": "outputs/vn30-rollout/acceptance/tcb-2026-11-30/bank-dataset-admission/TCB_BANK_ADMISSION_AND_READBACK.json",
+      "sha256": "084c795a7954dad4b0978488070556920d25ae300c6187e63b99cd2e1fd517be"
+    },
+    "registration": {
+      "path": "outputs/vn30-rollout/acceptance/tcb-2026-11-30/bank-dataset-admission/TCB_BANK_REGISTERED_OWNER_DECISION.json",
+      "sha256": "3670f8901d35508b063d87af7cabc46c93eaeda187b1c7d9d9ccef8f42d9f022"
+    }
+  },
+  "datasetPrepareBindingHash": "5187ecf2161b7ac22c6f7b7207a261d25ae3b079b571154d0f3a6025c399b662",
+  "predecessor": {
+    "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+    "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+    "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+  },
+  "predecessorAcceptance": {
+    "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_ACCEPTANCE_RECEIPT.json",
+    "sha256": "3834414a7ce66cdcee1b68e516c2e55b9403248d5d718985ec44ca8df4bba5b5"
+  },
+  "researchClosure": {
+    "path": "docs/fundamental-data-engine/tcb-partial-company-assessment/2026-11-30/TCB_RG_RISK_CIO_RESEARCH_CLOSURE_RECEIPT.json",
+    "sha256": "6695a83fcb6e290d841433ace271d51d06068ef7785450db823f16f88cb08011"
+  },
+  "preservedWR01": {
+    "path": "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_WR01_OWNER_RESEARCH_ACCEPTANCE.json",
+    "sha256": "ab5495720434a1a434f3c074c2b081eff4c3b3b4eea6a6a36e15731f9fd9876c"
+  },
+  "rubricMatrix": {
+    "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_23_RUBRIC_ASSESSMENT_MATRIX.json",
+    "sha256": "1c90687b6267a1d6db83814017f3a140a3d4e98137d67d87362b53da2bb375d7"
+  },
+  "rubrics": [
+    {
+      "id": "BQ-EQ",
+      "max": 8,
+      "category": "BQ",
+      "points": 3,
+      "band": "Average economics",
+      "route": "BANK_ROUTE_B_LATEST_VALID",
+      "basis": "FY2025_APPROVED_PROVISIONAL_AT_CUTOFF",
+      "refs": [
+        "annualReceipt",
+        "mix",
+        "migration"
+      ],
+      "limitations": [
+        "Lower trailing NIM, weaker CASA and adverse provision migration can change the normalized common spread. The positive accepted FY spread is still the latest valid comparable baseline, with no verified reversal."
+      ],
+      "validator": {
+        "status": "RETAINED_FY_VALIDATOR_PASS_EFFECTIVE_SCORE_CHECK",
+        "result": {
+          "id": "BQ-EQ",
+          "points": 3,
+          "validity": "PROVISIONAL",
+          "basis": "LATEST_VALID_HISTORICAL_ASSESSMENT",
+          "financialPeriod": "FY2025",
+          "latestValidPoints": 3,
+          "currentReassessmentPoints": null,
+          "currentConfirmedPoints": null,
+          "currentComparableRoic": null,
+          "reviewedFinancialPeriod": "Q3/9M2026",
+          "reviewCutoff": "2026-11-30",
+          "updateStatus": "MATERIAL_REVIEW_PENDING",
+          "materialDependencies": [
+            {
+              "status": "MATERIAL_IMPACT_UNRESOLVED",
+              "refs": [
+                "mix",
+                "migration"
+              ],
+              "reasoning": "Lower trailing NIM, weaker CASA and adverse provision migration can change the normalized common spread. The positive accepted FY spread is still the latest valid comparable baseline, with no verified reversal."
+            }
+          ],
+          "reassessmentTriggers": [
+            "Comparable interim normalized common ROE and funding/credit incidence"
+          ],
+          "limitations": [
+            "Lower trailing NIM, weaker CASA and adverse provision migration can change the normalized common spread. The positive accepted FY spread is still the latest valid comparable baseline, with no verified reversal."
+          ],
+          "certificationGaps": []
+        }
+      },
+      "confidence": null,
+      "validity": "PROVISIONAL",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_JUDGMENT"
+      ],
+      "historicalPoints": 3,
+      "directCurrentPoints": null,
+      "effectivePoints": 3,
+      "status": "PROVISIONAL",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/0",
+        "rowHash": "4020f97011dbcb00aded7521064bf580ef437a6f2acc6bfaf95c3cee24fbf510"
+      },
+      "historicalOrigin": "FY2025",
+      "applicability": {
+        "researchStatus": "ACCEPTED_PROVISIONAL_RESEARCH",
+        "reviewsThrough": "2026-11-30",
+        "basis": "FY2025_APPROVED_PROVISIONAL_AT_CUTOFF",
+        "historicalPoints": 3,
+        "source": {
+          "pin": {
+            "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+            "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+            "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+          },
+          "pointer": "/candidate/rubrics/0",
+          "rowHash": "4020f97011dbcb00aded7521064bf580ef437a6f2acc6bfaf95c3cee24fbf510"
+        },
+        "formalApplicabilityVerified": false
+      }
+    },
+    {
+      "id": "BQ-MOAT",
+      "max": 6,
+      "category": "BQ",
+      "points": 4,
+      "band": "Meaningful contestable advantage",
+      "route": "CANONICAL",
+      "basis": "ACCEPTED_WR01_SAME_CUTOFF_REFERENCE",
+      "validity": "CONFIRMED_CURRENT",
+      "refs": [
+        "wr01",
+        "wr01Freeze",
+        "wr01Acceptance"
+      ],
+      "evidencePins": {
+        "historical-BQ-MOAT": "a1a6c99a71cc661c2c9b20354dbcab7ed76054d090a2ffc74464ee35cbbbc633",
+        "incremental-rubric-review": "f582533c4d1e46769184ab55cbed99785d510511a7999c75b3c17f6ccfa01647",
+        "q3-bank-metrics": "9ea947fcd0416f60896b29900de1d0de2d132be474fe7fb14fdd76f01b91d1f1"
+      },
+      "limitations": [
+        "Retained evidence only. October conclusions are historical context. November subsequent-event coverage is incomplete."
+      ],
+      "confidence": 6,
+      "validator": {
+        "status": "PRESERVED_ACCEPTED_WR01",
+        "review": {
+          "blockers": [],
+          "checks": {
+            "RV01": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Retained customer and transaction observations belong to their declared historical periods."
+            },
+            "RV02": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Primary-bank adoption and transaction activity support actual differentiation."
+            },
+            "RV03": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Customer engagement supports a meaningful but contestable advantage."
+            },
+            "RV04": {
+              "refs": [
+                "incremental-rubric-review",
+                "q3-bank-metrics"
+              ],
+              "statement": "CASA and funding-cost movements are percentage-point comparisons, not customer retention rates."
+            },
+            "RV05": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Band 4 is more defensible than a durable maximum band."
+            },
+            "RV06": {
+              "refs": [
+                "incremental-rubric-review",
+                "q3-bank-metrics"
+              ],
+              "statement": "Deteriorating funding economics and unmatched retention cohorts limit the conclusion."
+            }
+          },
+          "disposition": "ACCEPTED_WITH_LIMITATIONS",
+          "proposalHash": "2518759bef1a0b2cd4a506936ba8075eaa46740b3bc8f8355a7911fba8f4015b"
+        }
+      },
+      "evidenceClassification": [
+        "ACCEPTED_WR01_BOUND_EVIDENCE"
+      ],
+      "effectivePoints": 4,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/1",
+        "rowHash": "2b7c7ee74c933197c0ede29de0220823f6fcdb7b45d761f863df77b203055d09"
+      }
+    },
+    {
+      "id": "BQ-CASH",
+      "max": 6,
+      "category": "BQ",
+      "points": 3,
+      "band": "Adequate realization with material qualifications",
+      "route": "BANK_RECOGNITION",
+      "basis": "FY2025_PLUS_H1_Q3_2026",
+      "refs": [
+        "reserves",
+        "mix",
+        "migration"
+      ],
+      "limitations": [
+        "Core reserve bridge is a credit/recognition proxy. Q3 migration pools collection and write-off; it cannot isolate cash collections."
+      ],
+      "validator": {
+        "rubricId": "BQ-CASH",
+        "maxPoints": 6,
+        "points": 3,
+        "band": "Adequate realization with material qualifications",
+        "route": "BANK_RECOGNITION",
+        "gaps": [],
+        "totalScore": null,
+        "productionEligible": false,
+        "publicationAuthorized": false
+      },
+      "confidence": 6,
+      "validity": "CONFIRMED_CURRENT",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_JUDGMENT"
+      ],
+      "effectivePoints": 3,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/2",
+        "rowHash": "a79aa20225a9228bc311dd0ab8c4045deea28d4cd2e6a6de19ac4198f3c81762"
+      }
+    },
+    {
+      "id": "BQ-RES",
+      "max": 5,
+      "category": "BQ",
+      "points": 3,
+      "band": "Balanced resilience",
+      "route": "CANONICAL",
+      "basis": "ACCEPTED_WR01_SAME_CUTOFF_REFERENCE",
+      "validity": "CONFIRMED_CURRENT",
+      "refs": [
+        "wr01",
+        "wr01Freeze",
+        "wr01Acceptance"
+      ],
+      "evidencePins": {
+        "historical-BQ-RES": "e70b049a0b69f241e79b5785e95a661888924696d0841467f9d964086a07573f",
+        "public-rubric-review": "273392a504d2d6d45ff3e537e8b1e546caeea8159aaf5a1b88cac7972aca7882",
+        "q3-balance": "2b72a96e16620b0699c81cfa2a102bdd817abfbc2069916b03fd91d06edbfbd4",
+        "q3-bank-metrics": "9ea947fcd0416f60896b29900de1d0de2d132be474fe7fb14fdd76f01b91d1f1",
+        "q3-statement-pdf": "100fd25134479d23a26dd5444853394b77d4966af3bd9aa5e9ea0145d0dba47f"
+      },
+      "limitations": [
+        "Retained evidence only. October conclusions are historical context. November subsequent-event coverage is incomplete."
+      ],
+      "confidence": 6,
+      "validator": {
+        "status": "PRESERVED_ACCEPTED_WR01",
+        "review": {
+          "blockers": [],
+          "checks": {
+            "RV01": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Segment lending and operating observations retain their declared reporting scope."
+            },
+            "RV02": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "CIBG and retail provide evidence of two material earnings channels."
+            },
+            "RV03": {
+              "refs": [
+                "public-rubric-review",
+                "q3-balance"
+              ],
+              "statement": "Segment diversification and observed earnings capacity support balanced resilience."
+            },
+            "RV04": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Retained 50–100 bp CIBG sensitivity is approximately 5.9–11.8% of LTM pretax earnings."
+            },
+            "RV05": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Static sensitivity does not establish survival under simultaneous severe stress."
+            },
+            "RV06": {
+              "refs": [
+                "public-rubric-review",
+                "q3-bank-metrics"
+              ],
+              "statement": "Corporate concentration and funding deterioration prevent a stronger diversification conclusion."
+            }
+          },
+          "disposition": "ACCEPTED_WITH_LIMITATIONS",
+          "proposalHash": "b0024d25aed87382927d8a1cbc04654a361bef12d84e017a258d74edd7a2db18"
+        }
+      },
+      "evidenceClassification": [
+        "ACCEPTED_WR01_BOUND_EVIDENCE"
+      ],
+      "effectivePoints": 3,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/3",
+        "rowHash": "333c835dc10866e6585ea6971ab1943d5ce895ebc17e731f973b427cc4e93855"
+      }
+    },
+    {
+      "id": "FH-BS",
+      "max": 6,
+      "category": "FH",
+      "points": 3,
+      "band": "Adequate",
+      "route": "CANONICAL",
+      "basis": "ACCEPTED_WR01_SAME_CUTOFF_REFERENCE",
+      "validity": "CONFIRMED_CURRENT",
+      "refs": [
+        "wr01",
+        "wr01Freeze",
+        "wr01Acceptance"
+      ],
+      "evidencePins": {
+        "h1-bank": "6e96295b4160c0a15859b165442309d50f6f158796c9ffaa5d38f129b02cb740",
+        "h1-capital-pdf": "4cb30adc1c373a16697a414cf9d45c50b36f9bce2439b566b4f533de66ed3b43",
+        "h1-statement-pdf": "e8f4af748f112560e7412059a59bb0e740b87e83fce9ca18e98cc20f7f1bcb48",
+        "historical-FH-BS": "c8c5f3da922b40c38162110769bf11df23b75d87baec2d283dad099f771baa79",
+        "q3-balance": "2b72a96e16620b0699c81cfa2a102bdd817abfbc2069916b03fd91d06edbfbd4",
+        "q3-bank-metrics": "9ea947fcd0416f60896b29900de1d0de2d132be474fe7fb14fdd76f01b91d1f1",
+        "q3-statement-pdf": "100fd25134479d23a26dd5444853394b77d4966af3bd9aa5e9ea0145d0dba47f"
+      },
+      "limitations": [
+        "Retained evidence only. October conclusions are historical context. November subsequent-event coverage is incomplete."
+      ],
+      "confidence": 6,
+      "validator": {
+        "status": "PRESERVED_ACCEPTED_WR01",
+        "review": {
+          "blockers": [],
+          "checks": {
+            "RV01": {
+              "refs": [
+                "q3-bank-metrics",
+                "q3-balance"
+              ],
+              "statement": "Reported Q3 capital and asset-quality measures retain their disclosed scopes."
+            },
+            "RV02": {
+              "refs": [
+                "q3-bank-metrics",
+                "h1-bank"
+              ],
+              "statement": "H1 capital evidence and Q3 reported metrics support a meaningful base capital buffer."
+            },
+            "RV03": {
+              "refs": [
+                "q3-bank-metrics"
+              ],
+              "statement": "Stable capital with deteriorating asset quality supports the lower adequate band."
+            },
+            "RV04": {
+              "refs": [
+                "q3-bank-metrics",
+                "q3-balance",
+                "h1-bank"
+              ],
+              "statement": "Regulatory capital ratios are not interchangeable with accounting equity or liquidity."
+            },
+            "RV05": {
+              "refs": [
+                "q3-bank-metrics"
+              ],
+              "statement": "The lower end of Adequate appropriately reflects worsening credit and deposit conditions."
+            },
+            "RV06": {
+              "refs": [
+                "q3-bank-metrics"
+              ],
+              "statement": "NPL, coverage and funding deterioration prevent a strong balance-sheet conclusion."
+            }
+          },
+          "disposition": "ACCEPTED_WITH_LIMITATIONS",
+          "proposalHash": "f31c442dce6a7c00fba56d7581b257bc06eeb5186aab8b46025232c751feac40"
+        }
+      },
+      "evidenceClassification": [
+        "ACCEPTED_WR01_BOUND_EVIDENCE"
+      ],
+      "effectivePoints": 3,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/4",
+        "rowHash": "3bb4ba4966dd27fb589c4eeafe2fa02acf2d9849a4d863dd336d836ffa2e15f4"
+      }
+    },
+    {
+      "id": "FH-LIQ",
+      "max": 4,
+      "category": "FH",
+      "points": 2,
+      "band": "MATERIAL_REFINANCING_RISK_WITH_FINANCIAL_CAPACITY",
+      "route": "METHOD_A",
+      "basis": "ACCEPTED_WR01_SAME_CUTOFF_REFERENCE",
+      "validity": "CONFIRMED_CURRENT",
+      "refs": [
+        "wr01",
+        "wr01Freeze",
+        "wr01Acceptance"
+      ],
+      "evidencePins": {
+        "h1-bank": "6e96295b4160c0a15859b165442309d50f6f158796c9ffaa5d38f129b02cb740",
+        "h1-capital-pdf": "4cb30adc1c373a16697a414cf9d45c50b36f9bce2439b566b4f533de66ed3b43",
+        "h1-statement-pdf": "e8f4af748f112560e7412059a59bb0e740b87e83fce9ca18e98cc20f7f1bcb48",
+        "historical-FH-LIQ": "f3c99e57ffc52573951131ffb5b7bdc32494bc140046d124f206fb02f72fe6b8",
+        "public-rubric-review": "273392a504d2d6d45ff3e537e8b1e546caeea8159aaf5a1b88cac7972aca7882",
+        "q3-balance": "2b72a96e16620b0699c81cfa2a102bdd817abfbc2069916b03fd91d06edbfbd4",
+        "q3-bank-metrics": "9ea947fcd0416f60896b29900de1d0de2d132be474fe7fb14fdd76f01b91d1f1",
+        "q3-statement-pdf": "100fd25134479d23a26dd5444853394b77d4966af3bd9aa5e9ea0145d0dba47f"
+      },
+      "limitations": [
+        "Retained evidence only. October conclusions are historical context. November subsequent-event coverage is incomplete."
+      ],
+      "confidence": 6,
+      "validator": {
+        "status": "PRESERVED_ACCEPTED_WR01",
+        "review": {
+          "blockers": [],
+          "checks": {
+            "RV01": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "The maturity analysis uses the retained Q3 disclosure."
+            },
+            "RV02": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Near-term resources and medium-term maturity gaps corroborate the financing-risk profile."
+            },
+            "RV03": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Financial capacity coexists with material refinancing dependence."
+            },
+            "RV04": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "The retained three-month base surplus and adverse haircut deficit are consistent with the disclosed calculation."
+            },
+            "RV05": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Haircuts are sensitivities, not observed losses or certified accessible funding."
+            },
+            "RV06": {
+              "refs": [
+                "public-rubric-review",
+                "q3-bank-metrics"
+              ],
+              "statement": "Behavioral deposits, collateral accessibility and the negative twelve-month gap constrain the band."
+            }
+          },
+          "disposition": "ACCEPTED_WITH_LIMITATIONS",
+          "proposalHash": "e1c2c3524784c9508d8fcb88fcb7957743bebdc85c44c73132969887cebe6733"
+        }
+      },
+      "evidenceClassification": [
+        "ACCEPTED_WR01_BOUND_EVIDENCE"
+      ],
+      "effectivePoints": 2,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/5",
+        "rowHash": "c3373e1afd4cb2e4b0fb87c7ced4857e1a3da3a60e6ff37b6af325df5a0d4d90"
+      }
+    },
+    {
+      "id": "FH-STRESS",
+      "max": 5,
+      "category": "FH",
+      "points": 2,
+      "band": "MATERIAL_STRESS_VULNERABILITY",
+      "route": "A_ANALYST_RISK",
+      "basis": "NOVEMBER_INCREMENTAL_Q3_BANK_WP2",
+      "refs": [
+        "wp2",
+        "q3presentation",
+        "c3",
+        "wp5"
+      ],
+      "limitations": [
+        "Combined sensitivities show material vulnerability; modeled group capital remains meaningful. No verified replacement funding, current standalone prudential headroom, CET1 or survival conclusion."
+      ],
+      "validator": {
+        "rubricId": "FH-STRESS",
+        "points": 2,
+        "band": "MATERIAL_STRESS_VULNERABILITY",
+        "maxPoints": 5,
+        "route": "A_ANALYST_RISK",
+        "gaps": [],
+        "totalScore": null,
+        "productionEligible": false,
+        "publicationAuthorized": false,
+        "assessmentMethod": "A_ANALYST_RISK",
+        "maximumEligiblePoints": 4,
+        "routeSelectionReason": "FULL_DETAIL_INSUFFICIENT_RISK_PROFILE_QUALIFIED",
+        "routes": {
+          "B": {
+            "maximumEligiblePoints": 5,
+            "points": null,
+            "band": null,
+            "gaps": [
+              "FUNDING_RESPONSE",
+              "CAPITAL_CONCLUSION_UNRESOLVED"
+            ],
+            "disposition": "INSUFFICIENT_DETAIL"
+          },
+          "A": {
+            "evaluated": true,
+            "maximumEligiblePoints": 4,
+            "points": 2,
+            "band": "MATERIAL_STRESS_VULNERABILITY",
+            "gaps": [],
+            "analyst": {
+              "proposed": {
+                "band": "MATERIAL_STRESS_VULNERABILITY",
+                "points": 2
+              },
+              "conclusion": "MATERIAL_STRESS_VULNERABILITY",
+              "economicRationale": "Observed worsening migration and approximate 30% real-estate concentration coexist with a three-month funding gap under a bounded haircut and capital sensitivities.",
+              "higherBand": "A three-month haircut generates a material gap and no verified replacement capacity closes it. Resilience and manageable pressure are not established.",
+              "lowerBand": "Observed first-month surplus, profit and positive modeled capital across scenarios are counterevidence to severe fragility or critical failure.",
+              "findings": {
+                "materialPressure": {
+                  "rationale": "Normal quarterly specific provisions rose 282 to 755bn; NPL balances rose 9,171 to 11,048bn. Q3 90-day ladder changes from surplus to 13,764bn deficit at 10% haircut.",
+                  "refs": [
+                    "wp2",
+                    "q3presentation",
+                    "c3",
+                    "wp5"
+                  ],
+                  "basis": "QUALIFIED_EVIDENCE"
+                },
+                "economicVulnerability": {
+                  "rationale": "Reported approximately 30% real-estate share of consolidated total credit and deterioration are distinct exposure and migration evidence. Combined funding and credit sensitivity consumes meaningful economic capacity.",
+                  "refs": [
+                    "wp2",
+                    "q3presentation",
+                    "c3",
+                    "wp5"
+                  ],
+                  "basis": "QUALIFIED_EVIDENCE"
+                }
+              },
+              "counterevidence": [
+                {
+                  "refs": [
+                    "wp2",
+                    "q3presentation",
+                    "c3",
+                    "wp5"
+                  ],
+                  "rationale": "Combined sensitivities show material vulnerability; modeled group capital remains meaningful. No verified replacement funding, current standalone prudential headroom, CET1 or survival conclusion.",
+                  "disposition": "BOUNDED_LIMITATION",
+                  "effectOnBand": "Supports material vulnerability; higher and lower bands lack affirmative support."
+                }
+              ],
+              "assumptions": [
+                "Funding premium is charged on the deficit for 90 days; the gap itself is not charged as a loss.",
+                "Provision moves and 5% real-estate concentration losses are alternative sensitivities. The rounded issuer exposure is not identical to the FY core-only scope."
+              ],
+              "limitations": [
+                "Combined sensitivities show material vulnerability; modeled group capital remains meaningful. No verified replacement funding, current standalone prudential headroom, CET1 or survival conclusion."
+              ]
+            },
+            "invalidated": false
+          }
+        },
+        "assessmentObjective": "PUBLIC_FINANCIAL_RISK_PROFILE",
+        "bandSemantics": "ANALYST_RISK_PROFILE_V1_2",
+        "methodologyVersion": "wp2-financial-health-analyst-risk-v1.2.0",
+        "selectedBand": "MATERIAL_STRESS_VULNERABILITY",
+        "selectedPoints": 2,
+        "actionabilityRestrictions": [
+          "RESEARCH_ONLY",
+          "NO_DIRECT_ADEQUACY_OR_SURVIVAL_CERTIFICATION",
+          "NO_FORMAL_GATE_CREDIT",
+          "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+        ],
+        "qualification": {
+          "assessmentMethod": "A_ANALYST_RISK",
+          "assessmentObjective": "PUBLIC_FINANCIAL_RISK_PROFILE",
+          "bandSemantics": "ANALYST_RISK_PROFILE_V1_2",
+          "methodologyVersion": "wp2-financial-health-analyst-risk-v1.2.0",
+          "selectedBand": "MATERIAL_STRESS_VULNERABILITY",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 4,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_DIRECT_ADEQUACY_OR_SURVIVAL_CERTIFICATION",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ]
+        }
+      },
+      "confidence": 6,
+      "validity": "CONFIRMED_CURRENT",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "SCENARIO_ASSUMPTION",
+        "ANALYST_JUDGMENT"
+      ],
+      "historicalPoints": 2,
+      "directCurrentPoints": 2,
+      "formalLiquidityAdequacy": "NOT_ASSESSED",
+      "formalStressSurvivability": "NOT_ASSESSED",
+      "effectivePoints": 2,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/6",
+        "rowHash": "5fa3d0565bee90f6763571c3c582b697c3c9ef09642611938faa161d04d41d31"
+      }
+    },
+    {
+      "id": "GQ-HIST",
+      "max": 5,
+      "category": "GQ",
+      "points": 3,
+      "band": "MODERATE_VALUE_CREATING_GROWTH_PROFILE",
+      "route": "METHOD_A",
+      "basis": "ACCEPTED_WR01_SAME_CUTOFF_REFERENCE",
+      "validity": "CONFIRMED_CURRENT",
+      "refs": [
+        "wr01",
+        "wr01Freeze",
+        "wr01Acceptance"
+      ],
+      "evidencePins": {
+        "h1-bank": "6e96295b4160c0a15859b165442309d50f6f158796c9ffaa5d38f129b02cb740",
+        "h1-capital-pdf": "4cb30adc1c373a16697a414cf9d45c50b36f9bce2439b566b4f533de66ed3b43",
+        "h1-statement-pdf": "e8f4af748f112560e7412059a59bb0e740b87e83fce9ca18e98cc20f7f1bcb48",
+        "historical-GQ-HIST": "be17884efec95588ec486a72cf6e5f7750caa843fc1f67d792ff3943fafb88cc",
+        "parent-earnings": "6e0cce569165ecd992ed370d564d182b2105194228e8aca10cbc77f111520236",
+        "q3-balance": "2b72a96e16620b0699c81cfa2a102bdd817abfbc2069916b03fd91d06edbfbd4",
+        "q3-statement-pdf": "100fd25134479d23a26dd5444853394b77d4966af3bd9aa5e9ea0145d0dba47f"
+      },
+      "limitations": [
+        "Retained evidence only. October conclusions are historical context. November subsequent-event coverage is incomplete."
+      ],
+      "confidence": 6,
+      "validator": {
+        "status": "PRESERVED_ACCEPTED_WR01",
+        "review": {
+          "blockers": [],
+          "checks": {
+            "RV01": {
+              "refs": [
+                "parent-earnings"
+              ],
+              "statement": "Nine-month comparative parent earnings use matching reported periods."
+            },
+            "RV02": {
+              "refs": [
+                "parent-earnings"
+              ],
+              "statement": "Retained financial results establish positive observed earnings growth."
+            },
+            "RV03": {
+              "refs": [
+                "parent-earnings",
+                "historical-GQ-HIST"
+              ],
+              "statement": "Moderate public growth is supported without asserting fully normalized per-share growth."
+            },
+            "RV04": {
+              "refs": [
+                "parent-earnings"
+              ],
+              "statement": "9M earnings growth is approximately 18%; September LTM growth versus FY2025 is approximately 13.2%."
+            },
+            "RV05": {
+              "refs": [
+                "parent-earnings",
+                "historical-GQ-HIST"
+              ],
+              "statement": "The selected band preserves attribution and normalization limitations."
+            },
+            "RV06": {
+              "refs": [
+                "parent-earnings",
+                "historical-GQ-HIST"
+              ],
+              "statement": "Share changes and subsidiary economics prevent a stronger persistent-growth conclusion."
+            }
+          },
+          "disposition": "ACCEPTED_WITH_LIMITATIONS",
+          "proposalHash": "572e18643e2be5aa63fd7ebc9e0ced62f800966aa22b4e8917cc4dd57291e8ea"
+        }
+      },
+      "evidenceClassification": [
+        "ACCEPTED_WR01_BOUND_EVIDENCE"
+      ],
+      "effectivePoints": 3,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/7",
+        "rowHash": "2b46e93cf2ea6079ed08f7f4ed76b94038edd25635aa50e19ac0a77670cd761c"
+      }
+    },
+    {
+      "id": "GQ-FWD",
+      "max": 5,
+      "category": "GQ",
+      "points": 3,
+      "band": "MODERATE_GROWTH_OUTLOOK_WITH_MATERIAL_CONSTRAINTS",
+      "route": "A_PROFILE",
+      "basis": "FY2025_PLUS_Q3_2026",
+      "refs": [
+        "mix",
+        "migration",
+        "valuation"
+      ],
+      "limitations": [
+        "FY fee momentum extends into Q3, but CIBG concentration, flat NAPAS share, lower CASA and worsening credit limit extrapolation."
+      ],
+      "validator": {
+        "rubricId": "GQ-FWD",
+        "maxPoints": 5,
+        "totalScore": null,
+        "productionEligible": false,
+        "publicationAuthorized": false,
+        "points": 3,
+        "band": "MODERATE_GROWTH_OUTLOOK_WITH_MATERIAL_CONSTRAINTS",
+        "route": "A_PROFILE",
+        "gaps": [],
+        "invalidated": false,
+        "analyst": {
+          "id": "GQ-FWD",
+          "normalization": "BANK",
+          "scopeAligned": true,
+          "direct": {
+            "proposal": null,
+            "evidence": {
+              "runway": {
+                "rationale": "FY net fee growth 9.07%, main-bank adoption approximately 25% to 28%, and 9M net fees 8,444 to 11,823bn.",
+                "refs": [
+                  "mix"
+                ]
+              },
+              "reinvestment": {
+                "rationale": "Established payment distribution and reported technology spend; deploying more assets requires capital and funding.",
+                "refs": [
+                  "mix",
+                  "deployment"
+                ]
+              },
+              "funding": {
+                "rationale": "CASA declined 2.8pp sequentially and NIM LTM dropped 3.8% to 3.5%.",
+                "refs": [
+                  "mix"
+                ]
+              },
+              "execution": {
+                "rationale": "Retail net fees 3,156 to 3,787bn and CIBG fees 5,047 to 7,318bn; corroborates monetization beyond adoption alone.",
+                "refs": [
+                  "mix"
+                ]
+              },
+              "multi_year_opportunity": {
+                "rationale": "FY and comparable interim evidence supports a multi-year but constrained fee runway, not a high conviction lending extrapolation.",
+                "refs": [
+                  "mix",
+                  "migration"
+                ]
+              }
+            },
+            "detailGap": "DETAILED_CONVERSION_AND_FUNDING_UNAVAILABLE",
+            "knownAdverse": false
+          },
+          "profile": {
+            "proposal": {
+              "band": "MODERATE_GROWTH_OUTLOOK_WITH_MATERIAL_CONSTRAINTS",
+              "points": 3,
+              "rationale": "FY and comparable interim evidence supports a multi-year but constrained fee runway, not a high conviction lending extrapolation.",
+              "higher": "CIBG concentration, credit and funding weaken visibility.",
+              "lower": "Both retail and CIBG fees grew on a like-for-like basis alongside repeated adoption."
+            },
+            "evidence": {
+              "runway": {
+                "rationale": "FY net fee growth 9.07%, main-bank adoption approximately 25% to 28%, and 9M net fees 8,444 to 11,823bn.",
+                "refs": [
+                  "mix"
+                ]
+              },
+              "reinvestment": {
+                "rationale": "Established payment distribution and reported technology spend; deploying more assets requires capital and funding.",
+                "refs": [
+                  "mix",
+                  "deployment"
+                ]
+              },
+              "funding": {
+                "rationale": "CASA declined 2.8pp sequentially and NIM LTM dropped 3.8% to 3.5%.",
+                "refs": [
+                  "mix"
+                ]
+              },
+              "execution": {
+                "rationale": "Retail net fees 3,156 to 3,787bn and CIBG fees 5,047 to 7,318bn; corroborates monetization beyond adoption alone.",
+                "refs": [
+                  "mix"
+                ]
+              },
+              "multi_year_opportunity": {
+                "rationale": "FY and comparable interim evidence supports a multi-year but constrained fee runway, not a high conviction lending extrapolation.",
+                "refs": [
+                  "mix",
+                  "migration"
+                ]
+              }
+            },
+            "reason": "FY fee momentum extends into Q3, but CIBG concentration, flat NAPAS share, lower CASA and worsening credit limit extrapolation."
+          },
+          "counter": [
+            {
+              "rationale": "FY fee momentum extends into Q3, but CIBG concentration, flat NAPAS share, lower CASA and worsening credit limit extrapolation.",
+              "refs": [
+                "mix",
+                "migration"
+              ],
+              "disposition": "BOUNDED_LIMITATION",
+              "effectOnBand": "Restricts score to moderate; observed revenue and adoption gains remain."
+            }
+          ],
+          "limitations": [
+            "FY fee momentum extends into Q3, but CIBG concentration, flat NAPAS share, lower CASA and worsening credit limit extrapolation."
+          ],
+          "assumptions": [
+            "Forward path is a sensitivity; loan growth and industrial cash measures are not direct proxies for bank income."
+          ],
+          "scenarios": [
+            {
+              "name": "BEAR",
+              "revenue": 43836.8678405478,
+              "years": 5,
+              "growth": 0.05647252101085787,
+              "margin": 0.3508761599188005,
+              "reinvestment": 0.3508761599187992,
+              "workingCapital": "BANK illustration retains the underlying loan and deposit forecast; generic cash columns are inapplicable.",
+              "funding": "Growth follows the retained WP5 capital-constrained operating paths.",
+              "rationale": "Income is projected NII plus modeled noninterest income. Margin is common earnings/income. Reinvestment is retained common earnings/income. Generic industrial EBIT/cash proxy outputs are excluded.",
+              "refs": [
+                "mix",
+                "valuation"
+              ]
+            },
+            {
+              "name": "BASE",
+              "revenue": 42202.1543513025,
+              "years": 5,
+              "growth": 0.04200000000000004,
+              "margin": 0.3700978872403844,
+              "reinvestment": 0.11102936617211547,
+              "workingCapital": "BANK illustration retains the underlying loan and deposit forecast; generic cash columns are inapplicable.",
+              "funding": "Growth follows the retained WP5 capital-constrained operating paths.",
+              "rationale": "Income is projected NII plus modeled noninterest income. Margin is common earnings/income. Reinvestment is retained common earnings/income. Generic industrial EBIT/cash proxy outputs are excluded.",
+              "refs": [
+                "mix",
+                "valuation"
+              ]
+            },
+            {
+              "name": "BULL",
+              "revenue": 42574.16158848343,
+              "years": 5,
+              "growth": 0.06000000000000005,
+              "margin": 0.388477862779578,
+              "reinvestment": 0.1165433588338733,
+              "workingCapital": "BANK illustration retains the underlying loan and deposit forecast; generic cash columns are inapplicable.",
+              "funding": "Growth follows the retained WP5 capital-constrained operating paths.",
+              "rationale": "Income is projected NII plus modeled noninterest income. Margin is common earnings/income. Reinvestment is retained common earnings/income. Generic industrial EBIT/cash proxy outputs are excluded.",
+              "refs": [
+                "mix",
+                "valuation"
+              ]
+            }
+          ]
+        },
+        "qualification": {
+          "methodologyVersion": "wp3-growth-quality-v1.0.0",
+          "assessmentMethod": "A_PROFILE",
+          "assessmentObjective": "GQ-FWD",
+          "bandSemantics": "APPROVED_PUBLIC_GROWTH_PROFILE_V1",
+          "selectedBand": "MODERATE_GROWTH_OUTLOOK_WITH_MATERIAL_CONSTRAINTS",
+          "selectedPoints": 3,
+          "maximumEligiblePoints": 4,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ]
+        },
+        "routes": {
+          "B": {
+            "points": null,
+            "gaps": [
+              "DETAILED_CONVERSION_AND_FUNDING_UNAVAILABLE",
+              "conversion",
+              "downside"
+            ]
+          },
+          "PX02": null,
+          "A": {
+            "evaluated": true,
+            "proposal": {
+              "band": "MODERATE_GROWTH_OUTLOOK_WITH_MATERIAL_CONSTRAINTS",
+              "points": 3,
+              "rationale": "FY and comparable interim evidence supports a multi-year but constrained fee runway, not a high conviction lending extrapolation.",
+              "higher": "CIBG concentration, credit and funding weaken visibility.",
+              "lower": "Both retail and CIBG fees grew on a like-for-like basis alongside repeated adoption."
+            },
+            "points": 3,
+            "gaps": []
+          }
+        }
+      },
+      "confidence": 6,
+      "validity": "CONFIRMED_CURRENT",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_JUDGMENT"
+      ],
+      "effectivePoints": 3,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/8",
+        "rowHash": "7455e5ab91b2d88ef1e5e13abe75c9df278c26edca276d410f10282c2e318363"
+      }
+    },
+    {
+      "id": "GQ-INC",
+      "max": 5,
+      "category": "GQ",
+      "points": 2,
+      "band": "MIXED_OR_DETERIORATING_CAPITAL_PRODUCTIVITY",
+      "route": "METHOD_A",
+      "basis": "ACCEPTED_WR01_SAME_CUTOFF_REFERENCE",
+      "validity": "CONFIRMED_CURRENT",
+      "refs": [
+        "wr01",
+        "wr01Freeze",
+        "wr01Acceptance"
+      ],
+      "evidencePins": {
+        "historical-GQ-INC": "fb6fd6d38a168ecd84fcd46d48368895afeedfb8fb02d4cf8872acc27691edef",
+        "incremental-rubric-review": "f582533c4d1e46769184ab55cbed99785d510511a7999c75b3c17f6ccfa01647",
+        "parent-earnings": "6e0cce569165ecd992ed370d564d182b2105194228e8aca10cbc77f111520236",
+        "q3-balance": "2b72a96e16620b0699c81cfa2a102bdd817abfbc2069916b03fd91d06edbfbd4",
+        "q3-statement-pdf": "100fd25134479d23a26dd5444853394b77d4966af3bd9aa5e9ea0145d0dba47f"
+      },
+      "limitations": [
+        "Retained evidence only. October conclusions are historical context. November subsequent-event coverage is incomplete."
+      ],
+      "confidence": 6,
+      "validator": {
+        "status": "PRESERVED_ACCEPTED_WR01",
+        "review": {
+          "blockers": [],
+          "checks": {
+            "RV01": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Historical windows and capital adjustments remain explicitly differentiated."
+            },
+            "RV02": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Multiple retained windows establish variation in incremental economic productivity."
+            },
+            "RV03": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Recovery-period returns do not establish consistently attractive incremental returns."
+            },
+            "RV04": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Capital transaction adjustments and denominator sensitivity remain recognized."
+            },
+            "RV05": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Mixed productivity is more defensible than selecting only favorable recovery windows."
+            },
+            "RV06": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Start-point and subsidiary economics prevent a robust favorable return-spread conclusion."
+            }
+          },
+          "disposition": "ACCEPTED_WITH_LIMITATIONS",
+          "proposalHash": "e293510293454f1ff905ff7db28de295a74cb883819ae92eead2d0629eccde99"
+        }
+      },
+      "evidenceClassification": [
+        "ACCEPTED_WR01_BOUND_EVIDENCE"
+      ],
+      "effectivePoints": 2,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/9",
+        "rowHash": "9a73ba6d5cd4ff3f609974f15deb6961d0352079441ad11bc76881152956e90f"
+      }
+    },
+    {
+      "id": "IC-IND",
+      "max": 4,
+      "category": "IC",
+      "points": 2,
+      "band": "MIXED_INDUSTRY_STRUCTURE_PROFILE",
+      "route": "METHOD_A",
+      "basis": "ACCEPTED_WR01_SAME_CUTOFF_REFERENCE",
+      "validity": "CONFIRMED_CURRENT",
+      "refs": [
+        "wr01",
+        "wr01Freeze",
+        "wr01Acceptance"
+      ],
+      "evidencePins": {
+        "historical-IC-IND": "bf3b93cf73fea0da4861bd8e69503fc4f4d5a31abcf72d6e9926e55d9e5e7dca",
+        "public-rubric-review": "273392a504d2d6d45ff3e537e8b1e546caeea8159aaf5a1b88cac7972aca7882"
+      },
+      "limitations": [
+        "Retained evidence only. October conclusions are historical context. November subsequent-event coverage is incomplete."
+      ],
+      "confidence": 6,
+      "validator": {
+        "status": "PRESERVED_ACCEPTED_WR01",
+        "review": {
+          "blockers": [],
+          "checks": {
+            "RV01": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "The industry samples retain their different definitions and periods."
+            },
+            "RV02": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Industry credit opportunities coexist with funding, margin and asset-quality pressures."
+            },
+            "RV03": {
+              "refs": [
+                "public-rubric-review",
+                "historical-IC-IND"
+              ],
+              "statement": "Affirmative evidence supports mixed industry economics."
+            },
+            "RV04": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Separate samples are not merged into a synthetic comparable time series."
+            },
+            "RV05": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Mixed is more defensible than structurally attractive."
+            },
+            "RV06": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Funding competition and technology costs limit favorable structural conclusions."
+            }
+          },
+          "disposition": "ACCEPTED_WITH_LIMITATIONS",
+          "proposalHash": "10f4c92a76343a207a4f70ec36fc95d7deb812d535fa0618b48c616bbd04983a"
+        }
+      },
+      "evidenceClassification": [
+        "ACCEPTED_WR01_BOUND_EVIDENCE"
+      ],
+      "effectivePoints": 2,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/10",
+        "rowHash": "881b7d864e49c81180ad6b76f6b95dd0f3f0e6042a1c96ca7782f5056619b2c5"
+      }
+    },
+    {
+      "id": "IC-POS",
+      "max": 4,
+      "category": "IC",
+      "points": 2,
+      "band": "ESTABLISHED_COMPETITIVE_CAPABILITY_PROFILE",
+      "route": "METHOD_A",
+      "basis": "ACCEPTED_WR01_SAME_CUTOFF_REFERENCE",
+      "validity": "CONFIRMED_CURRENT",
+      "refs": [
+        "wr01",
+        "wr01Freeze",
+        "wr01Acceptance"
+      ],
+      "evidencePins": {
+        "historical-IC-POS": "0617b04743531e2b9fd775ce9d1c7d3603e9e5ae01fa92d2c4350d69c187cd58",
+        "public-rubric-review": "273392a504d2d6d45ff3e537e8b1e546caeea8159aaf5a1b88cac7972aca7882",
+        "q3-bank-metrics": "9ea947fcd0416f60896b29900de1d0de2d132be474fe7fb14fdd76f01b91d1f1"
+      },
+      "limitations": [
+        "Retained evidence only. October conclusions are historical context. November subsequent-event coverage is incomplete."
+      ],
+      "confidence": 6,
+      "validator": {
+        "status": "PRESERVED_ACCEPTED_WR01",
+        "review": {
+          "blockers": [],
+          "checks": {
+            "RV01": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Payments and issuer participation observations retain their declared denominators."
+            },
+            "RV02": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Retained NAPAS and issuer evidence supports actual market access and delivery."
+            },
+            "RV03": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Observed commercial participation supports established competitive capability."
+            },
+            "RV04": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Incoming and outgoing transaction shares have distinct denominators."
+            },
+            "RV05": {
+              "refs": [
+                "public-rubric-review"
+              ],
+              "statement": "Exact market rank is not inferred from awards or internal scale."
+            },
+            "RV06": {
+              "refs": [
+                "public-rubric-review",
+                "q3-bank-metrics"
+              ],
+              "statement": "Weaker funding economics and limited peer comparisons prevent a strong relative-position band."
+            }
+          },
+          "disposition": "ACCEPTED_WITH_LIMITATIONS",
+          "proposalHash": "f983ac76ee59d540b9865011ca1ddc357d5484af69e502c74f9aa0b6f35b7a64"
+        }
+      },
+      "evidenceClassification": [
+        "ACCEPTED_WR01_BOUND_EVIDENCE"
+      ],
+      "effectivePoints": 2,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/11",
+        "rowHash": "8746895e8c08197286732f1a262e79fd1ca717e20b72ddb1702420861f113c13"
+      }
+    },
+    {
+      "id": "IC-CYCLE",
+      "max": 2,
+      "category": "IC",
+      "points": 1,
+      "band": "MIXED_OR_BALANCED_CYCLE_EXPOSURE",
+      "route": "A_PROFILE",
+      "basis": "FY2025_PLUS_Q3_2026",
+      "refs": [
+        "mix",
+        "migration"
+      ],
+      "limitations": [
+        "Lending demand and fee activity offset margin compression and adverse credit migration. Regulatory capital is excluded from the upside."
+      ],
+      "validator": {
+        "rubricId": "IC-CYCLE",
+        "maxPoints": 2,
+        "totalScore": null,
+        "productionEligible": false,
+        "publicationAuthorized": false,
+        "points": 1,
+        "band": "MIXED_OR_BALANCED_CYCLE_EXPOSURE",
+        "route": "A_PROFILE",
+        "gaps": [],
+        "invalidated": false,
+        "analyst": {
+          "id": "IC-CYCLE",
+          "normalization": "BANK",
+          "scope": {
+            "issuer": "TCB",
+            "industry": "Vietnam commercial banking",
+            "segment": "Consolidated bank and reported fee segments",
+            "product": "Credit, funding and transactions",
+            "geography": "Vietnam",
+            "customers": "Retail and corporate",
+            "comparators": "TCB same-presentation comparisons",
+            "period": "FY2025 foundation, Q3/9M2026 vs comparable periods",
+            "consolidation": "Issuer consolidated metrics; fees on disclosed segment scopes",
+            "associates": "No look-through inference",
+            "representativeness": "TCB exposure rather than system-wide cycle forecast"
+          },
+          "evidenceFamilies": {
+            "cycle": {
+              "origin": "ISSUER",
+              "ref": "mix"
+            }
+          },
+          "ownership": [
+            {
+              "family": "cycle",
+              "refs": [
+                "mix",
+                "migration"
+              ],
+              "primary": "IC-CYCLE",
+              "channel": "Demand/repricing versus cyclical asset deterioration",
+              "secondary": [
+                "IC-CYCLE"
+              ],
+              "commonDependency": "Consolidated operating comparison",
+              "independence": "Distinct from platform adoption and stress solvency",
+              "duplication": "No capital buffer credit or incremental allocation attribution",
+              "counterevidence": "Margin and credit deteriorated",
+              "admission": "Retained issuer disclosure, retrospective research use"
+            }
+          ],
+          "direct": {
+            "proposal": null,
+            "evidence": {},
+            "gap": "NORMALIZED_ASYMMETRY_OR_SURVIVABILITY_UNAVAILABLE",
+            "knownAdverse": false
+          },
+          "profile": {
+            "proposal": {
+              "band": "MIXED_OR_BALANCED_CYCLE_EXPOSURE",
+              "points": 1,
+              "rationale": "Lending demand and fee activity offset margin compression and adverse credit migration. Regulatory capital is excluded from the upside.",
+              "higher": "No demonstrated normalized favorable forward asymmetry.",
+              "lower": "Same-scope demand and fee activity remain positive."
+            },
+            "evidence": {
+              "demand": {
+                "rationale": "YTD same-presentation credit growth remained positive, 16.8% versus 16.3%.",
+                "refs": [
+                  "mix"
+                ]
+              },
+              "comparable_trends": {
+                "rationale": "LTM NIM 3.8% to 3.5%; net fee growth 40.0% in comparable nine-month windows.",
+                "refs": [
+                  "mix"
+                ]
+              },
+              "normalization": {
+                "rationale": "Separate bank spreads and credit migration from secular payments adoption and formal capital.",
+                "refs": [
+                  "mix",
+                  "migration"
+                ]
+              },
+              "forward_risk": {
+                "rationale": "Lower CASA and higher normal specific provision limit favorable cycle asymmetry.",
+                "refs": [
+                  "mix",
+                  "migration"
+                ]
+              },
+              "vulnerability": {
+                "rationale": "NPL increased sequentially, and collections/write-offs are combined in migration.",
+                "refs": [
+                  "migration"
+                ]
+              },
+              "mixed_exposure": {
+                "rationale": "Lending demand and fee activity offset margin compression and adverse credit migration. Regulatory capital is excluded from the upside.",
+                "refs": [
+                  "mix",
+                  "migration"
+                ]
+              },
+              "cycle_upside": {
+                "rationale": "Credit volumes and transaction fee demand support the positive side.",
+                "refs": [
+                  "mix"
+                ]
+              },
+              "cycle_downside": {
+                "rationale": "NIM, CASA, provision and migration point to downside.",
+                "refs": [
+                  "mix",
+                  "migration"
+                ]
+              }
+            },
+            "reason": "Lending demand and fee activity offset margin compression and adverse credit migration. Regulatory capital is excluded from the upside."
+          },
+          "assumptions": [
+            "No decomposition claims an exact cyclical contribution."
+          ],
+          "limitations": [
+            "Lending demand and fee activity offset margin compression and adverse credit migration. Regulatory capital is excluded from the upside."
+          ],
+          "counter": [
+            {
+              "rationale": "Credit cost and funding conditions deteriorated despite demand.",
+              "refs": [
+                "mix",
+                "migration"
+              ],
+              "disposition": "BOUNDED_LIMITATION",
+              "effectOnBand": "Prevents favorable cycle conclusion."
+            }
+          ]
+        },
+        "qualification": {
+          "methodologyVersion": "wp4-industry-competitive-position-v1.0.0",
+          "assessmentMethod": "A_PROFILE",
+          "assessmentObjective": "IC-CYCLE",
+          "bandSemantics": "PUBLIC_INDUSTRY_PROFILE_V1",
+          "selectedBand": "MIXED_OR_BALANCED_CYCLE_EXPOSURE",
+          "selectedPoints": 1,
+          "economicScope": {
+            "issuer": "TCB",
+            "industry": "Vietnam commercial banking",
+            "segment": "Consolidated bank and reported fee segments",
+            "product": "Credit, funding and transactions",
+            "geography": "Vietnam",
+            "customers": "Retail and corporate",
+            "comparators": "TCB same-presentation comparisons",
+            "period": "FY2025 foundation, Q3/9M2026 vs comparable periods",
+            "consolidation": "Issuer consolidated metrics; fees on disclosed segment scopes",
+            "associates": "No look-through inference",
+            "representativeness": "TCB exposure rather than system-wide cycle forecast"
+          },
+          "economicChannels": [
+            {
+              "family": "cycle",
+              "primary": "IC-CYCLE",
+              "channel": "Demand/repricing versus cyclical asset deterioration",
+              "independence": "Distinct from platform adoption and stress solvency"
+            }
+          ],
+          "maximumEligiblePoints": 1,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ]
+        },
+        "routes": {
+          "B": {
+            "points": null,
+            "gaps": [
+              "cycle",
+              "forward_asymmetry",
+              "survivability",
+              "normalization",
+              "downside",
+              "recovery",
+              "NORMALIZED_ASYMMETRY_OR_SURVIVABILITY_UNAVAILABLE"
+            ]
+          },
+          "PX03": null,
+          "A": {
+            "evaluated": true,
+            "proposal": {
+              "band": "MIXED_OR_BALANCED_CYCLE_EXPOSURE",
+              "points": 1,
+              "rationale": "Lending demand and fee activity offset margin compression and adverse credit migration. Regulatory capital is excluded from the upside.",
+              "higher": "No demonstrated normalized favorable forward asymmetry.",
+              "lower": "Same-scope demand and fee activity remain positive."
+            },
+            "points": 1,
+            "gaps": []
+          }
+        }
+      },
+      "confidence": 6,
+      "validity": "CONFIRMED_CURRENT",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_JUDGMENT"
+      ],
+      "effectivePoints": 1,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/12",
+        "rowHash": "7c560e35010ec219cfa9aaa6a0973e3cc0eab2dc7ac063df2e9a29a99c1353e3"
+      }
+    },
+    {
+      "id": "VAL-PRIMARY",
+      "max": 8,
+      "category": "VAL",
+      "points": 4,
+      "band": "Fair",
+      "route": "WP5_V2_ROUTE_A",
+      "basis": "NOVEMBER_REASSESSMENT",
+      "refs": [
+        "valuation"
+      ],
+      "limitations": [
+        "Higher bands lack downside support; the return rubric uses zero credited distributions."
+      ],
+      "validator": {
+        "status": "PRESERVED_EXECUTED_VALIDATOR",
+        "result": {
+          "id": "VAL-PRIMARY",
+          "points": 4,
+          "validity": "CONFIRMED_CURRENT",
+          "basis": "RECALCULATED_AT_CUTOFF",
+          "reviewCutoff": "2026-11-30",
+          "financialPeriod": "FY2025 audited / 2026Q3 incremental",
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "rationale": "Audited annual anchors and exact price/share binding; forecast, capital recognition and terminal sensitivity remain material.",
+            "total": 6
+          },
+          "routeQualification": {
+            "route": "A",
+            "methodology": "wp5-value-investing-analysis-v2.0.0",
+            "model": "VAL-PRIMARY",
+            "researchOnly": true,
+            "synthetic": false,
+            "marketDate": "2026-11-30",
+            "shareBasis": "Post-October ordinary shares; pro-rata bonus reconciled",
+            "freeze": "ed7b094034666f8eebdc370ba70b3d5caaf7d7abbf6c0a7c18f8310dffe68035",
+            "proposal": "8b44a83a0158a2de88f5a1c5dcb102112a5d0a5dc272ced8ebb76b48c0cebaaf",
+            "disposition": "ACCEPTED_WITH_LIMITATIONS"
+          },
+          "routes": {
+            "B": {
+              "model": null,
+              "method": null,
+              "points": null,
+              "band": null,
+              "proposal": null,
+              "gaps": [
+                "NO_INDEPENDENT_MODEL"
+              ],
+              "irr": null,
+              "downside": null,
+              "noRerating": null,
+              "mos": null,
+              "valueRange": null,
+              "conservativeValue": null,
+              "ceiling": 8,
+              "unconstrainedReturnBand": null,
+              "adverseVeto": null
+            },
+            "A": {
+              "model": "VAL-PRIMARY",
+              "method": "RESIDUAL_INCOME",
+              "points": 4,
+              "band": "Fair",
+              "valueRange": [
+                5260.108575490228,
+                20658.428925595603,
+                38103.06544660448
+              ],
+              "conservativeValue": 5260.108575490228,
+              "proposal": {
+                "points": 4,
+                "band": "Fair",
+                "rationale": "Central residual income is close to the exact entry price. Terminal ROE recovery and the weak conservative case limit the fair-value band.",
+                "higher": "Higher bands lack downside support; the return rubric uses zero credited distributions.",
+                "lower": "The central result and retained evidence support this conservative placement within the applicable rubric.",
+                "basisPrice": 20350,
+                "basisShares": 10629355539,
+                "strongerEvidence": false
+              },
+              "gaps": [],
+              "irr": 0.06696938914060546,
+              "downside": -0.11499841552315676,
+              "noRerating": 0.0334611974802842,
+              "mos": -2.8687414352665592,
+              "unconstrainedReturnBand": "Below 8%",
+              "ceiling": 6,
+              "adverseVeto": null
+            }
+          }
+        }
+      },
+      "confidence": 6,
+      "validity": "CONFIRMED_CURRENT",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_JUDGMENT"
+      ],
+      "effectivePoints": 4,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/13",
+        "rowHash": "391ff9b24e1d5668315548289fc089ceec42b7670e17551d803012779fb8ff80"
+      }
+    },
+    {
+      "id": "VAL-RET",
+      "max": 8,
+      "category": "VAL",
+      "points": 0,
+      "band": "Below 8%",
+      "route": "WP5_V2_ROUTE_A",
+      "basis": "NOVEMBER_REASSESSMENT",
+      "refs": [
+        "valuation"
+      ],
+      "limitations": [
+        "Higher bands lack downside support; the return rubric uses zero credited distributions."
+      ],
+      "validator": {
+        "status": "PRESERVED_EXECUTED_VALIDATOR",
+        "result": {
+          "id": "VAL-RET",
+          "points": 0,
+          "validity": "CONFIRMED_CURRENT",
+          "basis": "RECALCULATED_AT_CUTOFF",
+          "reviewCutoff": "2026-11-30",
+          "financialPeriod": "FY2025 audited / 2026Q3 incremental",
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "rationale": "Audited annual anchors and exact price/share binding; forecast, capital recognition and terminal sensitivity remain material.",
+            "total": 6
+          },
+          "routeQualification": {
+            "route": "A",
+            "methodology": "wp5-value-investing-analysis-v2.0.0",
+            "model": "VAL-RET",
+            "researchOnly": true,
+            "synthetic": false,
+            "marketDate": "2026-11-30",
+            "shareBasis": "Post-October ordinary shares; pro-rata bonus reconciled",
+            "freeze": "ed7b094034666f8eebdc370ba70b3d5caaf7d7abbf6c0a7c18f8310dffe68035",
+            "proposal": "8b44a83a0158a2de88f5a1c5dcb102112a5d0a5dc272ced8ebb76b48c0cebaaf",
+            "disposition": "ACCEPTED_WITH_LIMITATIONS"
+          },
+          "routes": {
+            "B": {
+              "model": null,
+              "method": null,
+              "points": null,
+              "band": null,
+              "proposal": null,
+              "gaps": [
+                "NO_INDEPENDENT_MODEL"
+              ],
+              "irr": null,
+              "downside": null,
+              "noRerating": null,
+              "mos": null,
+              "valueRange": null,
+              "conservativeValue": null,
+              "ceiling": 8,
+              "unconstrainedReturnBand": null,
+              "adverseVeto": null
+            },
+            "A": {
+              "model": "VAL-RET",
+              "method": "RESIDUAL_INCOME",
+              "points": 0,
+              "band": "Below 8%",
+              "valueRange": [
+                5260.108575490228,
+                20658.428925595603,
+                38103.06544660448
+              ],
+              "conservativeValue": 5260.108575490228,
+              "proposal": {
+                "points": 0,
+                "band": "Below 8%",
+                "rationale": "Uses the five-year end-book terminal proceeds with zero cash credit. Modeled-cash and no-rerating results are sensitivities.",
+                "higher": "Higher bands lack downside support; the return rubric uses zero credited distributions.",
+                "lower": "The central result and retained evidence support this conservative placement within the applicable rubric.",
+                "basisPrice": 20350,
+                "basisShares": 10629355539,
+                "strongerEvidence": false
+              },
+              "gaps": [],
+              "irr": 0.06696938914060546,
+              "downside": -0.11499841552315676,
+              "noRerating": 0.0334611974802842,
+              "mos": -2.8687414352665592,
+              "unconstrainedReturnBand": "Below 8%",
+              "ceiling": 6,
+              "adverseVeto": null
+            }
+          }
+        }
+      },
+      "confidence": 6,
+      "validity": "CONFIRMED_CURRENT",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_JUDGMENT"
+      ],
+      "effectivePoints": 0,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/14",
+        "rowHash": "f83685d0762834f346cd60e4fa146e570fd638cc31cac97540113355feba726c"
+      }
+    },
+    {
+      "id": "VAL-MOS",
+      "max": 4,
+      "category": "VAL",
+      "points": 0,
+      "band": "Poor asymmetry",
+      "route": "WP5_V2_ROUTE_A",
+      "basis": "NOVEMBER_REASSESSMENT",
+      "refs": [
+        "valuation"
+      ],
+      "limitations": [
+        "Higher bands lack downside support; the return rubric uses zero credited distributions."
+      ],
+      "validator": {
+        "status": "PRESERVED_EXECUTED_VALIDATOR",
+        "result": {
+          "id": "VAL-MOS",
+          "points": 0,
+          "validity": "CONFIRMED_CURRENT",
+          "basis": "RECALCULATED_AT_CUTOFF",
+          "reviewCutoff": "2026-11-30",
+          "financialPeriod": "FY2025 audited / 2026Q3 incremental",
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "rationale": "Audited annual anchors and exact price/share binding; forecast, capital recognition and terminal sensitivity remain material.",
+            "total": 6
+          },
+          "routeQualification": {
+            "route": "A",
+            "methodology": "wp5-value-investing-analysis-v2.0.0",
+            "model": "VAL-MOS",
+            "researchOnly": true,
+            "synthetic": false,
+            "marketDate": "2026-11-30",
+            "shareBasis": "Post-October ordinary shares; pro-rata bonus reconciled",
+            "freeze": "ed7b094034666f8eebdc370ba70b3d5caaf7d7abbf6c0a7c18f8310dffe68035",
+            "proposal": "8b44a83a0158a2de88f5a1c5dcb102112a5d0a5dc272ced8ebb76b48c0cebaaf",
+            "disposition": "ACCEPTED_WITH_LIMITATIONS"
+          },
+          "routes": {
+            "B": {
+              "model": null,
+              "method": null,
+              "points": null,
+              "band": null,
+              "proposal": null,
+              "gaps": [
+                "NO_INDEPENDENT_MODEL"
+              ],
+              "irr": null,
+              "downside": null,
+              "noRerating": null,
+              "mos": null,
+              "valueRange": null,
+              "conservativeValue": null,
+              "ceiling": 4,
+              "unconstrainedReturnBand": null,
+              "adverseVeto": null
+            },
+            "A": {
+              "model": "VAL-MOS",
+              "method": "RESIDUAL_INCOME",
+              "points": 0,
+              "band": "Poor asymmetry",
+              "valueRange": [
+                5260.108575490228,
+                20658.428925595603,
+                38103.06544660448
+              ],
+              "conservativeValue": 5260.108575490228,
+              "proposal": {
+                "points": 0,
+                "band": "Poor asymmetry",
+                "rationale": "Conservative residual income is below entry price; severe capital vulnerability, higher credit costs and lower terminal profitability can impair value.",
+                "higher": "Higher bands lack downside support; the return rubric uses zero credited distributions.",
+                "lower": "The central result and retained evidence support this conservative placement within the applicable rubric.",
+                "basisPrice": 20350,
+                "basisShares": 10629355539,
+                "strongerEvidence": false
+              },
+              "gaps": [],
+              "irr": 0.06696938914060546,
+              "downside": -0.11499841552315676,
+              "noRerating": 0.0334611974802842,
+              "mos": -2.8687414352665592,
+              "unconstrainedReturnBand": "Below 8%",
+              "ceiling": 3,
+              "adverseVeto": null
+            }
+          }
+        }
+      },
+      "confidence": 6,
+      "validity": "CONFIRMED_CURRENT",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_JUDGMENT"
+      ],
+      "effectivePoints": 0,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/15",
+        "rowHash": "b98eebe2bec8eff87305fe56701bd805910f5408a8d33d30e166cab4d0cdfb03"
+      }
+    },
+    {
+      "id": "RG-GOV",
+      "max": 4,
+      "category": "RG",
+      "points": 2,
+      "band": "Mixed concerns",
+      "route": "CANONICAL",
+      "basis": "ACCEPTED_WR01_SAME_CUTOFF_REFERENCE",
+      "validity": "CONFIRMED_CURRENT",
+      "refs": [
+        "wr01",
+        "wr01Freeze",
+        "wr01Acceptance"
+      ],
+      "evidencePins": {
+        "historical-RG-GOV": "30fc95ca7232eba3fc8837844ae4b6dcd2ecb2c4819aefdc60ea92c3e7a7b7b5",
+        "incremental-rubric-review": "f582533c4d1e46769184ab55cbed99785d510511a7999c75b3c17f6ccfa01647"
+      },
+      "limitations": [
+        "Retained evidence only. October conclusions are historical context. November subsequent-event coverage is incomplete."
+      ],
+      "confidence": 6,
+      "validator": {
+        "status": "PRESERVED_ACCEPTED_WR01",
+        "review": {
+          "blockers": [],
+          "checks": {
+            "RV01": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Retained audit and transaction disclosures retain their historical scope."
+            },
+            "RV02": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Audit, voting rights and related-party disclosure provide affirmative oversight evidence."
+            },
+            "RV03": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Disclosed governance practices coexist with unresolved transaction safeguards."
+            },
+            "RV04": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Board approval is not equivalent to independent pricing or conflict clearance."
+            },
+            "RV05": {
+              "refs": [
+                "incremental-rubric-review",
+                "historical-RG-GOV"
+              ],
+              "statement": "Mixed concerns is appropriate without asserting a governance veto."
+            },
+            "RV06": {
+              "refs": [
+                "incremental-rubric-review"
+              ],
+              "statement": "Pricing and conflict-review evidence limits a generally sound assessment."
+            }
+          },
+          "disposition": "ACCEPTED_WITH_LIMITATIONS",
+          "proposalHash": "4a78390c312543df1551a39014dc48c01a8cfc5b4d6c8a0abc1f4ed184bbe287"
+        }
+      },
+      "evidenceClassification": [
+        "ACCEPTED_WR01_BOUND_EVIDENCE"
+      ],
+      "effectivePoints": 2,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/16",
+        "rowHash": "f80b4158eb81cd9d9b76f0c18ccb5d75534b0a0b4caf78a57c27530019dd20c3"
+      }
+    },
+    {
+      "id": "RG-RISK",
+      "max": 4,
+      "category": "RG",
+      "points": null,
+      "band": null,
+      "route": "WP6_METHOD_A_FY2025_ONLY",
+      "basis": "FY2025_PLUS_ELIGIBLE_2026_REVIEW",
+      "refs": [
+        "issuer",
+        "it",
+        "risk",
+        "bos"
+      ],
+      "limitations": [
+        "FY WP6 Method A qualifies for exact research acceptance. No rule defines an automatic age expiry. November A has a substantive outcome-coverage rejection and the existing WP6 carry resolver only permits ROUTE_NOT_SUPPORTED gaps."
+      ],
+      "validator": {
+        "historical": {
+          "id": "RG-RISK",
+          "points": 2,
+          "policyEscalationRequired": false,
+          "reviewCutoff": "2025-12-31",
+          "validity": "CONFIRMED_CURRENT",
+          "basis": "CURRENT_DIRECT_RESEARCH",
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "total": 6,
+            "rationale": "Issuer outcome, limited period and incomplete enterprise loss measurement."
+          },
+          "findings": [],
+          "routeQualification": {
+            "route": "A",
+            "researchOnly": true,
+            "synthetic": false,
+            "freeze": "f9d14ab45e59be30fdec05a63697eec2d411ef0a855827c86f04d583f727d01b",
+            "proposal": "6cfbb9d10b6cff89224f2ddf151f90b35c3f84b4ff4dc8494df81815fd634b6e",
+            "disposition": "ACCEPTED_WITH_LIMITATIONS",
+            "researchResidualRisk": "ELEVATED_CONTROLLED",
+            "formalResidualRisk": "NOT_RATED",
+            "limits": "FY2025 measured evidence, published later and assessed retrospectively."
+          },
+          "routes": {
+            "A": {
+              "gaps": [],
+              "model": {
+                "route": "A",
+                "points": 2,
+                "band": "ELEVATED_CONTROLLED",
+                "researchStatus": "ELEVATED_CONTROLLED",
+                "topics": {
+                  "residual_risks": [
+                    "it",
+                    "risk",
+                    "bos"
+                  ],
+                  "mitigation": [
+                    "it",
+                    "risk",
+                    "bos"
+                  ],
+                  "distinct_channels": [
+                    "it",
+                    "risk",
+                    "bos"
+                  ]
+                },
+                "channels": [
+                  {
+                    "id": "CYBER",
+                    "exposure": "Security interruption",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Security interruption",
+                    "loss": "IT_AVAILABILITY",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "IT_AVAILABILITY",
+                    "control": {
+                      "stage": "EVIDENCED_EFFECTIVE",
+                      "refs": [
+                        "it"
+                      ],
+                      "through": "2025-12-31",
+                      "detail": "FY2025 issuer reported zero system availability impact across the detected cohort; no comparable 2026 outcome series.",
+                      "effectiveness": "Availability outcome only for detected FY2025 cohort."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "FY2025 issuer reported zero system availability impact across the detected cohort; no comparable 2026 outcome series.",
+                    "counterevidence": "FY2025 issuer reported zero system availability impact across the detected cohort; no comparable 2026 outcome series.",
+                    "distinct": true,
+                    "refs": [
+                      "it"
+                    ],
+                    "conclusion": "FY2025 issuer reported zero system availability impact across the detected cohort; no comparable 2026 outcome series.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  },
+                  {
+                    "id": "OPERATIONS",
+                    "exposure": "Process or failover disruption",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Process or failover disruption",
+                    "loss": "SERVICE_PROCESS",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "SERVICE_PROCESS",
+                    "control": {
+                      "stage": "PLANNED",
+                      "refs": [
+                        "bos"
+                      ],
+                      "through": "2025-12-31",
+                      "detail": "August backup testing notice establishes a planned test, with no observed effectiveness result.",
+                      "effectiveness": "August backup testing notice establishes a planned test, with no observed effectiveness result."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "August backup testing notice establishes a planned test, with no observed effectiveness result.",
+                    "counterevidence": "August backup testing notice establishes a planned test, with no observed effectiveness result.",
+                    "distinct": true,
+                    "refs": [
+                      "bos"
+                    ],
+                    "conclusion": "August backup testing notice establishes a planned test, with no observed effectiveness result.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  },
+                  {
+                    "id": "FRAUD",
+                    "exposure": "Customer impersonation or loss",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Customer impersonation or loss",
+                    "loss": "FRAUD_LOSS",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "FRAUD_LOSS",
+                    "control": {
+                      "stage": "IMPLEMENTED",
+                      "refs": [
+                        "it",
+                        "risk"
+                      ],
+                      "through": "2025-12-31",
+                      "detail": "2,642 malicious channels mitigated; realized loss reduction was qualitative.",
+                      "effectiveness": "2,642 malicious channels mitigated; realized loss reduction was qualitative."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "2,642 malicious channels mitigated; realized loss reduction was qualitative.",
+                    "counterevidence": "2,642 malicious channels mitigated; realized loss reduction was qualitative.",
+                    "distinct": true,
+                    "refs": [
+                      "it",
+                      "risk"
+                    ],
+                    "conclusion": "2,642 malicious channels mitigated; realized loss reduction was qualitative.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  },
+                  {
+                    "id": "RELATED_PARTY",
+                    "exposure": "Preferential pricing or conflict",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Preferential pricing or conflict",
+                    "loss": "RPT_TRANSFER",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "RPT_TRANSFER",
+                    "control": {
+                      "stage": "IMPLEMENTED",
+                      "refs": [
+                        "bos"
+                      ],
+                      "through": "2025-12-31",
+                      "detail": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome.",
+                      "effectiveness": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome.",
+                    "counterevidence": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome.",
+                    "distinct": true,
+                    "refs": [
+                      "bos"
+                    ],
+                    "conclusion": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  },
+                  {
+                    "id": "ECOSYSTEM",
+                    "exposure": "Cross-entity data exposure",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Cross-entity data exposure",
+                    "loss": "CROSS_ENTITY_EXPOSURE",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "CROSS_ENTITY_EXPOSURE",
+                    "control": {
+                      "stage": "IMPLEMENTED",
+                      "refs": [
+                        "it",
+                        "subs"
+                      ],
+                      "through": "2025-12-31",
+                      "detail": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded.",
+                      "effectiveness": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded.",
+                    "counterevidence": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded.",
+                    "distinct": true,
+                    "refs": [
+                      "it",
+                      "subs"
+                    ],
+                    "conclusion": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  }
+                ],
+                "rationale": "Significant observed exposure with implemented FY2025 controls and demonstrated cohort availability outcomes; residual operator, fraud, ecosystem and related-party channels remain.",
+                "lower": "Recorded remediation and availability outcomes oppose blanket weak controls.",
+                "higher": "Reported credential exposure, high-risk attempts and related-party uncertainty oppose a moderate or low-risk profile.",
+                "counterevidence": "Availability addresses one impact dimension; fraud and data harm can occur without downtime.",
+                "limits": "FY2025 measured evidence, published later and assessed retrospectively.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "confidenceRationale": "Issuer outcome, limited period and incomplete enterprise loss measurement.",
+                "materialContradiction": false
+              },
+              "points": 2
+            },
+            "B": {
+              "gaps": [
+                "ROUTE_NOT_SUPPORTED"
+              ],
+              "model": null,
+              "points": null
+            }
+          }
+        },
+        "current": {
+          "id": "RG-RISK",
+          "points": null,
+          "policyEscalationRequired": false,
+          "reviewCutoff": "2026-11-30",
+          "validity": "N/R",
+          "basis": null,
+          "confidence": null,
+          "findings": [],
+          "routeQualification": {
+            "route": null,
+            "researchOnly": true,
+            "synthetic": false,
+            "freeze": "f9d14ab45e59be30fdec05a63697eec2d411ef0a855827c86f04d583f727d01b",
+            "proposal": "9b3664723df678fa12db94a71ceebfa70a53cc4afe0cf21a325f16780312756d",
+            "disposition": "ACCEPTED_WITH_LIMITATIONS",
+            "researchResidualRisk": null,
+            "formalResidualRisk": "NOT_RATED",
+            "limits": "Measured FY2025 control effectiveness cannot be extended through November 2026 by an announcement."
+          },
+          "routes": {
+            "A": {
+              "gaps": [
+                "RESIDUAL_CONTROL_EFFECTIVENESS_UNQUALIFIED"
+              ],
+              "model": {
+                "route": "A",
+                "points": 2,
+                "band": "ELEVATED_CONTROLLED",
+                "researchStatus": "ELEVATED_CONTROLLED",
+                "topics": {
+                  "residual_risks": [
+                    "it",
+                    "risk",
+                    "bos"
+                  ],
+                  "mitigation": [
+                    "it",
+                    "risk",
+                    "bos"
+                  ],
+                  "distinct_channels": [
+                    "it",
+                    "risk",
+                    "bos"
+                  ]
+                },
+                "channels": [
+                  {
+                    "id": "CYBER",
+                    "exposure": "Security interruption",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Security interruption",
+                    "loss": "IT_AVAILABILITY",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "IT_AVAILABILITY",
+                    "control": {
+                      "stage": "IMPLEMENTED",
+                      "refs": [
+                        "it",
+                        "security2026"
+                      ],
+                      "through": "2025-12-31",
+                      "detail": "FY2025 issuer reported zero system availability impact across the detected cohort; no comparable 2026 outcome series.",
+                      "effectiveness": "Availability outcome only for detected FY2025 cohort."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "FY2025 issuer reported zero system availability impact across the detected cohort; no comparable 2026 outcome series.",
+                    "counterevidence": "FY2025 issuer reported zero system availability impact across the detected cohort; no comparable 2026 outcome series.",
+                    "distinct": true,
+                    "refs": [
+                      "it",
+                      "security2026"
+                    ],
+                    "conclusion": "FY2025 issuer reported zero system availability impact across the detected cohort; no comparable 2026 outcome series.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  },
+                  {
+                    "id": "OPERATIONS",
+                    "exposure": "Process or failover disruption",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Process or failover disruption",
+                    "loss": "SERVICE_PROCESS",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "SERVICE_PROCESS",
+                    "control": {
+                      "stage": "PLANNED",
+                      "refs": [
+                        "backup",
+                        "bos"
+                      ],
+                      "through": "2026-11-30",
+                      "detail": "August backup testing notice establishes a planned test, with no observed effectiveness result.",
+                      "effectiveness": "August backup testing notice establishes a planned test, with no observed effectiveness result."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "August backup testing notice establishes a planned test, with no observed effectiveness result.",
+                    "counterevidence": "August backup testing notice establishes a planned test, with no observed effectiveness result.",
+                    "distinct": true,
+                    "refs": [
+                      "backup",
+                      "bos"
+                    ],
+                    "conclusion": "August backup testing notice establishes a planned test, with no observed effectiveness result.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  },
+                  {
+                    "id": "FRAUD",
+                    "exposure": "Customer impersonation or loss",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Customer impersonation or loss",
+                    "loss": "FRAUD_LOSS",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "FRAUD_LOSS",
+                    "control": {
+                      "stage": "IMPLEMENTED",
+                      "refs": [
+                        "it",
+                        "risk"
+                      ],
+                      "through": "2026-11-30",
+                      "detail": "2,642 malicious channels mitigated; realized loss reduction was qualitative.",
+                      "effectiveness": "2,642 malicious channels mitigated; realized loss reduction was qualitative."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "2,642 malicious channels mitigated; realized loss reduction was qualitative.",
+                    "counterevidence": "2,642 malicious channels mitigated; realized loss reduction was qualitative.",
+                    "distinct": true,
+                    "refs": [
+                      "it",
+                      "risk"
+                    ],
+                    "conclusion": "2,642 malicious channels mitigated; realized loss reduction was qualitative.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  },
+                  {
+                    "id": "RELATED_PARTY",
+                    "exposure": "Preferential pricing or conflict",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Preferential pricing or conflict",
+                    "loss": "RPT_TRANSFER",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "RPT_TRANSFER",
+                    "control": {
+                      "stage": "IMPLEMENTED",
+                      "refs": [
+                        "bos",
+                        "rpt"
+                      ],
+                      "through": "2026-11-30",
+                      "detail": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome.",
+                      "effectiveness": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome.",
+                    "counterevidence": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome.",
+                    "distinct": true,
+                    "refs": [
+                      "bos",
+                      "rpt"
+                    ],
+                    "conclusion": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  },
+                  {
+                    "id": "ECOSYSTEM",
+                    "exposure": "Cross-entity data exposure",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Cross-entity data exposure",
+                    "loss": "CROSS_ENTITY_EXPOSURE",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "CROSS_ENTITY_EXPOSURE",
+                    "control": {
+                      "stage": "IMPLEMENTED",
+                      "refs": [
+                        "it",
+                        "subs"
+                      ],
+                      "through": "2026-11-30",
+                      "detail": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded.",
+                      "effectiveness": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded.",
+                    "counterevidence": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded.",
+                    "distinct": true,
+                    "refs": [
+                      "it",
+                      "subs"
+                    ],
+                    "conclusion": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  }
+                ],
+                "rationale": "Significant observed exposure with implemented FY2025 controls and demonstrated cohort availability outcomes; residual operator, fraud, ecosystem and related-party channels remain.",
+                "lower": "Recorded remediation and availability outcomes oppose blanket weak controls.",
+                "higher": "Reported credential exposure, high-risk attempts and related-party uncertainty oppose a moderate or low-risk profile.",
+                "counterevidence": "Availability addresses one impact dimension; fraud and data harm can occur without downtime.",
+                "limits": "Measured FY2025 control effectiveness cannot be extended through November 2026 by an announcement.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "confidenceRationale": "Issuer outcome, limited period and incomplete enterprise loss measurement.",
+                "materialContradiction": false
+              },
+              "points": null
+            },
+            "B": {
+              "gaps": [
+                "ROUTE_NOT_SUPPORTED"
+              ],
+              "model": null,
+              "points": null
+            }
+          }
+        },
+        "carry": {
+          "id": "RG-RISK",
+          "points": null,
+          "policyEscalationRequired": false,
+          "reviewCutoff": "2026-11-30",
+          "validity": "N/R",
+          "basis": null,
+          "confidence": null,
+          "findings": [],
+          "routeQualification": {
+            "route": null,
+            "researchOnly": true,
+            "synthetic": false,
+            "freeze": "f9d14ab45e59be30fdec05a63697eec2d411ef0a855827c86f04d583f727d01b",
+            "proposal": "9b3664723df678fa12db94a71ceebfa70a53cc4afe0cf21a325f16780312756d",
+            "disposition": "ACCEPTED_WITH_LIMITATIONS",
+            "researchResidualRisk": null,
+            "formalResidualRisk": "NOT_RATED",
+            "limits": "Measured FY2025 control effectiveness cannot be extended through November 2026 by an announcement."
+          },
+          "routes": {
+            "A": {
+              "gaps": [
+                "RESIDUAL_CONTROL_EFFECTIVENESS_UNQUALIFIED"
+              ],
+              "model": {
+                "route": "A",
+                "points": 2,
+                "band": "ELEVATED_CONTROLLED",
+                "researchStatus": "ELEVATED_CONTROLLED",
+                "topics": {
+                  "residual_risks": [
+                    "it",
+                    "risk",
+                    "bos"
+                  ],
+                  "mitigation": [
+                    "it",
+                    "risk",
+                    "bos"
+                  ],
+                  "distinct_channels": [
+                    "it",
+                    "risk",
+                    "bos"
+                  ]
+                },
+                "channels": [
+                  {
+                    "id": "CYBER",
+                    "exposure": "Security interruption",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Security interruption",
+                    "loss": "IT_AVAILABILITY",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "IT_AVAILABILITY",
+                    "control": {
+                      "stage": "IMPLEMENTED",
+                      "refs": [
+                        "it",
+                        "security2026"
+                      ],
+                      "through": "2025-12-31",
+                      "detail": "FY2025 issuer reported zero system availability impact across the detected cohort; no comparable 2026 outcome series.",
+                      "effectiveness": "Availability outcome only for detected FY2025 cohort."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "FY2025 issuer reported zero system availability impact across the detected cohort; no comparable 2026 outcome series.",
+                    "counterevidence": "FY2025 issuer reported zero system availability impact across the detected cohort; no comparable 2026 outcome series.",
+                    "distinct": true,
+                    "refs": [
+                      "it",
+                      "security2026"
+                    ],
+                    "conclusion": "FY2025 issuer reported zero system availability impact across the detected cohort; no comparable 2026 outcome series.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  },
+                  {
+                    "id": "OPERATIONS",
+                    "exposure": "Process or failover disruption",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Process or failover disruption",
+                    "loss": "SERVICE_PROCESS",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "SERVICE_PROCESS",
+                    "control": {
+                      "stage": "PLANNED",
+                      "refs": [
+                        "backup",
+                        "bos"
+                      ],
+                      "through": "2026-11-30",
+                      "detail": "August backup testing notice establishes a planned test, with no observed effectiveness result.",
+                      "effectiveness": "August backup testing notice establishes a planned test, with no observed effectiveness result."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "August backup testing notice establishes a planned test, with no observed effectiveness result.",
+                    "counterevidence": "August backup testing notice establishes a planned test, with no observed effectiveness result.",
+                    "distinct": true,
+                    "refs": [
+                      "backup",
+                      "bos"
+                    ],
+                    "conclusion": "August backup testing notice establishes a planned test, with no observed effectiveness result.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  },
+                  {
+                    "id": "FRAUD",
+                    "exposure": "Customer impersonation or loss",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Customer impersonation or loss",
+                    "loss": "FRAUD_LOSS",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "FRAUD_LOSS",
+                    "control": {
+                      "stage": "IMPLEMENTED",
+                      "refs": [
+                        "it",
+                        "risk"
+                      ],
+                      "through": "2026-11-30",
+                      "detail": "2,642 malicious channels mitigated; realized loss reduction was qualitative.",
+                      "effectiveness": "2,642 malicious channels mitigated; realized loss reduction was qualitative."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "2,642 malicious channels mitigated; realized loss reduction was qualitative.",
+                    "counterevidence": "2,642 malicious channels mitigated; realized loss reduction was qualitative.",
+                    "distinct": true,
+                    "refs": [
+                      "it",
+                      "risk"
+                    ],
+                    "conclusion": "2,642 malicious channels mitigated; realized loss reduction was qualitative.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  },
+                  {
+                    "id": "RELATED_PARTY",
+                    "exposure": "Preferential pricing or conflict",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Preferential pricing or conflict",
+                    "loss": "RPT_TRANSFER",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "RPT_TRANSFER",
+                    "control": {
+                      "stage": "IMPLEMENTED",
+                      "refs": [
+                        "bos",
+                        "rpt"
+                      ],
+                      "through": "2026-11-30",
+                      "detail": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome.",
+                      "effectiveness": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome.",
+                    "counterevidence": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome.",
+                    "distinct": true,
+                    "refs": [
+                      "bos",
+                      "rpt"
+                    ],
+                    "conclusion": "Audit follow-up and transaction disclosure occurred; issuer did not establish transaction-specific economics or recusal outcome.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  },
+                  {
+                    "id": "ECOSYSTEM",
+                    "exposure": "Cross-entity data exposure",
+                    "trigger": "Adverse event within the disclosed exposure population",
+                    "transmission": "Cross-entity data exposure",
+                    "loss": "CROSS_ENTITY_EXPOSURE",
+                    "owner": "RG-RISK",
+                    "priorTreatment": "Separate from WP2 credit or liquidity and RG-GOV process scoring.",
+                    "consequenceType": "CROSS_ENTITY_EXPOSURE",
+                    "control": {
+                      "stage": "IMPLEMENTED",
+                      "refs": [
+                        "it",
+                        "subs"
+                      ],
+                      "through": "2026-11-30",
+                      "detail": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded.",
+                      "effectiveness": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded."
+                    },
+                    "remaining": "Residual losses, coverage and later outcomes may differ.",
+                    "severity": "Elevated possible impairment",
+                    "plausibility": "Issuer disclosed exposure or response",
+                    "horizon": "Assessed period only",
+                    "materiality": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded.",
+                    "counterevidence": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded.",
+                    "distinct": true,
+                    "refs": [
+                      "it",
+                      "subs"
+                    ],
+                    "conclusion": "64 vulnerabilities and nine critical issues were remediated in FY2025; current residual exposure is unbounded.",
+                    "reviewerDisposition": "Bounded to reviewed disclosure"
+                  }
+                ],
+                "rationale": "Significant observed exposure with implemented FY2025 controls and demonstrated cohort availability outcomes; residual operator, fraud, ecosystem and related-party channels remain.",
+                "lower": "Recorded remediation and availability outcomes oppose blanket weak controls.",
+                "higher": "Reported credential exposure, high-risk attempts and related-party uncertainty oppose a moderate or low-risk profile.",
+                "counterevidence": "Availability addresses one impact dimension; fraud and data harm can occur without downtime.",
+                "limits": "Measured FY2025 control effectiveness cannot be extended through November 2026 by an announcement.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "confidenceRationale": "Issuer outcome, limited period and incomplete enterprise loss measurement.",
+                "materialContradiction": false
+              },
+              "points": null
+            },
+            "B": {
+              "gaps": [
+                "ROUTE_NOT_SUPPORTED"
+              ],
+              "model": null,
+              "points": null
+            }
+          },
+          "currentReassessmentPoints": null,
+          "historicalAssessmentPoints": 2,
+          "underlyingAssessmentCutoff": null,
+          "lifecycle": "CURRENT_N/R",
+          "carry": null
+        },
+        "pa05": {
+          "selected": null,
+          "gaps": [],
+          "continuedApplicability": true
+        }
+      },
+      "confidence": 5,
+      "validity": "N/R",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_JUDGMENT",
+        "MATERIAL_UNKNOWN"
+      ],
+      "directCurrentPoints": null,
+      "historicalPoints": 2,
+      "effectivePoints": null,
+      "status": "N/R",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/17",
+        "rowHash": "5341aa2afbb7e07bd5384042253b105dc704d8540010212801b99d5ec080246c"
+      }
+    },
+    {
+      "id": "RG-UNC",
+      "max": 2,
+      "category": "RG",
+      "points": 0,
+      "band": "High uncertainty",
+      "route": "WP6_METHOD_A",
+      "basis": "FY2025_PLUS_Q3_AND_NOVEMBER_WP5",
+      "refs": [
+        "mix",
+        "migration",
+        "valuation"
+      ],
+      "limitations": [
+        "Joint range is modeled sensitivity, not a probability distribution. Credit, margins, terminal normalization and payout cannot be estimated precisely."
+      ],
+      "validator": {
+        "id": "RG-UNC",
+        "points": 0,
+        "policyEscalationRequired": false,
+        "reviewCutoff": "2026-11-30",
+        "validity": "CONFIRMED_CURRENT",
+        "basis": "CURRENT_DIRECT_RESEARCH",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "total": 6,
+          "rationale": "Reported variability and executed scenarios; low precision on terminal values."
+        },
+        "findings": [],
+        "routeQualification": {
+          "route": "A",
+          "researchOnly": true,
+          "synthetic": false,
+          "freeze": "4bc4c35434726686614ce7224fdde939d2672555e929d25ac3ef409800e7a201",
+          "proposal": "dcbb5d39dccfbaaa2113eaacb5c8b8b6a66703d0c2cd5b4406eb5d4f80d7e3c4",
+          "disposition": "ACCEPTED_WITH_LIMITATIONS",
+          "researchResidualRisk": null,
+          "formalResidualRisk": "NOT_RATED",
+          "limits": "Joint range is modeled sensitivity, not a probability distribution. Credit, margins, terminal normalization and payout cannot be estimated precisely."
+        },
+        "routes": {
+          "A": {
+            "gaps": [],
+            "model": {
+              "route": "A",
+              "points": 0,
+              "band": "High uncertainty",
+              "topics": {
+                "forecast_range": [
+                  "mix",
+                  "migration"
+                ],
+                "sensitivity": [
+                  "mix",
+                  "migration"
+                ],
+                "dependencies": [
+                  "mix",
+                  "migration"
+                ]
+              },
+              "rationale": "Observed variability and coherent WP5 paths produce material directional uncertainty.",
+              "higher": "Manageable uncertainty is unsupported given the sign-changing range and dependence on terminal normalization.",
+              "lower": "High uncertainty is the floor. The finite scenarios are descriptive research sensitivities.",
+              "counterevidence": "Historically profitable bank with growing fees and reported capital; these do not narrow return sensitivity.",
+              "limits": "Joint range is modeled sensitivity, not a probability distribution. Credit, margins, terminal normalization and payout cannot be estimated precisely.",
+              "confidence": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "confidenceRationale": "Reported variability and executed scenarios; low precision on terminal values.",
+              "materialContradiction": false,
+              "thesis": {
+                "classification": "HIGH",
+                "observedVariability": "Normal specific provision increased 2.68× sequentially while trailing NIM contracted 30 bp.",
+                "refs": [
+                  "mix",
+                  "migration"
+                ],
+                "shared": [
+                  "credit and funding trajectory",
+                  "sustainable common return and terminal valuation"
+                ],
+                "scenarioCoherence": "Use three retained capital-constrained WP5 paths with the same cutoff/share entitlement.",
+                "rangeJustification": "Observed 2026 divergence and model-dependent terminal ROE generate downside and upside cases.",
+                "artificialRange": false
+              }
+            },
+            "points": 0
+          },
+          "B": {
+            "gaps": [
+              "ROUTE_NOT_SUPPORTED"
+            ],
+            "model": null,
+            "points": null
+          }
+        }
+      },
+      "confidence": 6,
+      "validity": "CONFIRMED_CURRENT",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_JUDGMENT"
+      ],
+      "effectivePoints": 0,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/18",
+        "rowHash": "2c8f939b6f5619628c3984d9ac458aa28c629d8bd9062730f9f31663435f927f"
+      }
+    },
+    {
+      "id": "CA-REINV",
+      "max": 2,
+      "category": "CA",
+      "points": 1,
+      "band": "PORTFOLIO_REASONABLE_MIXED",
+      "route": "REJ_V1_LATEST_VALID_HISTORICAL",
+      "basis": "FY2025_PLUS_ELIGIBLE_2026_REVIEW",
+      "refs": [
+        "issuer",
+        "it",
+        "subs",
+        "rd",
+        "acbRej"
+      ],
+      "limitations": [
+        "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally."
+      ],
+      "validator": {
+        "standard": {
+          "id": "CA-REINV",
+          "points": null,
+          "reviewCutoff": "2026-11-30",
+          "validity": "N/R",
+          "basis": null,
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              0,
+              1
+            ],
+            "total": 5
+          },
+          "routeQualification": {
+            "route": null,
+            "researchOnly": true,
+            "synthetic": false,
+            "freeze": "f9d14ab45e59be30fdec05a63697eec2d411ef0a855827c86f04d583f727d01b",
+            "proposal": "9e86a84a639d5ce8d8e1f174d7bab164070af8a0417465d5cdeb351b501ef9f3",
+            "disposition": "RETAIN_NR",
+            "limitation": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally."
+          },
+          "routes": {
+            "B": {
+              "model": {
+                "route": "B",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "capex": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "acquisitions": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "divestments": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ]
+                },
+                "rationale": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "counterevidence": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "limitation": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "reopening": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "identifiedDecisions": true,
+                  "maAndDisposalsReviewed": true,
+                  "deployedResources": true,
+                  "commissioningReviewed": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "NO_DEFENSIBLE_BAND",
+                "outcomeLinkage"
+              ]
+            },
+            "PROXY": {
+              "model": {
+                "route": "PROXY",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "capex": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "acquisitions": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "divestments": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ]
+                },
+                "rationale": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "counterevidence": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "limitation": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "reopening": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "identifiedDecisions": true,
+                  "maAndDisposalsReviewed": true,
+                  "deployedResources": true,
+                  "commissioningReviewed": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "EXISTING_PROXY_INELIGIBLE",
+                "ACTION_COMPARABILITY_REQUIRED",
+                "NO_DEFENSIBLE_BAND",
+                "outcomeLinkage"
+              ]
+            },
+            "A": {
+              "model": {
+                "route": "A",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "capex": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "acquisitions": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "divestments": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ]
+                },
+                "rationale": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "counterevidence": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "limitation": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "reopening": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "identifiedDecisions": true,
+                  "maAndDisposalsReviewed": true,
+                  "deployedResources": true,
+                  "commissioningReviewed": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "NO_DEFENSIBLE_BAND",
+                "outcomeLinkage"
+              ]
+            }
+          }
+        },
+        "annualValidated": {
+          "points": 1,
+          "band": "PORTFOLIO_REASONABLE_MIXED",
+          "gaps": [],
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "total": 6
+          }
+        },
+        "reinv": {
+          "id": "CA-REINV",
+          "points": 1,
+          "reviewCutoff": "2026-11-30",
+          "validity": "PROVISIONAL",
+          "basis": "LATEST_VALID_HISTORICAL_ASSESSMENT",
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "total": 6
+          },
+          "routeQualification": {
+            "route": "A",
+            "researchOnly": true,
+            "synthetic": false,
+            "freeze": "f9d14ab45e59be30fdec05a63697eec2d411ef0a855827c86f04d583f727d01b",
+            "proposal": "9e86a84a639d5ce8d8e1f174d7bab164070af8a0417465d5cdeb351b501ef9f3",
+            "disposition": "ACCEPTED_WITH_LIMITATIONS",
+            "limitation": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally."
+          },
+          "routes": {
+            "B": {
+              "model": {
+                "route": "B",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "capex": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "acquisitions": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "divestments": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ]
+                },
+                "rationale": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "counterevidence": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "limitation": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "reopening": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "identifiedDecisions": true,
+                  "maAndDisposalsReviewed": true,
+                  "deployedResources": true,
+                  "commissioningReviewed": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "NO_DEFENSIBLE_BAND",
+                "outcomeLinkage"
+              ]
+            },
+            "PROXY": {
+              "model": {
+                "route": "PROXY",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "capex": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "acquisitions": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "divestments": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ]
+                },
+                "rationale": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "counterevidence": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "limitation": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "reopening": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "identifiedDecisions": true,
+                  "maAndDisposalsReviewed": true,
+                  "deployedResources": true,
+                  "commissioningReviewed": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "EXISTING_PROXY_INELIGIBLE",
+                "ACTION_COMPARABILITY_REQUIRED",
+                "NO_DEFENSIBLE_BAND",
+                "outcomeLinkage"
+              ]
+            },
+            "A": {
+              "model": {
+                "route": "A",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "capex": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "acquisitions": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "divestments": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ]
+                },
+                "rationale": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "counterevidence": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "limitation": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "reopening": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "identifiedDecisions": true,
+                  "maAndDisposalsReviewed": true,
+                  "deployedResources": true,
+                  "commissioningReviewed": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "NO_DEFENSIBLE_BAND",
+                "outcomeLinkage"
+              ]
+            }
+          },
+          "underlyingAssessmentCutoff": "2025-12-31",
+          "historicalAssessmentPoints": 1,
+          "currentReassessmentPoints": null,
+          "latestEligiblePoints": 1,
+          "latestEligibleCutoff": "2025-12-31",
+          "updateStatus": "MATERIAL_REVIEW_PENDING",
+          "inheritance": {
+            "status": "MATERIAL_REVIEW_PENDING",
+            "reviewedAt": "2026-12-04",
+            "reviewThrough": "2026-11-30",
+            "validUntil": "2026-11-30",
+            "refs": [
+              "it",
+              "subs",
+              "c3"
+            ],
+            "rationale": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+            "applicable": true,
+            "events": [
+              {
+                "date": "2026-09-30",
+                "ref": "c3",
+                "impact": "UNRESOLVED",
+                "reason": "Q3 economics are observable; incremental outcomes attributable to this particular deployment remain unreported."
+              }
+            ],
+            "historicalRoute": {
+              "route": "A",
+              "researchOnly": true,
+              "synthetic": false,
+              "freeze": "f9d14ab45e59be30fdec05a63697eec2d411ef0a855827c86f04d583f727d01b",
+              "proposal": "9e86a84a639d5ce8d8e1f174d7bab164070af8a0417465d5cdeb351b501ef9f3",
+              "disposition": "ACCEPTED_WITH_LIMITATIONS",
+              "limitation": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally."
+            }
+          },
+          "currentRoutes": {
+            "B": {
+              "model": {
+                "route": "B",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "capex": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "acquisitions": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "divestments": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ]
+                },
+                "rationale": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "counterevidence": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "limitation": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "reopening": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "identifiedDecisions": true,
+                  "maAndDisposalsReviewed": true,
+                  "deployedResources": true,
+                  "commissioningReviewed": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "NO_DEFENSIBLE_BAND",
+                "outcomeLinkage"
+              ]
+            },
+            "PROXY": {
+              "model": {
+                "route": "PROXY",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "capex": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "acquisitions": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "divestments": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ]
+                },
+                "rationale": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "counterevidence": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "limitation": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "reopening": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "identifiedDecisions": true,
+                  "maAndDisposalsReviewed": true,
+                  "deployedResources": true,
+                  "commissioningReviewed": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "EXISTING_PROXY_INELIGIBLE",
+                "ACTION_COMPARABILITY_REQUIRED",
+                "NO_DEFENSIBLE_BAND",
+                "outcomeLinkage"
+              ]
+            },
+            "A": {
+              "model": {
+                "route": "A",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "capex": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "acquisitions": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ],
+                  "divestments": [
+                    "rd",
+                    "it",
+                    "subs"
+                  ]
+                },
+                "rationale": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "counterevidence": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "limitation": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+                "reopening": "Technology spend and outcomes have no dated same-scope deployment linkage; TCBS IPO and operating outcomes neither establish accretion nor demonstrate destruction.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "identifiedDecisions": true,
+                  "maAndDisposalsReviewed": true,
+                  "deployedResources": true,
+                  "commissioningReviewed": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "NO_DEFENSIBLE_BAND",
+                "outcomeLinkage"
+              ]
+            }
+          },
+          "currentConfidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              0,
+              1
+            ],
+            "total": 5
+          },
+          "applicabilityReview": {
+            "status": "MATERIAL_REVIEW_PENDING",
+            "reviewedAt": "2026-12-04",
+            "reviewThrough": "2026-11-30",
+            "validUntil": "2026-11-30",
+            "refs": [
+              "it",
+              "subs",
+              "c3"
+            ],
+            "rationale": "FY2025 commissioning link supports a mixed portfolio band. The incremental period does not supply updated attributable operating outcomes, so retain the dated basis provisionally.",
+            "applicable": true,
+            "events": [
+              {
+                "date": "2026-09-30",
+                "ref": "c3",
+                "impact": "UNRESOLVED",
+                "reason": "Q3 economics are observable; incremental outcomes attributable to this particular deployment remain unreported."
+              }
+            ]
+          },
+          "methodology": "reasoned-economic-judgment-v1.0",
+          "researchOnly": true,
+          "annualPoints": 1,
+          "band": "PORTFOLIO_REASONABLE_MIXED",
+          "comparability": "RESEARCH_ONLY_DIFFERENT_SEMANTICS_DO_NOT_ASSUME_CROSS_VERSION_EQUIVALENCE"
+        }
+      },
+      "confidence": 6,
+      "validity": "PROVISIONAL",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_JUDGMENT",
+        "MATERIAL_UNKNOWN"
+      ],
+      "directCurrentPoints": null,
+      "historicalPoints": 1,
+      "effectivePoints": 1,
+      "status": "PROVISIONAL",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/19",
+        "rowHash": "dcae6b55c4ad67af8aa6dd17990654915c4ef42210b036565014d9bbbb863f1b"
+      },
+      "historicalOrigin": "FY2025",
+      "applicability": {
+        "researchStatus": "ACCEPTED_PROVISIONAL_RESEARCH",
+        "reviewsThrough": "2026-11-30",
+        "basis": "FY2025_PLUS_ELIGIBLE_2026_REVIEW",
+        "historicalPoints": 1,
+        "source": {
+          "pin": {
+            "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+            "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+            "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+          },
+          "pointer": "/candidate/rubrics/19",
+          "rowHash": "dcae6b55c4ad67af8aa6dd17990654915c4ef42210b036565014d9bbbb863f1b"
+        },
+        "formalApplicabilityVerified": false
+      }
+    },
+    {
+      "id": "CA-DIST",
+      "max": 1,
+      "category": "CA",
+      "points": 1,
+      "band": "Disciplined distribution/retention",
+      "route": "PUBLIC_INFORMATION_FALLBACK",
+      "basis": "FY2025_PLUS_ELIGIBLE_2026_REVIEW",
+      "refs": [
+        "bond",
+        "soloCapital",
+        "soloPayment",
+        "soloFunding"
+      ],
+      "limitations": [
+        "Historical cash outcome reviewed using the latest observed standalone ratios. No funding guarantee, causal estimate, projected bond benefit or formal stress assessment."
+      ],
+      "validator": {
+        "priorRoutes": {
+          "B": {
+            "model": {
+              "route": "B",
+              "points": null,
+              "band": null,
+              "topics": {
+                "retention": [
+                  "soloPayment",
+                  "soloCapital",
+                  "soloFunding",
+                  "bond"
+                ],
+                "distribution": [
+                  "soloPayment",
+                  "soloCapital",
+                  "soloFunding",
+                  "bond"
+                ],
+                "buyback_valuation": [
+                  "soloPayment",
+                  "soloCapital",
+                  "soloFunding",
+                  "bond"
+                ],
+                "resilience": [
+                  "soloPayment",
+                  "soloCapital",
+                  "soloFunding",
+                  "bond"
+                ]
+              },
+              "rationale": "Paid distribution and reported standalone capital are verified. Parent 90-day maturity deficit remains VND 80,046.812bn, and available funding beyond the ladder or resilient monetization under stress remains unqualified. No verified causal indication the payout caused the deficit.",
+              "counterevidence": "Actual issuer cash entitlement and accounting equity movement reconcile. Scope-aligned post-distribution prudential capital/funding and retention economics are unbounded, so observed payout does not settle either band.",
+              "limitation": "Full native retention economics and buyback disposition evidence are incomplete. Observed distribution outcome is evaluated separately under PA04.",
+              "reopening": "Actual issuer cash entitlement and accounting equity movement reconcile. Scope-aligned post-distribution prudential capital/funding and retention economics are unbounded, so observed payout does not settle either band.",
+              "confidence": [
+                2,
+                1,
+                1,
+                0,
+                1
+              ],
+              "criteria": {
+                "paidVsAnnounced": true,
+                "parentCash": true
+              },
+              "overlapResolved": true
+            },
+            "points": null,
+            "gaps": [
+              "NO_DEFENSIBLE_BAND",
+              "retentionEconomics",
+              "buybackDisposition",
+              "resilience"
+            ]
+          },
+          "PROXY": {
+            "points": null,
+            "gaps": [
+              "NO_EVIDENCED_CANDIDATE"
+            ],
+            "model": null
+          },
+          "A": {
+            "model": {
+              "route": "A",
+              "points": null,
+              "band": null,
+              "topics": {
+                "retention": [
+                  "soloPayment",
+                  "soloCapital",
+                  "soloFunding",
+                  "bond"
+                ],
+                "distribution": [
+                  "soloPayment",
+                  "soloCapital",
+                  "soloFunding",
+                  "bond"
+                ],
+                "buyback_valuation": [
+                  "soloPayment",
+                  "soloCapital",
+                  "soloFunding",
+                  "bond"
+                ],
+                "resilience": [
+                  "soloPayment",
+                  "soloCapital",
+                  "soloFunding",
+                  "bond"
+                ]
+              },
+              "rationale": "Paid distribution and reported standalone capital are verified. Parent 90-day maturity deficit remains VND 80,046.812bn, and available funding beyond the ladder or resilient monetization under stress remains unqualified. No verified causal indication the payout caused the deficit.",
+              "counterevidence": "Actual issuer cash entitlement and accounting equity movement reconcile. Scope-aligned post-distribution prudential capital/funding and retention economics are unbounded, so observed payout does not settle either band.",
+              "limitation": "Full native retention economics and buyback disposition evidence are incomplete. Observed distribution outcome is evaluated separately under PA04.",
+              "reopening": "Actual issuer cash entitlement and accounting equity movement reconcile. Scope-aligned post-distribution prudential capital/funding and retention economics are unbounded, so observed payout does not settle either band.",
+              "confidence": [
+                2,
+                1,
+                1,
+                0,
+                1
+              ],
+              "criteria": {
+                "paidVsAnnounced": true,
+                "parentCash": true
+              },
+              "overlapResolved": true
+            },
+            "points": null,
+            "gaps": [
+              "NO_DEFENSIBLE_BAND",
+              "retentionEconomics",
+              "buybackDisposition",
+              "resilience"
+            ]
+          }
+        },
+        "reasoned": {
+          "selected": null,
+          "fallback": {
+            "points": null,
+            "band": null,
+            "methodology": "reasoned-residual-risk-distribution-discipline-v1.0",
+            "route": "REASONED_FALLBACK",
+            "gaps": [
+              "MATERIAL_UNCERTAINTY_COULD_REVERSE"
+            ],
+            "confidence": {
+              "dimensions": [
+                2,
+                1,
+                1,
+                0,
+                1
+              ],
+              "total": 5
+            },
+            "researchOnly": true,
+            "formalResidualRisk": "NOT_RATED",
+            "formalDistributionCapacity": "NOT_ASSESSED",
+            "productionEligible": false,
+            "publicationAuthorized": false
+          },
+          "rejection": null
+        },
+        "pa04": {
+          "selected": {
+            "points": 1,
+            "method": "public-information-financial-analyst-v1.0",
+            "route": "PUBLIC_INFORMATION_FALLBACK",
+            "researchOnly": true,
+            "formalResidualRisk": "NOT_RATED",
+            "formalDistributionCapacity": "NOT_ASSESSED",
+            "productionEligible": false,
+            "publicationAuthorized": false,
+            "confidence": 6
+          },
+          "gaps": [],
+          "continuedApplicability": false
+        }
+      },
+      "confidence": 6,
+      "validity": "CONFIRMED_CURRENT",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_JUDGMENT",
+        "MATERIAL_UNKNOWN"
+      ],
+      "directCurrentPoints": 1,
+      "effectivePoints": 1,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/20",
+        "rowHash": "6e9776bf97ec619c79819af40fa9fcecc8ba7cac1f9536c65b1fb005f3f4fc9b"
+      }
+    },
+    {
+      "id": "CA-DIL",
+      "max": 1,
+      "category": "CA",
+      "points": 1,
+      "band": "REASONABLE_ECONOMIC_DISCIPLINE",
+      "route": "REJ_V1_LATEST_VALID_HISTORICAL",
+      "basis": "FY2025_PLUS_ELIGIBLE_2026_REVIEW",
+      "refs": [
+        "esop23",
+        "esop24",
+        "close24",
+        "esop25",
+        "close25",
+        "retained"
+      ],
+      "limitations": [
+        "Aggregate employee expense is a scale reference; no independently verified employee-level allocation or causal retention results. Do not assign a final-day 2024 price or exact restricted fair value.",
+        "Current ESOP announcement is an identifiable subsequent event; no completed comparable execution at cutoff."
+      ],
+      "validator": {
+        "priorRoutes": {
+          "B": {
+            "model": {
+              "route": "B",
+              "points": null,
+              "band": null,
+              "topics": {
+                "issue_terms": [
+                  "esop23",
+                  "esop24",
+                  "esop25",
+                  "close24",
+                  "close25"
+                ],
+                "proceeds": [
+                  "esop23",
+                  "esop24",
+                  "esop25",
+                  "close24",
+                  "close25"
+                ],
+                "per_share": [
+                  "esop23",
+                  "esop24",
+                  "esop25",
+                  "close24",
+                  "close25"
+                ]
+              },
+              "rationale": "Relative stakes and compensation scale are quantified. Event consideration, restriction-adjusted value and comparative recipient/shareholder safeguards are incomplete for mature cohorts, so material net economics can support either direction under different defensible assumptions.",
+              "counterevidence": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+              "limitation": "2024 quote is a window proxy and full restriction-adjusted event values and evidenced offset bounds were not established. Total Rewards alignment and conservative scale are evaluated under REJ.",
+              "reopening": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+              "confidence": [
+                2,
+                1,
+                1,
+                0,
+                1
+              ],
+              "criteria": {
+                "authoritativeTerms": true,
+                "entitlementAligned": true,
+                "actionsComparable": true
+              },
+              "overlapResolved": true
+            },
+            "points": null,
+            "gaps": [
+              "NO_DEFENSIBLE_BAND",
+              "materialEventCoverage",
+              "eventValue",
+              "netProceedsOrBounds",
+              "offsetsBounded"
+            ]
+          },
+          "PROXY": {
+            "model": {
+              "route": "PROXY",
+              "points": null,
+              "band": null,
+              "topics": {
+                "issue_terms": [
+                  "esop23",
+                  "esop24",
+                  "esop25",
+                  "close24",
+                  "close25"
+                ],
+                "proceeds": [
+                  "esop23",
+                  "esop24",
+                  "esop25",
+                  "close24",
+                  "close25"
+                ],
+                "per_share": [
+                  "esop23",
+                  "esop24",
+                  "esop25",
+                  "close24",
+                  "close25"
+                ]
+              },
+              "rationale": "Relative stakes and compensation scale are quantified. Event consideration, restriction-adjusted value and comparative recipient/shareholder safeguards are incomplete for mature cohorts, so material net economics can support either direction under different defensible assumptions.",
+              "counterevidence": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+              "limitation": "2024 quote is a window proxy and full restriction-adjusted event values and evidenced offset bounds were not established. Total Rewards alignment and conservative scale are evaluated under REJ.",
+              "reopening": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+              "confidence": [
+                2,
+                1,
+                1,
+                0,
+                1
+              ],
+              "criteria": {
+                "authoritativeTerms": true,
+                "entitlementAligned": true,
+                "actionsComparable": true
+              },
+              "overlapResolved": true
+            },
+            "points": null,
+            "gaps": [
+              "EXISTING_PROXY_INELIGIBLE",
+              "NO_DEFENSIBLE_BAND",
+              "materialEventCoverage",
+              "eventValue",
+              "netProceedsOrBounds",
+              "offsetsBounded"
+            ]
+          },
+          "A": {
+            "model": {
+              "route": "A",
+              "points": null,
+              "band": null,
+              "topics": {
+                "issue_terms": [
+                  "esop23",
+                  "esop24",
+                  "esop25",
+                  "close24",
+                  "close25"
+                ],
+                "proceeds": [
+                  "esop23",
+                  "esop24",
+                  "esop25",
+                  "close24",
+                  "close25"
+                ],
+                "per_share": [
+                  "esop23",
+                  "esop24",
+                  "esop25",
+                  "close24",
+                  "close25"
+                ]
+              },
+              "rationale": "Relative stakes and compensation scale are quantified. Event consideration, restriction-adjusted value and comparative recipient/shareholder safeguards are incomplete for mature cohorts, so material net economics can support either direction under different defensible assumptions.",
+              "counterevidence": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+              "limitation": "2024 quote is a window proxy and full restriction-adjusted event values and evidenced offset bounds were not established. Total Rewards alignment and conservative scale are evaluated under REJ.",
+              "reopening": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+              "confidence": [
+                2,
+                1,
+                1,
+                0,
+                1
+              ],
+              "criteria": {
+                "authoritativeTerms": true,
+                "entitlementAligned": true,
+                "actionsComparable": true
+              },
+              "overlapResolved": true
+            },
+            "points": null,
+            "gaps": [
+              "NO_DEFENSIBLE_BAND",
+              "materialEventCoverage",
+              "eventValue",
+              "netProceedsOrBounds",
+              "offsetsBounded"
+            ]
+          }
+        },
+        "annualREJ": {
+          "points": 1,
+          "band": "REASONABLE_ECONOMIC_DISCIPLINE",
+          "gaps": [],
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "total": 6
+          }
+        },
+        "currentREJ": {
+          "points": null,
+          "band": null,
+          "gaps": [],
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              0,
+              1
+            ],
+            "total": 5
+          }
+        },
+        "effective": {
+          "id": "CA-DIL",
+          "points": 1,
+          "reviewCutoff": "2026-11-30",
+          "validity": "PROVISIONAL",
+          "basis": "LATEST_VALID_HISTORICAL_ASSESSMENT",
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "total": 6
+          },
+          "routeQualification": {
+            "route": "A",
+            "researchOnly": true,
+            "synthetic": false,
+            "freeze": "4b54e324fba10ee536d9131c1e924aa88016e98ef2478e4c7f85877893963406",
+            "proposal": "bd0cd8a5128772d960f2914cd58d2afcf418f45e92860d2c4fe22b065c98ccbd",
+            "disposition": "ACCEPTED_WITH_LIMITATIONS",
+            "limitation": "2024 quote is a window proxy and full restriction-adjusted event values and evidenced offset bounds were not established. Total Rewards alignment and conservative scale are evaluated under REJ."
+          },
+          "routes": {
+            "B": {
+              "model": {
+                "route": "B",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "issue_terms": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ],
+                  "proceeds": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ],
+                  "per_share": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ]
+                },
+                "rationale": "Relative stakes and compensation scale are quantified. Event consideration, restriction-adjusted value and comparative recipient/shareholder safeguards are incomplete for mature cohorts, so material net economics can support either direction under different defensible assumptions.",
+                "counterevidence": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+                "limitation": "2024 quote is a window proxy and full restriction-adjusted event values and evidenced offset bounds were not established. Total Rewards alignment and conservative scale are evaluated under REJ.",
+                "reopening": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "authoritativeTerms": true,
+                  "entitlementAligned": true,
+                  "actionsComparable": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "NO_DEFENSIBLE_BAND",
+                "materialEventCoverage",
+                "eventValue",
+                "netProceedsOrBounds",
+                "offsetsBounded"
+              ]
+            },
+            "PROXY": {
+              "model": {
+                "route": "PROXY",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "issue_terms": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ],
+                  "proceeds": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ],
+                  "per_share": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ]
+                },
+                "rationale": "Relative stakes and compensation scale are quantified. Event consideration, restriction-adjusted value and comparative recipient/shareholder safeguards are incomplete for mature cohorts, so material net economics can support either direction under different defensible assumptions.",
+                "counterevidence": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+                "limitation": "2024 quote is a window proxy and full restriction-adjusted event values and evidenced offset bounds were not established. Total Rewards alignment and conservative scale are evaluated under REJ.",
+                "reopening": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "authoritativeTerms": true,
+                  "entitlementAligned": true,
+                  "actionsComparable": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "EXISTING_PROXY_INELIGIBLE",
+                "NO_DEFENSIBLE_BAND",
+                "materialEventCoverage",
+                "eventValue",
+                "netProceedsOrBounds",
+                "offsetsBounded"
+              ]
+            },
+            "A": {
+              "model": {
+                "route": "A",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "issue_terms": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ],
+                  "proceeds": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ],
+                  "per_share": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ]
+                },
+                "rationale": "Relative stakes and compensation scale are quantified. Event consideration, restriction-adjusted value and comparative recipient/shareholder safeguards are incomplete for mature cohorts, so material net economics can support either direction under different defensible assumptions.",
+                "counterevidence": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+                "limitation": "2024 quote is a window proxy and full restriction-adjusted event values and evidenced offset bounds were not established. Total Rewards alignment and conservative scale are evaluated under REJ.",
+                "reopening": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "authoritativeTerms": true,
+                  "entitlementAligned": true,
+                  "actionsComparable": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "NO_DEFENSIBLE_BAND",
+                "materialEventCoverage",
+                "eventValue",
+                "netProceedsOrBounds",
+                "offsetsBounded"
+              ]
+            }
+          },
+          "underlyingAssessmentCutoff": "2025-12-31",
+          "historicalAssessmentPoints": 1,
+          "currentReassessmentPoints": null,
+          "latestEligiblePoints": 1,
+          "latestEligibleCutoff": "2025-12-31",
+          "updateStatus": "MATERIAL_REVIEW_PENDING",
+          "inheritance": {
+            "status": "MATERIAL_REVIEW_PENDING",
+            "reviewedAt": "2026-12-04",
+            "reviewThrough": "2026-11-30",
+            "validUntil": "2026-11-30",
+            "refs": [
+              "retained",
+              "esop25",
+              "close25"
+            ],
+            "applicable": true,
+            "rationale": "Completed 2023–25 programme was proportionate. The 2026 bonus was proportional, and ESOP remained uncompleted before December subscriptions. Monitor pending terms and any confirmed change; keep direct N/R.",
+            "events": [
+              {
+                "date": "2026-11-20",
+                "ref": "retained",
+                "impact": "UNRESOLVED",
+                "reason": "Announced ESOP not completed at cutoff; effective historical economics not invalidated."
+              }
+            ],
+            "historicalRoute": {
+              "route": "A",
+              "researchOnly": true,
+              "synthetic": false,
+              "freeze": "4b54e324fba10ee536d9131c1e924aa88016e98ef2478e4c7f85877893963406",
+              "proposal": "bd0cd8a5128772d960f2914cd58d2afcf418f45e92860d2c4fe22b065c98ccbd",
+              "disposition": "ACCEPTED_WITH_LIMITATIONS",
+              "limitation": "2024 quote is a window proxy and full restriction-adjusted event values and evidenced offset bounds were not established. Total Rewards alignment and conservative scale are evaluated under REJ."
+            }
+          },
+          "currentRoutes": {
+            "B": {
+              "model": {
+                "route": "B",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "issue_terms": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ],
+                  "proceeds": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ],
+                  "per_share": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ]
+                },
+                "rationale": "Relative stakes and compensation scale are quantified. Event consideration, restriction-adjusted value and comparative recipient/shareholder safeguards are incomplete for mature cohorts, so material net economics can support either direction under different defensible assumptions.",
+                "counterevidence": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+                "limitation": "2024 quote is a window proxy and full restriction-adjusted event values and evidenced offset bounds were not established. Total Rewards alignment and conservative scale are evaluated under REJ.",
+                "reopening": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "authoritativeTerms": true,
+                  "entitlementAligned": true,
+                  "actionsComparable": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "NO_DEFENSIBLE_BAND",
+                "materialEventCoverage",
+                "eventValue",
+                "netProceedsOrBounds",
+                "offsetsBounded"
+              ]
+            },
+            "PROXY": {
+              "model": {
+                "route": "PROXY",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "issue_terms": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ],
+                  "proceeds": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ],
+                  "per_share": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ]
+                },
+                "rationale": "Relative stakes and compensation scale are quantified. Event consideration, restriction-adjusted value and comparative recipient/shareholder safeguards are incomplete for mature cohorts, so material net economics can support either direction under different defensible assumptions.",
+                "counterevidence": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+                "limitation": "2024 quote is a window proxy and full restriction-adjusted event values and evidenced offset bounds were not established. Total Rewards alignment and conservative scale are evaluated under REJ.",
+                "reopening": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "authoritativeTerms": true,
+                  "entitlementAligned": true,
+                  "actionsComparable": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "EXISTING_PROXY_INELIGIBLE",
+                "NO_DEFENSIBLE_BAND",
+                "materialEventCoverage",
+                "eventValue",
+                "netProceedsOrBounds",
+                "offsetsBounded"
+              ]
+            },
+            "A": {
+              "model": {
+                "route": "A",
+                "points": null,
+                "band": null,
+                "topics": {
+                  "issue_terms": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ],
+                  "proceeds": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ],
+                  "per_share": [
+                    "esop23",
+                    "esop24",
+                    "esop25",
+                    "close24",
+                    "close25"
+                  ]
+                },
+                "rationale": "Relative stakes and compensation scale are quantified. Event consideration, restriction-adjusted value and comparative recipient/shareholder safeguards are incomplete for mature cohorts, so material net economics can support either direction under different defensible assumptions.",
+                "counterevidence": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+                "limitation": "2024 quote is a window proxy and full restriction-adjusted event values and evidenced offset bounds were not established. Total Rewards alignment and conservative scale are evaluated under REJ.",
+                "reopening": "The October bonus is proportionate and November ESOP subscription starts in December. Historic non-proportional ESOP offsets and event-date net transfer remain unbounded.",
+                "confidence": [
+                  2,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                "criteria": {
+                  "authoritativeTerms": true,
+                  "entitlementAligned": true,
+                  "actionsComparable": true
+                },
+                "overlapResolved": true
+              },
+              "points": null,
+              "gaps": [
+                "NO_DEFENSIBLE_BAND",
+                "materialEventCoverage",
+                "eventValue",
+                "netProceedsOrBounds",
+                "offsetsBounded"
+              ]
+            }
+          },
+          "currentConfidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              0,
+              1
+            ],
+            "total": 5
+          },
+          "applicabilityReview": {
+            "status": "MATERIAL_REVIEW_PENDING",
+            "reviewedAt": "2026-12-04",
+            "reviewThrough": "2026-11-30",
+            "validUntil": "2026-11-30",
+            "refs": [
+              "retained",
+              "esop25",
+              "close25"
+            ],
+            "applicable": true,
+            "rationale": "Completed 2023–25 programme was proportionate. The 2026 bonus was proportional, and ESOP remained uncompleted before December subscriptions. Monitor pending terms and any confirmed change; keep direct N/R.",
+            "events": [
+              {
+                "date": "2026-11-20",
+                "ref": "retained",
+                "impact": "UNRESOLVED",
+                "reason": "Announced ESOP not completed at cutoff; effective historical economics not invalidated."
+              }
+            ]
+          },
+          "methodology": "reasoned-economic-judgment-v1.0",
+          "researchOnly": true,
+          "annualPoints": 1,
+          "band": "REASONABLE_ECONOMIC_DISCIPLINE",
+          "comparability": "RESEARCH_ONLY_DIFFERENT_SEMANTICS_DO_NOT_ASSUME_CROSS_VERSION_EQUIVALENCE"
+        }
+      },
+      "confidence": 6,
+      "validity": "PROVISIONAL",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_JUDGMENT",
+        "MATERIAL_UNKNOWN"
+      ],
+      "directCurrentPoints": null,
+      "historicalPoints": 1,
+      "effectivePoints": 1,
+      "status": "PROVISIONAL",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/21",
+        "rowHash": "8f6926cd020ae40072539dd5e1cd5185b44b35e58b9fb01a4bfd2193cdf1affc"
+      },
+      "historicalOrigin": "FY2025",
+      "applicability": {
+        "researchStatus": "ACCEPTED_PROVISIONAL_RESEARCH",
+        "reviewsThrough": "2026-11-30",
+        "basis": "FY2025_PLUS_ELIGIBLE_2026_REVIEW",
+        "historicalPoints": 1,
+        "source": {
+          "pin": {
+            "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+            "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+            "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+          },
+          "pointer": "/candidate/rubrics/21",
+          "rowHash": "8f6926cd020ae40072539dd5e1cd5185b44b35e58b9fb01a4bfd2193cdf1affc"
+        },
+        "formalApplicabilityVerified": false
+      }
+    },
+    {
+      "id": "CA-PSV",
+      "max": 1,
+      "category": "CA",
+      "points": 1,
+      "band": "Real per-share compounding",
+      "route": "WP7_METHOD_A",
+      "basis": "FY2022_25_THROUGH_CYCLE_Q3_BOOK_INCREMENT",
+      "refs": [
+        "historicalNotes",
+        "ledger",
+        "psv",
+        "wp5"
+      ],
+      "limitations": [
+        "Historical common compounding is supported across the retained cycle diagnostics, including a 2023 drawdown. No new full-year 2026 EPS or purchasing-power claim. Corporate actions are adjusted in derived financial metrics, with the actual ESOP float kept in each denominator."
+      ],
+      "validator": {
+        "id": "CA-PSV",
+        "points": 1,
+        "reviewCutoff": "2026-11-30",
+        "validity": "CONFIRMED_CURRENT",
+        "basis": "CURRENT_DIRECT_RESEARCH",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "total": 6
+        },
+        "routeQualification": {
+          "route": "A",
+          "researchOnly": true,
+          "synthetic": false,
+          "freeze": "ca1d111cc84d915d33d2493cc8953e0db1ad28a86a1cd7151dfa2a9985021ad7",
+          "proposal": "9e68f2e8d3a203a847b16142e8a058c74345410ab841c222f6754d4aacafa537",
+          "disposition": "ACCEPTED_WITH_LIMITATIONS",
+          "limitation": "Historical common compounding is supported across the retained cycle diagnostics, including a 2023 drawdown. No new full-year 2026 EPS or purchasing-power claim. Corporate actions are adjusted in derived financial metrics, with the actual ESOP float kept in each denominator."
+        },
+        "routes": {
+          "B": {
+            "points": null,
+            "gaps": [
+              "NO_EVIDENCED_CANDIDATE"
+            ],
+            "model": null
+          },
+          "PROXY": {
+            "points": null,
+            "gaps": [
+              "NO_EVIDENCED_CANDIDATE"
+            ],
+            "model": null
+          },
+          "A": {
+            "model": {
+              "route": "A",
+              "points": 1,
+              "band": "Real per-share compounding",
+              "topics": {
+                "per_share": [
+                  "historicalNotes",
+                  "ledger",
+                  "psv"
+                ],
+                "actions": [
+                  "historicalNotes",
+                  "ledger",
+                  "psv"
+                ],
+                "cycle_adjustment": [
+                  "historicalNotes",
+                  "ledger",
+                  "psv"
+                ]
+              },
+              "rationale": "Four-year action-consistent audited EPS and independently reconciled BVPS both compound through a reported 2023 earnings trough. Same-scope credit-charge cases and conservative FY2025 checks preserve positive endpoint growth after the October action and with external flows removed from the book cross-check.",
+              "counterevidence": "FY2023 reported EPS fell. Normalized estimates apply complete common incidence of group credit provisions and adverse FY2025 recovery removal as a sensitivity.",
+              "limitation": "Historical common compounding is supported across the retained cycle diagnostics, including a 2023 drawdown. No new full-year 2026 EPS or purchasing-power claim. Corporate actions are adjusted in derived financial metrics, with the actual ESOP float kept in each denominator.",
+              "reopening": "Reassess on qualified FY2026 common earnings, material corporate action or correction to through-cycle estimates.",
+              "confidence": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "criteria": {
+                "actionsComparable": true,
+                "cycleReviewed": true,
+                "scopeComparable": true,
+                "distinctPerShareCrossCheck": true
+              },
+              "overlapResolved": true,
+              "maximum": {
+                "prerequisite": "Real comparable compounding after cycle and corporate-action adjustments",
+                "rationale": "Four-year action-consistent audited EPS and independently reconciled BVPS both compound through a reported 2023 earnings trough. Same-scope credit-charge cases and conservative FY2025 checks preserve positive endpoint growth after the October action and with external flows removed from the book cross-check.",
+                "refs": [
+                  "historicalNotes",
+                  "ledger",
+                  "psv"
+                ]
+              }
+            },
+            "points": 1,
+            "gaps": []
+          }
+        }
+      },
+      "confidence": 6,
+      "validity": "CONFIRMED_CURRENT",
+      "evidenceClassification": [
+        "FACT",
+        "CALCULATED",
+        "ANALYST_ESTIMATE",
+        "ANALYST_JUDGMENT"
+      ],
+      "directCurrentPoints": 1,
+      "effectivePoints": 1,
+      "status": "CONFIRMED_CURRENT",
+      "acceptedResearchRow": {
+        "pin": {
+          "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+          "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371",
+          "canonicalHash": "fc884d638e0ea0a1d6f2ec5ba5943448798c78873c95d20469dfa87651906373"
+        },
+        "pointer": "/candidate/rubrics/22",
+        "rowHash": "87963b8ae71f58eb61fa24e4071f5dcad51300be447c884912c623d6d70f5ae2"
+      }
+    }
+  ],
+  "coverage": {
+    "effective": {
+      "count": 22,
+      "weight": 96,
+      "points": 43
+    },
+    "confirmedCurrent": {
+      "count": 19,
+      "weight": 85,
+      "points": 38
+    },
+    "provisional": {
+      "count": 3,
+      "weight": 11,
+      "points": 5
+    },
+    "genuineNR": {
+      "count": 1,
+      "weight": 4,
+      "points": 0
+    },
+    "completedAssessments": 23
+  },
+  "reconciledResearchPoints": null,
+  "companyAssessmentScore": null,
+  "assessedPoints": 43,
+  "assessedWeight": 96,
+  "missingRubrics": [
+    "RG-RISK"
+  ],
+  "formalScoringAuthorized": false,
+  "publicationAuthorized": false,
+  "rankingEligibility": "INELIGIBLE",
+  "investmentActionability": "BLOCKED",
+  "formalReview": null,
+  "qualificationBlockers": [
+    "NO_QUALIFIED_TCB_BANK_CA01_CANDIDATE_ROUTE"
+  ],
+  "profile": "COMPANY_ASSESSMENT_BANK_PARTIAL_V1",
+  "draftSource": {
+    "path": "docs/fundamental-data-engine/tcb-partial-company-assessment/2026-11-30/TCB_PARTIAL_CA01_DRAFT_CANDIDATE.json",
+    "sha256": "97df8ad36f7d46a89d1617c88ed048b1d0b9ea8a3be6ea4bfe04f90413aab8b1"
+  },
+  "qualificationScope": {
+    "path": "docs/fundamental-data-engine/tcb-partial-company-assessment/2026-11-30/TCB_PARTIAL_COMPANY_ASSESSMENT_E2E_QUALIFICATION_SCOPE_v1.0.md",
+    "sha256": "d411a355ccfca167dd8c151909de48a23742a736a1e68d2e238a5cfa682edf77"
+  }
+}
