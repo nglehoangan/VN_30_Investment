@@ -29,3 +29,7 @@ The ACB example includes the exact source qualification, share-action and increm
 ## Autonomous production resume
 
 Reconcile live rows with exact receipts before replaying a stage. Review actual outputs and record delegated self-review separately from approval recognized by the gate. Preserve historical runtime independently, retry idempotently, and bound remediation to two distinct attempts per blocker. Close the lifecycle after production API, website and catalog verification.
+
+## Annual research evidence and score changes
+
+For BQ-EQ, preserve the audited owner-earnings basis and the documented analyst comparison under D3–D7. Review conservative bands before N/R and retain competing model and hypothetical adjustments with explicit confidence treatment. For BANK FH-STRESS, evaluate full Method B first and reuse approved Method A when eligible. Keep modeled funding needs separate from losses and provisional assumptions separate from observed mitigants. Use the annual foundation and material-change review before proposing a current score. Record the exact research approval independently of official score and publication authority. [Analyst execution rules](../../equity-s1-s5-assessment/references/methods.md) · [BQ-EQ incremental decisions D15–D18](../../../docs/03%20SCORING/BQ_EQ_INCREMENTAL_ASSESSMENT_v1.2.json)

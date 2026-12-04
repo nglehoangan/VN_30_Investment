@@ -72,3 +72,11 @@ Gọi skill hiện có `skills/vn30-market-price-corporate-actions/SKILL.md` và
 - Multiple cross-checks giữ dependence: FCF-yield capitalization/normalized multiples không độc lập nếu cùng assumptions/source. Không cộng valuations của cùng earnings.
 - MOS=(conservative value−price)/conservative value; nếu range quá rộng, §12.17 yêu cầu không tính point MOS → N/R. Price downside dùng denominator price, không thay MOS. Missing mandatory economic premise khiến S5 BLOCKING; N/R được policy cho phép không tự buộc score0 hoặc guaranteed floor.
 - Đóng bounded research valuation chỉ khi reproducible/consistent/supported và mọi mandatory requirement đã xử lý. Formal fair-value adoption, score/action và production authority là gate khác; không tự chuyển research status thành approval.
+
+### Annual evidence sufficiency and incremental review
+
+- Start with audited, verified facts and calculate reproducible inputs from their documented population and units. Keep consolidated owner earnings and noncontrolling interests on the same basis. Reopen the consolidation bridge only for a demonstrated material distortion. These steps apply the evidence-first contract and WP2 analyst-risk AR05/AR11.
+- BQ-EQ D3–D7 permits documented cost-of-capital estimates and BANK-equivalent or combined evidence. Keep hypothetical adjustments and competing model sensitivities visible with their confidence effects. Treat adverse evidence as band-changing when its evidence, economic impact and applicable rule support that treatment. Evaluate eligible lower bands before N/R.
+- Keep economic score, uncertainty and confidence separate under WP2 analyst-risk AR10–AR14. Apply annual-first and material-change review using SEGM v1.2 and BQ-EQ incremental D15–D18. Retain the historical assessment while separately testing current applicability. Formal admission and cutoff-matched authorization still apply.
+
+[WP1 D3–D7](../../../docs/fundamental-data-engine/fpt-bq-eq/2026-11-25/OWNER_REQUEST.txt) · [WP2 analyst-risk controls](../../../docs/03%20SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json) · [SEGM annual framework](../../../docs/fundamental-data-engine/structural-evaluation-gaps/2026-11-23/SEGM_V12_ANNUAL_REASSESSMENT.md)
