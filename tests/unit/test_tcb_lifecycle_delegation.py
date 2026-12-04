@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 from tools.scoring import tcb_lifecycle_delegation as pilot
 from tools.scoring import tcb_delegated_lifecycle as lifecycle
+from tools.scoring import tcb_personal_mac_lifecycle as local
 from tools.scoring.vn30_delegation_operator import envelope, REVOCATION
 
 
@@ -171,3 +172,60 @@ class LifecycleDelegationTests(TestCase):
                     'environment': 'ISOLATED_FIXTURE', 'executableManifestHash': lifecycle.digest(lifecycle.manifest()),
                     'receipts': receipts,
                 }, indent=2) + '\n')
+            local_db = directory / 'personal-mac.sqlite'
+            with closing(pilot.partial.release.open_db(entry['database'])) as source, closing(sqlite3.connect(local_db)) as dest:
+                source.backup(dest)
+            host = directory.resolve() / 'personal-mac'
+            host.mkdir(mode=0o700)
+            def put(name, value):
+                path = host / name
+                path.write_text(json.dumps(value) if isinstance(value, dict) else value)
+                path.chmod(0o600)
+                return path
+            local_scope = {**scope, 'database': str(local_db.resolve()),
+                           'executableManifestHash': lifecycle.digest(local.personal_manifest())}
+            local_decision = {**decision, 'contract': 'company-assessment-owner-attested-review-v1'}
+            decision_file = put('decision.json', local_decision)
+            put('reviewer.json', authority)
+            provenance = {'contract': 'personal-mac-owner-review-provenance-v1', 'ownerAuthority': 'PROJECT_OWNER',
+                          'reviewerReference': 'reviewer', 'analystReference': 'analyst', 'decisionHash': lifecycle.digest(local_decision),
+                          'decisionFileSha256': pilot.sha256_file(decision_file), 'independentSourceReference': 'ISOLATED_FIXTURE',
+                          'independentAuthorshipAttested': True, 'receivedAt': now.isoformat(), 'attestedAt': now.isoformat()}
+            put('provenance.json', provenance)
+            parent = {**grant, 'contract': 'vn30-personal-mac-grant-v1', 'scope': local_scope, 'executor': 'Codex',
+                      'policyHash': local.POLICY_HASH, 'reviewDecisionHash': lifecycle.digest(local_decision),
+                      'reviewerAuthorityHash': lifecycle.digest(authority), 'provenanceHash': lifecycle.digest(provenance)}
+            statement = f'Authorize exact Personal Mac lifecycle {lifecycle.digest(parent)} for COMPANY_ASSESSMENT_ONLY'
+            put('grant.json', {'payload': parent, 'ownerAuthority': 'PROJECT_OWNER', 'statement': statement})
+            put('owner-authorization.txt', statement)
+            runner = local.PersonalMacLifecycle(local.LocalAuthority(host), scope=local_scope)
+            self.assertIsNone(runner.read())
+            for field, value, failure in (
+                ('executor', 'reviewer', 'PERSONAL_MAC_GRANT_SCOPE'),
+                ('expiresAt', now.isoformat(), 'PERSONAL_MAC_GRANT_INACTIVE'),
+            ):
+                changed = {**parent, field: value}
+                put('grant.json', {'payload': changed, 'ownerAuthority': 'PROJECT_OWNER', 'statement': statement})
+                with self.assertRaisesRegex(ValueError, failure):
+                    local.PersonalMacLifecycle(local.LocalAuthority(host), scope=local_scope).advance()
+            put('grant.json', {'payload': parent, 'ownerAuthority': 'PROJECT_OWNER', 'statement': statement})
+            put('owner-authorization.txt', 'unrelated statement')
+            with self.assertRaisesRegex(ValueError, 'PERSONAL_MAC_OWNER_AUTHORITY'):
+                runner.advance()
+            put('owner-authorization.txt', statement)
+            worker = Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                local_receipts = [runner.advance() for _ in pilot.OPERATIONS]
+                self.assertEqual(runner.advance(), local_receipts[-1])
+                self.assertEqual(runner.read()['card']['formalReview']['provenance'], 'OWNER_ATTESTED')
+                self.assertIsNone(runner.read()['card']['companyAssessmentScore'])
+            finally:
+                server.shutdown()
+                worker.join()
+            self.assertEqual(local_receipts[-1]['outcome']['status'], 'PRODUCTION_CLOSED')
+            put(f'{runner.parent_hash}.revoked.json', {})
+            with self.assertRaisesRegex(ValueError, 'PERSONAL_MAC_GRANT_REVOKED'):
+                runner.read()
+            if report := os.environ.get('TCB_PERSONAL_MAC_TEST_RECEIPTS'):
+                Path(report).write_text(json.dumps(local_receipts, indent=2) + '\n')
