@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'skills/vn30-rollout-orchestrator/scripts'))
 from control import Universe, Rollout, Worker, prepare, ticker, read, atomic, require_input_identity, digest
 
+from runtime import prepare_research
+
 VERSION = 'vn30-20260803-reviewed-20261115'
 SKILL = 'equity-s1-s5-assessment'
 
@@ -33,6 +35,24 @@ class RolloutTests(unittest.TestCase):
         self.rollout = Rollout(self.temp.name, self.universe)
 
     def tearDown(self): self.temp.cleanup()
+
+    def test_sg01_prepares_all_mbb_rows_without_grant_or_ticker_override(self):
+        universe = Universe('vn30-20260803-lifecycle-20261130')
+        raw = {**request('MBB', 'BANK'), 'referenceDate': '2026-11-30',
+               'parameters': {'validationMode': 'SG01_SCOPE_PLAN'}}
+        plan = prepare_research(raw, universe)
+        scope = plan['request']['sg01ScopePlan']
+        self.assertEqual(plan, prepare_research(raw, universe))
+        self.assertEqual(len(set(scope['rubrics'])), 23)
+        self.assertEqual(scope['status'], 'BLOCKED')
+        self.assertIsNone(scope['approvalSubject'])
+        self.assertFalse(any(plan['permissions'].values()))
+        self.assertFalse(scope['authorityGranted'])
+        for edit in ({'ticker': 'ACB'}, {'referenceDate': '2026-11-27'},
+                     {'purpose': 'CURRENT_FORMAL_VALUATION'},
+                     {'parameters': {**raw['parameters'], 'methodology': 'WP6-v2'}}):
+            with self.subTest(edit=edit), self.assertRaisesRegex(ValueError, 'SG01_EXACT_PLANNING_SCOPE_REQUIRED'):
+                prepare_research({**raw, **edit}, universe)
 
     def test_all_execution_skill_contexts_require_one_ticker(self):
         for skill in ('equity-s1-s5-assessment', 'vn30-market-price-corporate-actions', 'fetch-cafef-price-history', 'fetch-vietstock-dividend-pdfs', 'read-pdf-json-first'):
@@ -70,6 +90,23 @@ class RolloutTests(unittest.TestCase):
             self.assertEqual(prepare(request(symbol,sector),self.universe)['request']['sector'],sector)
         for sector in (None,'BANKING','UNKNOWN'):
             with self.assertRaises(ValueError):prepare(request('ACB',sector),self.universe)
+
+    def test_rg_risk_prepare_binds_only_the_isolated_version(self):
+        params = {'rubric': 'RG-RISK', 'validationMode': 'ISOLATED_CANDIDATE'}
+        for symbol, sector, mapping in [('VNM', 'RETAIL', 'CONSUMER'), ('ACB', 'BANK', 'BANK'),
+                                        ('FPT', 'TECHNOLOGY', 'TECHNOLOGY')]:
+            raw = {**request(symbol, sector), 'parameters': params}
+            result = prepare_research(raw, self.universe)
+            self.assertEqual(result, prepare_research(raw, self.universe))
+            selected = result['request']['researchMethodology']
+            self.assertEqual(selected['sector'], mapping)
+            self.assertEqual(selected['id'], 'wp6-risk-governance-research-v2.0.0')
+            self.assertEqual(result['operationKey'], digest(result['request']))
+            self.assertFalse(any(result['permissions'].values()))
+            with self.assertRaisesRegex(ValueError, 'RG_RISK_METHODOLOGY_UNAVAILABLE'):
+                prepare_research({**raw, 'parameters': {'rubric': 'RG-RISK'}}, self.universe)
+            with self.assertRaisesRegex(ValueError, 'RG_RISK_VERSION_OR_SECTOR_UNAVAILABLE'):
+                prepare_research({**raw, 'parameters': {**params, 'methodology': 'old'}}, self.universe)
 
     def test_other_ticker_authority_or_input_cannot_be_reused(self):
         for kind in ('SOURCE','ASSESSMENT','DEPLOYMENT','PUBLICATION'):

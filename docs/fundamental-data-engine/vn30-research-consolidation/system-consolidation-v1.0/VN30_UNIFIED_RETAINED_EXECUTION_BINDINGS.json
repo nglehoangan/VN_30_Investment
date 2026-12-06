@@ -1,0 +1,106 @@
+{
+  "status": "EXACT_RETAINED_VALIDATION_ONLY",
+  "prospectiveExecutionEnabled": false,
+  "catalog": {
+    "path": "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_RESOLUTION_PLAN_CATALOG.json",
+    "sha256": "fa0d183425f591a2db8f22ad4c5493c86d3c5c384feb5e0c67903be90b88036e"
+  },
+  "worker": {
+    "path": "tools/scoring/validate_unified_rubric_resolution.mjs",
+    "sha256": "fb36f1ab3f7eed476a89662e8c2f80af63a7083f990b4a968af615224ebef50c"
+  },
+  "resolver": {
+    "path": "src/domain/current-scoring/rubric-resolution.ts",
+    "sha256": "176d175b64bb768901062b228dd639432b0aec78e63890d2358cbbf0b6655f51"
+  },
+  "contexts": {
+    "VNM": {
+      "ticker": "VNM",
+      "securityId": "a243cd90-95b8-44f0-96a5-b6be0defeb87",
+      "sector": "RETAIL",
+      "cutoff": "2026-10-30",
+      "informationCutoff": "2026-11-18",
+      "purpose": "EXACT_REPLAY",
+      "method": "current-scoring legacy compound 1.0.0",
+      "executable": {
+        "path": "src/domain/current-scoring/scorecard.ts",
+        "sha256": "2bfa9a95660e65c8ab757352284325e720d27ec91c60fdb72af58327138ed16a"
+      },
+      "retainedAuthority": {
+        "path": "docs/fundamental-data-engine/vnm-pub04/2026-11-18/PUB04_PUBLICATION_RECEIPT.json",
+        "sha256": "ce02f83a9ae1e625ef012b016f0b6ea694a5fcc6d4599954c83c095cfcc10ca2"
+      },
+      "retainedComparison": {
+        "path": "docs/fundamental-data-engine/vnm-publication-blocker-closure/2026-11-18/real-rehearsal/ISOLATED_SCORECARD.json",
+        "sha256": "e8b15cf20f7c51676e8430f25c1d4270f9f7d3545c5f9905dabd1007e9437e2f"
+      },
+      "externalTransitions": []
+    },
+    "ACB": {
+      "ticker": "ACB",
+      "securityId": "658fafbe-65b3-4176-999f-d4d32e1bd838",
+      "sector": "BANK",
+      "cutoff": "2026-11-30",
+      "informationCutoff": "2026-11-30",
+      "purpose": "EXACT_REPLAY",
+      "method": "Public Information composite v1.0",
+      "executable": {
+        "path": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/replay.mjs",
+        "sha256": "14640f1be201d4258e9414dfc6b9e7357fdd3a88cb425a28d0ec6cbed90f65c7"
+      },
+      "retainedAuthority": {
+        "path": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/ACB_FINAL_RESEARCH_APPROVED_BASELINE_v1.0.json",
+        "sha256": "05082500545f71a4d89709392a3a822d5dabd9113d5170d72a8ff39c3dda2985"
+      },
+      "retainedComparison": {
+        "path": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/ACB_PUBLIC_INFORMATION_RESULT.json",
+        "sha256": "56965d7ae3e3b407e69be9b8c42270b44d8d2a7f151fe5010a0d18d0673bbb71"
+      },
+      "externalTransitions": []
+    },
+    "FPT": {
+      "ticker": "FPT",
+      "securityId": "ec91b3cb-8eab-45ae-95e7-738bb3c7de52",
+      "sector": "TECHNOLOGY",
+      "cutoff": "2026-11-13",
+      "informationCutoff": "2026-11-13",
+      "purpose": "EXACT_REPLAY",
+      "method": "WP7 bounded v1.1.0",
+      "executable": {
+        "path": "tools/scoring/validate_fpt_bounded_capital_allocation.mjs",
+        "sha256": "1e314a3765eb1b4613a15ffa7000e6c1595cd59ded3e228a7308fe0ca9a3343a"
+      },
+      "retainedAuthority": {
+        "path": "docs/fundamental-data-engine/fpt-capital-allocation/v1.1/OWNER_APPROVAL.txt",
+        "sha256": "9f47419342944e6499f0a319b486ec0ff3a633cdb299b5297f59274acaab8a8f"
+      },
+      "retainedComparison": {
+        "path": "docs/fundamental-data-engine/fpt-capital-allocation/v1.1/FPT_CAPITAL_ALLOCATION_RESULT.json",
+        "sha256": "3df1ede308a8106f120076e61910ebf1a50a45dca9e85b7475c87d0091138037"
+      },
+      "externalTransitions": []
+    },
+    "TCB": {
+      "ticker": "TCB",
+      "securityId": "2a3c69b1-08aa-473c-bbd5-92d096a0d23a",
+      "sector": "BANK",
+      "cutoff": "2026-11-30",
+      "informationCutoff": "2026-12-04",
+      "purpose": "EXACT_REPLAY",
+      "method": "WP7 REJ v1.0 retained composite",
+      "executable": {
+        "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/replay.mjs",
+        "sha256": "fb7b5a4964f2ea84e49954c4a74680d820c2fd44e761b6a1395fb66fbcaafabc"
+      },
+      "retainedAuthority": {
+        "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_ACCEPTANCE_RECEIPT.json",
+        "sha256": "3834414a7ce66cdcee1b68e516c2e55b9403248d5d718985ec44ca8df4bba5b5"
+      },
+      "retainedComparison": {
+        "path": "docs/fundamental-data-engine/tcb-wp7-economic-judgment/2026-12-04/TCB_WP7_ECONOMIC_JUDGMENT_CANDIDATE.json",
+        "sha256": "aa676a3ce84116dae8b97f717100c9bc5d9e890f6c43ddb3d645a06d31b92371"
+      },
+      "externalTransitions": []
+    }
+  }
+}

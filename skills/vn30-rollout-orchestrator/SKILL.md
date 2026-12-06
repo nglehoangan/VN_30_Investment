@@ -155,3 +155,18 @@ For prospective annual evidence recovery, run the one-ticker Prepare guard, pres
 ### Personal Mac Company Assessment pilot
 
 For TCB BANK on the local single-owner host, use the [Personal Mac governance checkpoint](../../docs/fundamental-data-engine/tcb-partial-company-assessment/2026-11-30/TCB_PERSONAL_MAC_GOVERNANCE_REPORT.md). The isolated overlay uses the existing serial release stages. Resume live only after the exact mode and executable are activated and the owner binds a genuine independent decision and its provenance to one scoped lifecycle authorization. Keep owner-attested provenance distinct from the cryptographic reviewer path. A prior research closure or an unsigned review request supplies neither authority.
+
+
+## RG-RISK WP6 successor pilot
+
+For the explicitly authorized isolated RG-RISK cycle, use the existing rollout Prepare for one ticker. Set `parameters.rubric` to `RG-RISK` and `parameters.validationMode` to `ISOLATED_CANDIDATE`. Prepare selects the candidate and sector mapping from the versioned research registry and binds the registry hash into the operation identity. Preserve exact source and independent review authority at execution. Existing RG-RISK route references above apply to their historical lineage during the pilot. PA and REA remain available for their separately governed rubric uses. The candidate has no prospective active selection until final CIO acceptance. Keep historical continuity downstream of direct assessment and route formal escalation through Risk Policy.
+
+### Unified rubric resolution candidate planning
+
+Use the existing one-ticker assessment Prepare with parameters `validationMode: UNIFIED_RESOLUTION_PLAN` and one canonical `rubric`. The returned scope binds the candidate catalog digest and grants no executable authority. Preserve native family selectors as compound operations. Resolve each prospective execution against exact method, version, source/review proof, sector and incoming-gap conditions. Keep the isolated WP6 v2.0.0 scoring candidate outside this chain.
+
+For exact retained validation of this candidate, use the existing serial worker via `runtime.py validate-retained-resolution --ticker <one issuer> --reference-date <retained cutoff> --universe-version effective --store <disposable temp subdirectory>`. The worker checks the pinned retained binding, runs the native compound once, and reuses a verified checkpoint or completed receipt. This command is limited to the exact retained replay windows and does not admit prospective execution.
+
+Unified resolution Prepare also pins the standing-readiness manifest. Its approved contexts and external edges are empty. Keep the exact retained validation command available under its original binding. A future standing method receipt must be verified separately from issuer execution, independent review and publication.
+
+For SG-01 MBB readiness only, use one-ticker assessment Prepare with `validationMode: SG01_SCOPE_PLAN`, BANK, retrospective research and the exact November 30, 2026 cutoff. Read the pinned versioned SG-01 scope record and its blockers. This mode produces a blocked 23-rubric planning object, not a WR01 grant or a Company Assessment subject. The prior Standing Methodology Authority pilot is closed for this rollout, with exact retained replay preserved.

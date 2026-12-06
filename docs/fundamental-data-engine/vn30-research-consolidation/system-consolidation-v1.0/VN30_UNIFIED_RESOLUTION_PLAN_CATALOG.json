@@ -1,0 +1,535 @@
+{
+  "contract": "vn30-unified-resolution-plan-catalog-v1",
+  "status": "ISOLATED_CANDIDATE_INVENTORY_ONLY",
+  "prospectiveExecutionEnabled": false,
+  "design": {
+    "path": "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_RUBRIC_RESOLUTION_REVIEW.md",
+    "sha256": "3b66b3a16ec2574e97833f2aece6b634445292c2d3147afb9120ec699127f777"
+  },
+  "methodologyRegistry": {
+    "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_RESEARCH_METHODOLOGY_REGISTRY_v1.4.json",
+    "sha256": "11de05b15d2f2f3513bae258893c692e469e2ba0da7096680ff4f7b388fd3515"
+  },
+  "executableIndex": {
+    "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_RUBRIC_EXECUTION_INDEX.json",
+    "sha256": "ba791b88d71c2459a3e402f0c93bdab9e43482692bbd0dbf31d12d0f693fedd5"
+  },
+  "disabledAlternatives": {
+    "FH-LIQ PX01 prospective": "Complementary WP2 v1.2 transition and exact prospective grant not established.",
+    "WP2 v1.1, WP5 v1.x standalone and earlier WP7 versions": "Preserve exact historical scopes; no automatic version fallback.",
+    "WP6 v2.0.0 and FPT economic discipline pilot": "Isolated or pending candidate; no selection.",
+    "Unqualified BANK/REJ/PA or historical carry": "Exact purpose, sector, review, prior and execution grant required."
+  },
+  "rubrics": {
+    "BQ-EQ": {
+      "maximum": 8,
+      "nativeOrder": [
+        "WP1 A direct",
+        "B sector-equivalent",
+        "C conservative range",
+        "D combined"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/bq-eq-research.ts",
+          "sha256": "2f1c05bf6ca6ad4dbab51975fff950ec1ee48cab31d04ac47077e656d93904f9"
+        },
+        {
+          "path": "src/domain/current-scoring/bq-eq-incremental.ts",
+          "sha256": "c0ceb72ad8ca215699afca16fcbce1541357f95743caea451a8168f74cc2d230"
+        }
+      ],
+      "lifecycleModules": [
+        {
+          "path": "src/domain/current-scoring/bq-eq-retention.ts",
+          "sha256": "13f33836ce297476a6a1bc24e38f09482ab1f73643fb07abaf6ab56d5b00df5d"
+        },
+        {
+          "path": "src/domain/current-scoring/research-effective-score.ts",
+          "sha256": "f2a567e13ca1ee76f47db13ffe4979f7df15d994341630d7c48876c379b0cfa6"
+        }
+      ],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "BQ-MOAT": {
+      "maximum": 6,
+      "nativeOrder": [
+        "WP1 moat evidence sufficiency"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/bq-moat-research.ts",
+          "sha256": "b9ea54acc24b1550f33ec6fb59f780b2225b61c26b91c7caef614a8e7011bf8e"
+        },
+        {
+          "path": "src/domain/current-scoring/bq-moat-incremental.ts",
+          "sha256": "acdf7c7d959ee5fe3fd33ce83c688ce190f63c51945ff33172d5fef9e23e1479"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "BQ-CASH": {
+      "maximum": 6,
+      "nativeOrder": [
+        "WP1 cash sufficiency"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/bq-cash-res-research.ts",
+          "sha256": "8b2f7075699617e82058829898da38d66281ad91fc5251de45086fe0b0f1b250"
+        },
+        {
+          "path": "src/domain/current-scoring/bq-cash-res-incremental.ts",
+          "sha256": "bfe4c8f687e9824c952b367d3cd15e326e2f38c7213bf065730002dde8fd078e"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "BQ-RES": {
+      "maximum": 5,
+      "nativeOrder": [
+        "WP1 resilience sufficiency"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/bq-cash-res-research.ts",
+          "sha256": "8b2f7075699617e82058829898da38d66281ad91fc5251de45086fe0b0f1b250"
+        },
+        {
+          "path": "src/domain/current-scoring/bq-cash-res-incremental.ts",
+          "sha256": "bfe4c8f687e9824c952b367d3cd15e326e2f38c7213bf065730002dde8fd078e"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "FH-BS": {
+      "maximum": 6,
+      "nativeOrder": [
+        "WP2 v1.0 balance sheet"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/fh-research.ts",
+          "sha256": "e49c66b665dbe80794b18c6d04e3eb6788c0706483cc87079c1c672da7c9fcdb"
+        },
+        {
+          "path": "src/domain/current-scoring/fh-incremental.ts",
+          "sha256": "da60def95786b4cc47b4ee62a049289d4d0d7f7b50f334c927c6a29868c52592"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "FH-LIQ": {
+      "maximum": 4,
+      "nativeOrder": [
+        "WP2 v1.2 B",
+        "WP2 v1.2 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/fh-analyst-risk.ts",
+          "sha256": "f53c75a0357954fa0920ce949fa1ccc070c3c851c361bb13bdb609f9eb2eb253"
+        },
+        {
+          "path": "src/domain/current-scoring/fh-incremental.ts",
+          "sha256": "da60def95786b4cc47b4ee62a049289d4d0d7f7b50f334c927c6a29868c52592"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "FH-STRESS": {
+      "maximum": 5,
+      "nativeOrder": [
+        "WP2 v1.2 B",
+        "WP2 v1.2 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/fh-analyst-risk.ts",
+          "sha256": "f53c75a0357954fa0920ce949fa1ccc070c3c851c361bb13bdb609f9eb2eb253"
+        },
+        {
+          "path": "src/domain/current-scoring/fh-incremental.ts",
+          "sha256": "da60def95786b4cc47b4ee62a049289d4d0d7f7b50f334c927c6a29868c52592"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "GQ-HIST": {
+      "maximum": 5,
+      "nativeOrder": [
+        "WP3 B",
+        "WP3 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/gq-research.ts",
+          "sha256": "b8cb7dcd615cfb4aee9e0648dd1db1225efc93a2e8890574e8407e3cadaad612"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "GQ-FWD": {
+      "maximum": 5,
+      "nativeOrder": [
+        "WP3 B",
+        "WP3 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/gq-research.ts",
+          "sha256": "b8cb7dcd615cfb4aee9e0648dd1db1225efc93a2e8890574e8407e3cadaad612"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "GQ-INC": {
+      "maximum": 5,
+      "nativeOrder": [
+        "WP3 B",
+        "PX02",
+        "WP3 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/gq-research.ts",
+          "sha256": "b8cb7dcd615cfb4aee9e0648dd1db1225efc93a2e8890574e8407e3cadaad612"
+        },
+        {
+          "path": "src/domain/current-scoring/public-proxy-review.ts",
+          "sha256": "84fc3bd779238188b260b167329b032f26712aec8b879ff19e392573ecbf254f"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "IC-IND": {
+      "maximum": 4,
+      "nativeOrder": [
+        "WP4 B",
+        "WP4 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/ic-research.ts",
+          "sha256": "cc764bb661f24d8ad600ab8863f220f21f5b5cbcf416bd4d3c93f591301e82a5"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "IC-POS": {
+      "maximum": 4,
+      "nativeOrder": [
+        "WP4 B",
+        "PX03",
+        "WP4 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/ic-research.ts",
+          "sha256": "cc764bb661f24d8ad600ab8863f220f21f5b5cbcf416bd4d3c93f591301e82a5"
+        },
+        {
+          "path": "src/domain/current-scoring/public-proxy-review.ts",
+          "sha256": "84fc3bd779238188b260b167329b032f26712aec8b879ff19e392573ecbf254f"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "IC-CYCLE": {
+      "maximum": 2,
+      "nativeOrder": [
+        "WP4 B",
+        "WP4 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/ic-research.ts",
+          "sha256": "cc764bb661f24d8ad600ab8863f220f21f5b5cbcf416bd4d3c93f591301e82a5"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "VAL-PRIMARY": {
+      "maximum": 8,
+      "nativeOrder": [
+        "WP5 v2.0 B",
+        "WP5 v2.0 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/valuation-research-v20.ts",
+          "sha256": "ceb5d5b12df25826d8a05fdca1fdd9179c5fbe447c661ca4023516dde1e218d4"
+        },
+        {
+          "path": "src/domain/current-scoring/valuation-research-v11.ts",
+          "sha256": "92e00abcc7c0dd3b9c193df814ed82a485668c8af333da0d599fb2b740cfa3f3"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "VAL-RET": {
+      "maximum": 8,
+      "nativeOrder": [
+        "WP5 v2.0 B",
+        "WP5 v2.0 A",
+        "authorized bounded v1.2 consumer within v2.0"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/valuation-research-v20.ts",
+          "sha256": "ceb5d5b12df25826d8a05fdca1fdd9179c5fbe447c661ca4023516dde1e218d4"
+        },
+        {
+          "path": "src/domain/current-scoring/valuation-research-v11.ts",
+          "sha256": "92e00abcc7c0dd3b9c193df814ed82a485668c8af333da0d599fb2b740cfa3f3"
+        },
+        {
+          "path": "src/domain/current-scoring/valuation-research-v12.ts",
+          "sha256": "1409f2706d5ade62673e236f1b3fad332a456e0f00fe421b0b8f6663d20c9c29"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "VAL-MOS": {
+      "maximum": 4,
+      "nativeOrder": [
+        "WP5 v2.0 B",
+        "WP5 v2.0 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/valuation-research-v20.ts",
+          "sha256": "ceb5d5b12df25826d8a05fdca1fdd9179c5fbe447c661ca4023516dde1e218d4"
+        },
+        {
+          "path": "src/domain/current-scoring/valuation-research-v11.ts",
+          "sha256": "92e00abcc7c0dd3b9c193df814ed82a485668c8af333da0d599fb2b740cfa3f3"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "RG-GOV": {
+      "maximum": 4,
+      "nativeOrder": [
+        "WP6 v1.0 B",
+        "WP6 v1.0 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/risk-governance-research.ts",
+          "sha256": "d8a1d029d9c286f176a3ea43e9a35014c501ac95a88ddee4ec7ddc2fa8ed5164"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "RG-RISK": {
+      "maximum": 4,
+      "nativeOrder": [
+        "WP6 v1.0 B",
+        "WP6 v1.0 A",
+        "Reasoned Residual Risk v1.0",
+        "Public Information v1.0"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/risk-governance-research.ts",
+          "sha256": "d8a1d029d9c286f176a3ea43e9a35014c501ac95a88ddee4ec7ddc2fa8ed5164"
+        },
+        {
+          "path": "src/domain/current-scoring/reasoned-risk-distribution.ts",
+          "sha256": "b173d2de3a0cc43716f9d913472e7f560d3e88945aa00cd6b451d2f348e771e4"
+        },
+        {
+          "path": "src/domain/current-scoring/public-information-assessment.ts",
+          "sha256": "53202ab47ef10f8949bf0bc4701c12892473cd111cedf987aa16c1ce6d79c246"
+        }
+      ],
+      "lifecycleModules": [
+        {
+          "path": "src/domain/current-scoring/bank-risk-freshness-carry.ts",
+          "sha256": "a0f9b6fe71aa1c835daf72c4ca8223037ef3f18c796477fcb944a60a48918d16"
+        },
+        {
+          "path": "src/domain/current-scoring/bank-annual-risk-retention-v1-1.ts",
+          "sha256": "ec56e5ff6ef1de71cb4efdedfa264127d91ed332463308299ac1a132a141da64"
+        }
+      ],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "RG-UNC": {
+      "maximum": 2,
+      "nativeOrder": [
+        "WP6 v1.0 B",
+        "WP6 v1.0 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/risk-governance-research.ts",
+          "sha256": "d8a1d029d9c286f176a3ea43e9a35014c501ac95a88ddee4ec7ddc2fa8ed5164"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "CA-REINV": {
+      "maximum": 2,
+      "nativeOrder": [
+        "applicable WP7 B",
+        "PX04",
+        "applicable WP7 A",
+        "scoped REJ v1.0"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/capital-allocation-research.ts",
+          "sha256": "fa1096f9b76d6a859d365c4b419bc982d57f10e63434fb033447c9d4dca5626b"
+        },
+        {
+          "path": "src/domain/current-scoring/capital-allocation-bounded.ts",
+          "sha256": "9646bc452d2f3c66caaf50d5e56d3b15b8fd52dd649b4b9273e70271c4c04568"
+        },
+        {
+          "path": "src/domain/current-scoring/reasoned-economic-judgment.ts",
+          "sha256": "d21b69cc07945258b495e52f410d70114dce66069e657b39e3139969cb165b42"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "CA-DIST": {
+      "maximum": 1,
+      "nativeOrder": [
+        "applicable WP7 B",
+        "applicable WP7 A",
+        "Reasoned Distribution v1.0",
+        "Public Information v1.0"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/capital-allocation-research.ts",
+          "sha256": "fa1096f9b76d6a859d365c4b419bc982d57f10e63434fb033447c9d4dca5626b"
+        },
+        {
+          "path": "src/domain/current-scoring/capital-allocation-bounded.ts",
+          "sha256": "9646bc452d2f3c66caaf50d5e56d3b15b8fd52dd649b4b9273e70271c4c04568"
+        },
+        {
+          "path": "src/domain/current-scoring/reasoned-risk-distribution.ts",
+          "sha256": "b173d2de3a0cc43716f9d913472e7f560d3e88945aa00cd6b451d2f348e771e4"
+        },
+        {
+          "path": "src/domain/current-scoring/public-information-assessment.ts",
+          "sha256": "53202ab47ef10f8949bf0bc4701c12892473cd111cedf987aa16c1ce6d79c246"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "CA-DIL": {
+      "maximum": 1,
+      "nativeOrder": [
+        "applicable WP7 B",
+        "PX05",
+        "applicable WP7 A",
+        "scoped REJ v1.0"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/capital-allocation-research.ts",
+          "sha256": "fa1096f9b76d6a859d365c4b419bc982d57f10e63434fb033447c9d4dca5626b"
+        },
+        {
+          "path": "src/domain/current-scoring/capital-allocation-bounded.ts",
+          "sha256": "9646bc452d2f3c66caaf50d5e56d3b15b8fd52dd649b4b9273e70271c4c04568"
+        },
+        {
+          "path": "src/domain/current-scoring/reasoned-economic-judgment.ts",
+          "sha256": "d21b69cc07945258b495e52f410d70114dce66069e657b39e3139969cb165b42"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    },
+    "CA-PSV": {
+      "maximum": 1,
+      "nativeOrder": [
+        "applicable WP7 B",
+        "applicable WP7 A"
+      ],
+      "sourceModules": [
+        {
+          "path": "src/domain/current-scoring/capital-allocation-research.ts",
+          "sha256": "fa1096f9b76d6a859d365c4b419bc982d57f10e63434fb033447c9d4dca5626b"
+        },
+        {
+          "path": "src/domain/current-scoring/capital-allocation-bounded.ts",
+          "sha256": "9646bc452d2f3c66caaf50d5e56d3b15b8fd52dd649b4b9273e70271c4c04568"
+        }
+      ],
+      "lifecycleModules": [],
+      "bindingStatus": "PROSPECTIVE_SCOPE_BINDING_REQUIRED",
+      "admittedTransitions": [],
+      "reason": "Catalog pins identify candidate code. Exact sector, method version, proof, scope, review and incoming gap authority are required from the governed host."
+    }
+  }
+}

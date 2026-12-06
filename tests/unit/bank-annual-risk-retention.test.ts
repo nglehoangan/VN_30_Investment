@@ -298,3 +298,40 @@ it("ABC03 16 deterministic replay and original branch compatibility", () => {
   delete old.request.review.perimeter[0].implementation;
   old.bind(); expect(old.run()).toMatchObject({ gap: "CURRENT_IMPLEMENTATION_UNQUALIFIED" });
 });
+
+it("bridges an exact WP6 v2 freshness-only disposition through ABC03 without rerunning legacy scoring", async () => {
+  const { resolveRgRiskEffectiveScore } = await import("@/domain/current-scoring/rg-risk-effective-score");
+  const f = clarificationFixture();
+  const mapping = f.request.review.perimeter.find(row => row.historicalOutcome)!;
+  // Adapt the retained fixture's synthetic ownership for the exact bridge.
+  const historicalChannel = f.request.annual.assessment.routes.A.model!.channels!.find(row => row.id === mapping.historicalId)!;
+  historicalChannel.owner = "RG-RISK";
+  mapping.owner = "RG-RISK";
+  mapping.implementation = "continuity";
+  mapping.continuity = { basis: "CONTROL_SPECIFIC_EVIDENCE", need: "MATERIAL_COVERAGE_GAP",
+    whyNeeded: "Current outcome evidence is stale for this mechanism.", rationale: "Implementation remains evidenced.", refs: ["continuity"] };
+  directGap(f, efficacyGap);
+  disclosure(f, efficacyGap, "NEWER_DISCLOSURE_ONLY");
+  const direct = { methodology: "wp6-risk-governance-research-v2.0.0", scope: {
+    ticker: f.request.scope.ticker, security: f.request.scope.security, sector: "BANK",
+    cutoff: f.request.scope.cutoff, informationCutoff: f.request.scope.cutoff },
+    freeze: "f".repeat(64), proposal: "e".repeat(64), researchOnly: true, formalResidualRisk: "NOT_RATED",
+    publicationAuthorized: false, productionEligible: false, status: "N/R", points: null, band: null,
+    confidence: null, gaps: [], freshnessOnly: { channels: [mapping.consequence],
+      rationale: "Only the dated outcome is missing.", gap: efficacyGap } } as const;
+  const paired = () => {
+    f.bind();
+    f.entries.set("direct" + digest({ scope: direct.scope, freeze: direct.freeze, proposal: direct.proposal,
+      manifest: f.request.manifest, disposition: f.request.direct }), dates.direct);
+  };
+  paired();
+  const run = () => resolveRgRiskEffectiveScore({ ...direct, gaps: [], freshnessOnly: { ...direct.freshnessOnly, channels: [...direct.freshnessOnly.channels] } }, { input: f.request, trust: f.trust });
+  expect(run()).toMatchObject({ effectivePoints: 2, validity: "PROVISIONAL", applicabilityConfidence: { total: 4 } });
+  f.request.annual.validUntil = "2026-11-29";
+  paired();
+  expect(run().effectivePoints).toBeNull();
+  delete f.request.annual.validUntil;
+  directGap(f, efficacyGap, "SUBSTANTIVE");
+  paired();
+  expect(run().effectivePoints).toBeNull();
+});

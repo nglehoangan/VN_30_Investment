@@ -199,3 +199,12 @@ Keep the new branch inactive until exact executable registration and a separate 
 ## Annual retention planning
 
 Consult the [existing 23-rubric dependency map](../../docs/fundamental-data-engine/annual-baseline-continuity/2026-12-04/VN30_ANNUAL_BASELINE_CONTINUITY_REPORT.md) before commissioning a full reassessment. For a BANK RG-RISK retention-only packet, require affirmative enterprise comparability, material control implementation and scoped counterevidence. Document specific band-reversing mechanisms and preserve unresolved uncertainty. Keep the new executor inactive until separately registered and authorized.
+
+
+## RG-RISK WP6 successor pilot
+
+For the explicitly authorized isolated RG-RISK cycle, use the existing rollout Prepare for one ticker. Set `parameters.rubric` to `RG-RISK` and `parameters.validationMode` to `ISOLATED_CANDIDATE`. Prepare selects the candidate and sector mapping from the versioned research registry and binds the registry hash into the operation identity. Preserve exact source and independent review authority at execution. Existing RG-RISK route references above apply to their historical lineage during the pilot. PA and REA remain available for their separately governed rubric uses. The candidate has no prospective active selection until final CIO acceptance. Keep historical continuity downstream of direct assessment and route formal escalation through Risk Policy.
+
+### Unified rubric resolution candidate planning
+
+Use the existing one-ticker assessment Prepare with parameters `validationMode: UNIFIED_RESOLUTION_PLAN` and one canonical `rubric`. The returned scope binds the candidate catalog digest and grants no executable authority. Preserve native family selectors as compound operations. Resolve each prospective execution against exact method, version, source/review proof, sector and incoming-gap conditions. Keep the isolated WP6 v2.0.0 scoring candidate outside this chain.

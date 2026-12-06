@@ -1,10 +1,160 @@
 #!/usr/bin/env python3
 """Planning-only CLI: no network, live Skill dispatch, scoring, deployment or publication."""
 import argparse
+import hashlib
 import json
 import sys
-from control import ROOT, SKILLS, PURPOSES, Universe, Rollout, prepare, read
+import subprocess
+from pathlib import Path
+from tempfile import gettempdir
+from control import ROOT, SKILLS, PURPOSES, Universe, Rollout, Worker, prepare, read, digest, pinned, ticker
 from membership_lifecycle import resolve_universe
+
+
+SG01_CONTRACT = {'path': 'docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_SG01_CONTRACT.json',
+                 'sha256': '8c89fe18543f0372e270aa579936c2b231a4f13d29f13ee49c7391bb483afb50'}
+
+
+def prepare_sg01(raw, output):
+    plan = json.loads(pinned(ROOT, SG01_CONTRACT))
+    assessment = plan['proposedAssessment']
+    request = output['request']
+    identity = {'ticker': request['ticker'], 'securityId': request['securityId'], 'exchange': request['exchange'],
+                'cutoff': request['referenceDate'], 'sector': request.get('sector'), 'purpose': request['purpose']}
+    if (raw['skill'] != 'equity-s1-s5-assessment' or
+            request['parameters'] != {'validationMode': 'SG01_SCOPE_PLAN'} or request['bindings'] or
+            request['universe']['version'] != assessment['universeVersion'] or
+            any(assessment[key] != value for key, value in identity.items())):
+        raise ValueError('SG01_EXACT_PLANNING_SCOPE_REQUIRED')
+    for key in ('predecessorPolicy', 'existingLifecycle'):
+        pinned(ROOT, plan['personalMac'][key])
+    for key in ('worker', 'registry', 'researchCatalog', 'rubricMatrix'):
+        pinned(ROOT, plan['wr01'][key])
+    for key in ('releaseContract', 'partialContract'):
+        pinned(ROOT, plan['companyAssessment'][key])
+    for key in ('standingPilotArchive', 'approvedDesign'):
+        pinned(ROOT, plan[key])
+    pinned(ROOT, assessment['deferral'])
+    request['sg01ScopePlan'] = {'contract': SG01_CONTRACT, 'rubrics': plan['wr01']['rubrics'],
+                                'status': assessment['eligibility'], 'blockers': assessment['blockers'],
+                                'approvalSubject': None, 'authorityGranted': False}
+    key = digest(request)
+    output.update(operationKey=key, executionId='exec-' + key[:24])
+    return output
+
+
+def prepare_research(raw, universe):
+    output = prepare(raw, universe)
+    params = raw.get('parameters', {})
+    sector = raw.get('sector')
+    if params.get('validationMode') == 'SG01_SCOPE_PLAN':
+        return prepare_sg01(raw, output)
+    if params.get('validationMode') == 'UNIFIED_RESOLUTION_PLAN':
+        if raw['skill'] != 'equity-s1-s5-assessment' or raw['purpose'] not in ('RETROSPECTIVE_RESEARCH', 'HISTORICAL_PIT'):
+            raise ValueError('UNIFIED_RESOLUTION_RESEARCH_PURPOSE_REQUIRED')
+        path = 'docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_RESOLUTION_PLAN_CATALOG.json'
+        content = (ROOT / path).read_bytes()
+        entry = json.loads(content)['rubrics'].get(params.get('rubric'))
+        if not entry or 'methodology' in params:
+            raise ValueError('UNIFIED_RESOLUTION_CANONICAL_RUBRIC_REQUIRED')
+        standing_path = 'docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_STANDING_EXECUTABLE_READINESS_MANIFEST.json'
+        standing_content = (ROOT / standing_path).read_bytes()
+        standing = json.loads(standing_content)
+        if standing['approvedContexts'] or standing['enabledExternalEdges']:
+            raise ValueError('UNIFIED_STANDING_SELECTION_NOT_ACTIVATED')
+        output['request']['rubricResolutionPlan'] = {
+            'catalog': path, 'sha256': hashlib.sha256(content).hexdigest(),
+            'rubric': params['rubric'], 'bindingStatus': entry['bindingStatus'],
+            'executableAuthorityGranted': False,
+            'standingReadinessManifest': standing_path,
+            'standingReadinessSha256': hashlib.sha256(standing_content).hexdigest(),
+            'standingPilotStatus': 'CLOSED_AUDIT_ONLY',
+        }
+        key = digest(output['request'])
+        output.update(operationKey=key, executionId='exec-' + key[:24])
+        return output
+    if params.get('rubric') != 'RG-RISK':
+        return output
+    if raw['skill'] != 'equity-s1-s5-assessment' or raw['purpose'] not in ('RETROSPECTIVE_RESEARCH', 'HISTORICAL_PIT'):
+        raise ValueError('RG_RISK_RESEARCH_PURPOSE_REQUIRED')
+    registry_path = 'docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_RESEARCH_METHODOLOGY_REGISTRY_v1.4.json'
+    registry_bytes = (ROOT / registry_path).read_bytes()
+    policy = json.loads(registry_bytes)['rgRiskSelection']
+    isolated = params.get('validationMode') == 'ISOLATED_CANDIDATE'
+    selected = policy['candidate' if isolated else 'active']
+    if not selected or selected['status'] != ('ISOLATED_CANDIDATE' if isolated else 'APPROVED_ACTIVE'):
+        raise ValueError('RG_RISK_METHODOLOGY_UNAVAILABLE')
+    mapping = selected['sectors'].get(sector)
+    if mapping is None or params.get('methodology', selected['version']) != selected['version']:
+        raise ValueError('RG_RISK_VERSION_OR_SECTOR_UNAVAILABLE')
+    output['request']['researchMethodology'] = {
+        'id': selected['version'], 'sector': mapping, 'status': selected['status'],
+        'registry': registry_path, 'registrySha256': hashlib.sha256(registry_bytes).hexdigest(),
+    }
+    key = digest(output['request'])
+    output.update(operationKey=key, executionId='exec-' + key[:24])
+    return output
+
+
+
+RETAINED_BINDINGS = 'docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_RETAINED_EXECUTION_BINDINGS.json'
+
+RETAINED_BINDINGS_SHA256 = 'e8e22cd90ceaafbab363c7b507e4f52f9cbdbae088a0c4f64260597bb91404b3'
+
+
+def validate_retained_resolution(symbol, cutoff, version, store):
+    """Run an exact retained native compound under the existing single-ticker queue."""
+    root = Path(store).resolve()
+    scratch = Path(gettempdir()).resolve()
+    if root == scratch or not root.is_relative_to(scratch) or root.is_relative_to(ROOT):
+        raise ValueError('ISOLATED_TEMP_STORE_REQUIRED')
+    symbol = ticker(symbol)
+    manifest_bytes = (ROOT / RETAINED_BINDINGS).read_bytes()
+    if hashlib.sha256(manifest_bytes).hexdigest() != RETAINED_BINDINGS_SHA256:
+        raise ValueError('UNIFIED_RETAINED_BINDINGS_HASH_MISMATCH')
+    manifest = json.loads(manifest_bytes)
+    entry = manifest['contexts'].get(symbol)
+    if (manifest['status'] != 'EXACT_RETAINED_VALIDATION_ONLY' or manifest['prospectiveExecutionEnabled'] is not False
+            or not entry or entry['purpose'] != 'EXACT_REPLAY' or entry['cutoff'] != cutoff
+            or entry['externalTransitions']):
+        raise ValueError('EXACT_RETAINED_VALIDATION_SCOPE_REQUIRED')
+    universe = resolve_universe(version, cutoff, ROOT)
+    request = {'ticker': symbol, 'referenceDate': cutoff, 'sector': entry['sector'],
+               'skill': 'equity-s1-s5-assessment', 'purpose': 'RETROSPECTIVE_RESEARCH',
+               'parameters': {'validationMode': 'EXACT_UNIFIED_REPLAY', 'bindingHash': digest(entry),
+                              'manifestSha256': hashlib.sha256(manifest_bytes).hexdigest()}}
+    prepared = prepare(request, universe)
+    if prepared['request']['securityId'] != entry['securityId']:
+        raise ValueError('EXACT_RETAINED_SECURITY_BINDING_REQUIRED')
+    rollout = Rollout(root, universe)
+    pins = [manifest[k] for k in ('catalog', 'worker', 'resolver')]
+    pins += [entry[k] for k in ('executable', 'retainedAuthority', 'retainedComparison')]
+    # Recheck even when serial retry returns the cached result.
+    for pin in pins:
+        pinned(ROOT, pin)
+    queue = rollout.plan([request])
+
+    def invoke(context, checkpoint):
+        resume = context['resume']
+        if resume is None:
+            result = subprocess.run(['node', str(ROOT / manifest['worker']['path']), '--ticker', symbol],
+                                    cwd=ROOT, capture_output=True, text=True, timeout=120, check=True)
+            report = json.loads(result.stdout)
+        else:
+            if resume['step'] != 'UNIFIED_RETAINED_NATIVE_VALIDATED' or resume['payload']['bindingHash'] != digest(entry):
+                raise ValueError('EXACT_UNIFIED_CHECKPOINT_BINDING_REQUIRED')
+            report = resume['payload']['report']
+        if report['ticker'] != symbol or report['cutoff'] != cutoff or report['invocations'] != 1 or report['rows'] != 23:
+            raise ValueError('EXACT_UNIFIED_NATIVE_RESULT_REQUIRED')
+        if resume is None:
+            checkpoint('UNIFIED_RETAINED_NATIVE_VALIDATED', {'bindingHash': digest(entry), 'report': report})
+        return {'ticker': symbol, 'executionId': context['executionId'], 'status': 'COMPLETED',
+                'evidence': [{'subjectTicker': symbol, 'kind': 'EXACT_RETAINED_REPLAY_ONLY', 'report': report}]}
+
+    result = rollout.run_next(queue, Worker(request['skill'], invoke, 'IDEMPOTENT'), retry_ticker=symbol)
+    if result is None:
+        raise ValueError('UNIFIED_QUEUE_INTEGRITY_OR_RESULT_UNAVAILABLE')
+    return result
 
 
 def main(argv=None):
@@ -26,7 +176,18 @@ def main(argv=None):
             command.add_argument('--store', required=True)
         if name == 'plan': command.add_argument('--requests-json', required=True)
         if name == 'status': command.add_argument('--queue-id', required=True)
+    validation = sub.add_parser('validate-retained-resolution', allow_abbrev=False)
+    validation.add_argument('--ticker', action='append', required=True)
+    validation.add_argument('--reference-date', required=True)
+    validation.add_argument('--universe-version', required=True)
+    validation.add_argument('--store', required=True)
     args = parser.parse_args(argv)
+    if args.operation == 'validate-retained-resolution':
+        if len(args.ticker) != 1:
+            parser.error('EXACTLY_ONE_TICKER_REQUIRED')
+        output = validate_retained_resolution(args.ticker[0], args.reference_date, args.universe_version, args.store)
+        print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
+        return 0 if output['status'] == 'COMPLETED' else 1
     if args.operation == 'prepare' and len(args.ticker) != 1:
         parser.error('EXACTLY_ONE_TICKER_REQUIRED; repeated --ticker is rejected')
     universe = (resolve_universe(args.universe_version, args.reference_date, ROOT)
@@ -36,7 +197,7 @@ def main(argv=None):
                    'purpose': args.purpose, 'parameters': read(args.parameters_json) if args.parameters_json else {}}
         if args.exchange: request['exchange'] = args.exchange
         if args.sector: request['sector'] = args.sector
-        output = prepare(request, universe)
+        output = prepare_research(request, universe)
     elif args.operation == 'inventory':
         output = universe.inventory(args.reference_date)
     else:
@@ -47,7 +208,7 @@ def main(argv=None):
 
 
 if __name__ == '__main__':
-    try: main()
+    try: sys.exit(main())
     except (ValueError, KeyError, OSError) as error:
         print(json.dumps({'status': 'BLOCKED', 'reason': str(error), 'workersInvoked': 0}), file=sys.stderr)
         sys.exit(1)
