@@ -170,3 +170,9 @@ For exact retained validation of this candidate, use the existing serial worker 
 Unified resolution Prepare also pins the standing-readiness manifest. Its approved contexts and external edges are empty. Keep the exact retained validation command available under its original binding. A future standing method receipt must be verified separately from issuer execution, independent review and publication.
 
 For SG-01 MBB readiness only, use one-ticker assessment Prepare with `validationMode: SG01_SCOPE_PLAN`, BANK, retrospective research and the exact November 30, 2026 cutoff. Read the pinned versioned SG-01 scope record and its blockers. This mode produces a blocked 23-rubric planning object, not a WR01 grant or a Company Assessment subject. The prior Standing Methodology Authority pilot is closed for this rollout, with exact retained replay preserved.
+
+### BANK issuer readiness preparation
+
+Run `runtime.py prepare-bank-readiness --ticker TICKER --reference-date YYYY-MM-DD --universe-version effective --store STORE` for one BANK issuer. Use the repository rollout store for checkpointing. An identical preparation verifies and reuses the content-addressed checkpoint. Changed inputs produce a successor checkpoint. Add `--read-only` to inspect another issuer without opening a campaign or writing a checkpoint.
+
+The command verifies the sector identity, inventories retained JSON and scoped annual receipts, and prepares statement-variant locators and 23 rubric dependency and native-code review rows from the pinned SG-01 references. Use those rows to review each required source, exact input mapping, cutoff availability, and method execution proof. The checkpoint carries a draft freeze and review assignment. Promotion, grant registration, and economic execution use the existing owning validators and require the corresponding exact qualified artifacts.

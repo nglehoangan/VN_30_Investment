@@ -176,12 +176,33 @@ def main(argv=None):
             command.add_argument('--store', required=True)
         if name == 'plan': command.add_argument('--requests-json', required=True)
         if name == 'status': command.add_argument('--queue-id', required=True)
+    bank = sub.add_parser('prepare-bank-readiness', allow_abbrev=False)
+    bank.add_argument('--ticker', action='append', required=True)
+    bank.add_argument('--reference-date', required=True)
+    bank.add_argument('--universe-version', required=True)
+    bank.add_argument('--store', required=True)
+    bank.add_argument('--read-only', action='store_true')
     validation = sub.add_parser('validate-retained-resolution', allow_abbrev=False)
     validation.add_argument('--ticker', action='append', required=True)
     validation.add_argument('--reference-date', required=True)
     validation.add_argument('--universe-version', required=True)
     validation.add_argument('--store', required=True)
     args = parser.parse_args(argv)
+    if args.operation == 'prepare-bank-readiness':
+        from tools.scoring.vn30_issuer_preparation import checkpoint_bank, prepare_bank
+
+        if len(args.ticker) != 1:
+            parser.error('EXACTLY_ONE_TICKER_REQUIRED')
+        universe = resolve_universe(args.universe_version, args.reference_date, ROOT)
+        context = prepare({'ticker': args.ticker[0], 'referenceDate': args.reference_date,
+                           'skill': 'equity-s1-s5-assessment', 'sector': 'BANK',
+                           'purpose': 'RETROSPECTIVE_RESEARCH',
+                           'parameters': {'validationMode': 'BANK_READINESS_PREPARATION'}}, universe)
+        policy = json.loads(pinned(ROOT, SG01_CONTRACT))
+        output = (prepare_bank(context, policy) if args.read_only else
+                  checkpoint_bank(context, policy, args.store, universe))
+        print(json.dumps(output, ensure_ascii=False, indent=2))
+        return 0
     if args.operation == 'validate-retained-resolution':
         if len(args.ticker) != 1:
             parser.error('EXACTLY_ONE_TICKER_REQUIRED')

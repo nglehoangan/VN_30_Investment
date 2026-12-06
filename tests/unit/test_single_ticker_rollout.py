@@ -36,6 +36,34 @@ class RolloutTests(unittest.TestCase):
 
     def tearDown(self): self.temp.cleanup()
 
+    def test_bank_readiness_reuses_checkpoint_and_keeps_authority_separate(self):
+        from runtime import SG01_CONTRACT
+        from control import pinned
+        from tools.scoring.vn30_issuer_preparation import checkpoint_bank, prepare_bank
+
+        universe = Universe('vn30-20260803-lifecycle-20261130')
+        policy = json.loads(pinned(ROOT, SG01_CONTRACT))
+        mbb = prepare({**request('MBB', 'BANK'), 'referenceDate': '2026-11-30'}, universe)
+        acb = prepare({**request('ACB', 'BANK'), 'referenceDate': '2026-11-30'}, universe)
+        with tempfile.TemporaryDirectory() as store:
+            first = checkpoint_bank(mbb, policy, store, universe)
+            path = Path(first['checkpoint'])
+            modified = path.stat().st_mtime_ns
+            self.assertEqual(first, checkpoint_bank(mbb, policy, store, universe))
+            self.assertEqual(path.stat().st_mtime_ns, modified)
+            packet = read(path)
+            self.assertEqual(set(packet['rubrics']), set(policy['wr01']['rubrics']))
+            self.assertEqual(packet['freezeReview']['qualifiedSources'], {})
+            self.assertEqual(first['approvalSubjects'], [])
+            self.assertEqual(first['workersInvoked'], 0)
+            self.assertEqual(prepare_bank(acb, policy)['rubrics'], packet['rubrics'])
+            wrong_sector = prepare({**request('FPT', 'BANK'), 'referenceDate': '2026-11-30'}, universe)
+            with self.assertRaisesRegex(ValueError, 'BANK_SECTOR_REFERENCE_MISMATCH'):
+                prepare_bank(wrong_sector, policy)
+            path.write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'IMMUTABLE_EXECUTION_OUTPUT_CONFLICT'):
+                checkpoint_bank(mbb, policy, store, universe)
+
     def test_sg01_prepares_all_mbb_rows_without_grant_or_ticker_override(self):
         universe = Universe('vn30-20260803-lifecycle-20261130')
         raw = {**request('MBB', 'BANK'), 'referenceDate': '2026-11-30',
