@@ -1,0 +1,360 @@
+"""Opt-in serial controller over repository-registered scoring operations."""
+from dataclasses import dataclass
+from enum import Enum
+import json
+import os
+from pathlib import Path
+from types import SimpleNamespace
+
+from tools.scoring import vn30_research_readiness as research
+from tools.scoring import vn30_research_worker as worker
+from tools.scoring.vn30_score import SECTORS
+from runtime import SG01_CONTRACT, historical_wr01_source
+from control import ROOT, Rollout, atomic, digest, pinned, prepare, read
+
+
+class Blocker(str, Enum):
+    AUTOMATIC = "AUTOMATICALLY_RESOLVABLE"
+    ALTERNATE = "APPROVED_ALTERNATE_ROUTE_RECOVERY"
+    ECONOMIC = "BOUNDED_UNRESOLVED_ECONOMIC_INPUT"
+    IMPLEMENTATION = "IMPLEMENTATION_DEFECT"
+    REVIEW = "INDEPENDENT_REVIEW_DEPENDENCY"
+    AUTHORITY = "MANDATORY_EXTERNAL_AUTHORITY_DEPENDENCY"
+    HARD = "GENUINE_HARD_BLOCKER"
+
+
+@dataclass(frozen=True)
+class Operation:
+    dependencies: tuple[str, ...]
+    run: object = None
+    refresh: bool = False
+
+
+def blocked(kind, code, **details):
+    return {"status": "BLOCKED", "class": kind.value, "code": code, **details}
+
+
+def complete(**details):
+    return {"status": "COMPLETED", **details}
+
+
+def drive(rollout, identity, graph, target):
+    """Reconcile a target's ancestor graph under one lease. Callbacks are trusted code."""
+    ordered, visiting = {}, set()
+
+    def visit(name):
+        if name in ordered:
+            return
+        if name in visiting or name not in graph:
+            raise ValueError("INVALID_GOAL_DEPENDENCY_GRAPH")
+        visiting.add(name)
+        for dependency in graph[name].dependencies:
+            visit(dependency)
+        visiting.remove(name)
+        ordered[name] = graph[name]
+
+    visit(target)
+    results, waiting = {}, {}
+    reused = 0
+    home = rollout.store / "goals" / digest(identity)
+    if home.resolve() != home or (rollout.store / ".rollout.lock").is_symlink():
+        raise ValueError("GOAL_STORE_PATH_ALIAS")
+    with rollout.lock():
+        for name, operation in ordered.items():
+            dependencies = operation.dependencies
+            unmet = [key for key in dependencies if results.get(key, {}).get("status") != "COMPLETED"]
+            if unmet:
+                waiting[name] = unmet
+                continue
+            inputs = {"identity": identity, "operation": name,
+                      "dependencies": {key: digest(results[key]) for key in dependencies}}
+            key = digest(inputs)
+            journal = home / f"{key}.json"
+            if journal.is_symlink():
+                raise ValueError("GOAL_RECEIPT_PATH_ALIAS")
+            if journal.exists() and not operation.refresh:
+                receipt = read(journal)
+                if (receipt["inputs"] != inputs or receipt["resultHash"] != digest(receipt["result"])):
+                    raise ValueError("GOAL_RECEIPT_INTEGRITY")
+                result = receipt["result"]
+                reused += 1
+            else:
+                try:
+                    result = (operation.run({key: results[key] for key in dependencies})
+                              if operation.run else blocked(Blocker.IMPLEMENTATION, "GOAL_ADAPTER_UNREGISTERED"))
+                except (OSError, ValueError, KeyError, TypeError) as error:
+                    result = blocked(Blocker.IMPLEMENTATION, "GOAL_ADAPTER_REJECTED", detail=str(error))
+                if result["status"] not in ("COMPLETED", "BLOCKED"):
+                    raise ValueError("INVALID_GOAL_OPERATION_RESULT")
+                if not operation.refresh:
+                    atomic(journal, {"inputs": inputs, "result": result, "resultHash": digest(result)}, True)
+                else:
+                    snapshot = home / f"{key}-{digest(result)}.json"
+                    if snapshot.is_symlink():
+                        raise ValueError("GOAL_RECEIPT_PATH_ALIAS")
+                    atomic(snapshot, {"inputs": inputs, "result": result, "resultHash": digest(result)}, True)
+            results[name] = result
+    reached = results.get(target, {}).get("status") == "COMPLETED"
+    return {"status": "TARGET_REACHED" if reached else "BLOCKED_WITH_EXACT_DEPENDENCIES",
+            "targetStage": target, "goalIdentity": identity, "concurrency": 1,
+            "completedStages": [name for name, row in results.items() if row["status"] == "COMPLETED"],
+            "blockers": {name: row for name, row in results.items() if row["status"] == "BLOCKED"},
+            "waiting": waiting, "reusedReceipts": reused, "operations": results,
+            "stopReason": "TARGET_REACHED" if reached else "NO_FURTHER_ELIGIBLE_OPERATIONS"}
+
+
+MBB_SUCCESSOR = {
+    "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/MBB_WR01_SUCCESSOR_REVIEW_PACKET.json",
+    "sha256": "e670bd3160e8b94e9ed10cce6ad21f29e5801eba5e80f2b04823c413dec0996a",
+}
+
+
+def verify_packet_pins(value):
+    if isinstance(value, dict):
+        if {"path", "sha256"} <= value.keys():
+            historical_wr01_source(ROOT, value)
+        else:
+            for item in value.values():
+                verify_packet_pins(item)
+    elif isinstance(value, list):
+        for item in value:
+            verify_packet_pins(item)
+
+
+def mbb_resume(identity):
+    packet = json.loads(pinned(ROOT, MBB_SUCCESSOR))
+    expected = {key: identity[key] for key in ("ticker", "cutoff", "sector", "universe")}
+    if any(packet["identity"][key] != value for key, value in expected.items()) or (
+        packet["securityId"] != identity["securityId"]
+    ):
+        raise ValueError("MBB_GOAL_RESUME_IDENTITY")
+    verify_packet_pins(packet)
+    lineage = packet["lineage"]
+    assignment = research.document(lineage["ownerAssignment"])
+    if (assignment["identity"] != packet["identity"] or assignment["reviewRequest"] != lineage["originalRequest"]
+            or (assignment["analyst"], assignment["reviewer"]) != ("Codex", "ChatGPT CIO")
+            or lineage["correctionOrdinal"] != 1 or lineage["maxLinkedCorrections"] != 1):
+        raise ValueError("MBB_GOAL_REVIEW_LINEAGE")
+    return complete(packet=MBB_SUCCESSOR, reviewer=assignment["reviewer"], analyst=assignment["analyst"],
+                    consumedCorrections=lineage["correctionOrdinal"], successorFreeze=lineage["successorFreeze"])
+
+
+def qualified_sector(symbol, member):
+    registry = research.document(SECTORS)
+    rows = [row["sector"] for row in registry["content"]["sectors"]
+            if (row["ticker"], row["securityId"]) == (symbol, member["securityId"])]
+    if registry["status"] != "ACCEPTED" or len(rows) != 1:
+        raise ValueError("QUALIFIED_SECTOR_MAPPING_MISSING")
+    return rows[0]
+
+
+def exact_grant(identity):
+    registry = read(worker.WR01 / "RESEARCH_EXECUTION_AUTHORIZATIONS.json")
+    if registry["contract"] != "vn30-wr01-owner-authorizations-v1":
+        raise ValueError("OWNER_AUTHORITY_REGISTRY_INVALID")
+    expected = {key: identity[key] for key in ("ticker", "cutoff", "sector", "universe")}
+    expected.update(methodology=research.METHOD, mode=worker.MODES[0])
+    matches = []
+    for pin in registry["grants"]:
+        grant = research.document(pin)
+        if grant["identity"] == expected and grant["status"] == "OWNER_AUTHORIZED":
+            matches.append(pin)
+    if len(matches) != 1:
+        return blocked(Blocker.AUTHORITY, "EXACT_WR01_GRANT_REQUIRED", matchingGrants=len(matches))
+    return complete(grant=matches[0])
+
+
+def research_preflight(identity, grant_pin):
+    from control import Universe
+
+    context = prepare({"ticker": identity["ticker"], "referenceDate": identity["cutoff"],
+                       "sector": identity["sector"], "purpose": "RETROSPECTIVE_RESEARCH",
+                       "skill": "equity-s1-s5-assessment"}, Universe(identity["universe"]["version"]))
+    args = SimpleNamespace(mode=worker.MODES[0], authorization=grant_pin["sha256"])
+    registered = worker.resolve_worker(args.mode, identity["sector"])
+    _, grant = worker.authorization(args, context, registered)
+    matrix = {row["rubric"]: row for row in read(
+        research.DIRECTORY / "VN30_23_RUBRIC_ASSESSMENT_MATRIX.json")["rubrics"]}
+    freeze = worker.load_freeze(grant, context, matrix)
+    scope, _, _ = worker.assessment_scope(grant, freeze, matrix)
+    empty = [key for key in scope if not freeze["dependencies"][key]]
+    if empty:
+        return blocked(Blocker.IMPLEMENTATION, "WR01_REVIEW_REQUIRES_ELIGIBLE_REFERENCES",
+                       rubrics=empty, freeze=grant["freeze"])
+    policy = research.document(SG01_CONTRACT)
+    catalog_pin = policy["wr01"]["researchCatalog"]
+    catalog = research.document(catalog_pin)["rubrics"]
+    if set(catalog) != set(matrix):
+        raise ValueError("WR01_NATIVE_CATALOG_SCOPE")
+    bindings = {}
+    for key in scope:
+        entry = catalog[key]
+        verify_packet_pins(entry["sourceModules"])
+        verify_packet_pins(entry["lifecycleModules"])
+        bindings[key] = {"catalogEntryHash": digest(entry), "evidence": freeze["dependencies"][key]}
+    return complete(freeze=grant["freeze"], worker=digest(registered),
+                    rubricIds=scope, nativeCatalog=catalog_pin, bindingCandidates=bindings)
+
+
+def run_goal(*, args, universe, member, symbol, cutoff, handoff):
+    sector = qualified_sector(symbol, member)
+    identity = {"contract": "vn30-goal-v1", "ticker": symbol, "cutoff": cutoff, "sector": sector,
+                "securityId": member["securityId"], "universe": universe.pin}
+    store = Path(args.store or ROOT / "outputs/vn30-rollout" / "goal-campaigns").resolve()
+    mbb = (symbol, cutoff) == ("MBB", "2026-11-30")
+
+    def resolve_authority(_):
+        direct = exact_grant(identity)
+        if direct["status"] == "COMPLETED" or direct["matchingGrants"]:
+            return direct
+        directory = os.environ.get("VN30_OPERATOR_STORE")
+        if not directory or not os.environ.get("VN30_DELEGATION_EXECUTOR"):
+            return direct
+        from tools.scoring.vn30_delegation_operator import OperatorStore
+        from tools.maintenance.common import sha256_file
+
+        operator = OperatorStore(directory)
+        path = operator.path(f"wr01-{symbol}-{cutoff}", "subject")
+        return complete(standingSubject={"path": str(path), "sha256": sha256_file(path)}) if path.is_file() else direct
+
+    def standing_runner(authority):
+        from tools.maintenance.common import sha256_file
+        from tools.scoring.vn30_delegation_operator import OperatorStore
+        from tools.scoring.vn30_standing_research import StandingExecution
+
+        item = authority["standingSubject"]
+        operator = OperatorStore(os.environ["VN30_OPERATOR_STORE"])
+        path = operator.path(f"wr01-{symbol}-{cutoff}", "subject")
+        if str(path) != item["path"] or sha256_file(path) != item["sha256"]:
+            raise ValueError("WR01_STANDING_SUBJECT_CHANGED")
+        return StandingExecution(operator, os.environ["VN30_DELEGATION_EXECUTOR"], read(path))
+
+    def research_options(authority, *, readback=False):
+        from tools.maintenance.campaign_retention import CAMPAIGNS
+
+        campaign_hash = digest({"identity": identity, "authority": authority})
+        work_store = (store / "research" / campaign_hash if args.store else
+                      ROOT / CAMPAIGNS / ("goal-" + campaign_hash))
+        if not args.store:
+            if work_store.resolve() != work_store:
+                raise ValueError("GOAL_RESEARCH_STORE_PATH_ALIAS")
+            work_store.mkdir(parents=True, exist_ok=True)
+        return SimpleNamespace(ticker=[symbol], cutoff=cutoff, sector=sector,
+            universe_version=universe.pin["version"], mode=worker.MODES[0],
+            methodology_version=research.METHOD, authorization=authority.get("grant", {}).get("sha256"),
+            store=work_store, analyst=None, reviewer=None, result_readback=readback)
+
+    def dispatch(deps):
+        from tools.maintenance.campaign_retention import isolated_store
+
+        authority = deps["execution_authority"]
+        research_args = research_options(authority)
+        work_store = research_args.store
+        if not isolated_store(ROOT, work_store):
+            return blocked(Blocker.IMPLEMENTATION, "QUALIFIED_ISOLATED_WR01_STORE_REQUIRED")
+        try:
+            result = (standing_runner(authority).run(research_args) if "standingSubject" in authority
+                      else research.run(research_args))
+        except ValueError as error:
+            if str(error) in {"STANDING_RESEARCH_AUTHORITY_UNAVAILABLE", "STANDING_RESEARCH_AUTHORITY_AMBIGUOUS",
+                              "STANDING_RESEARCH_AUTHORITY_CHANGED"}:
+                return blocked(Blocker.AUTHORITY, str(error))
+            raise
+        if result["status"] == "COMPLETED":
+            card = next(row["result"] for row in result["evidence"] if row["stage"] == "SCORING")
+            return complete(executionId=result["executionId"], resultHash=digest(result),
+                            evaluated=card["coverage"]["completedAssessments"],
+                            reviewedRows=card["coverage"]["completedAssessments"],
+                            researchScorecards=1, independentReviewMode="TRUSTED_WR01_OPERATOR")
+        phase = result["status"]
+        kind = Blocker.REVIEW if phase == "AWAITING_REVIEWER" else Blocker.IMPLEMENTATION
+        return blocked(kind, phase, handoff=handoff(result, work_store, symbol), store=str(work_store))
+
+    def accept_research(deps):
+        from tools.scoring.delegated_research_acceptance import prepare_formal_lineage
+        from tools.scoring.vn30_lifecycle import auto_context
+
+        options = SimpleNamespace(isolated_operator_store=None, isolated_executor=None)
+        report = {}
+        if not os.environ.get("VN30_OPERATOR_STORE") or not os.environ.get("VN30_DELEGATION_EXECUTOR"):
+            return blocked(Blocker.AUTHORITY, "RESEARCH_ACCEPTANCE_OPERATOR_NOT_CONFIGURED")
+        operator, executor, select = auto_context(options, report, universe)
+        authority = deps["execution_authority"]
+        research_args = research_options(authority, readback=True)
+        standing = standing_runner(authority) if "standingSubject" in authority else None
+        if standing is not None:
+            operator = standing.operator
+        try:
+            lineage = prepare_formal_lineage(args=research_args, rollout=Rollout(research_args.store, universe),
+                                             operator=operator, executor=executor, delegation_id=None, select=select, standing=standing)
+        except ValueError as error:
+            if "delegationResolution" not in report or report["delegationResolution"]["status"] == "SELECTED":
+                raise
+            return blocked(Blocker.AUTHORITY, str(error), delegation=report["delegationResolution"])
+        if lineage["research"]["executionId"] != deps["effective_scores"]["executionId"]:
+            raise ValueError("GOAL_RESEARCH_ACCEPTANCE_EXECUTION_CHANGED")
+        return complete(lineage=lineage)
+
+    def acquire_candidate(_):
+        if sector != "BANK":
+            return blocked(Blocker.IMPLEMENTATION, "GOAL_ISSUER_INVENTORY_ADAPTER_UNREGISTERED")
+        from tools.scoring.vn30_issuer_preparation import issuer_inventory
+
+        return complete(inventory=issuer_inventory(symbol))
+
+    def prepare_candidate(deps):
+        from tools.scoring.vn30_issuer_preparation import prepare_bank
+
+        context = prepare({"ticker": symbol, "referenceDate": cutoff, "sector": sector,
+                           "purpose": "RETROSPECTIVE_RESEARCH",
+                           "skill": "equity-s1-s5-assessment"}, universe)
+        bank = prepare_bank(context, research.document(SG01_CONTRACT),
+                            inventory=deps["inventory"]["inventory"])
+        return complete(preparation=bank)
+
+    graph = {
+        "initialize": Operation((), lambda _: complete()),
+        "membership": Operation(("initialize",), lambda _: complete(security=member)),
+        "security_sector": Operation(("membership",), lambda _: complete(sector=sector)),
+        "inventory": Operation(("security_sector",), (lambda _: mbb_resume(identity)) if mbb else acquire_candidate,
+                               refresh=True),
+        "normalize": Operation(("inventory",), (lambda _: complete(reused=MBB_SUCCESSOR)) if mbb else prepare_candidate),
+        "challenge": Operation(("normalize", "inventory"), lambda deps: blocked(
+            Blocker.REVIEW, "MBB_SUCCESSOR_REVIEWER_DISPOSITION_PENDING",
+            **{key: value for key, value in deps["inventory"].items() if key != "status"}), True) if mbb else
+            Operation(("effective_scores",), lambda deps: complete(reviewed=deps["effective_scores"]["reviewedRows"])),
+        "execution_authority": Operation(("challenge" if mbb else "security_sector",),
+                                         resolve_authority, refresh=True),
+        "assess": Operation(("execution_authority",),
+                            lambda deps: (research_preflight(identity, deps["execution_authority"]["grant"])
+                                          if "grant" in deps["execution_authority"] else
+                                          complete(preflight="STANDING_WR01_VALIDATES_AT_DISPATCH")), True),
+        "effective_scores": Operation(("assess", "execution_authority"), dispatch, True),
+        "research_adoption": Operation(("effective_scores", "execution_authority", "challenge"), accept_research, True),
+        "dataset_admission": Operation(("normalize",)),
+        "consumer": Operation(("dataset_admission", "research_adoption")),
+        "formal_prepare": Operation(("consumer",)),
+    }
+    if mbb:
+        graph["dataset_admission"] = Operation(("normalize",), lambda _: blocked(
+            Blocker.HARD, "MBB_FORMAL_CAPITAL_DEFERRAL",
+            required="2026-06-30 consolidated regulatory CAR or qualifying CET1"))
+    for name, previous in zip(
+        ("CA01", "register_executable", "CA02", "official_score", "persist_scorecard", "materialize",
+         "qualify_release", "CA03", "publish", "deploy", "api_verify", "website_verify", "historical_verify",
+         "database_integrity", "close", "report"),
+        ("formal_prepare", "CA01", "register_executable", "CA02", "official_score", "persist_scorecard",
+         "materialize", "qualify_release", "CA03", "publish", "deploy", "api_verify", "website_verify",
+         "historical_verify", "database_integrity", "close"),
+    ):
+        graph[name] = Operation((previous,))
+    graph.update({
+        "delegation": Operation(("security_sector",), lambda _: exact_grant(identity), True),
+        "reconcile": Operation(("inventory",), lambda deps: complete(inventoryHash=digest(deps["inventory"]))),
+        "acquire": Operation(("inventory",)),
+        "market": Operation(("inventory",)),
+        "corporate_actions": Operation(("inventory",)),
+        "evidence_improvement": Operation(("normalize",)),
+        "cleanup": Operation(("database_integrity",)),
+    })
+    return drive(Rollout(store, universe), identity, graph, args.target_stage)

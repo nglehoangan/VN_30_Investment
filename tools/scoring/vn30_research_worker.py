@@ -166,7 +166,9 @@ def applicability(review, cutoff, eligible, provisional):
             review['materialInvalidation'] is False and qualified(review['basis'], eligible),
             'DATED_APPLICABILITY_REQUIRED')
     if provisional:
-        require(cutoff < day(review['expiresOn']) and text(review['nextReviewTrigger']),
+        from tools.scoring.vn30_wr01_compatibility import applicability_expiry
+
+        require(cutoff < applicability_expiry(review) and text(review['nextReviewTrigger']),
                 'PROVISIONAL_EXPIRY_OR_TRIGGER_REQUIRED')
 
 
@@ -283,6 +285,9 @@ def resolve_rows(dispatch, freeze, matrix, grant, prior, analyst, reviewer, lock
                               alternate, rej_requests)
             carry = review['applicability']
             applicability(carry, cutoff, refs, True)
+            native_carry = dispatch.get('nativeResults', {}).get(key, {}).get('output', {}).get('historicalCarry')
+            if native_carry is not None:
+                require(carry == native_carry['applicability'], 'WR01_NATIVE_HISTORICAL_APPLICABILITY_CHANGED')
             effective, origin = historical['assessment']['points'], historical
         results[key] = {'id': key, 'max': rubric['maximum'], 'category': rubric['category'],
                         'directCurrentPoints': direct, 'effectivePoints': effective,
@@ -317,9 +322,15 @@ def aggregate(rows):
 
 
 def execute(args, universe, request):
+    standing = getattr(args, "_standing_execution", None)
     worker = resolve_worker(args.mode, request['sector'])
     context = prepare(request, universe)
-    pin, grant = authorization(args, context, worker)
+    if standing is None:
+        pin, grant = authorization(args, context, worker)
+    else:
+        require(not args.authorization and not args.reviewer, 'STANDING_WR01_REQUIRES_SIGNED_REVIEW_PATH')
+        worker = standing.worker_identity(worker)
+        pin, grant = standing.authorize(args, context, worker, universe)
     require(args.store is not None, 'ISOLATED_SCRATCH_STORE_REQUIRED')
     store = Path(args.store).resolve()
     require(isolated_store(ROOT, args.store), 'ISOLATED_SCRATCH_STORE_REQUIRED')
@@ -358,23 +369,60 @@ def execute(args, universe, request):
                 'alternateRoutes': grant['alternateRoutes'],
                 'analyst': grant['analyst'], 'reviewer': grant['reviewer'],
                 'predecessor': grant['incremental']}
-    base = {'queueId': queue, 'executionId': job['executionId'], 'dispatchHash': digest(dispatch)}
     with rollout.lock():
         state = rollout.state(job)
+        native = standing.prepare_native(freeze, home, rollout.lock_fd) if standing is not None else {}
+        replay_routes = {}
+        if standing and standing.subject.get("historicalReplayInputs"):
+            from tools.scoring.vn30_wr01_compatibility import historical_replay_binding, replay_alternate
+
+            for rubric, pins in standing.subject["historicalReplayInputs"].items():
+                require(rubric in scope and rubric not in native, 'WR01_HISTORICAL_REPLAY_RUBRIC_CONFLICT')
+                standing.recheck()
+                proof = historical_replay_binding(identity=grant["identity"], rubric=rubric,
+                    approval_pin=pins["approval"], replay_pin=pins["replay"])
+                route = replay_alternate(proof, matrix[rubric])
+                output = {"rubricId": rubric, "route": proof["route"], "points": proof["points"],
+                          "band": route["bands"][0]["label"], "exactHistoricalReplay": proof}
+                native[rubric] = {"status": "NATIVE_NUMERIC", "source": proof["result"], "inputHash": digest(proof),
+                                 "outputHash": digest(output), "output": output}
+                replay_routes[rubric] = {proof["route"]: route}
+        if native:
+            from tools.scoring.vn30_wr01_native import exact_alternates
+            grant['alternateRoutes'] = exact_alternates(native, matrix, registry) | replay_routes
+            dispatch['alternateRoutes'] = grant['alternateRoutes']
+            dispatch['nativeResults'] = native
+        base = {'queueId': queue, 'executionId': job['executionId'], 'dispatchHash': digest(dispatch)}
         for name in ('DISPATCH.json', 'ANALYST.json', 'REVIEW.json', 'REQUEST.json', 'STATE.json'):
             require(not (home / name).is_symlink(), 'EXECUTION_PATH_ALIAS_REJECTED')
         if state['status'] == 'COMPLETED':
-            require(not (args.analyst or args.reviewer), 'COMPLETED_SCORE_MUTATION_DENIED')
+            require(not (args.analyst or args.reviewer or (standing and standing.review)), 'COMPLETED_SCORE_MUTATION_DENIED')
+            if standing is not None:
+                standing.recheck()
             result = read(home / state['resultFile'])
             return {**base, **result}
         require(not args.result_readback, 'RESEARCH_RESULT_NOT_COMPLETE')
+        if standing is not None:
+            standing.recheck()
         atomic(home / 'DISPATCH.json', dispatch, True)
         active_analyst = home / 'ANALYST.json'
         revision = home / 'REVISION.json'
         require(not revision.is_symlink(), 'EXECUTION_PATH_ALIAS_REJECTED')
         if args.analyst:
             analyst = read(args.analyst)
+            if analyst.get('contract') == 'vn30-wr01-native-judgments-v1':
+                require(native, 'WR01_NATIVE_JUDGMENT_RESULT_UNAVAILABLE')
+                from tools.scoring.vn30_wr01_native import assemble_analyst
+
+                submission = analyst
+                analyst = assemble_analyst(dispatch, freeze, submission)
+                source = home / ('native-judgments-' + digest(submission) + '.json')
+                require(not source.is_symlink(), 'EXECUTION_PATH_ALIAS_REJECTED')
+                atomic(source, submission, True)
             record_rows(analyst, 'vn30-wr01-analyst-v1', scope, grant['analyst'], dispatch)
+            if native:
+                from tools.scoring.vn30_wr01_native import verify_proposal
+                verify_proposal(analyst['rows'], native, grant['alternateRoutes'])
             if analyst.get('supersedes'):
                 challenge = read(home / 'CHALLENGE.json')
                 initial = read(active_analyst)
@@ -386,11 +434,11 @@ def execute(args, universe, request):
         if revision.is_file():
             active_analyst = revision
         if not (home / 'ANALYST.json').is_file():
-            require(not args.reviewer, 'ANALYST_OUTPUT_REQUIRED_BEFORE_REVIEW')
+            require(not args.reviewer and not (standing and standing.review), 'ANALYST_OUTPUT_REQUIRED_BEFORE_REVIEW')
             return {**base, 'status': 'AWAITING_ANALYST', 'dispatch': dispatch, 'scoreWrites': 0}
         analyst = read(active_analyst)
-        if args.reviewer:
-            reviewer = read(args.reviewer)
+        if args.reviewer or (standing and standing.review):
+            reviewer = read(args.reviewer) if args.reviewer else standing.review_submission(dispatch, analyst, home)
             record_rows(reviewer, 'vn30-wr01-review-v1', scope, grant['reviewer'], dispatch)
             require(reviewer['analystHash'] == digest(analyst), 'REVIEW_ANALYST_HASH_MISMATCH')
             challenged = [key for key in scope if reviewer['rows'][key]['current']['disposition']
@@ -418,6 +466,8 @@ def execute(args, universe, request):
 
     def work(bound_job, checkpoint):
         # Recheck frozen inputs and the persisted staged records under the serial lock.
+        if standing is not None:
+            standing.recheck()
         load_freeze(grant, bound_job, matrix)
         require(read(home / 'DISPATCH.json') == dispatch and read(active_analyst) == analyst and
                 read(home / 'REVIEW.json') == reviewer, 'STAGED_RESEARCH_INPUT_CHANGED')

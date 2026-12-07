@@ -77,3 +77,48 @@ class OperatorDelegationTests(DelegationFixture, unittest.TestCase):
                                         "requiredPriorReceipts": [], "checks": ["valid"]},
                               revocation_lookup=self.store.revoked, validate=validation, prior_receipts=lambda _: {},
                               attempted=lambda _: 0, consumed=lambda _: False)
+
+    def test_standing_research_binds_exact_run_and_review(self):
+        from hashlib import sha256
+
+        from tools.maintenance.common import digest_json
+        from tools.scoring.vn30_delegation_operator import envelope
+        from tools.scoring.vn30_research_readiness import Universe
+        from tools.scoring.vn30_standing_research import CRITERIA, select_operation, verify_reviewer_submission
+
+        universe = Universe("vn30-20260803-reviewed-20261115")
+        member = universe.eligible("VNM", "2026-10-30")
+        policy = {
+            "securityId": member["securityId"], "through": "2026-11-15", "worker": "a" * 64,
+            "methodologyPinsHash": "b" * 64, "sourcePolicies": ["c" * 64],
+            "analyst": "fixture Analyst", "reviewer": "fixture Reviewer",
+            "reviewerKeyHash": sha256(self.key.read_bytes()).hexdigest(),
+        }
+        scope = {"ticker": "VNM", "sector": "RETAIL", "universe": universe.pin,
+                 "cutoff": "2026-10-30", "purpose": "RETROSPECTIVE_RESEARCH",
+                 "environment": "ISOLATED_RESEARCH"}
+        operation = "RESEARCH_EVALUATE_ISOLATED"
+        parent = self.parent | {"contract": "vn30-standing-research-v2", "research": policy,
+                                "scope": scope, "allowedOperations": [operation], "acceptanceCriteriaVersion": CRITERIA}
+        self.store.issue(parent, self.private_key)
+        binding = {key: scope[key] for key in ("ticker", "sector", "universe", "cutoff")}
+        binding.update({key: policy[key] for key in (
+            "securityId", "worker", "methodologyPinsHash", "analyst", "reviewer")})
+        binding.update(methodology=parent["methodologyVersions"][0], sourcePolicyHash="c" * 64,
+                       inputHash="d" * 64, freezeHash="e" * 64)
+        options = dict(universe=universe, executor=parent["executor"], operation=operation)
+        authority = select_operation(self.store, binding=binding, **options)
+        with self.assertRaisesRegex(ValueError, "STANDING_CHECKPOINT_BINDING_MISMATCH"):
+            select_operation(self.store, binding=binding | {"freezeHash": "f" * 64},
+                             checkpoint=authority, **options)
+        dispatch = {"identity": scope, "reviewer": policy["reviewer"], "analyst": policy["analyst"]}
+        analyst = {"author": policy["analyst"]}
+        review = {"contract": "vn30-wr01-review-v1", "identity": scope, "author": policy["reviewer"],
+                  "dispatchHash": digest_json(dispatch), "analystHash": digest_json(analyst)}
+        signed = envelope(review, self.private_key)
+        self.assertEqual(verify_reviewer_submission(signed, self.key, authority, dispatch, analyst), review)
+        with self.assertRaisesRegex(ValueError, "WR01_SIGNED_REVIEW_SCOPE"):
+            verify_reviewer_submission(signed, self.key, authority, dispatch, {"author": "other"})
+        self.store.revoke(parent["id"], self.private_key, "fixture")
+        with self.assertRaisesRegex(ValueError, "STANDING_RESEARCH_AUTHORITY_UNAVAILABLE"):
+            select_operation(self.store, binding=binding, **options)

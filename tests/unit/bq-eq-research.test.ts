@@ -87,3 +87,14 @@ describe("BQ-EQ approved research baseline", () => {
     expect(spawnSync(process.execPath, [...command, "--publish"]).status).toBe(1);
   });
 });
+
+
+it("invokes registered WR01 native selectors on controlled fixture inputs", () => {
+  {
+    const input = { modulePath: "src/domain/current-scoring/bq-eq-research.ts", entry: "scoreEconomicQuality",
+      sector: "TECHNOLOGY", rubric: "BQ-EQ", assessment: valid, refs: ["checked"] };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(input), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "BQ-EQ", points: (score()).points });
+  }
+}, 30_000);

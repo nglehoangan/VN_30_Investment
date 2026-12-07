@@ -159,3 +159,26 @@ it("replays live retained artifacts deterministically and rejects formal or mult
     decisionEligible: false, aggregation: { assessedPoints: 43, ratedWeight: 95, formalScore: null } });
   expect(spawnSync(process.execPath,[...cmd,"--publish"]).status).not.toBe(0);
 });
+
+
+it("invokes the native compound bridge on controlled fixture inputs", () => {
+  const runner = "tools/scoring/vn30_wr01_native.mjs";
+  const { freeze, packet } = fixture();
+  freeze.ticker = packet.initial.ticker = "TEST";
+  freeze.informationCutoff = freeze.cutoff;
+  bind({ freeze, packet, sensitivity: thesisSensitivity(100, inputs) });
+  const locators = Object.fromEntries(freeze.facts.map((fact: { id: string; source: string; pointer: string; publicBy: string }) => {
+    fact.source = fact.id;
+    if (fact.publicBy > freeze.cutoff) fact.publicBy = freeze.cutoff;
+    return [fact.source, fact.pointer];
+  }));
+  for (const [rubric, points] of [["RG-GOV", 3], ["RG-RISK", 2], ["RG-UNC", 0]]) {
+    const options = { modulePath: "src/domain/current-scoring/risk-governance-research.ts", entry: "evaluateRiskGovernance",
+      assessment: { nativeFreeze: freeze, packet, price: 100, priceRef: "fixture-price", scenarios: inputs },
+      sector: "TECHNOLOGY", refs: [...Object.keys(locators), "fixture-price"], rubric,
+      identity: { ticker: freeze.ticker, cutoff: freeze.cutoff }, locators };
+    const result = JSON.parse(execFileSync(process.execPath, [runner], { input: JSON.stringify(options), encoding: "utf8" }));
+    expect(result).toMatchObject({ rubricId: rubric, points });
+    expect(result.band).toBeTruthy();
+  }
+}, 30_000);

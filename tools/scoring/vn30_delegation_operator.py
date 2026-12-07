@@ -4,17 +4,62 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
 import json
+import os
 from pathlib import Path
 import re
 import stat
 import subprocess
 
-from tools.maintenance.campaign_retention import protected
+from tools.maintenance.campaign_retention import durable_store, protected
 from tools.maintenance.common import atomic_json, canonical_json, digest_json, require_ticker
+from tools.scoring import vn30_standing_research as standing
 from tools.scoring.delegated_approval import ISOLATED_COMPANY_OPERATIONS, ISOLATED_RESEARCH_ACCEPT, OPERATIONS, SCOPE, instant, require, verify_signature
 
 IDENTIFIER = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}")
 REVOCATION = "vn30-owner-delegation-revocation-v1"
+
+
+def fixture_key(directory, role, public_key, *, enroll=False):
+    """Keep an isolated fixture key outside the retained artifact tree."""
+    require(role in {"owner", "reviewer"}, "FIXTURE_KEY_ROLE")
+    directory = Path(directory)
+    if enroll:
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    require(directory.is_dir() and directory.resolve() == directory.absolute()
+            and directory.stat().st_uid == os.getuid()
+            and stat.S_IMODE(directory.stat().st_mode) == 0o700, "FIXTURE_CREDENTIAL_DIRECTORY_UNAVAILABLE")
+    private = directory / (role + ".pem")
+    if enroll and not private.exists() and not public_key.exists():
+        descriptor = os.open(private, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        with os.fdopen(descriptor, "wb") as stream:
+            subprocess.run(["/usr/bin/openssl", "genpkey", "-algorithm", "RSA",
+                            "-pkeyopt", "rsa_keygen_bits:2048"],
+                           stdout=stream, stderr=subprocess.PIPE, check=True)
+    require(private.is_file() and not private.is_symlink() and private.stat().st_uid == os.getuid()
+            and stat.S_IMODE(private.stat().st_mode) == 0o600, "FIXTURE_PRIVATE_KEY_UNAVAILABLE")
+    derived = subprocess.run(["/usr/bin/openssl", "pkey", "-in", str(private), "-pubout"],
+                             capture_output=True, check=True).stdout
+    if enroll and not public_key.exists():
+        with public_key.open("xb") as stream:
+            stream.write(derived)
+    require(public_key.is_file() and not public_key.is_symlink() and public_key.read_bytes() == derived,
+            "FIXTURE_KEY_ENROLLMENT_MISMATCH")
+    return private
+
+
+def retire_fixture_key(operator, delegation_id, directory, reason):
+    """Revoke fixture signing authority before deleting a local private reviewer key."""
+    signed = operator.load(delegation_id)
+    payload = signed["payload"]
+    require(payload["scope"]["environment"] == "ISOLATED_RESEARCH"
+            and payload["executor"].endswith("-isolated-fixture"), "FIXTURE_KEY_RETIREMENT_SCOPE")
+    reviewer_public = operator.directory / "reviewer-public.pem"
+    require(standing.sha256(reviewer_public.read_bytes()).hexdigest() == payload["research"]["reviewerKeyHash"],
+            "FIXTURE_KEY_ENROLLMENT_MISMATCH")
+    reviewer = fixture_key(directory, "reviewer", reviewer_public)
+    owner = fixture_key(directory, "owner", operator.key)
+    operator.revoke(delegation_id, owner, reason)
+    reviewer.unlink()
 
 
 def read(path):
@@ -33,7 +78,8 @@ def envelope(payload, private_key):
 
 
 def qualify(payload):
-    require(payload["contract"] == "vn30-owner-delegation-v1", "DELEGATION_CONTRACT")
+    successor = payload["contract"] == standing.CONTRACT
+    require(successor or payload["contract"] == "vn30-owner-delegation-v1", "DELEGATION_CONTRACT")
     require(IDENTIFIER.fullmatch(payload["id"]), "INVALID_DELEGATION_ID")
     for field in ("executor", "ownerAuthorizationReference", "acceptanceCriteriaVersion"):
         require(isinstance(payload[field], str) and payload[field].strip(), "DELEGATION_METADATA_REQUIRED")
@@ -51,7 +97,11 @@ def qualify(payload):
         require(isinstance(values, list) and all(isinstance(v, str) and v.strip() for v in values)
                 and len(values) == len(set(values)), "INVALID_DELEGATION_LIST")
     allowed, forbidden = set(payload["allowedOperations"]), set(payload["forbiddenOperations"])
-    require(bool(allowed) and allowed <= OPERATIONS and not allowed & forbidden, "UNSUPPORTED_OR_CONFLICTING_OPERATION")
+    supported = standing.OPERATIONS if successor else OPERATIONS
+    require(bool(allowed) and allowed <= supported and not allowed & forbidden,
+            "UNSUPPORTED_OR_CONFLICTING_OPERATION")
+    if successor:
+        standing.validate_policy(payload)
     if ISOLATED_RESEARCH_ACCEPT in allowed:
         require(scope["environment"] == "ISOLATED_FIXTURE" and allowed == {ISOLATED_RESEARCH_ACCEPT},
                 "ISOLATED_RESEARCH_OPERATION_SCOPE_REQUIRED")
@@ -127,7 +177,7 @@ class OperatorStore:
         return {"id": identity, "status": status, "sha256": signed["sha256"], "payload": payload,
                 "allowed": sorted(allowed),
                 "rejected": {op: status if status != "ACTIVE" else "NOT_IN_SIGNED_SCOPE"
-                             for op in sorted((OPERATIONS | set(payload["forbiddenOperations"])) - allowed)}}
+                             for op in sorted((OPERATIONS | standing.OPERATIONS | set(payload["forbiddenOperations"])) - allowed)}}
 
     def issue(self, payload, private_key):
         qualify(payload)
@@ -138,6 +188,33 @@ class OperatorStore:
             require(not path.exists(), "DELEGATION_ID_ALREADY_ISSUED")
             atomic_json(path, signed, immutable=True)
         return self.inspect(payload["id"])
+
+    def reconcile_fixture_worker(self, identity, worker_hash, private_key):
+        """Issue an immutable worker-specific successor under the same isolated scope."""
+        root = Path(__file__).resolve().parents[2]
+        prior = self.inspect(identity)
+        payload = prior["payload"]
+        require(durable_store(root, self.directory.parent)
+                and prior["status"] == "ACTIVE" and payload["contract"] == standing.CONTRACT
+                and payload["scope"]["environment"] == "ISOLATED_RESEARCH"
+                and payload["executor"].endswith("-isolated-fixture")
+                and payload["allowedOperations"] == ["RESEARCH_EVALUATE_ISOLATED"]
+                and re.fullmatch(r"[0-9a-f]{64}", worker_hash),
+                "FIXTURE_WORKER_RECONCILIATION_SCOPE")
+        if payload["research"]["worker"] == worker_hash:
+            return prior
+        identifier = "fixture-worker-" + digest_json([prior["sha256"], worker_hash])[:32]
+        successor = payload | {"id": identifier, "research": payload["research"] | {"worker": worker_hash}}
+        with self.lock():
+            path = self.path(identifier, "delegation")
+            if path.exists():
+                require(self.load(identifier)["payload"] == successor, "FIXTURE_WORKER_SUCCESSOR_CHANGED")
+            else:
+                signed = envelope(successor, private_key)
+                self.verify(signed)
+                qualify(successor)
+                atomic_json(path, signed, immutable=True)
+        return self.inspect(identifier)
 
     def revoke(self, identity, private_key, reason):
         require(bool(reason.strip()), "REVOCATION_REASON_REQUIRED")

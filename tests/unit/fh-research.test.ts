@@ -122,3 +122,14 @@ it("allows evidenced severe vulnerability without proving successful funding or 
   a.capitalConclusionEstablished = false;
   expect(scoreFinancialHealth(a, "TECHNOLOGY", usable)).toMatchObject({ points: null, gaps: ["CAPITAL_CONCLUSION_UNRESOLVED"] });
 });
+
+
+it("invokes registered WR01 native selectors on controlled fixture inputs", () => {
+  {
+    const input = { modulePath: "src/domain/current-scoring/fh-research.ts", entry: "scoreFinancialHealth",
+      sector: "TECHNOLOGY", rubric: "FH-BS", assessment: assessment("FH-BS"), refs: ["ok"] };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(input), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "FH-BS", points: (scoreFinancialHealth(assessment("FH-BS"), "TECHNOLOGY", usable)).points });
+  }
+}, 30_000);

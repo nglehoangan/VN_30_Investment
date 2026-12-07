@@ -151,3 +151,14 @@ it("executes real FPT and both scores reach aggregated Research, Decision and pr
   for (const value of ["BQ-EQ 5/8", "BQ-MOAT 3/6", "REAFFIRMED", "14/25", "2026-09-30", "7/10"]) expect(html).toContain(value);
   expect(spawnSync(process.execPath, [...command, "--publish"]).status).toBe(1);
 }, 20000);
+
+
+it("invokes registered WR01 native selectors on controlled fixture inputs", () => {
+  {
+    const input = { modulePath: "src/domain/current-scoring/bq-moat-research.ts", entry: "scoreCompetitiveAdvantage",
+      sector: "TECHNOLOGY", rubric: "BQ-MOAT", assessment: assessment(), refs: ["source"] };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(input), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "BQ-MOAT", points: (scoreCompetitiveAdvantage(assessment(), ref => ref === "source")).points });
+  }
+}, 30_000);

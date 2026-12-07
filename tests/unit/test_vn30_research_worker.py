@@ -234,6 +234,226 @@ class WorkerTransaction(unittest.TestCase):
         self.assertEqual(readiness.read(home / 'ANALYST.json'), analyst)
         self.assertEqual(readiness.read(home / 'CHALLENGE.json'), challenged)
 
+    def test_signed_reviewer_ingestion_reuses_actual_wr01_worker(self):
+        from test_delegated_approval import DelegationFixture
+        from tools.scoring.vn30_delegation_operator import OperatorStore, envelope
+        from tools.scoring.vn30_standing_research import CRITERIA as STANDING_CRITERIA, submit_review
+
+        fixture = type("ReviewFixture", (DelegationFixture,), {})()
+        fixture.addCleanup = self.addCleanup
+        fixture.configure_delegation()
+        self.args.sector = "RETAIL"
+        started = readiness.run(self.args)
+        dispatch = started["dispatch"]
+        analyst, reviewer = self.records(started)
+        self.write("signed-analyst.json", analyst)
+        self.args.analyst = self.inputs / "signed-analyst.json"
+        self.assertEqual(readiness.run(self.args)["status"], "AWAITING_REVIEWER")
+        self.args.analyst = None
+        operator_path = self.store.parent / "signed-review-operator"
+        operator_path.mkdir(mode=0o700)
+        (operator_path / "owner-public.pem").write_bytes(fixture.key.read_bytes())
+        operator = OperatorStore(operator_path)
+        identity = dispatch["identity"]
+        member = self.universe.eligible("VNM", identity["cutoff"])
+        parent = fixture.parent | {
+            "contract": "vn30-standing-research-v2", "allowedOperations": ["RESEARCH_EVALUATE_ISOLATED"],
+            "acceptanceCriteriaVersion": STANDING_CRITERIA,
+            "scope": {**{k: identity[k] for k in ("ticker", "sector", "cutoff", "universe")},
+                      "environment": "ISOLATED_RESEARCH", "purpose": "RETROSPECTIVE_RESEARCH"},
+            "methodologyVersions": [identity["methodology"]],
+            "research": {"securityId": member["securityId"], "through": identity["cutoff"],
+                         "worker": digest(dispatch["worker"]), "methodologyPinsHash": digest(dispatch["methodologyPins"]),
+                         "sourcePolicies": [digest(POLICY)], "analyst": dispatch["analyst"],
+                         "reviewer": dispatch["reviewer"],
+                         "reviewerKeyHash": sha256(fixture.key.read_bytes()).hexdigest()},
+        }
+        operator.issue(parent, fixture.private_key)
+        self.write("signed-review.json", envelope(reviewer, fixture.private_key))
+        options = dict(universe=self.universe, operator=operator, executor=parent["executor"],
+                       envelope_path=self.inputs / "signed-review.json", reviewer_key=fixture.key)
+        result, proof = submit_review(self.args, **options)
+        self.assertEqual(result["status"], "COMPLETED")
+        card = next(row["result"] for row in result["evidence"] if row["stage"] == "SCORING")
+        self.assertEqual(card["coverage"]["completedAssessments"], 23)
+        self.assertEqual(proof["envelopeHash"], card["reviewHash"])
+        self.assertEqual(submit_review(self.args, **options), (result, proof))
+
+        from control import Rollout
+        from tools.scoring.delegated_research_acceptance import (
+            CRITERIA, ISOLATED_RESEARCH_ACCEPT, prepare_formal_lineage,
+        )
+
+        acceptance = fixture.parent | {
+            "id": "signed-review-research-acceptance",
+            "scope": parent["scope"] | {"environment": "ISOLATED_FIXTURE"},
+            "allowedOperations": [ISOLATED_RESEARCH_ACCEPT],
+            "methodologyVersions": parent["methodologyVersions"],
+            "acceptanceCriteriaVersion": CRITERIA,
+        }
+        operator.issue(acceptance, fixture.private_key)
+        self.args.result_readback = True
+        candidate = prepare_formal_lineage(
+            args=self.args, rollout=Rollout(self.store, self.universe),
+            operator=operator, executor=parent["executor"], delegation_id=acceptance["id"],
+        )
+        self.assertEqual(candidate["research"]["executionId"], result["executionId"])
+        self.assertEqual(candidate["research"]["reviewHash"], proof["envelopeHash"])
+        self.assertEqual(candidate["research"]["scorecardHash"], digest(card))
+        self.assertEqual(candidate["state"], "PENDING_PURPOSE_SPECIFIC_ADMISSION")
+
+
+    def test_standing_dispatch_without_direct_grant_and_native_zero(self):
+        from test_delegated_approval import DelegationFixture
+        from tools.scoring.vn30_delegation_operator import OperatorStore, envelope
+        from tools.scoring.vn30_standing_research import CRITERIA, StandingExecution
+        from tools.scoring.vn30_research_worker import resolve_worker
+
+        import os
+
+        durable = os.environ.get("VN30_RETAIN_NATIVE_VALIDATION") == "1"
+        if durable:
+            self.store = readiness.ROOT / "outputs/vn30-rollout/acceptance/native-validation-v1"
+            self.store.mkdir()
+            self.inputs = self.store / "fixture-inputs"
+            self.inputs.mkdir()
+            self.args.store = self.store
+            fresh_registry = patch("tools.scoring.vn30_research_worker.WR01", self.inputs)
+            fresh_registry.start()
+            self.addCleanup(fresh_registry.stop)
+            self.write("RESEARCH_WORKER_REGISTRY.json", self.registry)
+            self.authorize()
+        fixture = type("StandingFixture", (DelegationFixture,), {})()
+        fixture.addCleanup = self.addCleanup
+        fixture.configure_delegation()
+        operator_path = (self.store if durable else self.store.parent) / "standing-operator"
+        operator_path.mkdir(mode=0o700)
+        (operator_path / "owner-public.pem").write_bytes(fixture.key.read_bytes())
+        operator = OperatorStore(operator_path)
+        direct_registry = self.inputs / "RESEARCH_EXECUTION_AUTHORIZATIONS.json"
+        grant = readiness.document(readiness.read(direct_registry)["grants"][0])
+        direct_registry.unlink()
+        self.args.authorization = None
+        self.args.sector = "RETAIL"
+        freeze = readiness.document(grant["freeze"])
+        identity = freeze["identity"]
+        note = {"rationale": "Controlled fixture evidence for adverse balance sheet", "refs": ["s"]}
+        band = self.matrix["FH-BS"]["canonicalBands"][0]["label"]
+        assessment = {"id": "FH-BS", "method": "NONFINANCIAL", "materialFunding": False,
+                      "counter": note | {"resolved": True}, "maximumSupported": False,
+                      "exceptionalJustification": "", "proposed": {"points": 0, "band": band},
+                      "topics": {key: note for key in ("capital", "asset_quality", "leverage_context")}}
+        native_pin = self.write("native-input.json", {"contract": "vn30-wr01-native-input-v1",
+            "identity": identity, "author": grant["analyst"], "rubric": "FH-BS", "assessment": assessment})
+        freeze["sources"]["native"] = freeze["sources"]["s"] | {"pin": native_pin}
+        freeze["dependencies"]["FH-BS"].append("native")
+        subject = {"contract": "vn30-standing-wr01-subject-v1", "freeze": self.write("native-freeze.json", freeze),
+                   "analyst": grant["analyst"], "reviewer": grant["reviewer"], "nativeInputs": {"FH-BS": "native"}}
+        registered = resolve_worker(MODES[0], identity["sector"])
+        parent = fixture.parent | {
+            "contract": "vn30-standing-research-v2", "allowedOperations": ["RESEARCH_EVALUATE_ISOLATED"],
+            "acceptanceCriteriaVersion": CRITERIA, "methodologyVersions": [identity["methodology"]],
+            "scope": {**{key: identity[key] for key in ("ticker", "sector", "cutoff", "universe")},
+                      "environment": "ISOLATED_RESEARCH", "purpose": "RETROSPECTIVE_RESEARCH"},
+            "research": {"securityId": self.universe.eligible("VNM", identity["cutoff"])["securityId"],
+                         "through": identity["cutoff"], "worker": digest(StandingExecution.worker_identity(registered)),
+                         "methodologyPinsHash": digest(methodology_pins()), "sourcePolicies": [digest(POLICY)],
+                         "analyst": grant["analyst"], "reviewer": grant["reviewer"],
+                         "reviewerKeyHash": sha256(fixture.key.read_bytes()).hexdigest()},
+        }
+        operator.issue(parent, fixture.private_key)
+        operator.issue(parent | {"id": "equal-scope"}, fixture.private_key)
+        runner = StandingExecution(operator, parent["executor"], subject)
+        with self.assertRaisesRegex(ValueError, "STANDING_RESEARCH_AUTHORITY_AMBIGUOUS"):
+            runner.run(self.args)
+        operator.revoke("equal-scope", fixture.private_key, "fixture disambiguation")
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from tools.scoring import vn30_lifecycle
+
+        subject_path = operator.path(f"wr01-VNM-{identity['cutoff']}", "subject")
+        subject_path.write_text(json.dumps(subject))
+        command = ("--mode", "resume", "--target-stage", "effective_scores", "--ticker", "VNM",
+                   "--cutoff", identity["cutoff"], "--universe-version", self.universe.pin["version"],
+                   "--delegation", "auto", "--isolated-operator-store", str(operator_path),
+                   "--isolated-executor", parent["executor"], "--store", str(self.store),
+                   "--standing-subject", str(subject_path))
+        stdout = StringIO()
+        with patch.dict("os.environ", {"VN30_OPERATOR_STORE": "", "VN30_DELEGATION_EXECUTOR": ""}):
+            with redirect_stdout(stdout):
+                status = vn30_lifecycle.main(command)
+        self.assertEqual(status, 0, stdout.getvalue())
+        started = json.loads(stdout.getvalue())["research"]
+        self.assertEqual(started["status"], "AWAITING_ANALYST")
+        result = started["dispatch"]["nativeResults"]["FH-BS"]
+        self.assertEqual((result["status"], result["output"]["points"]), ("NATIVE_NUMERIC", 0))
+        self.assertEqual(runner.run(self.args), started)
+        analyst, reviewer = self.records(started)
+        analyst["rows"]["CA-REINV"].pop("historical")
+        reviewer["rows"]["CA-REINV"].pop("historical")
+        reviewer["rows"]["CA-REINV"].pop("applicability")
+        analyst["rows"]["FH-BS"]["current"]["points"] = 1
+        self.write("standing-analyst.json", analyst)
+        self.args.analyst = self.inputs / "standing-analyst.json"
+        with self.assertRaisesRegex(ValueError, "WR01_NATIVE_ANALYST_RESULT_MISMATCH"):
+            runner.run(self.args)
+        from tools.scoring.vn30_wr01_native import draft_rows
+
+        native_row = draft_rows(started["dispatch"]["nativeResults"])["FH-BS"]["current"]
+        current = analyst["rows"]["FH-BS"]["current"]
+        current.update(native_row | {"judgment": current["judgment"] | native_row["judgment"]})
+        reviewer["rows"]["FH-BS"]["current"]["proposalHash"] = digest(analyst["rows"]["FH-BS"]["current"])
+        reviewer["analystHash"] = digest(analyst)
+        self.write("standing-analyst.json", analyst)
+        self.assertEqual(runner.run(self.args)["status"], "AWAITING_REVIEWER")
+        self.args.analyst = None
+        reviewed = StandingExecution(operator, parent["executor"], subject, reviewer_key=fixture.key,
+                                     review=envelope(reviewer, fixture.private_key))
+        scored = reviewed.run(self.args)
+        self.assertEqual(scored["status"], "COMPLETED")
+        from control import Rollout
+        from tools.scoring.delegated_research_acceptance import (
+            CRITERIA as ACCEPTANCE_CRITERIA, ISOLATED_RESEARCH_ACCEPT, prepare_formal_lineage,
+        )
+
+        acceptance = fixture.parent | {
+            "id": "standing-accepted-result", "scope": parent["scope"] | {"environment": "ISOLATED_FIXTURE"},
+            "allowedOperations": [ISOLATED_RESEARCH_ACCEPT], "acceptanceCriteriaVersion": ACCEPTANCE_CRITERIA,
+            "methodologyVersions": parent["methodologyVersions"],
+        }
+        operator.issue(acceptance, fixture.private_key)
+        self.args.result_readback = True
+        lineage = prepare_formal_lineage(args=self.args, rollout=Rollout(self.store, self.universe),
+            operator=operator, executor=parent["executor"], delegation_id=acceptance["id"], standing=runner)
+        self.assertEqual(lineage["research"]["executionId"], scored["executionId"])
+        self.assertEqual(lineage["state"], "PENDING_PURPOSE_SPECIFIC_ADMISSION")
+        if durable:
+            self.assertEqual(prepare_formal_lineage(args=self.args, rollout=Rollout(self.store, self.universe),
+                operator=operator, executor=parent["executor"], delegation_id=acceptance["id"], standing=runner), lineage)
+            return
+        operator.revoke(parent["id"], fixture.private_key, "fixture revocation")
+        self.args.result_readback = True
+        with self.assertRaisesRegex(ValueError, "STANDING_RESEARCH_AUTHORITY_UNAVAILABLE"):
+            runner.run(self.args)
+
+    def test_goal_preflight_surfaces_empty_evidence_before_dispatch(self):
+        from tools.scoring.vn30_goal import research_preflight
+
+        registry = readiness.read(self.inputs / "RESEARCH_EXECUTION_AUTHORIZATIONS.json")
+        grant_pin = registry["grants"][0]
+        grant = readiness.document(grant_pin)
+        identity = grant["identity"]
+        self.assertEqual(research_preflight(identity, grant_pin)["status"], "COMPLETED")
+        freeze = readiness.document(grant["freeze"])
+        freeze["dependencies"]["BQ-MOAT"] = []
+        grant["freeze"] = self.write("empty-freeze.json", freeze)
+        grant_pin = self.write("empty-grant.json", grant)
+        self.write("RESEARCH_EXECUTION_AUTHORIZATIONS.json", registry | {"grants": [grant_pin]})
+        result = research_preflight(identity, grant_pin)
+        self.assertEqual(result["code"], "WR01_REVIEW_REQUIRES_ELIGIBLE_REFERENCES")
+        self.assertEqual(result["rubrics"], ["BQ-MOAT"])
+        self.assertFalse(self.store.exists())
+
     def test_invalid_band_and_missing_fact_foundation(self):
         from tools.scoring.vn30_research_worker import validate_judgment
         analyst, reviewer = self.records(readiness.run(self.args))
@@ -404,3 +624,14 @@ class WorkerTransaction(unittest.TestCase):
         self.assertEqual(receipt["subject"]["scorecardHash"], digest(card))
         self.assertFalse(receipt["formalAuthority"])
         self.assertEqual(receipt, accept(**options))
+        from tools.scoring.delegated_research_acceptance import prepare_formal_lineage
+
+        lineage = prepare_formal_lineage(**options)
+        self.assertEqual(lineage["research"]["scorecardHash"], digest(card))
+        self.assertEqual(lineage["research"]["executionId"], started["executionId"])
+        self.assertEqual(lineage["research"]["reviewHash"], card["reviewHash"])
+        self.assertEqual(lineage["state"], "PENDING_PURPOSE_SPECIFIC_ADMISSION")
+        self.assertFalse(lineage["formalAuthority"])
+        operator.revoke(payload["id"], key, "fixture revocation before formal handoff")
+        with self.assertRaisesRegex(ValueError, "DELEGATION_REVOKED"):
+            prepare_formal_lineage(**options)

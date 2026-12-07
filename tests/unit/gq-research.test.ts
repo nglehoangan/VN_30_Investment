@@ -165,3 +165,28 @@ it("keeps forecast sensitivity and confidence separate from band points", () => 
   const [lower, , upper] = packet.reassessment.assessment.scenarios;
   expect(projectGrowth(lower)?.years[2].revenue).toBeLessThan(projectGrowth(upper)!.years[2].revenue);
 });
+
+
+it("invokes registered WR01 native selectors on controlled fixture inputs", () => {
+  {
+    const commandInput = { modulePath: "src/domain/current-scoring/gq-research.ts", entry: "scoreGrowth",
+      sector: "TECHNOLOGY", rubric: "GQ-HIST", assessment: fixture("GQ-HIST"), refs: [...Object.keys(input.evidence), "px02"] };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(commandInput), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "GQ-HIST", points: (score(fixture("GQ-HIST"))).points });
+  }
+  {
+    const commandInput = { modulePath: "src/domain/current-scoring/gq-research.ts", entry: "scoreGrowth",
+      sector: "TECHNOLOGY", rubric: "GQ-FWD", assessment: fixture("GQ-FWD"), refs: [...Object.keys(input.evidence), "px02"] };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(commandInput), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "GQ-FWD", points: (score(fixture("GQ-FWD"))).points });
+  }
+  {
+    const commandInput = { modulePath: "src/domain/current-scoring/gq-research.ts", entry: "scoreGrowth",
+      sector: "TECHNOLOGY", rubric: "GQ-INC", assessment: fixture("GQ-INC"), refs: [...Object.keys(input.evidence), "px02"] };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(commandInput), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "GQ-INC", points: (score(fixture("GQ-INC"))).points });
+  }
+}, 30_000);

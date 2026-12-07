@@ -15,6 +15,20 @@ SG01_CONTRACT = {'path': 'docs/fundamental-data-engine/vn30-research-consolidati
                  'sha256': '8c89fe18543f0372e270aa579936c2b231a4f13d29f13ee49c7391bb483afb50'}
 
 
+# One archived implementation identity used by immutable SG-01 and MBB receipts.
+_WR01_V1_PATH = "tools/scoring/vn30_research_worker.py"
+_WR01_V1_HASH = "1007925104567a599e0ff1452c6d00317399d3141e1f6cd355d6e7ffe8857dff"
+_WR01_V1_ARCHIVE = ("docs/fundamental-data-engine/vn30-research-consolidation/wr01-v1.0/"
+                   "VN30_RESEARCH_WORKER_1_0.py.txt")
+
+
+def historical_wr01_source(root, pin):
+    """Resolve the exact old worker for receipt verification, never for dispatch."""
+    if (pin["path"], pin["sha256"]) == (_WR01_V1_PATH, _WR01_V1_HASH):
+        pin = {**pin, "path": _WR01_V1_ARCHIVE}
+    return pinned(root, pin)
+
+
 def prepare_sg01(raw, output):
     plan = json.loads(pinned(ROOT, SG01_CONTRACT))
     assessment = plan['proposedAssessment']
@@ -28,7 +42,8 @@ def prepare_sg01(raw, output):
         raise ValueError('SG01_EXACT_PLANNING_SCOPE_REQUIRED')
     for key in ('predecessorPolicy', 'existingLifecycle'):
         pinned(ROOT, plan['personalMac'][key])
-    for key in ('worker', 'registry', 'researchCatalog', 'rubricMatrix'):
+    historical_wr01_source(ROOT, plan['wr01']['worker'])
+    for key in ('registry', 'researchCatalog', 'rubricMatrix'):
         pinned(ROOT, plan['wr01'][key])
     for key in ('releaseContract', 'partialContract'):
         pinned(ROOT, plan['companyAssessment'][key])

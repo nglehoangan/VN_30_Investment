@@ -144,3 +144,21 @@ it("retains distinct period qualifications when a valid Method B replaces Method
     } },
   });
 });
+
+
+it("invokes registered WR01 native selectors on controlled fixture inputs", () => {
+  {
+    const input = { modulePath: "src/domain/current-scoring/fh-analyst-risk.ts", entry: "scoreAnalystRisk",
+      sector: "TECHNOLOGY", rubric: "FH-LIQ", assessment: fixture(1), refs: Object.keys(retained.evidence) };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(input), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "FH-LIQ", points: (score(fixture(1))).points });
+  }
+  {
+    const input = { modulePath: "src/domain/current-scoring/fh-analyst-risk.ts", entry: "scoreAnalystRisk",
+      sector: "TECHNOLOGY", rubric: "FH-STRESS", assessment: fixture(2), refs: Object.keys(retained.evidence) };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(input), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "FH-STRESS", points: (score(fixture(2))).points });
+  }
+}, 30_000);

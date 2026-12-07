@@ -129,3 +129,21 @@ it("executes both FPT rubrics and forwards all four Effective Scores without pro
     expect(html).toContain(value);
   expect(spawnSync(process.execPath, [...command, "--publish"]).status).toBe(1);
 }, 25000);
+
+
+it("invokes registered WR01 native selectors on controlled fixture inputs", () => {
+  {
+    const input = { modulePath: "src/domain/current-scoring/bq-cash-res-research.ts", entry: "scoreCashRealization",
+      sector: "TECHNOLOGY", rubric: "BQ-CASH", assessment: cash, refs: ["good"] };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(input), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "BQ-CASH", points: (scoreCashRealization(cash, "TECHNOLOGY", usable)).points });
+  }
+  {
+    const input = { modulePath: "src/domain/current-scoring/bq-cash-res-research.ts", entry: "scoreBusinessResilience",
+      sector: "TECHNOLOGY", rubric: "BQ-RES", assessment: res, refs: ["good"] };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(input), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "BQ-RES", points: (scoreBusinessResilience(res, "TECHNOLOGY", usable)).points });
+  }
+}, 30_000);

@@ -150,10 +150,20 @@ def codex_handoff(result, store, symbol):
     elif phase == "REVIEW_CHALLENGE_RECORDED":
         challenge = json.loads((home / "CHALLENGE.json").read_text())
         submission["supersedes"] = challenge["analystHash"]
+    from tools.scoring.vn30_wr01_native import draft_rows
+
+    native_results = dispatch.get("nativeResults", {})
+    native_drafts = {} if reviewing else draft_rows(native_results, dispatch["alternateRoutes"])
+    native_header = None
+    if phase == "AWAITING_ANALYST" and set(native_drafts) == set(dispatch["rubricIds"]):
+        native_header = {**submission, "contract": "vn30-wr01-native-judgments-v1",
+                         "judgments": {key: {field: item[field] for field in ("inputHash", "outputHash")}
+                                       for key, item in native_results.items()}}
     return {"contract": "vn30-codex-handoff-v1", "phase": phase, "rubrics": dispatch["rubricIds"],
             "dispatch": dispatch, "evidence": freeze, "submissionHeader": submission,
             "submitFlag": "--reviewer" if reviewing else "--analyst",
-            "independentReviewClaimed": False}
+            "independentReviewClaimed": False, "nativeDraftRows": native_drafts,
+            "nativeJudgmentHeader": native_header}
 
 
 def research_arguments(args, universe, symbol, cutoff):
@@ -233,7 +243,7 @@ def main(argv=None):
     parser.add_argument("--ticker", action="append", required=True)
     parser.add_argument("--cutoff", required=True)
     parser.add_argument("--universe-version", default="effective")
-    parser.add_argument("--mode", required=True, choices=("replay", "status", "new", "resume",
+    parser.add_argument("--mode", required=True, choices=("replay", "status", "goal", "new", "resume",
                                                           "incremental", "publication-resume", "maintenance"))
     parser.add_argument("--target-stage", choices=STAGES, default="report")
     parser.add_argument("--dry-run", action="store_true")
@@ -247,6 +257,10 @@ def main(argv=None):
     parser.add_argument("--sector")
     parser.add_argument("--analyst", type=Path)
     parser.add_argument("--reviewer", type=Path)
+    parser.add_argument("--standing-subject", type=Path)
+    parser.add_argument("--formal-lineage", type=Path)
+    parser.add_argument("--signed-review", type=Path)
+    parser.add_argument("--reviewer-public-key", type=Path)
     parser.add_argument("--research-result-readback", action="store_true")
     parser.add_argument("--isolated-release-entry", type=Path)
     parser.add_argument("--isolated-operator-store", type=Path)
@@ -259,6 +273,18 @@ def main(argv=None):
         args.delegation_id = args.delegation
     report = {}
     try:
+        if args.standing_subject and (
+            not auto or args.mode != "resume" or args.target_stage != "effective_scores"
+            or not args.store or args.research_authorization or args.reviewer or args.dry_run
+            or args.safe_retry or args.isolated_release_entry or args.research_mode not in (None, "full")
+            or args.research_result_readback and (args.analyst or args.signed_review)
+        ):
+            raise ValueError("STANDING_SUBJECT_REQUIRES_EXACT_ISOLATED_WR01_RESUME")
+        if args.signed_review or (args.reviewer_public_key and not args.standing_subject):
+            if (not args.signed_review or not args.reviewer_public_key or not auto or args.mode != "resume"
+                    or args.target_stage != "effective_scores" or args.dry_run or args.analyst or args.reviewer
+                    or args.research_result_readback or args.isolated_release_entry):
+                raise ValueError("SIGNED_REVIEW_REQUIRES_EXACT_WR01_RESUME")
         if args.verify_port is not None and (args.mode != "replay" or args.dry_run
                                               or not 1 <= args.verify_port <= 65535):
             raise ValueError("LOOPBACK_VERIFICATION_REQUIRES_REPLAY")
@@ -279,6 +305,43 @@ def main(argv=None):
         report = {"ticker": symbol, "cutoff": cutoff, "universe": universe.pin, "security": member,
                   "mode": args.mode, "stageGraph": STAGES, "targetStage": args.target_stage,
                   "delegationId": args.delegation_id}
+        if args.formal_lineage:
+            from tools.scoring.delegated_research_acceptance import read_formal_predecessor
+
+            if (args.mode != "goal" or args.target_stage != "dataset_admission" or not args.store
+                    or not args.isolated_operator_store or any((args.analyst, args.reviewer,
+                    args.signed_review, args.standing_subject, args.isolated_release_entry,
+                    args.research_authorization, args.delegation))):
+                raise ValueError("FORMAL_LINEAGE_REQUIRES_ISOLATED_ADMISSION_GOAL")
+            rollout = Rollout(args.store, universe)
+            scope_store = args.isolated_operator_store.resolve(strict=True)
+            if scope_store.parent != rollout.store:
+                raise ValueError("FORMAL_LINEAGE_OPERATOR_STORE_SCOPE")
+            lineage = read_formal_predecessor(args.formal_lineage, rollout, OperatorStore(scope_store))
+            if (lineage["identity"]["ticker"], lineage["identity"]["cutoff"]) != (symbol, cutoff):
+                raise ValueError("WR01_FORMAL_LINEAGE_IDENTITY")
+            report.update(status="BLOCKED_WITH_EXACT_DEPENDENCIES", verifiedResearchPredecessor=lineage,
+                          resumeAt="dataset_admission",
+                          blockers=["COMPANY_ASSESSMENT_PURPOSE_SPECIFIC_DATASET_REQUIRED",
+                                    "SAME_LINEAGE_COMPANY_ASSESSMENT_CONSUMER_UNREGISTERED"])
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 1
+        if args.mode == "goal":
+            from tools.scoring.vn30_goal import run_goal
+
+            if any((args.dry_run, args.safe_retry, args.delegation, args.research_authorization,
+                    args.research_mode, args.sector, args.analyst, args.reviewer,
+                    args.research_result_readback, args.isolated_release_entry,
+                    args.isolated_operator_store, args.isolated_executor)):
+                raise ValueError("GOAL_MODE_USES_REGISTERED_ADAPTERS_ONLY")
+            if (entry or symbol in {"ACB", "TCB", "FPT"}) and args.target_stage not in {
+                "initialize", "membership", "security_sector", "inventory"
+            }:
+                raise ValueError("FROZEN_LIFECYCLE_REQUIRES_SEPARATE_REASSESSMENT_CAMPAIGN")
+            goal = run_goal(args=args, universe=universe, member=member, symbol=symbol,
+                            cutoff=cutoff, handoff=codex_handoff)
+            print(json.dumps(goal, ensure_ascii=False, indent=2))
+            return int(goal["status"] != "TARGET_REACHED")
         operator, executor, select = auto_context(args, report, universe) if auto else (None, None, None)
         research_options = any((args.research_authorization, args.research_mode, args.store, args.sector,
                                 args.analyst, args.reviewer, args.research_result_readback))
@@ -286,7 +349,7 @@ def main(argv=None):
         research_accept = args.target_stage == "research_adoption" and (
             any(isolated_options) or (auto and args.research_result_readback)
         )
-        isolated_release = any(isolated_options)
+        isolated_release = any(isolated_options) and not args.standing_subject
         configured_auto_store = auto and bool(os.environ.get("VN30_OPERATOR_STORE"))
         if research_accept:
             from tools.scoring import delegated_research_acceptance
@@ -369,10 +432,63 @@ def main(argv=None):
                     pinned(ROOT, row["reference"])
                 report.update(status="READ_ONLY", indexedLifecycle=entry, historicalRecords=history,
                               dryRun=args.dry_run)
+        elif args.standing_subject:
+            fixture_store = ROOT / "outputs/vn30-rollout/acceptance/full-integration-acb-v1"
+            isolated_acb = ((symbol, cutoff) == ("ACB", "2026-11-30")
+                            and Path(args.store).absolute() == Path(args.store).resolve() == fixture_store
+                            and operator is not None and operator.directory == fixture_store / "standing-operator")
+            if (entry or symbol in {"ACB", "TCB", "FPT"}) and not isolated_acb:
+                raise ValueError("FROZEN_LIFECYCLE_REQUIRES_SEPARATE_REASSESSMENT_CAMPAIGN")
+            if operator is None or not executor:
+                raise ValueError("STANDING_RESEARCH_OPERATOR_REQUIRED")
+            from tools.scoring.vn30_goal import qualified_sector
+            from tools.scoring.vn30_standing_research import StandingExecution
+
+            sector = qualified_sector(symbol, member)
+            if args.sector and args.sector != sector:
+                raise ValueError("STANDING_WR01_SECTOR_MISMATCH")
+            options = SimpleNamespace(
+                ticker=[symbol], cutoff=cutoff, universe_version=universe.pin["version"],
+                mode="full-research-assessment", sector=sector, methodology_version=research.METHOD,
+                authorization=None, store=args.store, analyst=args.analyst, reviewer=None,
+                result_readback=args.research_result_readback,
+            )
+            enrolled_subject = operator.path(f"wr01-{symbol}-{cutoff}", "subject")
+            if args.standing_subject.absolute() != enrolled_subject or enrolled_subject.resolve() != enrolled_subject:
+                raise ValueError("STANDING_WR01_OPERATOR_SUBJECT_REQUIRED")
+            subject = json.loads(enrolled_subject.read_text())
+            if isolated_acb:
+                from tools.scoring.vn30_acb_fixture import prepare as verify_fixture_dataset
+
+                fixture = verify_fixture_dataset()
+                freeze_path = ROOT / subject["freeze"]["path"]
+                freeze = json.loads(pinned(ROOT, subject["freeze"]))
+                dataset_identity = fixture["dataset"]["manifest"]["identity"]
+                if (not freeze_path.resolve().is_relative_to(fixture_store)
+                        or any(freeze["identity"][key] != dataset_identity[key]
+                               for key in ("ticker", "cutoff", "sector", "universe"))):
+                    raise ValueError("ACB_WR01_FIXTURE_FREEZE_SCOPE")
+            review = json.loads(args.signed_review.read_text()) if args.signed_review else None
+            runner = StandingExecution(operator, executor, subject, review=review,
+                                       reviewer_key=args.reviewer_public_key)
+            result = runner.run(options)
+            report.update(status=result["status"], research=result, outputScope="ISOLATED_RESEARCH_ONLY")
+            handoff = codex_handoff(result, args.store, symbol)
+            if handoff is not None:
+                report["codexHandoff"] = handoff
         elif not entry and not args.dry_run and research_options:
             if args.delegation_id or args.safe_retry:
                 raise ValueError("WR01_REQUIRES_EXACT_DIRECT_RESEARCH_GRANT_AND_NATIVE_RETRY")
-            result = research.run(research_arguments(args, universe, symbol, cutoff))
+            options = research_arguments(args, universe, symbol, cutoff)
+            if args.signed_review:
+                from tools.scoring.vn30_standing_research import submit_review
+
+                result, provenance = submit_review(options, universe=universe, operator=operator, executor=executor,
+                                                   envelope_path=args.signed_review,
+                                                   reviewer_key=args.reviewer_public_key)
+                report["reviewProvenance"] = provenance
+            else:
+                result = research.run(options)
             report.update(status=result["status"], research=result, outputScope="ISOLATED_RESEARCH_ONLY")
             handoff = codex_handoff(result, args.store, symbol)
             if handoff is not None:

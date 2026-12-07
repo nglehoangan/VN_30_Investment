@@ -183,3 +183,20 @@ it("replays frozen FPT through the real research entrypoint and rejects publicat
     .toEqual(["ERE04", "ERE06"]);
   expect(spawnSync(process.execPath, [...command, "--publish"]).status).toBe(1);
 });
+
+
+it("invokes the native compound bridge on controlled fixture inputs", () => {
+  const runner = "tools/scoring/vn30_wr01_native.mjs";
+  const { input, packet } = fixture();
+  input.market.evidence = "RETAINED_RAW_CLOSE";
+  packet.initial.market.evidence = "RETAINED_RAW_CLOSE";
+  rebind({ input, packet });
+  for (const [rubric, points] of [["VAL-PRIMARY", 4], ["VAL-RET", 0], ["VAL-MOS", 1]]) {
+    const options = { modulePath: "src/domain/current-scoring/valuation-research-v20.ts", entry: "evaluateAnalystValuation",
+      assessment: { baseline: input, packet, marketRef: refs[0] }, sector: input.sector, refs, rubric,
+      identity: { ticker: input.ticker, cutoff: input.cutoff }, locators: {} };
+    const result = JSON.parse(execFileSync(process.execPath, [runner], { input: JSON.stringify(options), encoding: "utf8" }));
+    expect(result).toMatchObject({ rubricId: rubric, points });
+    expect(result.band).toBeTruthy();
+  }
+}, 30_000);

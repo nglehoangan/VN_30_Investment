@@ -160,3 +160,28 @@ it("retains an eligible historical cycle profile only as provisional", () => {
     },
   });
 });
+
+
+it("invokes registered WR01 native selectors on controlled fixture inputs", () => {
+  {
+    const input = { modulePath: "src/domain/current-scoring/ic-research.ts", entry: "scoreIndustry",
+      sector: "TECHNOLOGY", rubric: "IC-IND", assessment: assign("IC-IND"), refs: [...Object.keys(dossier.evidence), "px03"] };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(input), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "IC-IND", points: (score(assign("IC-IND"))).points });
+  }
+  {
+    const input = { modulePath: "src/domain/current-scoring/ic-research.ts", entry: "scoreIndustry",
+      sector: "TECHNOLOGY", rubric: "IC-POS", assessment: assign("IC-POS"), refs: [...Object.keys(dossier.evidence), "px03"] };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(input), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "IC-POS", points: (score(assign("IC-POS"))).points });
+  }
+  {
+    const input = { modulePath: "src/domain/current-scoring/ic-research.ts", entry: "scoreIndustry",
+      sector: "TECHNOLOGY", rubric: "IC-CYCLE", assessment: assign("IC-CYCLE"), refs: [...Object.keys(dossier.evidence), "px03"] };
+    const actual = JSON.parse(execFileSync(process.execPath, ["tools/scoring/vn30_wr01_native.mjs"],
+      { input: JSON.stringify(input), encoding: "utf8" }));
+    expect(actual).toMatchObject({ rubricId: "IC-CYCLE", points: (score(assign("IC-CYCLE"))).points });
+  }
+}, 30_000);

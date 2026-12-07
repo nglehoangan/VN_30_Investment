@@ -97,7 +97,7 @@ def issuer_inventory(symbol):
     return inventory
 
 
-def prepare_bank(context, policy):
+def prepare_bank(context, policy, *, inventory=None):
     request = context['request']
     symbol = request['ticker']
     expected = {key: request[key] for key in ('ticker', 'securityId', 'sector')}
@@ -111,7 +111,8 @@ def prepare_bank(context, policy):
     catalog = json.loads(pinned(ROOT, wr01['researchCatalog']))['rubrics']
     if {row['rubric'] for row in matrix} != set(wr01['rubrics']) or set(catalog) != set(wr01['rubrics']):
         raise ValueError('BANK_PREPARATION_RUBRIC_SCOPE')
-    inventory = issuer_inventory(symbol)
+    if inventory is None:
+        inventory = issuer_inventory(symbol)
     rows = {}
     for rubric in matrix:
         key = rubric['rubric']

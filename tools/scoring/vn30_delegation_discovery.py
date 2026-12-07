@@ -27,6 +27,7 @@ def discover(operator, *, universe, security_id, scope, executor, operations,
             require(path.is_file(), "INVALID_DELEGATION_RECORD")
             record = operator.inspect(identity)
             parent = record["payload"]
+            require(parent["contract"] == "vn30-owner-delegation-v1", "DELEGATION_CONTRACT")
             require(record["status"] == "ACTIVE", record["status"])
             require(not checkpoint or record["sha256"] == checkpoint["delegationHash"],
                     "CHECKPOINT_DELEGATION_HASH_MISMATCH")
@@ -51,6 +52,17 @@ def discover(operator, *, universe, security_id, scope, executor, operations,
         return report | {"status": "CHECKPOINT_AUTHORITY_UNAVAILABLE" if checkpoint else "NO_MATCH",
                          "checkpoint": checkpoint}
 
+    minimal = least_privilege(candidates)
+    if len(minimal) != 1:
+        return report | {"status": "AMBIGUOUS", "candidateIds": [row["id"] for row in minimal]}
+    chosen = minimal[0]
+    return report | {"status": "SELECTED", "delegationId": chosen["id"],
+                     "delegationHash": chosen["sha256"], "allowedOperations": chosen["allowed"],
+                     "forbiddenOperations": chosen["payload"]["forbiddenOperations"],
+                     "reason": "EXACT_CHECKPOINT" if checkpoint else "UNIQUE_LEAST_PRIVILEGE_MATCH"}
+
+
+def least_privilege(candidates, *, research=False):
     def precedes(first, second):
         # An earlier expiration cannot compensate for extra operations or retries.
         a, b = first["payload"], second["payload"]
@@ -58,6 +70,13 @@ def discover(operator, *, universe, security_id, scope, executor, operations,
                 a["maximumRetries"], instant(a["expiresAt"]))
         right = (set(b["allowedOperations"]), set(b["methodologyVersions"]),
                  b["maximumRetries"], instant(b["expiresAt"]))
+        if research:
+            left += (set(a["research"]["sourcePolicies"]), a["research"]["through"],
+                     -instant(a["validFrom"]).timestamp(), -int(a["scope"]["cutoff"].replace("-", "")))
+            right += (set(b["research"]["sourcePolicies"]), b["research"]["through"],
+                      -instant(b["validFrom"]).timestamp(), -int(b["scope"]["cutoff"].replace("-", "")))
+            if a["research"]["reviewerKeyHash"] != b["research"]["reviewerKeyHash"]:
+                return False
         # An explicitly broader set of prohibitions is at least as restrictive.
         a_forbidden, b_forbidden = set(a["forbiddenOperations"]), set(b["forbiddenOperations"])
         return (
@@ -66,11 +85,4 @@ def discover(operator, *, universe, security_id, scope, executor, operations,
             and all(x <= y for x, y in zip(left, right))
         )
 
-    minimal = [row for row in candidates if not any(precedes(other, row) for other in candidates)]
-    if len(minimal) != 1:
-        return report | {"status": "AMBIGUOUS", "candidateIds": [row["id"] for row in minimal]}
-    chosen = minimal[0]
-    return report | {"status": "SELECTED", "delegationId": chosen["id"],
-                     "delegationHash": chosen["sha256"], "allowedOperations": chosen["allowed"],
-                     "forbiddenOperations": chosen["payload"]["forbiddenOperations"],
-                     "reason": "EXACT_CHECKPOINT" if checkpoint else "UNIQUE_LEAST_PRIVILEGE_MATCH"}
+    return [row for row in candidates if not any(precedes(other, row) for other in candidates)]

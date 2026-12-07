@@ -115,3 +115,24 @@ it("replays actual retained FPT and exposes all 23 rubrics with formal scope iso
   expect(data.investmentDecisionInput.formalDecisionAuthorized).toBe(false);
   expect(spawnSync(process.execPath,[...cmd,"--publish"]).status).not.toBe(0);
 });
+
+
+it("invokes the native compound bridge on controlled fixture inputs", () => {
+  const runner = "tools/scoring/vn30_wr01_native.mjs";
+  const { freeze, packet } = fixture();
+  freeze.ticker = packet.initial.ticker = "TEST";
+  freeze.cutoff = packet.initial.cutoff = freeze.informationCutoff;
+  rebind({ freeze, packet });
+  const locators = Object.fromEntries(freeze.facts.map((fact: { id: string; source: string; pointer: string }) => {
+    fact.source = fact.id;
+    return [fact.source, fact.pointer];
+  }));
+  for (const row of run({ freeze, packet })) {
+    const options = { modulePath: "src/domain/current-scoring/capital-allocation-research.ts", entry: "assessCapitalAllocation",
+      assessment: { nativeFreeze: freeze, packet }, sector: freeze.sector, refs: Object.keys(locators), rubric: row.id,
+      identity: { ticker: freeze.ticker, cutoff: freeze.cutoff }, locators };
+    const result = JSON.parse(execFileSync(process.execPath, [runner], { input: JSON.stringify(options), encoding: "utf8" }));
+    expect(result).toMatchObject({ rubricId: row.id, points: row.points });
+    if (row.points !== null) expect(result.band).toBeTruthy();
+  }
+}, 30_000);
