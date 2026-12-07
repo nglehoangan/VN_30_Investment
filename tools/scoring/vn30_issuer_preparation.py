@@ -1,12 +1,41 @@
 """Prepare a retained BANK evidence packet without invoking an economic worker."""
 import json
 from hashlib import sha256
+from pathlib import Path
+from re import fullmatch
 
-from control import ROOT, Rollout, atomic, digest, pinned
+from control import ROOT, Rollout, atomic, day, digest, pinned
+from tools.maintenance.campaign_retention import durable_store
 from tools.scoring.vn30_research_worker import MODES, methodology_pins, resolve_worker
 from tools.scoring.vn30_score import SECTORS as SECTOR_REFERENCE
 
 VERSION = 'vn30-bank-issuer-preparation-v1'
+BANK_STATEMENT_CONCEPTS = {
+    'TOTAL_ASSETS', 'TOTAL_EQUITY', 'NET_INCOME', 'BANK_GROSS_CUSTOMER_LOANS',
+    'BANK_CUSTOMER_DEPOSITS', 'BANK_RESERVE_GENERAL', 'BANK_RESERVE_SPECIFIC',
+}
+
+
+def bank_catalog_candidates(cells, bindings):
+    """Project explicit statement mappings into the existing BANK admission vocabulary."""
+    if not set(bindings) <= BANK_STATEMENT_CONCEPTS:
+        raise ValueError('BANK_MAPPING_CONCEPT_OUT_OF_SCOPE')
+    if len(set(bindings.values())) != len(bindings):
+        raise ValueError('BANK_MAPPING_DUPLICATE_OPERAND')
+    candidates = []
+    for concept, ref in sorted(bindings.items()):
+        cell = cells[ref]
+        start, _, end = cell['period'].partition('/')
+        if (cell['unit'] != 'MILLION_VND' or cell['attribution'] != 'CONSOLIDATED' or
+                bool(end) != (concept == 'NET_INCOME') or
+                (concept.startswith('BANK_RESERVE_') and int(cell['value']) < 0)):
+            raise ValueError('BANK_CATALOG_CANDIDATE_DIMENSIONS')
+        candidates.append({
+            'concept': concept, 'start': start, 'end': end or start, 'scope': 'CONSOLIDATED',
+            'native': cell['value'], 'unit': cell['unit'], 'page': cell['pdfPage'],
+            'locator': cell['caption'], 'mappingRef': ref,
+        })
+    return candidates
 
 
 def issuer_inventory(symbol):
@@ -133,10 +162,77 @@ def prepare_bank(context, policy):
     }
 
 
-def checkpoint_bank(context, policy, store, universe):
+def bind_retained_mapping(context, policy, mapping_path, campaign):
+    """Resume a BANK preparation with reviewed-cell candidates, without promoting facts."""
+    path = Path(mapping_path).resolve()
+    if not path.is_relative_to(campaign) or not durable_store(ROOT, campaign):
+        raise ValueError('BANK_MAPPING_REQUIRES_ISOLATED_CAMPAIGN')
+    raw = path.read_bytes()
+    mapping = json.loads(raw)
+    predecessor = mapping['checkpoint']
+    packet = json.loads(pinned(ROOT, predecessor))
+    if (mapping['context'] != context or packet['context'] != context or
+            packet['contract'] != VERSION or mapping['status'] != 'REVIEW_CANDIDATE_ONLY' or
+            not (ROOT / predecessor['path']).resolve().is_relative_to(campaign)):
+        raise ValueError('BANK_MAPPING_PREDECESSOR_SCOPE')
+    rubric_ids = set(policy['wr01']['rubrics'])
+    if set(mapping['rubrics']) != rubric_ids or set(packet['rubrics']) != rubric_ids:
+        raise ValueError('BANK_MAPPING_RUBRIC_SCOPE')
+
+    cutoff = context['request']['referenceDate']
+    source = mapping['financialSource']
+    if not pinned(ROOT, source['pin']).startswith(b'%PDF-'):
+        raise ValueError('BANK_MAPPING_PDF_REQUIRED')
+    for pin in (mapping['priceSource']['pin'], mapping['priceSource']['unitPolicy']):
+        pinned(ROOT, pin)
+    cells = mapping['financialMapping']
+    for cell in cells.values():
+        dates = [day(value) for value in cell['period'].split('/')]
+        if (len(dates) not in (1, 2) or dates != sorted(dates) or
+                dates[-1] > day(source['disclosureDate']) or day(source['disclosureDate']) > cutoff or
+                type(cell['pdfPage']) is not int or cell['pdfPage'] <= 0 or not cell['caption'] or
+                not fullmatch(r'-?[0-9]+', cell['value']) or
+                cell['unit'] not in {'MILLION_VND', 'VND_PER_SHARE', 'SHARES'}):
+            raise ValueError('BANK_MAPPING_CELL_DIMENSIONS')
+
+    for key, row in packet['rubrics'].items():
+        incoming = mapping['rubrics'][key]
+        refs = incoming['mappingCandidates']
+        if (len(refs) != len(set(refs)) or not set(refs) <= set(cells) or
+                incoming['nativeOrder'] != row['nativeOrder'] or
+                incoming['nativeModulePins'] != row['nativeModulePins']):
+            raise ValueError('BANK_MAPPING_METHOD_OR_DEPENDENCY_DRIFT')
+        for pin in row['nativeModulePins'] + row['lifecycleModulePins']:
+            pinned(ROOT, pin)
+        row['statementCandidates'] = refs
+        row['marketCandidate'] = incoming['marketCandidate'] is True
+    worker = resolve_worker(MODES[0], context['request']['sector'])
+    if packet['workerCandidate'] != {'registrationHash': digest(worker), 'mode': MODES[0],
+                                    'methodologyPins': methodology_pins()}:
+        raise ValueError('BANK_MAPPING_WORKER_DRIFT')
+
+    packet['mappingReview'].update(
+        status='SOURCE_AND_DIMENSIONS_CHECKED_CANDIDATE',
+        input={'path': str(path.relative_to(ROOT)), 'sha256': sha256(raw).hexdigest()},
+        predecessor=predecessor, statementCellCount=len(cells),
+    )
+    packet['mappingReview']['bankCatalogCandidate'] = {
+        'status': 'UNREGISTERED_CANDIDATE',
+        'facts': bank_catalog_candidates(cells, mapping.get('bankStatementBindings', {})),
+    }
+    packet['freezeReview'].update(
+        status='DEPENDENCIES_MAPPED_QUALIFICATION_PENDING',
+        statementSource=source['pin'], marketSource=mapping['priceSource']['pin'],
+        isolatedStoreScopeVerified=True,
+    )
+    return packet
+
+
+def checkpoint_bank(context, policy, store, universe, retained_mapping=None):
     rollout = Rollout(store, universe)
     with rollout.lock():
-        packet = prepare_bank(context, policy)
+        packet = (prepare_bank(context, policy) if retained_mapping is None else
+                  bind_retained_mapping(context, policy, retained_mapping, rollout.store))
         identity = digest(packet)
         path = rollout.store / context['request']['ticker'] / context['executionId'] / (identity + '.json')
         # Immutable compare verifies existing bytes and leaves a completed checkpoint untouched.

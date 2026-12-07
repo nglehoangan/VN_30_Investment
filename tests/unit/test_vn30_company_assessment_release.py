@@ -260,3 +260,37 @@ class CompanyRelease(unittest.TestCase):
         self.assertEqual(status, 0, output.getvalue())
         self.assertEqual(json.loads(output.getvalue())["status"], "ISOLATED_RELEASE_VERIFIED")
         self.assertEqual(sha256(self.live.read_bytes()).hexdigest(), self.before)
+
+    def test_auto_cli_resumes_existing_explicit_checkpoint(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from tools.scoring import vn30_lifecycle
+
+        delegated, _, options = self.delegated_fixture()
+        with patch.object(release, "publish", side_effect=InterruptedError("before publication")):
+            with self.assertRaises(InterruptedError):
+                delegated.run_registered(**options)
+        entry = self.database.parent / "fixture-entry.json"
+        entry.write_text(json.dumps(self.entry))
+        args = ("--ticker", "FPT", "--cutoff", "2026-11-13", "--mode", "resume",
+                "--target-stage", "publish", "--delegation", "auto",
+                "--isolated-release-entry", str(entry), "--database", str(self.database),
+                "--store", str(options["rollout"].store))
+        config = {"VN30_OPERATOR_STORE": str(options["operator"].directory),
+                  "VN30_DELEGATION_EXECUTOR": options["executor"]}
+        output = StringIO()
+        with patch.dict("os.environ", config | {"VN30_DELEGATION_EXECUTOR": "wrong-host"}), redirect_stdout(output):
+            self.assertEqual(vn30_lifecycle.main(args), 1, output.getvalue())
+        blocked = json.loads(output.getvalue())["delegationResolution"]
+        self.assertEqual(blocked["status"], "CHECKPOINT_AUTHORITY_UNAVAILABLE")
+        self.assertNotIn("unsignedProposal", blocked)
+        self.assertIsNone(release.published(self.entry, self.database))
+        output = StringIO()
+        with patch.dict("os.environ", config), redirect_stdout(output):
+            self.assertEqual(vn30_lifecycle.main(args), 0, output.getvalue())
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["status"], "ISOLATED_RELEASE_VERIFIED")
+        self.assertEqual(result["delegationId"], options["delegation_id"])
+        self.assertEqual(result["delegationResolution"]["reason"], "EXACT_CHECKPOINT")
+        self.assertEqual(result["operations"][delegated.PUBLISH]["attempt"], 1)
+        self.assertEqual(sha256(self.live.read_bytes()).hexdigest(), self.before)

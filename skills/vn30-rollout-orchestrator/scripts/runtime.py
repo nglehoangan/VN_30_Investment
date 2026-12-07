@@ -182,6 +182,7 @@ def main(argv=None):
     bank.add_argument('--universe-version', required=True)
     bank.add_argument('--store', required=True)
     bank.add_argument('--read-only', action='store_true')
+    bank.add_argument('--retained-mapping', help='Resume an existing BANK preparation from its pinned mapping candidate')
     validation = sub.add_parser('validate-retained-resolution', allow_abbrev=False)
     validation.add_argument('--ticker', action='append', required=True)
     validation.add_argument('--reference-date', required=True)
@@ -193,6 +194,8 @@ def main(argv=None):
 
         if len(args.ticker) != 1:
             parser.error('EXACTLY_ONE_TICKER_REQUIRED')
+        if args.read_only and args.retained_mapping:
+            parser.error('RETAINED_MAPPING_REQUIRES_CAMPAIGN_CHECKPOINT')
         universe = resolve_universe(args.universe_version, args.reference_date, ROOT)
         context = prepare({'ticker': args.ticker[0], 'referenceDate': args.reference_date,
                            'skill': 'equity-s1-s5-assessment', 'sector': 'BANK',
@@ -200,7 +203,7 @@ def main(argv=None):
                            'parameters': {'validationMode': 'BANK_READINESS_PREPARATION'}}, universe)
         policy = json.loads(pinned(ROOT, SG01_CONTRACT))
         output = (prepare_bank(context, policy) if args.read_only else
-                  checkpoint_bank(context, policy, args.store, universe))
+                  checkpoint_bank(context, policy, args.store, universe, args.retained_mapping))
         print(json.dumps(output, ensure_ascii=False, indent=2))
         return 0
     if args.operation == 'validate-retained-resolution':

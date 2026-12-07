@@ -421,7 +421,11 @@ Accepted reusable capabilities include the 23-rubric execution index and approve
 
 The following is the supported prompt.
 
-> Use $vn30-rollout-orchestrator for ticker TICKER at cutoff YYYY-MM-DD through TARGET_STAGE, with delegation DELEGATION_ID or none, and resume yes or no. Run every eligible stage in this session and return one report with any exact approvals still needed.
+> Use $vn30-rollout-orchestrator for ticker TICKER at cutoff YYYY-MM-DD through TARGET_STAGE, with delegation auto, and resume yes.
+>
+> Run every eligible stage in this session and return one consolidated report with any exact approvals still needed.
+
+Use the [rollout delegation contract](../../../../skills/vn30-rollout-orchestrator/references/delegation.md) for configuration, selection, checkpoint reuse and signing.
 
 Initialize and reconcile the exact ticker, cutoff and scope. Reuse qualified evidence and assess using canonical WP1–WP7 routes. Then review, accept research, qualify source and dataset admission and consumer registration, complete CA01 and CA02, execute formal scoring and materialize, obtain CA03, publish and verify production. For a closed scope, use read-only replay. Follow production closure with authorized eligible cleanup and retain the final scorecard, unique evidence, approval receipts and replay dependencies. The workflow reference lists runnable commands and their actual scopes.
 
@@ -429,7 +433,7 @@ Initialize and reconcile the exact ticker, cutoff and scope. Reuse qualified evi
 
 Remaining exact approvals depend on the registered route and scope. Check research execution and baseline acceptance, source and share acceptance, dataset and consumer admission, CA01 and authorized independent review, executable registration and CA02, materialization, CA03 release and environment, local deployment, closure and any governed cleanup. Reuse existing matching direct approvals. The signed paths cover reversible cleanup and isolated research acceptance or release operations within their existing direct prerequisites. Complete independent work first, batch only exact statements already resolvable at the same checkpoint and resume with the same scope and artifact pins. Later statements may depend on the output of earlier authorized writes.
 
-The checked-in WR01 grant registry is empty. A new research execution needs an exact registered grant and evidence freeze. A registered issuer-specific formal route can operate on its own qualified inputs and approvals. Where no qualified route exists, record the missing dependency and preserve the checkpoint. No general production CLI or automatic research-to-formal promotion is included in this baseline. The queue contract defines durable checkpoint storage and protects incomplete scopes from cleanup.
+A new WR01 research execution needs an exact registered grant and evidence freeze. A registered issuer-specific formal route can operate on its own qualified inputs and approvals. Where no qualified route exists, record the missing dependency and preserve the checkpoint. No general production CLI or automatic research-to-formal promotion is included in this baseline. The queue contract defines durable checkpoint storage and protects incomplete scopes from cleanup.
 
 ### Targeted validation and preservation
 

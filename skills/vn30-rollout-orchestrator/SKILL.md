@@ -33,6 +33,10 @@ The VNM command above is a historical example. Bind the actual ticker, cutoff an
 
 Keep sector-specific M3/M4 rules in `equity-s1-s5-assessment`; no VNM assumptions or industrial formula defaults. Research completion does not approve an assessment or authorize production. **STOP for CIO review within the requested scope.**
 
+## Delegation mode
+
+Default new prompts to `delegation auto` and `resume yes`. Use the [delegation contract](references/delegation.md) with the qualified lifecycle service. Continue eligible preparation and direct-authority work when discovery cannot select a grant. Consolidate current approval subjects and distinguish later gates whose subjects still need to be created.
+
 ## Public-data assessment routes
 
 Route each separately prepared ticker through the common 23-rubric public-data workflow before scheduling evidence improvement. Record the selected route and stop reason in the ticker checkpoint. Follow the [Approved Baseline v1.0 and stopping rules](../../docs/03%20SCORING/PUBLIC_DATA_PROXY_SPECIFICATION_23_RUBRICS.md#evidence-discovery-workflow-and-stopping-rule).
@@ -176,3 +180,5 @@ For SG-01 MBB readiness only, use one-ticker assessment Prepare with `validation
 Run `runtime.py prepare-bank-readiness --ticker TICKER --reference-date YYYY-MM-DD --universe-version effective --store STORE` for one BANK issuer. Use the repository rollout store for checkpointing. An identical preparation verifies and reuses the content-addressed checkpoint. Changed inputs produce a successor checkpoint. Add `--read-only` to inspect another issuer without opening a campaign or writing a checkpoint.
 
 The command verifies the sector identity, inventories retained JSON and scoped annual receipts, and prepares statement-variant locators and 23 rubric dependency and native-code review rows from the pinned SG-01 references. Use those rows to review each required source, exact input mapping, cutoff availability, and method execution proof. The checkpoint carries a draft freeze and review assignment. Promotion, grant registration, and economic execution use the existing owning validators and require the corresponding exact qualified artifacts.
+
+Pass `--retained-mapping FILE` with the same durable campaign store to resume from a pinned BANK mapping candidate. This verifies the prior checkpoint, statement dimensions, rubric dependencies, native modules and WR01 registration, then checkpoints the updated review candidate without repeating source inventory. Explicit statement bindings can project cells into the existing BANK admission catalog vocabulary for review. Admission, freeze qualification and registration use the owning services.

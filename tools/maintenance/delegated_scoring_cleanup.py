@@ -10,6 +10,7 @@ import subprocess
 from tools.maintenance import scoring_cleanup as cleanup
 from tools.maintenance.common import atomic_json, digest_json
 from tools.scoring.delegated_approval import instant, require, resolve_delegated
+from tools.scoring.vn30_delegation_discovery import discover
 
 CRITERIA = {"version": "scoring-cleanup-v1", "reviewerMode": "SCOPED_DELEGATED_AI",
             "requiredPriorReceipts": ["websiteReadback"],
@@ -29,7 +30,7 @@ def historical_references(root, row):
 
 
 def apply_delegated(*, rollout, scope, inventory, database, archive, envelope, public_key,
-                    executor, environment, revocation_lookup, expected_plan_hash):
+                    executor, environment, revocation_lookup, expected_plan_hash, auto_operator=None):
     """Apply only from an operator-installed host using its configured lock and trust store.
 
     The execution store must be private to the host. A pending receipt fences
@@ -70,6 +71,13 @@ def apply_delegated(*, rollout, scope, inventory, database, archive, envelope, p
                    "subjectId": f"cleanup:{scope['ticker']}:{plan_hash}",
                    "subjectHash": digest_json({"planHash": plan_hash, "archive": str(archive),
                                                "database": str(database)})}
+        if auto_operator is not None:
+            require(publication_scope, "CLEANUP_PUBLICATION_SCOPE_MISMATCH")
+            decision = discover(auto_operator, universe=rollout.universe, security_id=card["securityId"],
+                                scope=scope, executor=executor, operations={request["operation"]},
+                                methodology=request["methodology"], criteria=CRITERIA["version"])
+            require(decision["status"] == "SELECTED", decision["status"])
+            envelope = auto_operator.load(decision["delegationId"])
         receipt = resolve_delegated(
             envelope, public_key=public_key, executor=executor, request=request, criteria=CRITERIA,
             revocation_lookup=revocation_lookup, attempted=lambda _: 0,
@@ -82,6 +90,9 @@ def apply_delegated(*, rollout, scope, inventory, database, archive, envelope, p
                                 "historicalReferences": not any(historical_references(root, row)
                                                                   for row in report["eligible"])},
         )
+        if auto_operator is not None:
+            require(receipt["delegationHash"] == decision["delegationHash"], "SELECTION_HASH_CHANGED")
+            receipt["delegationResolution"] = decision
         require(digest_json(cleanup.plan(root, scope["ticker"], inventory, database)) == plan_hash,
                 "CLEANUP_PLAN_CHANGED_BEFORE_APPLY")
         require(datetime.now(timezone.utc) < instant(receipt["expiresAt"]), "DELEGATION_INACTIVE")
@@ -96,12 +107,13 @@ def apply_delegated(*, rollout, scope, inventory, database, archive, envelope, p
         return outcome
 
 
-def apply_registered(*, operator_store, delegation_id, **kwargs):
+def apply_registered(*, operator_store, delegation_id, auto=False, **kwargs):
     """Use the host-configured store; serialize protected writes with revocation."""
     with operator_store.lock():
-        signed = operator_store.load(delegation_id)
+        require(not auto or delegation_id is None, "AUTO_AND_EXPLICIT_DELEGATION_CONFLICT")
+        signed = None if auto else operator_store.load(delegation_id)
         return apply_delegated(
-            envelope=signed,
+            envelope=signed, auto_operator=operator_store if auto else None,
             public_key=operator_store.key,
             revocation_lookup=operator_store.revoked,
             **kwargs,

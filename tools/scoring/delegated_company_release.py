@@ -1,5 +1,5 @@
 """Prospective signed consumption of the existing Company Assessment release services in isolation."""
-from contextlib import closing
+from contextlib import closing, nullcontext
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -14,7 +14,7 @@ PUBLISH = "ISOLATED_COMPANY_PUBLISH"
 CRITERIA = "isolated-company-release-v1"
 
 
-def run_registered(*, rollout, operator, delegation_id, executor, entry, database):
+def run_registered(*, rollout, operator, delegation_id, executor, entry, database, select=None):
     """Run materialize, publish and readback with exact subjects and durable retry state.
 
     The historical gates still enforce their direct source, review and executable
@@ -38,17 +38,46 @@ def run_registered(*, rollout, operator, delegation_id, executor, entry, databas
     release_approval = release.release_approval(entry, card)
     subject = release.release_subject(card)
     subject.update(database=str(database), publicationAuthority=release_approval["sha256"])
-    run_id = digest_json({"scope": scope, "subject": subject, "delegationId": delegation_id})
-    home = rollout.store / "delegated-release" / run_id
-    require(home.resolve() == home, "EXECUTION_PATH_ALIAS_REJECTED")
-    with operator.lock(), rollout.lock():
+    subject_hash = digest_json(subject)
+    release_store = rollout.store / "delegated-release"
+    require(operator is not None or select is not None, "OPERATOR_STORE_REQUIRED")
+    operator_lock = operator.lock() if operator is not None else nullcontext()
+    with operator_lock, rollout.lock():
+        if select:
+            require(release_store.resolve() == release_store, "EXECUTION_PATH_ALIAS_REJECTED")
+            pins = set()
+            for path in sorted(release_store.glob("*/*.json")):
+                operation = path.stem
+                if operation not in (MATERIALIZE, PUBLISH):
+                    continue
+                require(path.resolve() == path, "EXECUTION_PATH_ALIAS_REJECTED")
+                approval = json.loads(path.read_text())["approval"]
+                if approval["request"] == {**scope, "operation": operation,
+                                           "methodology": card["methodologyId"],
+                                           "subjectId": card["id"], "subjectHash": subject_hash}:
+                    checkpoint_id = approval["delegationId"]
+                    expected_run = digest_json({"scope": scope, "subject": subject,
+                                                "delegationId": checkpoint_id})
+                    require(path.parent.name == expected_run, "ISOLATED_RELEASE_CHECKPOINT_CONFLICT")
+                    pins.add((checkpoint_id, approval["delegationHash"]))
+            require(len(pins) <= 1, "AMBIGUOUS_DELEGATED_RELEASE_CHECKPOINT")
+            checkpoint = dict(zip(("delegationId", "delegationHash"), next(iter(pins)))) if pins else None
+            selected = select({**scope, "subjectId": card["id"], "subjectHash": subject_hash},
+                              identity["securityId"], {MATERIALIZE, PUBLISH},
+                              card["methodologyId"], CRITERIA, checkpoint)
+            delegation_id = selected["delegationId"]
+        run_id = digest_json({"scope": scope, "subject": subject, "delegationId": delegation_id})
+        home = release_store / run_id
+        require(home.resolve() == home, "EXECUTION_PATH_ALIAS_REJECTED")
         signed = operator.load(delegation_id)
+        if select:
+            require(signed["sha256"] == selected["delegationHash"], "SELECTION_HASH_CHANGED")
         previous = {"executable": card["formalAuthority"]["sha256"], "review": card["formalReview"]["sha256"]}
         receipts = {}
         for operation, service in ((MATERIALIZE, release.materialize), (PUBLISH, release.publish)):
             path = home / f"{operation}.json"
             request = {**scope, "operation": operation, "methodology": card["methodologyId"],
-                       "subjectId": card["id"], "subjectHash": digest_json(subject)}
+                       "subjectId": card["id"], "subjectHash": subject_hash}
             if path.exists():
                 require(not path.is_symlink(), "EXECUTION_PATH_ALIAS_REJECTED")
                 pending = json.loads(path.read_text())

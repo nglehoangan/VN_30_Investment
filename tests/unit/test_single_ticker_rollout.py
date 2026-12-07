@@ -36,6 +36,27 @@ class RolloutTests(unittest.TestCase):
 
     def tearDown(self): self.temp.cleanup()
 
+    def test_bank_catalog_candidate_preserves_income_period_and_reserve_operands(self):
+        from tools.scoring.vn30_issuer_preparation import bank_catalog_candidates
+
+        cell = dict(unit='MILLION_VND', attribution='CONSOLIDATED', pdfPage=6,
+                    caption='Reported statement caption', value='0')
+        cells = {
+            'income': {**cell, 'period': '2026-01-01/2026-09-30'},
+            'general': {**cell, 'period': '2026-09-30'},
+        }
+        candidates = bank_catalog_candidates(cells, {
+            'NET_INCOME': 'income', 'BANK_RESERVE_GENERAL': 'general',
+        })
+        self.assertEqual([(row['concept'], row['start'], row['native']) for row in candidates],
+                         [('BANK_RESERVE_GENERAL', '2026-09-30', '0'),
+                          ('NET_INCOME', '2026-01-01', '0')])
+        with self.assertRaisesRegex(ValueError, 'BANK_MAPPING_CONCEPT_OUT_OF_SCOPE'):
+            bank_catalog_candidates(cells, {'BANK_LOAN_LOSS_RESERVES': 'general'})
+        cells['income']['attribution'] = 'PARENT_ATTRIBUTABLE_IN_CONSOLIDATED_REPORT'
+        with self.assertRaisesRegex(ValueError, 'BANK_CATALOG_CANDIDATE_DIMENSIONS'):
+            bank_catalog_candidates(cells, {'NET_INCOME': 'income'})
+
     def test_bank_readiness_reuses_checkpoint_and_keeps_authority_separate(self):
         from runtime import SG01_CONTRACT
         from control import pinned

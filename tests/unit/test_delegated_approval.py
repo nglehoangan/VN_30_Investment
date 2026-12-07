@@ -151,9 +151,10 @@ class DelegatedCleanupTests(DelegationFixture, unittest.TestCase):
             host_options = {key: value for key, value in options.items()
                             if key not in ("envelope", "public_key", "revocation_lookup")}
             receipt = successor.apply_registered(
-                operator_store=operator, delegation_id=self.parent["id"], **host_options,
+                operator_store=operator, delegation_id=None, auto=True, **host_options,
             )
             self.assertEqual(receipt["executionOutcome"], "APPLIED")
+            self.assertEqual(receipt["delegationResolution"]["reason"], "UNIQUE_LEAST_PRIVILEGE_MATCH")
             self.assertFalse(fixture.scratch.exists())
             restore(fixture.root, fixture.archive, report)
             with self.assertRaisesRegex(ValueError, "OPERATION_CONSUMED"):

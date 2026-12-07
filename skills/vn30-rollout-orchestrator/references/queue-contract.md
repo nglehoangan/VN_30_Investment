@@ -69,9 +69,11 @@ publication. Report the exact first unavailable gate.
 
 ## Practical single-ticker workflow
 
-> Use $vn30-rollout-orchestrator for ticker TICKER at cutoff YYYY-MM-DD through TARGET_STAGE, with delegation DELEGATION_ID or none, and resume yes or no. Run every eligible stage in this session and return one report with any exact approvals still needed.
+> Use $vn30-rollout-orchestrator for ticker TICKER at cutoff YYYY-MM-DD through TARGET_STAGE, with delegation auto, and resume yes.
+>
+> Run every eligible stage in this session and return one consolidated report with any exact approvals still needed.
 
-**Initialize and reconcile.** Use one ticker, cutoff and target. Resolve and pin the membership version, security identity, actual sector and purpose. Start with read-only lifecycle status and inspect existing signed receipts. If the scope is closed, replay it. Reopening requires fresh exact authority. When resuming, verify the stored scope, input/output pins and any prior write against the original service before retrying. Use the same checkpoint store and operation ID. Keep one writer and one ticker at a time.
+**Initialize and reconcile.** Use one ticker, cutoff and target. Resolve and pin the membership version, security identity, actual sector and purpose. Start with read-only lifecycle status and inspect existing signed receipts. Apply the [delegation contract](delegation.md) at each supported qualified gate. If the scope is closed, replay it. Reopening requires fresh exact authority. When resuming, verify the stored scope, input/output pins and any prior write against the original service before retrying. Use the same checkpoint store and operation ID. Keep one writer and one ticker at a time.
 
 **Acquire evidence and assess WP1–WP7.** Use [equity assessment](../../equity-s1-s5-assessment/SKILL.md), the [rubric execution index](../../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_RUBRIC_EXECUTION_INDEX.json), and its canonical methodology and sector references. Inventory retained evidence first. Use [JSON-first PDF review](../../read-pdf-json-first/SKILL.md), [market and corporate-action review](../../vn30-market-price-corporate-actions/SKILL.md), and its linked collectors for missing material evidence. Review source eligibility, period, scope and units before assessment. Preserve confidence, counterevidence, genuine N/R, valid numeric zero, provisional origin and reassessment triggers. For WR01, bind the existing exact execution grant and use the handoff above. Where a formal route has no WR01 adapter, use that route's own qualified input and review contract when available and preserve its lineage independently. If neither route is qualified for the exact scope, stop that stage.
 
@@ -92,7 +94,7 @@ python3 -B -m tools.scoring.vn30_lifecycle --ticker ACB --cutoff 2026-11-30 --mo
 python3 -B -m tools.scoring.vn30_lifecycle --ticker FPT --cutoff 2026-11-13 --mode replay
 ```
 
-Add `--verify-port PORT` to replay for an already running approved loopback deployment. For activated WR01 scopes, pass `--mode resume --target-stage effective_scores --research-mode full --research-authorization GRANT_HASH --store STORE` with the same ticker/cutoff. Use `--analyst FILE`, `--reviewer FILE` or `--research-result-readback` as the returned phase requires. The checked-in WR01 grant registry is currently empty. No research execution is implied by the examples.
+Add `--verify-port PORT` to replay for an already running approved loopback deployment. For activated WR01 scopes, pass `--mode resume --target-stage effective_scores --research-mode full --research-authorization GRANT_HASH --store STORE` with the same ticker/cutoff. Use `--analyst FILE`, `--reviewer FILE` or `--research-result-readback` as the returned phase requires. Verify the exact issuer, cutoff and mode in the WR01 grant registry before dispatch.
 
 | Registered route | Existing commands and gates |
 |---|---|

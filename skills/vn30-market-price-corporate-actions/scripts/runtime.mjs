@@ -73,8 +73,8 @@ export function verifyInput(input) {
   equalRef(input.shares.reviewSource,input.shares.review);
 }
 export function assessShares(anchor,cutoff,review) {
-  const code="import sys,json;sys.path.insert(0,sys.argv[1]);from lib.share_count_carry_forward import assess_share_count;j=json.load(sys.stdin);print(json.dumps(assess_share_count(j['anchor'],j['cutoff'],j['review'])))";
-  const run=spawnSync('python3',['-B','-c',code,resolve(root,'scripts')],{input:JSON.stringify({anchor,cutoff,review}),encoding:'utf8',maxBuffer:1_000_000});
+  const code="import sys,json;sys.path.insert(0,sys.argv[1]);from share_count_carry_forward import assess_share_count;j=json.load(sys.stdin);print(json.dumps(assess_share_count(j['anchor'],j['cutoff'],j['review'])))";
+  const run=spawnSync('python3',['-B','-c',code,dirname(fileURLToPath(import.meta.url))],{input:JSON.stringify({anchor,cutoff,review}),encoding:'utf8',maxBuffer:1_000_000});
   if (run.status!==0) throw Error('SHARE_RULE_EXECUTION_FAILED:'+run.stderr);
   return JSON.parse(run.stdout);
 }

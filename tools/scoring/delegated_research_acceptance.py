@@ -1,4 +1,5 @@
 """Accept a persisted WR01 result under a signed research-only fixture grant."""
+from contextlib import nullcontext
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -12,14 +13,15 @@ from tools.scoring import vn30_research_readiness as research
 CRITERIA = "isolated-wr01-acceptance-v1"
 
 
-def accept(*, args, rollout, operator, delegation_id, executor):
+def accept(*, args, rollout, operator, delegation_id, executor, select=None):
     store = rollout.store
     require(isolated_store(research.ROOT, args.store)
             and Path(args.store).resolve() == store and args.result_readback
             and not args.analyst and not args.reviewer,
             "ISOLATED_COMPLETED_WR01_READBACK_REQUIRED")
-    with operator.lock():
-        signed = operator.load(delegation_id)
+    require(operator is not None or select is not None, "OPERATOR_STORE_REQUIRED")
+    with operator.lock() if operator is not None else nullcontext():
+        signed = operator.load(delegation_id) if select is None else None
         result = research.run(args)
         require(result["status"] == "COMPLETED", "RESEARCH_RESULT_NOT_COMPLETE")
         execution = result["executionId"]
@@ -68,8 +70,17 @@ def accept(*, args, rollout, operator, delegation_id, executor):
                         "workerResult": state["resultHash"]}
             path = home / "DELEGATED_RESEARCH_ACCEPTANCE.json"
             require(not path.is_symlink(), "EXECUTION_PATH_ALIAS_REJECTED")
-            if path.exists():
-                receipt = json.loads(path.read_text())
+            receipt = json.loads(path.read_text()) if path.exists() else None
+            if select:
+                member = rollout.universe.eligible(symbol, identity["cutoff"])
+                selected = select(
+                    request, member["securityId"], {ISOLATED_RESEARCH_ACCEPT},
+                    identity["methodology"], CRITERIA, receipt["approval"] if receipt else None,
+                )
+                delegation_id = selected["delegationId"]
+                signed = operator.load(delegation_id)
+                require(signed["sha256"] == selected["delegationHash"], "SELECTION_HASH_CHANGED")
+            if receipt is not None:
                 require(receipt["approval"]["request"] == request
                         and receipt["approval"]["delegationHash"] == signed["sha256"]
                         and receipt["state"] == "ACCEPTED_RESEARCH_ONLY",

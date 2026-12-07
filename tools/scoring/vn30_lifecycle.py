@@ -4,6 +4,7 @@ from contextlib import closing
 from hashlib import sha256
 from http.client import HTTPConnection, HTTPException
 import json
+import os
 from pathlib import Path
 import re
 import sqlite3
@@ -14,6 +15,9 @@ from tools.maintenance.campaign_retention import durable_store
 
 from tools.scoring import vn30_company_assessment_release as release
 from tools.scoring import vn30_rubric_registry
+from tools.scoring.delegated_approval import SCOPE
+from tools.scoring.vn30_delegation_discovery import discover
+from tools.scoring.vn30_delegation_operator import OperatorStore
 from tools.scoring import vn30_research_readiness as research
 from tools.scoring.vn30_company_assessment import ROOT
 from control import Rollout, day, digest, pinned, ticker
@@ -173,6 +177,57 @@ def research_arguments(args, universe, symbol, cutoff):
     )
 
 
+def auto_context(args, report, universe):
+    configured = os.environ.get("VN30_OPERATOR_STORE") or args.isolated_operator_store
+    executor = os.environ.get("VN30_DELEGATION_EXECUTOR") or args.isolated_executor
+    resolution = {"mode": "auto", "status": "OPERATOR_STORE_NOT_CONFIGURED"}
+    report["delegationResolution"] = resolution
+    operator = None
+    if configured:
+        try:
+            candidate = OperatorStore(configured)
+            # Verify directory enumeration even when no qualified subject exists yet.
+            list(candidate.directory.iterdir())
+            operator = candidate
+            resolution["status"] = ("AWAITING_QUALIFIED_STAGE_SUBJECT" if executor
+                                    else "EXECUTOR_NOT_CONFIGURED")
+        except (OSError, ValueError) as error:
+            resolution.update(status="OPERATOR_STORE_UNAVAILABLE", reason=str(error))
+
+    def select(scope, security_id, operations, methodology, criteria, checkpoint):
+        exact_scope = {key: scope[key] for key in SCOPE}
+        subject = {key: scope[key] for key in ("subjectId", "subjectHash")}
+        if operator is None or not executor:
+            decision = resolution | {
+                "scope": exact_scope, "securityId": security_id, "executor": executor,
+                "requiredOperations": sorted(operations), "methodology": methodology,
+                "criteria": criteria, "checkpoint": checkpoint,
+            }
+        else:
+            decision = discover(operator, universe=universe, security_id=security_id,
+                                scope=exact_scope, executor=executor, operations=operations,
+                                methodology=methodology, criteria=criteria, checkpoint=checkpoint)
+        decision["subject"] = subject
+        proposal_statuses = {"NO_MATCH", "OPERATOR_STORE_NOT_CONFIGURED", "OPERATOR_STORE_UNAVAILABLE"}
+        if executor and not checkpoint and decision["status"] in proposal_statuses:
+            decision["unsignedProposal"] = {
+                "contract": "vn30-owner-delegation-v1", "id": None,
+                "ownerAuthorizationReference": None, "executor": executor, "scope": decision["scope"],
+                "allowedOperations": decision["requiredOperations"], "forbiddenOperations": [],
+                "acceptanceCriteriaVersion": criteria, "methodologyVersions": [methodology],
+                "revoked": False, "maximumRetries": 0,
+                "materialChangePolicy": "EXACT_SUBJECT_REVALIDATION_REQUIRED",
+                "validFrom": None, "expiresAt": None,
+            }
+        report["delegationResolution"] = decision
+        if decision["status"] != "SELECTED":
+            raise ValueError(decision["status"])
+        report["delegationId"] = decision["delegationId"]
+        return decision
+
+    return operator, executor, select
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--ticker", action="append", required=True)
@@ -183,7 +238,9 @@ def main(argv=None):
     parser.add_argument("--target-stage", choices=STAGES, default="report")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--safe-retry", action="store_true")
-    parser.add_argument("--delegation-id")
+    delegation = parser.add_mutually_exclusive_group()
+    delegation.add_argument("--delegation-id", help="Existing explicit delegation ID")
+    delegation.add_argument("--delegation", help="auto, none, or an explicit delegation ID")
     parser.add_argument("--research-authorization", help="SHA-256 of a registered isolated WR01 owner grant")
     parser.add_argument("--research-mode", choices=("full", "incremental"))
     parser.add_argument("--store", help="WR01 isolated temporary directory")
@@ -197,6 +254,10 @@ def main(argv=None):
     parser.add_argument("--database", type=Path, default=ROOT / "data/vn30.sqlite")
     parser.add_argument("--verify-port", type=int, help="Verify an already running loopback deployment in replay mode")
     args = parser.parse_args(argv)
+    auto = args.delegation == "auto"
+    if args.delegation not in (None, "auto", "none"):
+        args.delegation_id = args.delegation
+    report = {}
     try:
         if args.verify_port is not None and (args.mode != "replay" or args.dry_run
                                               or not 1 <= args.verify_port <= 65535):
@@ -218,56 +279,73 @@ def main(argv=None):
         report = {"ticker": symbol, "cutoff": cutoff, "universe": universe.pin, "security": member,
                   "mode": args.mode, "stageGraph": STAGES, "targetStage": args.target_stage,
                   "delegationId": args.delegation_id}
+        operator, executor, select = auto_context(args, report, universe) if auto else (None, None, None)
         research_options = any((args.research_authorization, args.research_mode, args.store, args.sector,
                                 args.analyst, args.reviewer, args.research_result_readback))
         isolated_options = (args.isolated_release_entry, args.isolated_operator_store, args.isolated_executor)
-        if args.target_stage == "research_adoption" and any(isolated_options):
+        research_accept = args.target_stage == "research_adoption" and (
+            any(isolated_options) or (auto and args.research_result_readback)
+        )
+        isolated_release = any(isolated_options)
+        configured_auto_store = auto and bool(os.environ.get("VN30_OPERATOR_STORE"))
+        if research_accept:
             from tools.scoring import delegated_research_acceptance
-            from tools.scoring.vn30_delegation_operator import OperatorStore
             scratch = Path(gettempdir()).resolve()
             if (args.mode != "resume" or args.dry_run or args.safe_retry or args.isolated_release_entry
-                    or not args.isolated_operator_store or not args.isolated_executor or not args.delegation_id
+                    or (not auto and not all((args.isolated_operator_store, args.isolated_executor,
+                                               args.delegation_id)))
                     or not args.research_result_readback):
                 raise ValueError("EXACT_ISOLATED_RESEARCH_ACCEPTANCE_OPTIONS_REQUIRED")
-            operator_path = args.isolated_operator_store.resolve(strict=True)
-            retained = durable_store(ROOT, args.store) and operator_path.parent == Path(args.store).resolve()
-            if not retained and (operator_path == scratch or not operator_path.is_relative_to(scratch)):
-                raise ValueError("ISOLATED_OPERATOR_STORE_REQUIRED")
+            if not auto:
+                operator = OperatorStore(args.isolated_operator_store)
+            if operator is not None and not configured_auto_store:
+                retained = durable_store(ROOT, args.store) and operator.directory.parent == Path(args.store).resolve()
+                if not retained and (operator.directory == scratch or not operator.directory.is_relative_to(scratch)):
+                    raise ValueError("ISOLATED_OPERATOR_STORE_REQUIRED")
+            report["resumeAt"] = "research_adoption"
             receipt = delegated_research_acceptance.accept(
                 args=research_arguments(args, universe, symbol, cutoff),
-                rollout=Rollout(args.store, universe), operator=OperatorStore(operator_path),
-                delegation_id=args.delegation_id, executor=args.isolated_executor,
+                rollout=Rollout(args.store, universe), operator=operator,
+                delegation_id=args.delegation_id, executor=executor if auto else args.isolated_executor,
+                select=select,
             )
             report.update(status=receipt["state"], campaignId=receipt["campaignId"],
                           researchAcceptance=receipt, resumeAt="source_admission")
             print(json.dumps(report, ensure_ascii=False, indent=2))
             return 0
-        if any(isolated_options):
+        if isolated_release:
             from tools.scoring import delegated_company_release as delegated
-            from tools.scoring.vn30_delegation_operator import OperatorStore
-            if (not all(isolated_options) or args.mode != "resume" or args.target_stage != "publish"
-                    or args.dry_run or args.safe_retry or not args.store or not args.delegation_id
+            if (not args.isolated_release_entry or (not auto and not all(isolated_options))
+                    or args.mode != "resume" or args.target_stage != "publish"
+                    or args.dry_run or args.safe_retry or not args.store or (not auto and not args.delegation_id)
                     or any((args.research_authorization, args.research_mode, args.sector,
                             args.analyst, args.reviewer, args.research_result_readback))):
                 raise ValueError("EXACT_ISOLATED_RELEASE_OPTIONS_REQUIRED")
             scratch = Path(gettempdir()).resolve()
-            operator_path = args.isolated_operator_store.resolve(strict=True)
+            if not auto:
+                operator = OperatorStore(args.isolated_operator_store)
             entry_path = args.isolated_release_entry.resolve(strict=True)
             store = Path(args.store).resolve()
-            retained = (durable_store(ROOT, args.store) and operator_path.parent == store
-                        and entry_path.is_relative_to(store))
-            if not retained and (operator_path == scratch or not operator_path.is_relative_to(scratch)
-                                 or not entry_path.is_relative_to(scratch)):
+            operator_path = operator.directory if operator is not None else None
+            safe_operator = configured_auto_store or operator_path is None or (
+                operator_path != scratch and operator_path.is_relative_to(scratch)
+            )
+            retained = (durable_store(ROOT, args.store) and entry_path.is_relative_to(store)
+                        and (configured_auto_store or operator_path is None or operator_path.parent == store))
+            if not retained and (not safe_operator or not entry_path.is_relative_to(scratch)):
                 raise ValueError("ISOLATED_OPERATOR_AND_ENTRY_REQUIRED")
             isolated = json.loads(entry_path.read_text())
             if (isolated["ticker"], isolated["cutoff"], isolated["universeVersion"]) != (
                     symbol, cutoff, universe.pin["version"]):
                 raise ValueError("ISOLATED_RELEASE_REQUEST_SCOPE_MISMATCH")
+            report["resumeAt"] = "publish"
             report.update(delegated.run_registered(
-                rollout=Rollout(args.store, universe), operator=OperatorStore(operator_path),
-                delegation_id=args.delegation_id, executor=args.isolated_executor,
+                rollout=Rollout(args.store, universe), operator=operator,
+                delegation_id=args.delegation_id, executor=executor if auto else args.isolated_executor,
+                select=select,
                 entry=isolated, database=args.database,
             ))
+            report.pop("resumeAt")
             print(json.dumps(report, ensure_ascii=False, indent=2))
             return 0
         if research_options and (args.mode not in ("new", "resume", "incremental")
@@ -311,7 +389,8 @@ def main(argv=None):
                           "cutoff": cutoff, "resumeAt": error.stage, "reason": str(error)}))
         return 1
     except (KeyError, OSError, TypeError, ValueError, sqlite3.Error, AttributeError) as error:
-        print(json.dumps({"status": "BLOCKED_WITH_EXACT_DEPENDENCIES", "reason": str(error)}))
+        result = report if auto else {}
+        print(json.dumps(result | {"status": "BLOCKED_WITH_EXACT_DEPENDENCIES", "reason": str(error)}))
         return 1
 
 

@@ -366,17 +366,37 @@ class WorkerTransaction(unittest.TestCase):
         from io import StringIO
         from tools.scoring import vn30_lifecycle
 
-        output = StringIO()
-        with redirect_stdout(output):
-            status = vn30_lifecycle.main((
-                "--ticker", self.args.ticker[0], "--cutoff", self.args.cutoff, "--mode", "resume",
-                "--target-stage", "research_adoption", "--research-mode", "full",
-                "--research-authorization", self.args.authorization, "--research-result-readback",
-                "--delegation-id", payload["id"], "--isolated-operator-store", str(directory),
-                "--isolated-executor", "test-codex", "--store", str(self.store),
-            ))
+        command = (
+            "--ticker", self.args.ticker[0], "--cutoff", self.args.cutoff, "--mode", "resume",
+            "--target-stage", "research_adoption", "--research-mode", "full",
+            "--research-authorization", self.args.authorization, "--research-result-readback",
+            "--isolated-operator-store", str(directory), "--store", str(self.store),
+        )
+        with patch.dict("os.environ", {"VN30_OPERATOR_STORE": "", "VN30_DELEGATION_EXECUTOR": ""}):
+            output = StringIO()
+            with redirect_stdout(output):
+                code = vn30_lifecycle.main((*command, "--delegation", "auto", "--isolated-executor", "wrong-host"))
+            blocked = json.loads(output.getvalue())
+            self.assertEqual((code, blocked["reason"]), (1, "NO_MATCH"))
+            proposal = blocked["delegationResolution"]["unsignedProposal"]
+            self.assertEqual(proposal["allowedOperations"], [ISOLATED_RESEARCH_ACCEPT])
+            self.assertEqual(proposal["scope"], payload["scope"])
+            self.assertFalse((rollout.home(job) / "DELEGATED_RESEARCH_ACCEPTANCE.json").exists())
+            output = StringIO()
+            with patch.dict("os.environ", {"VN30_OPERATOR_STORE": str(directory / "unavailable")}):
+                with redirect_stdout(output):
+                    code = vn30_lifecycle.main((*command, "--delegation", "auto", "--isolated-executor", "test-codex"))
+            unavailable = json.loads(output.getvalue())["delegationResolution"]
+            self.assertEqual((code, unavailable["status"]), (1, "OPERATOR_STORE_UNAVAILABLE"))
+            self.assertEqual(unavailable["unsignedProposal"]["executor"], "test-codex")
+            self.assertEqual(unavailable["subject"], blocked["delegationResolution"]["subject"])
+            self.assertFalse((rollout.home(job) / "DELEGATED_RESEARCH_ACCEPTANCE.json").exists())
+            output = StringIO()
+            with redirect_stdout(output):
+                status = vn30_lifecycle.main((*command, "--delegation", "auto", "--isolated-executor", "test-codex"))
         self.assertEqual(status, 0, output.getvalue())
         report = json.loads(output.getvalue())
+        self.assertEqual(report["delegationResolution"]["delegationId"], payload["id"])
         self.assertEqual(report["resumeAt"], "source_admission")
         receipt = report["researchAcceptance"]
         self.acceptance_receipt = receipt
