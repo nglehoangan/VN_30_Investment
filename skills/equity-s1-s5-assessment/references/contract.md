@@ -6,7 +6,7 @@ Owner amendment: [single-ticker execution contract](../../vn30-rollout-orchestra
 
 Ví dụ yêu cầu:
 
-> Dùng $equity-s1-s5-assessment đánh giá FPT tại 2026-10-30, sàn HOSE, ngành TECHNOLOGY, mục đích retrospective research; dùng dữ liệu đã giữ, đánh giá S1–S5, không production.
+> Dùng $equity-s1-s5-assessment đánh giá FPT tại 2026-10-30, sàn HOSE, ngành TECHNOLOGY, mục đích retrospective research. Đánh giá S1–S5, ưu tiên dữ liệu đã giữ và bổ sung bằng chứng công khai theo chính sách nguồn.
 
 Input có thể là prose hoặc JSON; không cần tạo file cấu hình nếu chưa có nhu cầu chạy lặp:
 
@@ -20,14 +20,21 @@ Input có thể là prose hoặc JSON; không cần tạo file cấu hình nếu
   "stages": ["S1", "S2", "S3", "S4", "S5"],
   "retainedLocations": ["data/manual-extracted-pdf/FPT.json", "data/combine/FPT.json"],
   "existingAcceptanceLocations": [],
-  "outputRoot": "docs/fundamental-data-engine/equity-assessments/FPT/2026-10-30",
-  "acquisitionScope": "RETAINED_ONLY"
+  "outputRoot": "docs/fundamental-data-engine/equity-assessments/FPT/2026-10-30"
 }
 ```
 
 Example paths là vị trí để kiểm tra, không khẳng định nguồn FPT đã đủ điều kiện. `sector` phải resolve về registry hiện hành; nhãn business consumer không tự là một enum mới. `purpose`: RETROSPECTIVE_RESEARCH, CURRENT_FORMAL_VALUATION hoặc HISTORICAL_PIT. Mục đích formal/PIT không cấp authority; kiểm hợp đồng tương ứng trước khi consumer dùng. Ngành/cutoff chưa xác định chỉ hỏi phần thực sự không suy ra được từ nguồn hiện có; không hỏi lại owner decisions đã lưu.
 
 Output root tách ticker/cutoff và prepared executionId (hoặc successor riêng) khi đã có output: không overwrite sealed acceptance. Ghi `reviewedAt` thật khi đánh giá; replay giữ timestamp review gốc, runtime timestamp để riêng. Mỗi invocation có đúng một ticker; danh sách mã thuộc queue của `vn30-rollout-orchestrator`, không thuộc input Skill. Cần universeVersion/referenceDate và prepared execution context theo shared single-ticker contract; giữ ngành/purpose đúng mã, không chuyển quyền VNM sang mã khác.
+
+## Bổ sung bằng chứng trong quá trình đánh giá
+
+Mở việc tìm kiếm và tải nguồn công khai theo chính sách nguồn hiện hành trong suốt Analyst research, kể cả khi phát hiện thiếu dữ liệu lúc áp dụng rubric. Dùng ledger hiện có để bổ sung từng nguồn và ghi chính xác rubric, dữ kiện, locator, qualification và giới hạn sử dụng. Nguồn công khai trong phạm vi được duyệt có thể được thu thập theo quy trình thông thường, không cần xin Owner duyệt từng tài liệu. Nguồn mới và dữ kiện từ nguồn đó vẫn phải qua kiểm tra trước khi sử dụng.
+
+Ghi riêng kỳ báo cáo, ngày công bố gốc, ngày hoặc thời điểm thông tin thực sự có thể tiếp cận, thời điểm tải và thời điểm đánh giá. Đối với PIT, tài liệu tải sau cutoff có thể sử dụng nếu đúng phiên bản và dữ kiện liên quan đã được cung cấp công khai tại cutoff. Ngày kết thúc kỳ báo cáo hoặc ngày tải không chứng minh thời điểm công bố. Giữ riêng bản sửa đổi công bố sau cutoff và dữ kiện chưa chứng minh được availability.
+
+Ledger nghiên cứu có thể bổ sung trong quá trình phân tích. Khi đóng băng đầu vào cho một lần thực thi, pin phiên bản đủ điều kiện để replay. Một grant hoặc dispatch WR01 đã phát hành chỉ sử dụng evidence refs được bind vào freeze đó. Nếu bằng chứng bổ sung cần dùng trong WR01, lưu nó như đầu vào kế nhiệm và áp dụng đường chuyển tiếp và authority hiện có trước khi dùng. Việc thu thập bằng chứng không chờ bước cấp quyền thực thi này.
 
 ## Artifacts
 
