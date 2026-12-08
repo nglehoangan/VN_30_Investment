@@ -37,9 +37,17 @@ if (entry === "evaluateAnalystValuation") {
     assert.equal(nativeFreeze.sector, sector);
     result = compoundRow(evaluator(nativeFreeze, reviewed, digest, known));
   } else {
-    const { price, priceRef, scenarios } = assessment;
-    assert(usable(priceRef));
-    result = compoundRow(evaluator(nativeFreeze, reviewed, module.thesisSensitivity(price, scenarios), digest, known));
+    assert(module.riskIds.includes(rubric));
+    // Keep the complete signed packet intact. Absent sensitivity cannot qualify
+    // RG-UNC in the grouped evaluator and is irrelevant to the other WP6 rows.
+    let sensitivity = { rows: [], joint: { downside: null, base: null, upside: null } };
+    if (rubric === "RG-UNC") {
+      const { price, priceRef, scenarios } = assessment;
+      assert(usable(priceRef) && Number.isFinite(price) && price > 0, "RG-UNC requires a qualified market price");
+      assert(scenarios?.downside && scenarios?.base && scenarios?.upside, "RG-UNC requires joint scenarios");
+      sensitivity = module.thesisSensitivity(price, scenarios);
+    }
+    result = compoundRow(evaluator(nativeFreeze, reviewed, sensitivity, digest, known));
   }
 } else {
   result = entry === "scoreCompetitiveAdvantage"

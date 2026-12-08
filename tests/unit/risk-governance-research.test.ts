@@ -173,12 +173,29 @@ it("invokes the native compound bridge on controlled fixture inputs", () => {
     return [fact.source, fact.pointer];
   }));
   for (const [rubric, points] of [["RG-GOV", 3], ["RG-RISK", 2], ["RG-UNC", 0]]) {
+    const market = rubric === "RG-UNC" ? { price: 100, priceRef: "fixture-price", scenarios: inputs } : {};
     const options = { modulePath: "src/domain/current-scoring/risk-governance-research.ts", entry: "evaluateRiskGovernance",
-      assessment: { nativeFreeze: freeze, packet, price: 100, priceRef: "fixture-price", scenarios: inputs },
-      sector: "TECHNOLOGY", refs: [...Object.keys(locators), "fixture-price"], rubric,
+      assessment: { nativeFreeze: freeze, packet, ...market },
+      sector: "TECHNOLOGY", refs: [...Object.keys(locators), ...(market.priceRef ? [market.priceRef] : [])], rubric,
       identity: { ticker: freeze.ticker, cutoff: freeze.cutoff }, locators };
     const result = JSON.parse(execFileSync(process.execPath, [runner], { input: JSON.stringify(options), encoding: "utf8" }));
     expect(result).toMatchObject({ rubricId: rubric, points });
     expect(result.band).toBeTruthy();
+    if (rubric === "RG-UNC") {
+      const failed = (assessment: object) => spawnSync(process.execPath, [runner], {
+        input: JSON.stringify({ ...options, assessment }), encoding: "utf8",
+      });
+      expect(failed({ nativeFreeze: freeze, packet }).stderr).toContain("RG-UNC requires a qualified market price");
+      expect(failed({ nativeFreeze: freeze, packet, price: 100, priceRef: "fixture-price" }).stderr)
+        .toContain("RG-UNC requires joint scenarios");
+    } else {
+      const tampered = structuredClone(packet);
+      tampered.initialReview.proposal = "invalid";
+      const rejected = JSON.parse(execFileSync(process.execPath, [runner], {
+        input: JSON.stringify({ ...options, assessment: { nativeFreeze: freeze, packet: tampered } }), encoding: "utf8",
+      }));
+      expect(rejected.points).toBeNull();
+      expect(rejected.routes.A.gaps).toContain("FREEZE_PROPOSAL_OR_REVISION_BINDING");
+    }
   }
 }, 30_000);
