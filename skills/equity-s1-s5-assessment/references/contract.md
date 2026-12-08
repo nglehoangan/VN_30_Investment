@@ -36,7 +36,7 @@ Ghi riêng kỳ báo cáo, ngày công bố gốc, ngày hoặc thời điểm t
 
 Trong phạm vi nghiên cứu của campaign, Analyst tự lấy JSON theo nhu cầu từng rubric, bổ sung nguồn công khai hợp lệ, hoàn tất tính toán và chọn phương pháp theo thứ tự đã duyệt. Gắn đúng phiên bản, hash và locator của dữ liệu thực dùng vào từng đề xuất. Không yêu cầu danh mục bằng chứng toàn campaign trước khi nghiên cứu. Đề xuất và hồ sơ tính toán được tổng hợp trước khi trình CIO. Điều kiện xác nhận kết quả và chữ ký độc lập vẫn áp dụng.
 
-Phiên bản WR01 v1 đã phát hành chỉ thực thi trên evidence refs và alternate bindings trong grant gốc. Giữ nguyên các ràng buộc khi resume các execution này. Việc ghi nhận đề xuất Analyst từ nghiên cứu bổ sung không tạo native receipt hoặc thay đổi grant v1. Runtime hỗ trợ campaign-scoped native proposal vẫn cần được hoàn tất trước khi dùng cho execution mới.
+Với campaign v2 đã đăng ký, Analyst đặt các workpaper có đủ căn cứ vào campaign store dưới tên `submission-RUBRIC.json`. Chạy `python3 -m tools.scoring.vn30_research_readiness --ticker TICKER --cutoff YYYY-MM-DD --authorization GRANT_SHA256` một lần cho campaign. Runner dùng ngành và universe trong grant, giữ các đề xuất hợp lệ, xử lý các rubric độc lập và xuất một scorecard cùng ZIP cho CIO. Dùng `--reviewer SIGNED_REVIEW.json` để nhập nhận xét đã ký bằng khóa Reviewer được đăng ký. Chỉ sửa rubric có yêu cầu review phù hợp. `--analyst` là primitive nội bộ. WR01 v1 giữ grant, source pins và alternate bindings gốc để tái lập lịch sử.
 
 ## Artifacts
 

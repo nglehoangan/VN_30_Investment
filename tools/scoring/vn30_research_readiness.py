@@ -93,7 +93,19 @@ def run(args):
     require(len(args.ticker) == 1, 'EXACTLY_ONE_TICKER_REQUIRED')
     symbol = ticker(args.ticker[0])
     require(args.methodology_version == METHOD, 'UNSUPPORTED_RESEARCH_METHODOLOGY')
-    from tools.scoring.vn30_research_worker import MODES, execute, registration
+    from tools.scoring.vn30_research_worker import CAMPAIGN, MODES, WR01, execute, registration
+    if args.authorization and (not args.universe_version or not args.mode or not args.store or not args.sector):
+        registry = read(WR01 / 'RESEARCH_EXECUTION_AUTHORIZATIONS.json')
+        matches = [pin for pin in registry['grants'] if pin['sha256'] == args.authorization]
+        require(len(matches) == 1, 'MATCHING_OWNER_EXECUTION_AUTHORIZATION_REQUIRED')
+        from_grant = document(matches[0])
+        if from_grant['contract'] == CAMPAIGN:
+            identity = from_grant['identity']
+            args.universe_version = args.universe_version or identity['universe']['version']
+            args.mode = args.mode or identity['mode']
+            args.sector = args.sector or identity['sector']
+            args.store = args.store or str((ROOT / matches[0]['path']).parent)
+    require(args.mode and args.universe_version, 'MODE_AND_UNIVERSE_REQUIRED')
 
     if getattr(args, 'worker_registry', False):
         require(args.mode == 'readback', 'WORKER_REGISTRY_REQUIRES_READBACK')
@@ -123,6 +135,13 @@ def run(args):
                'parameters': {'methodologyVersion': METHOD, 'executionMode': args.mode,
                               'evidenceAcquisitionPolicy': 'RETAINED_ONLY', 'outputScope': 'READINESS_ONLY'}}
     if args.mode in MODES:
+        if args.authorization and not args.analyst:
+            from tools.scoring import vn30_research_worker as worker
+            from tools.scoring import vn30_campaign_review as campaign
+            pin, grant = worker.authorization(args, prepare(request, universe),
+                                              worker.resolve_worker(args.mode, sector))
+            if grant['contract'] == worker.CAMPAIGN:
+                return campaign.run(args, universe, request, pin, grant)
         return execute(args, universe, request)
     context = prepare(request, universe)
     output = {'status': 'PREPARED', 'mode': args.mode, 'context': context, 'retainedContext': retained,
@@ -149,9 +168,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--ticker', action='append', required=True)
     parser.add_argument('--cutoff', required=True)
-    parser.add_argument('--mode', required=True, choices=('prepare-only', 'plan-only', 'dry-run', 'readback',
+    parser.add_argument('--mode', choices=('prepare-only', 'plan-only', 'dry-run', 'readback',
                                                          'full-research-assessment', 'incremental-research-assessment'))
-    parser.add_argument('--universe-version', required=True)
+    parser.add_argument('--universe-version')
     parser.add_argument('--sector')
     parser.add_argument('--methodology-version', default=METHOD)
     parser.add_argument('--authorization', help='SHA-256 of a registered owner grant')
@@ -162,7 +181,7 @@ def main():
     parser.add_argument('--worker-registry', action='store_true')
     try:
         args = parser.parse_args()
-        require(args.mode in ('full-research-assessment', 'incremental-research-assessment') or
+        require((args.mode is None and args.authorization) or args.mode in ('full-research-assessment', 'incremental-research-assessment') or
                 not any((args.authorization, args.store, args.analyst, args.reviewer, args.result_readback)),
                 'EXECUTION_OPTIONS_REQUIRE_ASSESSMENT_MODE')
         require(not args.result_readback or not (args.analyst or args.reviewer), 'READBACK_WITH_SUBMISSION_DENIED')

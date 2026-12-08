@@ -76,7 +76,7 @@ def exact_alternates(receipts, matrix, registry):
 
 
 
-def execute(freeze, owner, inputs, *, recheck, lease, reviewer=None, reviewer_key=None, reviewer_key_hash=None):
+def execute(freeze, owner, inputs, *, recheck, lease, reviewer=None, reviewer_key=None, reviewer_key_hash=None, proposal_only=False):
     """Return native receipts or explicit dependencies, with no synthesized economic judgments."""
     policy = json.loads(pinned(ROOT, SG01_CONTRACT))
     catalog_pin = policy["wr01"]["researchCatalog"]
@@ -96,10 +96,10 @@ def execute(freeze, owner, inputs, *, recheck, lease, reviewer=None, reviewer_ke
         family = rubric.split("-")[0]
         compound = family in GROUPS
         fields = {"contract", "identity", "author", "rubric", "assessment"}
-        require(set(packet) == (fields | {"review"} if compound else fields)
+        require(set(packet) == (fields | {"review"} if compound and not proposal_only else fields)
                 and packet["contract"] == "vn30-wr01-native-input-v1" and packet["identity"] == freeze["identity"]
                 and packet["author"] == owner and packet["rubric"] == rubric, "WR01_NATIVE_INPUT_SCOPE")
-        if compound:
+        if compound and not proposal_only:
             verify_compound(packet, freeze, owner, reviewer, reviewer_key, reviewer_key_hash)
         if rubric not in MODULES:
             receipts[rubric] = {"status": "BLOCKED", "reason": "NATIVE_INPUT_ADAPTER_UNREGISTERED"}
@@ -115,12 +115,16 @@ def execute(freeze, owner, inputs, *, recheck, lease, reviewer=None, reviewer_ke
         require(any(pin["path"] == field for pin in all_pins), "WR01_NATIVE_SELECTOR_NOT_REGISTERED")
         for pin in all_pins:
             pinned(ROOT, pin)
+        if proposal_only and compound:
+            field = field.replace(".ts", "-campaign.ts")
         refs = [ref for ref in freeze["dependencies"][rubric] if ref != source]
         payload = {"modulePath": field, "entry": entry, "assessment": assessment,
                    "sector": freeze["identity"]["sector"], "refs": refs, "rubric": rubric,
                    "identity": freeze["identity"],
                    "locators": {ref: freeze["sources"][ref]["locator"] for ref in refs
                                 if "locator" in freeze["sources"][ref]}}
+        if proposal_only and compound:
+            payload["proposalOnly"] = True
         recheck()
         try:
             invocation = subprocess.run(["node", str(runner)], input=json.dumps(payload), text=True,
@@ -134,6 +138,8 @@ def execute(freeze, owner, inputs, *, recheck, lease, reviewer=None, reviewer_ke
         recheck()
         require(result["rubricId"] == rubric, "WR01_NATIVE_OUTPUT_RUBRIC")
         points = result["points"]
+        if proposal_only:
+            result["status"] = "PROPOSED_ONLY"
         receipts[rubric] = {
             "status": "NATIVE_NUMERIC" if points is not None else "NATIVE_UNQUALIFIED",
             "source": source_pin, "catalog": catalog_pin, "modulePins": all_pins,

@@ -11,7 +11,7 @@ const requireVite = createRequire(requireVitest.resolve("vite/package.json"));
 const { createJiti } = await import(pathToFileURL(requireVite.resolve("jiti")).href);
 const jiti = createJiti(import.meta.url, { alias: { "@": resolve("src") }, fsCache: false });
 
-const { modulePath, entry, assessment, sector, refs, rubric, identity, locators } =
+const { modulePath, entry, assessment, sector, refs, rubric, identity, locators, proposalOnly = false } =
   JSON.parse(readFileSync(0, "utf8"));
 const eligible = new Set(refs);
 const module = await jiti.import(resolve(modulePath));
@@ -27,7 +27,9 @@ if (entry === "evaluateAnalystValuation") {
   assert.equal(baseline.cutoff, identity.cutoff);
   assert.equal(baseline.sector, sector);
   assert(usable(assessment.marketRef));
-  result = compoundRow(evaluator(baseline, reviewed, digest, usable));
+  result = compoundRow(proposalOnly
+    ? module.proposeAnalystValuation(baseline, reviewed.initial, reviewed.freeze, digest, usable)
+    : evaluator(baseline, reviewed, digest, usable));
 } else if (["evaluateRiskGovernance", "assessCapitalAllocation"].includes(entry)) {
   const { nativeFreeze } = assessment;
   assert.equal(nativeFreeze.ticker, identity.ticker);
@@ -35,7 +37,9 @@ if (entry === "evaluateAnalystValuation") {
   assert(nativeFreeze.informationCutoff <= identity.cutoff);
   if (entry === "assessCapitalAllocation") {
     assert.equal(nativeFreeze.sector, sector);
-    result = compoundRow(evaluator(nativeFreeze, reviewed, digest, known));
+    result = compoundRow(proposalOnly
+      ? module.proposeCapitalAllocation(nativeFreeze, reviewed.initial, digest, known)
+      : evaluator(nativeFreeze, reviewed, digest, known));
   } else {
     assert(module.riskIds.includes(rubric));
     // Keep the complete signed packet intact. Absent sensitivity cannot qualify
@@ -47,7 +51,9 @@ if (entry === "evaluateAnalystValuation") {
       assert(scenarios?.downside && scenarios?.base && scenarios?.upside, "RG-UNC requires joint scenarios");
       sensitivity = module.thesisSensitivity(price, scenarios);
     }
-    result = compoundRow(evaluator(nativeFreeze, reviewed, sensitivity, digest, known));
+    result = compoundRow(proposalOnly
+      ? module.proposeRiskGovernance(nativeFreeze, reviewed.initial, sensitivity, digest, known)
+      : evaluator(nativeFreeze, reviewed, sensitivity, digest, known));
   }
 } else {
   result = entry === "scoreCompetitiveAdvantage"

@@ -81,17 +81,17 @@ For one ticker and cutoff, use the [scoped VAL-RET v1.2 amendment](../../docs/03
 
 ### WP5 v2.0 analyst-driven valuation
 
-For one ticker and an eligible sector model, follow [RR01–RR20](../../docs/03%20SCORING/WP5_VALUE_INVESTING_ANALYSIS_AMENDMENT_v2.0.json). Pin a Data Freeze per period. Separate facts, reproducible calculations and analyst-generated estimates. Persist the model proposal and reasonableness challenge separately. External corroboration is optional. Classify material blockers RB01–RB05, allow a single revision, and bind the final economic disposition and limitations to the exact proposal. Preserve model-specific lineage, Method B priority, bounded return forms, five confidence dimensions, current-price Effective Score and existing research authority.
+Use the [assessment skill method and evidence contract](../equity-s1-s5-assessment/SKILL.md#wp5-v20-analyst-driven-valuation) for this research. This skill retains its own operational scope.
 
 For BANK valuation, keep accounting common equity and regulatory capital on separate dated series. Feed capital-constrained loan and RWA paths into residual income and justified P/B. Keep the static capital counterfactual, qualified market entitlement, modeled payout and zero-credit IRR separately traceable. Carry linked earnings and exit sensitivities into WP6 and keep control-operation evidence distinct from related-party approval. Use observed pro-rata actions and deployed capital against dated outcomes for WP7. Preserve prior Effective Scores by hash in the cumulative research handoff. [ACB research example](../../docs/fundamental-data-engine/acb-wp5-wp6-wp7/2026-11-30/ACB_WP5_WP6_WP7_CONSOLIDATED_CIO_REVIEW.md)
 
 ### WP6 Risk & Governance research
 
-Use the [RG01–RG20 amendment](../../docs/03%20SCORING/WP6_RISK_GOVERNANCE_AMENDMENT_v1.0.json) for one ticker, eligible sector and frozen information window. Preserve factual audit, governance, sanctions and veto evidence separately from judgments. Review public governance and distinct residual loss channels. Record the prior rubric owner and distinguish planned controls, implementation and demonstrated effectiveness at the assessment date. Recompute thesis sensitivities using eligible retained scenarios and record shared dependencies separately from score levels. Use RV01–RV06, RB01–RB05 and at most one revision. Apply Effective Score freshness and material-event rules. Preserve formal Stage 0, Hard Veto and Risk Policy status independently from research classifications.
+Use the [assessment skill method and evidence contract](../equity-s1-s5-assessment/SKILL.md#wp6-risk--governance-research) for this research. This skill retains its own operational scope.
 
 ### WP7 Capital Allocation Quality research
 
-Use the [CA01–CA24 research amendment](../../docs/03%20SCORING/WP7_CAPITAL_ALLOCATION_AMENDMENT_v1.0.json) for one eligible ticker and sector. Freeze factual decisions, deployed capital, commissioning and attributable outcomes. Reconcile parent cash retention, paid distributions and buyback applicability. Separate new issuance, treasury transfers and pro-rata entitlement changes. Calculate event-aligned transfer, ESOP break-even benefits and sequential per-share effects. Prioritize detailed, unchanged PX04/PX05 and then applicable bounded routes. Bind both comparative share basis and distinct cycle-adjusted support before awarding binary maxima. Preserve any N/R and provisional origins in the complete 23-rubric display. Aggregate complete research totals only when all Effective Scores qualify, with existing formal authority kept separate.
+Use the [assessment skill method and evidence contract](../equity-s1-s5-assessment/SKILL.md#wp7-capital-allocation-quality-research) for this research. This skill retains its own operational scope.
 
 ### WP7 v1.1 bounded economic closure
 

@@ -12,6 +12,9 @@ from tools.scoring.vn30_research_readiness import DIRECTORY, METHOD, ROOT, requi
 WR01 = DIRECTORY.parent / 'wr01-v1.0'
 MODES = ('full-research-assessment', 'incremental-research-assessment')
 POLICY = {'evidencePolicy': 'RETAINED_ONLY', 'outputScope': 'ISOLATED_RESEARCH_ONLY'}
+CAMPAIGN = 'vn30-wr01-campaign-grant-v2'
+CAMPAIGN_POLICY = {'evidencePolicy': 'QUALIFIED_PUBLIC_RESEARCH',
+                   'outputScope': 'ISOLATED_RESEARCH_ONLY'}
 REJ = 'reasoned-economic-judgment-v1.0'
 CHECKS = {f'RV0{i}' for i in range(1, 7)}
 NR_CODES = {'DATA_MAPPING_GAP', 'DATA_UTILIZATION_GAP', 'SOURCE_QUALIFICATION_GAP',
@@ -47,16 +50,126 @@ def authorization(args, context, worker):
     request = context['request']
     identity = {'ticker': request['ticker'], 'cutoff': request['referenceDate'], 'sector': request['sector'],
                 'mode': args.mode, 'universe': request['universe'], 'methodology': METHOD}
+    if grant.get('contract') == CAMPAIGN:
+        expected = {'contract': CAMPAIGN, 'status': 'OWNER_AUTHORIZED',
+                    'identity': identity, 'worker': digest(worker),
+                    'implementation': campaign_implementation(), 'methodologyPins': methodology_pins(),
+                    **CAMPAIGN_POLICY}
+        require(args.mode == MODES[0] and
+                set(grant) == set(expected) | {'ownerDirection', 'analyst', 'reviewer'} and
+                all(grant[key] == value for key, value in expected.items()),
+                'RESEARCH_CAMPAIGN_AUTHORITY_SCOPE')
+        validate_roles(grant)
+        return pin, grant
     expected = {'contract': 'vn30-wr01-grant-v1', 'status': 'OWNER_AUTHORIZED',
                 'identity': identity, 'worker': digest(worker), 'methodologyPins': methodology_pins(), **POLICY}
     require(all(grant.get(key) == value for key, value in expected.items()) and
             set(grant) == set(expected) | {'ownerDirection', 'freeze', 'analyst', 'reviewer',
                                           'alternateRoutes', 'incremental'},
             'RESEARCH_EXECUTION_AUTHORITY_SCOPE')
+    validate_roles(grant)
+    return pin, grant
+
+
+def validate_roles(grant):
     require(text(pinned(ROOT, grant['ownerDirection']).decode()) and
             text(grant['analyst']) and text(grant['reviewer']) and grant['analyst'] != grant['reviewer'],
             'OWNER_DIRECTION_AND_DISTINCT_REVIEW_ROLES_REQUIRED')
-    return pin, grant
+
+
+def campaign_implementation():
+    names = ('vn30_research_worker.py', 'vn30_wr01_native.py', 'vn30_wr01_native.mjs')
+    pins = {name: sha256(Path(__file__).with_name(name).read_bytes()).hexdigest() for name in names}
+    for module in ('risk-governance-research', 'valuation-research-v20', 'capital-allocation-research'):
+        field = f'src/domain/current-scoring/{module}-campaign.ts'
+        pins[field] = sha256((ROOT / field).read_bytes()).hexdigest()
+    return pins
+
+
+def campaign_evidence(grant, context, rubric, sources):
+    """Build an invocation-local source inventory from the evidence actually used."""
+    require(isinstance(sources, dict) and sources and 'analystInput' not in sources, 'CAMPAIGN_SOURCE_INVENTORY_REQUIRED')
+    for ref, source in sources.items():
+        require_input_identity(context, source)
+        require(text(ref) and source['cutoff'] == grant['identity']['cutoff'] and
+                day(source['periodEnd']) <= day(source['availableBy']) <= source['cutoff'] and
+                all(text(source[key]) for key in ('scope', 'unit', 'locator', 'sourcePolicy',
+                                                   'qualificationBasis')) and
+                source['qualification'] == 'QUALIFIED_PUBLIC_RESEARCH',
+                'CAMPAIGN_EVIDENCE_SCOPE')
+        pin = source['pin']
+        source_path = (ROOT / pin['path']).resolve()
+        require(source_path.is_relative_to(ROOT / 'data') or
+                source_path.is_relative_to(ROOT / 'docs') or
+                source_path.is_relative_to(ROOT / 'outputs/vn30-rollout/acceptance'),
+                'CAMPAIGN_EVIDENCE_PATH')
+        # Databases, environment files and credentials are not evidence products.
+        require(source_path.suffix.lower() in {'.json', '.pdf', '.txt', '.html', '.csv'},
+                'CAMPAIGN_EVIDENCE_FILE_TYPE')
+        raw = pinned(ROOT, pin)
+        if source_path.suffix.lower() == '.json':
+            pointer = source['locator']
+            require(pointer.startswith('/'), 'CAMPAIGN_JSON_POINTER_REQUIRED')
+            node = json.loads(raw)
+            try:
+                for segment in pointer[1:].split('/'):
+                    token = segment.replace('~1', '/').replace('~0', '~')
+                    if isinstance(node, list) and token.isascii() and token.isdecimal():
+                        node = node[int(token)]
+                    else:
+                        node = node[token]
+            except (KeyError, IndexError, TypeError):
+                raise ValueError('CAMPAIGN_JSON_POINTER_MISSING') from None
+    return {'identity': grant['identity'], 'sources': sources,
+            'dependencies': {rubric: list(sources)}}
+
+
+def execute_campaign(args, pin, grant, context, matrix, registry, store, universe):
+    from tools.scoring.vn30_wr01_native import exact_alternates, execute as native_execute
+
+    require(not args.reviewer and not args.result_readback, 'CAMPAIGN_PROPOSAL_ONLY')
+    if not args.analyst:
+        return {'status': 'AWAITING_ANALYST', 'authorization': pin, 'rubricIds': list(matrix), 'scoreWrites': 0}
+    submission = read(args.analyst)
+    require(set(submission) == {'contract', 'authorization', 'author', 'rubric', 'input', 'evidence'} and
+            submission['contract'] == 'vn30-wr01-campaign-rubric-v2' and
+            submission['authorization'] == pin['sha256'] and submission['author'] == grant['analyst'] and
+            submission['rubric'] in matrix and isinstance(submission['input'], dict),
+            'CAMPAIGN_ANALYST_SUBMISSION_SCOPE')
+    rubric = submission['rubric']
+    evidence = campaign_evidence(grant, context, rubric, submission['evidence'])
+    def recheck():
+        pinned(ROOT, pin)
+        require(grant['implementation'] == campaign_implementation(), 'CAMPAIGN_EXECUTABLE_CHANGED')
+        campaign_evidence(grant, context, rubric, submission['evidence'])
+    rollout = Rollout(store, universe)
+    with rollout.lock():
+        receipt = native_execute(evidence, grant['analyst'], {rubric: submission['input']},
+                                 recheck=recheck, lease=rollout.lock_fd, proposal_only=True)[rubric]
+        alternates = exact_alternates({rubric: receipt}, matrix, registry)
+        if receipt['status'] == 'NATIVE_NUMERIC':
+            receipt['status'] = 'NATIVE_PROPOSED_NUMERIC'
+        retained = {}
+        source_pins = {ref: source['pin'] for ref, source in evidence['sources'].items()}
+        source_pins['analystInput'] = submission['input']
+        for ref, source_pin in source_pins.items():
+            raw = pinned(ROOT, source_pin)
+            destination = store / ('evidence-' + source_pin['sha256'])
+            require(not destination.is_symlink(), 'EXECUTION_PATH_ALIAS_REJECTED')
+            if destination.exists():
+                require(destination.is_file() and destination.read_bytes() == raw, 'CAMPAIGN_EVIDENCE_SNAPSHOT_MISMATCH')
+            else:
+                with destination.open('xb') as output:
+                    output.write(raw)
+            retained[ref] = {'file': destination.name, 'sha256': source_pin['sha256']}
+        result = {'contract': 'vn30-wr01-native-proposal-v2', 'authorization': pin,
+                  'identity': grant['identity'], 'rubric': rubric, 'evidence': evidence['sources'],
+                  'submissionHash': digest(submission), 'retained': retained, 'receipt': receipt,
+                  'alternateRoutes': alternates, 'status': 'PROPOSED_ONLY', 'scoreWrites': 0}
+        destination = store / ('proposal-' + digest(result) + '.json')
+        require(not destination.is_symlink(), 'EXECUTION_PATH_ALIAS_REJECTED')
+        atomic(destination, result, True)
+        return result
 
 
 def load_freeze(grant, context, matrix):
@@ -341,6 +454,8 @@ def execute(args, universe, request):
             for source in method['approvalAndSources']:
                 pinned(ROOT, source)
     matrix = {row['rubric']: row for row in read(DIRECTORY / 'VN30_23_RUBRIC_ASSESSMENT_MATRIX.json')['rubrics']}
+    if grant['contract'] == CAMPAIGN:
+        return execute_campaign(args, pin, grant, context, matrix, registry, store, universe)
     for key, routes in grant['alternateRoutes'].items():
         require(key in matrix, 'INVALID_ALTERNATE_RUBRIC')
         for route, policy in routes.items():

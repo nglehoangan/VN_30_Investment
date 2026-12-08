@@ -6,6 +6,8 @@ import {
   evaluateRiskGovernance, resolveRiskEffectiveScore, thesisSensitivity, type RiskPacket,
 } from "@/domain/current-scoring/risk-governance-research";
 
+import { proposeRiskGovernance } from "@/domain/current-scoring/risk-governance-research-campaign";
+
 const dir = "docs/fundamental-data-engine/fpt-risk-governance/v1.0";
 const read = (name: string) => JSON.parse(readFileSync(`${dir}/${name}.json`, "utf8"));
 const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
@@ -199,3 +201,18 @@ it("invokes the native compound bridge on controlled fixture inputs", () => {
     }
   }
 }, 30_000);
+
+it("proposes WP6 governance without market or signed review and preserves the acceptance gate", () => {
+  const f = fixture();
+  const { freeze, packet } = f;
+  const noMarket = { ...f.sensitivity, rows: [], joint: { downside: null, base: null, upside: null } };
+  const proposal = proposeRiskGovernance(freeze, packet.initial, noMarket, digest, () => true);
+  expect(proposal[0]).toMatchObject({ status: "PROPOSED_ONLY", points: 3 });
+  expect(proposal[0]).not.toHaveProperty("validity");
+  expect(proposal[2].points).toBeNull();
+  expect(() => evaluateRiskGovernance(freeze, { initial: packet.initial } as RiskPacket,
+    noMarket, digest, () => true)).toThrow();
+  const gov = packet.initial.candidates["RG-GOV"]!.A!;
+  gov.points = 4;
+  expect(proposeRiskGovernance(freeze, packet.initial, noMarket, digest, () => true)[0].points).toBeNull();
+});
