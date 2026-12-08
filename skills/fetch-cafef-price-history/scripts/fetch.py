@@ -57,6 +57,50 @@ def fetch(params):
     return data['Data'], total, receipt
 
 
+def benchmark_closes(receipts, start, end, symbol='VNINDEX'):
+    """Extract research-only index closes from an exact, complete GET capture."""
+    if not receipts or start > end:
+        raise ValueError('Benchmark capture or window missing')
+    closes, excluded = {}, {}
+    previous = None
+    expected = None
+    for page, receipt in enumerate(receipts, 1):
+        params = receipt['parameters']
+        if params != {'ExchangeType': 'HOSE', 'Symbol': symbol, 'StartDate': start.strftime('%m/%d/%Y'),
+                      'EndDate': end.strftime('%m/%d/%Y'), 'PageIndex': page, 'PageSize': 30}:
+            raise ValueError('Benchmark request scope mismatch')
+        raw = receipt['rawResponse']
+        if (receipt['httpStatus'] != 200 or receipt['url'] != ENDPOINT + '?' + urllib.parse.urlencode(params)
+                or hashlib.sha256(raw.encode()).hexdigest() != receipt['sha256']):
+            raise ValueError('Benchmark response receipt mismatch')
+        response = json.loads(raw.lstrip('\ufeff'))
+        rows = response['Data']['Data']
+        total = response['Data']['TotalCount']
+        if expected is None:
+            expected = total
+        if (response['Success'] is not True or type(total) is not int or total <= 0 or total != expected
+                or not isinstance(rows, list) or len(rows) != min(30, total - (page - 1) * 30)):
+            raise ValueError('Benchmark pagination mismatch')
+        for index, row in enumerate(rows):
+            day = dt.datetime.strptime(row['Ngay'], '%d/%m/%Y').date()
+            if row['Symbol'] != symbol or not start <= day <= end or (previous and day >= previous):
+                raise ValueError('Benchmark identity, date or order mismatch')
+            previous = day
+            o, h, l, c = (row.get(k) for k in ('GiaMoCua', 'GiaCaoNhat', 'GiaThapNhat', 'GiaDongCua'))
+            locator = {'responseSha256': receipt['sha256'], 'pointer': f'/Data/Data/{index}/GiaDongCua'}
+            if type(c) not in (int, float) or not math.isfinite(c) or c <= 0:
+                excluded[day.isoformat()] = {**locator, 'reason': 'INVALID_RAW_CLOSE'}
+            elif (any(type(n) not in (int, float) or not math.isfinite(n) or n <= 0 for n in (o,h,l))
+                  or not l <= min(o,c) <= max(o,c) <= h):
+                excluded[day.isoformat()] = {**locator, 'reason': 'CLOSE_NOT_CORROBORATED_BY_OHLC_BOUNDS'}
+            else:
+                closes[day.isoformat()] = {**locator, 'indexPoints': c}
+    if len(receipts) != (expected + 29) // 30 or len(closes) + len(excluded) != expected:
+        raise ValueError('Benchmark capture incomplete')
+    return {'symbol': symbol, 'scope': 'RESEARCH_ONLY', 'closes': closes, 'excluded': excluded}
+
+
+
 def update(symbol, exchange, years, end, path, start=None, retain_requests=False):
     if start is not None and start > end:
         raise ValueError('start must not exceed end')

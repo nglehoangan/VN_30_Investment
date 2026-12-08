@@ -45,6 +45,10 @@ python3 skills/fetch-cafef-price-history/scripts/fetch.py --symbol VNM --start 2
 - Dữ liệu là lịch sử giá do CafeF cung cấp; giữ riêng `GiaDongCua` và `GiaDieuChinh`, chuỗi `ThayDoi`, các trường khối lượng/giá trị và mọi trường bổ sung. JSON không khai báo đơn vị thì để `units: null`, không tự nhân đơn vị hoặc biến giá thiếu thành 0. Không coi dòng ngày hiện tại là phiên đã chốt hay quote trực tiếp.
 - Không ghi vào SQLite, ledger, bảng giá dashboard hoặc scoring. Báo phạm vi ngày, số request, số phiên mới/trùng/xung đột và file kết quả. Chỉ tạo/chỉnh skill không tự chạy tải nhiều năm hoặc toàn VN30.
 
+## Historical benchmark for issuer research
+
+Within the prepared issuer context, use an approved index as reference data. For a complete retained VNINDEX GET capture, `benchmark_closes` verifies the raw response hashes, request identity, window, dates and pagination. It returns index points with exact locators and identifies unusable rows. Use matched close dates, record excluded intervals and verify issuer corporate actions before adopting beta. This research output has no PIT or standing market ingestion authority. The normal ticker collector still rejects invalid OHLC bounds.
+
 ## Governed ingestion handoff
 
 For explicitly authorized governed normalization/persistence, hand this collector’s exact container/hash and original request receipts to the standing ingestion route in `skills/vn30-market-price-corporate-actions/references/standing-ingest.md`. The collector itself remains raw-only and does not activate SQLite prices/dashboard. Standing source principle approval is not code acceptance; the trusted host must verify independent material and capture provenance before automatic capability/market acceptance. Do not add a second fetcher or normalizer here.

@@ -34,7 +34,9 @@ Mở việc tìm kiếm và tải nguồn công khai theo chính sách nguồn h
 
 Ghi riêng kỳ báo cáo, ngày công bố gốc, ngày hoặc thời điểm thông tin thực sự có thể tiếp cận, thời điểm tải và thời điểm đánh giá. Đối với PIT, tài liệu tải sau cutoff có thể sử dụng nếu đúng phiên bản và dữ kiện liên quan đã được cung cấp công khai tại cutoff. Ngày kết thúc kỳ báo cáo hoặc ngày tải không chứng minh thời điểm công bố. Giữ riêng bản sửa đổi công bố sau cutoff và dữ kiện chưa chứng minh được availability.
 
-Ledger nghiên cứu có thể bổ sung trong quá trình phân tích. Khi đóng băng đầu vào cho một lần thực thi, pin phiên bản đủ điều kiện để replay. Một grant hoặc dispatch WR01 đã phát hành chỉ sử dụng evidence refs được bind vào freeze đó. Nếu bằng chứng bổ sung cần dùng trong WR01, lưu nó như đầu vào kế nhiệm và áp dụng đường chuyển tiếp và authority hiện có trước khi dùng. Việc thu thập bằng chứng không chờ bước cấp quyền thực thi này.
+Trong phạm vi nghiên cứu của campaign, Analyst tự lấy JSON theo nhu cầu từng rubric, bổ sung nguồn công khai hợp lệ, hoàn tất tính toán và chọn phương pháp theo thứ tự đã duyệt. Gắn đúng phiên bản, hash và locator của dữ liệu thực dùng vào từng đề xuất. Không yêu cầu danh mục bằng chứng toàn campaign trước khi nghiên cứu. Đề xuất và hồ sơ tính toán được tổng hợp trước khi trình CIO. Điều kiện xác nhận kết quả và chữ ký độc lập vẫn áp dụng.
+
+Phiên bản WR01 v1 đã phát hành chỉ thực thi trên evidence refs và alternate bindings trong grant gốc. Giữ nguyên các ràng buộc khi resume các execution này. Việc ghi nhận đề xuất Analyst từ nghiên cứu bổ sung không tạo native receipt hoặc thay đổi grant v1. Runtime hỗ trợ campaign-scoped native proposal vẫn cần được hoàn tất trước khi dùng cho execution mới.
 
 ## Artifacts
 
