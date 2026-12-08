@@ -135,3 +135,5 @@ Use one ticker, an explicit cutoff, the applicable sector, and a pinned universe
 - Hand the exact result to the assigned independent Reviewer and use existing research acceptance. Governed dataset admission and formal Company Assessment, scoring and publication have their separate purpose-specific gates.
 
 Goal-driven lifecycle expansion, experimental standing authority extensions, automated all-rubric receipt transport, ACB historical migration and continuous research-to-formal automation are maintained separately from active assessments. Existing qualified standing paths retain their exact ticker and operation scope.
+
+An Analyst may continue authorized public research while a retained-only dispatch is open. Keep new source and locator receipts in an additive research ledger. When an exact execution binding is mandatory, consolidate the qualified additions and eligible route bindings into one successor subject. Keep the issued grant, dispatch and evidence freeze immutable.

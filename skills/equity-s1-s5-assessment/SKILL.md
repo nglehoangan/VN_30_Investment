@@ -210,3 +210,5 @@ For the explicitly authorized isolated RG-RISK cycle, use the existing rollout P
 ### Unified rubric resolution candidate planning
 
 Use the existing one-ticker assessment Prepare with parameters `validationMode: UNIFIED_RESOLUTION_PLAN` and one canonical `rubric`. The returned scope binds the candidate catalog digest and grants no executable authority. Preserve native family selectors as compound operations. Resolve each prospective execution against exact method, version, source/review proof, sector and incoming-gap conditions. Keep the isolated WP6 v2.0.0 scoring candidate outside this chain.
+
+For shared sector evidence, record sector, population, reporting period, availability, units and exact locator once, then reuse the qualified observation for compatible issuers. Make issuer-level conclusions from issuer evidence. Keep ordinary public research additive throughout assessment. See the market-price and corporate-actions contract for historical close, benchmark and effective-share qualification.
