@@ -6,7 +6,7 @@ import os
 from zipfile import ZIP_DEFLATED, ZipFile
 from types import SimpleNamespace
 
-from control import Rollout, atomic, digest, pinned, read
+from control import Rollout, atomic, day, digest, pinned, read
 from tools.maintenance.campaign_retention import isolated_store
 from tools.maintenance.common import sha256_file
 from tools.scoring.delegated_approval import require, verify_signature
@@ -14,6 +14,9 @@ from tools.scoring import vn30_research_worker as worker
 
 ACCEPTED = 'ACCEPTED_WITH_LIMITATIONS'
 CHALLENGES = {'REJECTED', 'REVISION_REQUIRED'}
+RETAIN_NR = 'RETAIN_NR'
+RETAIN_HISTORY = 'RETAIN_HISTORICAL'
+ECONOMIC_NR_CODES = {'MATERIAL_ECONOMIC_INSUFFICIENCY', 'MATERIAL_COMPARABILITY_GAP'}
 
 
 def regular(path):
@@ -58,18 +61,114 @@ def verify_review(envelope, key_pin, pin, grant, proposals):
     pinned(worker.ROOT, key_pin)
     verify_signature(worker.ROOT / key_pin['path'], body, envelope['signature'])
     for rubric, row in body['rows'].items():
-        require(set(row) == {'proposalHash', 'disposition', 'checks', 'blockers'} and
+        nr = row.get('disposition') == RETAIN_NR
+        historical = row.get('disposition') == RETAIN_HISTORY
+        fields = {'proposalHash', 'disposition', 'checks', 'blockers'}
+        if nr:
+            fields.add('economicNR')
+        if historical:
+            fields.add('historical')
+        require(set(row) == fields and
                 row['proposalHash'] in proposals, 'CAMPAIGN_REVIEW_PROPOSAL_BINDING')
         proposal = proposals[row['proposalHash']]
         require(proposal['rubric'] == rubric and
-                proposal['receipt']['status'] == 'NATIVE_PROPOSED_NUMERIC' and
+                proposal['receipt']['status'] == ('NATIVE_UNQUALIFIED' if nr or historical else 'NATIVE_PROPOSED_NUMERIC') and
                 set(row['checks']) == worker.CHECKS and
                 all(worker.qualified(check, set(proposal['evidence'])) for check in row['checks'].values()) and
                 isinstance(row['blockers'], list), 'CAMPAIGN_REVIEW_CHECKS_REQUIRED')
+        if historical:
+            validate_historical(row, proposal, grant)
+            continue
+        if nr:
+            validate_economic_nr(row, proposal)
+            continue
         require((row['disposition'] == ACCEPTED and not row['blockers']) or
                 (row['disposition'] in CHALLENGES and row['blockers'] and
                  all(worker.text(blocker) for blocker in row['blockers'])), 'CAMPAIGN_REVIEW_DISPOSITION')
     return body
+
+
+def validate_economic_nr(row, proposal):
+    """Require an actual native result and reviewer challenge of economic insufficiency."""
+    output = proposal['receipt']['output']
+    grounds = row['economicNR']
+    routes = output.get('routes')
+    require(output['rubricId'] == proposal['rubric'] and output['points'] is None and
+            proposal['receipt']['outputHash'] == digest(output) and isinstance(routes, dict) and routes and
+            set(grounds) == {'code', 'whyNoBand', 'routes'} and grounds['code'] in ECONOMIC_NR_CODES and
+            worker.text(grounds['whyNoBand']) and isinstance(grounds['routes'], dict) and
+            set(grounds['routes']) == {key for key, route in routes.items() if route is not None} and
+            bool(row['blockers']) and all(worker.text(message) for message in row['blockers']),
+            'CAMPAIGN_GENUINE_NR_ECONOMIC_BASIS')
+    for key, reason in grounds['routes'].items():
+        route = routes[key]
+        gaps = route.get('gaps', [])
+        require(route.get('points') is None and gaps and
+                not any(any(flag in gap.upper() for flag in ('AUTHORITY', 'SIGNATURE', 'UNREGISTERED',
+                            'EXECUTION_ERROR', 'SOURCE_INTEGRITY', 'COUNTEREVIDENCE_BLOCKS',
+                            'NO_PROFILE_ANALYST_PROPOSAL', 'SCENARIO_CONTRACT', 'REVIEW_BINDING',
+                            'PROPOSAL_BINDING', 'ANALYST_REVIEW_INCOMPLETE', 'INVALID_BAND',
+                            'BAND_MISMATCH', 'RUBRIC_SCOPE', 'METHODOLOGY')) for gap in gaps) and
+                worker.qualified(reason, set(proposal['evidence'])), 'CAMPAIGN_GENUINE_NR_ROUTE_UNRESOLVED')
+
+
+def validate_historical(row, current, grant):
+    """Validate the exact signed earlier native proposal and dated applicability."""
+    from tools.scoring.vn30_wr01_compatibility import applicability_expiry, policy_evidence_expiry
+
+    binding = row['historical']
+    require(set(binding) == {'priorProposal', 'priorReview', 'applicability', 'decisiveEvidence'},
+            'CAMPAIGN_HISTORICAL_BINDING')
+    prior = json.loads(pinned(worker.ROOT, binding['priorProposal']))
+    auth = prior['authorization']
+    registry = read(worker.WR01 / 'RESEARCH_EXECUTION_AUTHORIZATIONS.json')
+    require(auth in registry['grants'], 'CAMPAIGN_HISTORICAL_GRANT_UNREGISTERED')
+    predecessor_grant = json.loads(pinned(worker.ROOT, auth))
+    cutoff = grant['identity']['cutoff']
+    prior_date = day(prior['identity']['cutoff'])
+    rubric = current['rubric']
+    require(predecessor_grant.get('contract') == worker.CAMPAIGN and
+            predecessor_grant.get('status') == 'OWNER_AUTHORIZED' and
+            prior.get('contract') == 'vn30-wr01-native-proposal-v2' and
+            prior['identity'] == predecessor_grant['identity'] and prior_date < cutoff and
+            all(prior['identity'][key] == grant['identity'][key] for key in ('ticker', 'sector', 'methodology')) and
+            predecessor_grant['methodologyPins'] == grant['methodologyPins'] and
+            prior['rubric'] == rubric and prior['receipt']['status'] == 'NATIVE_PROPOSED_NUMERIC' and
+            prior['receipt']['outputHash'] == digest(prior['receipt']['output']) and
+            prior['receipt']['output']['rubricId'] == rubric and
+            type(prior['receipt']['output']['points']) is int and prior['receipt']['output']['points'] >= 0,
+            'CAMPAIGN_HISTORICAL_PREDECESSOR_MISMATCH')
+    key = registry.get('reviewerKeys', {}).get(auth['sha256'])
+    require(key, 'CAMPAIGN_HISTORICAL_REVIEWER_KEY_UNREGISTERED')
+    prior_envelope = json.loads(pinned(worker.ROOT, binding['priorReview']))
+    # A consolidated predecessor envelope may cover other rubrics. Its signature
+    # is checked before reading the one disposition used by this carry.
+    prior_body = prior_envelope['payload']
+    pinned(worker.ROOT, key)
+    require(prior_envelope['sha256'] == digest(prior_body) and
+            prior_body['contract'] == 'vn30-wr01-campaign-review-v2' and
+            prior_body['authorization'] == auth['sha256'] and prior_body['identity'] == prior['identity'] and
+            prior_body['author'] == predecessor_grant['reviewer'] != predecessor_grant['analyst'],
+            'CAMPAIGN_HISTORICAL_REVIEW_SCOPE')
+    verify_signature(worker.ROOT / key['path'], prior_body, prior_envelope['signature'])
+    accepted = prior_body['rows'][rubric]
+    require(accepted['proposalHash'] == digest(prior) and accepted['disposition'] == ACCEPTED and
+            not accepted['blockers'] and set(accepted['checks']) == worker.CHECKS and
+            all(worker.qualified(check, set(prior['evidence'])) for check in accepted['checks'].values()),
+            'CAMPAIGN_HISTORICAL_ACCEPTANCE_REQUIRED')
+    evidence = binding['decisiveEvidence']
+    require(evidence and all(item['role'] == 'DECISIVE' and item['ref'] in prior['evidence'] and
+            item['periodEnd'] == prior['evidence'][item['ref']]['periodEnd'] and
+            day(item['publicationDate']) <= prior['evidence'][item['ref']]['availableBy']
+            for item in evidence), 'CAMPAIGN_HISTORICAL_EVIDENCE_DATE')
+    # Default horizons are never inferred from the issuer or supplied by the submitter.
+    maximum = policy_evidence_expiry(evidence)['proposedExpiresOn']
+    applicability = binding['applicability']
+    worker.applicability(applicability, cutoff, set(current['evidence']), True)
+    require(maximum is not None and applicability_expiry(applicability) <= maximum and not row['blockers'],
+            'CAMPAIGN_HISTORICAL_EXPIRY_BOUNDARY')
+    return prior['receipt']['output'] | {'originCutoff': prior_date, 'expiresOn': applicability_expiry(applicability)}
+
 
 
 def load_reviews(store, state, key_pin, pin, grant, proposals):
@@ -94,21 +193,30 @@ def consolidate(pin, grant, matrix, proposals, selected, reviews):
         receipt = proposal['receipt'] if proposal else {}
         numeric = receipt.get('status') == 'NATIVE_PROPOSED_NUMERIC'
         output = receipt['output'] if numeric else {}
+        review = reviews.get(rubric)
+        historical = (review or {}).get('disposition') == RETAIN_HISTORY
+        if historical:
+            output = validate_historical(review, proposal, grant)
+            require(output['points'] <= rule['maximum'], 'CAMPAIGN_HISTORICAL_BAND_RANGE')
         rows[rubric] = {'weight': rule['maximum'], 'proposalHash': selected.get(rubric),
                         'nativeStatus': receipt.get('status', 'AWAITING_ANALYST'),
                         'points': output.get('points'), 'band': output.get('band'),
-                        'route': output.get('route'), 'review': reviews.get(rubric)}
+                        'route': output.get('route'), 'review': review,
+                        'validity': 'PROVISIONAL' if historical else None,
+                        'historicalOrigin': output.get('originCutoff'), 'expiresOn': output.get('expiresOn')}
     numeric = [row for row in rows.values() if row['points'] is not None]
-    accepted = [row for row in numeric if (row['review'] or {}).get('disposition') == ACCEPTED]
+    accepted = [row for row in numeric if (row['review'] or {}).get('disposition') in {ACCEPTED, RETAIN_HISTORY}]
     weight = sum(row['weight'] for row in numeric)
-    complete = len(accepted) == len(matrix)
+    nr = [row for row in rows.values() if (row['review'] or {}).get('disposition') == RETAIN_NR]
+    nr_weight = sum(row['weight'] for row in nr)
+    complete = len(accepted) + len(nr) == len(matrix)
     return {'contract': 'vn30-wr01-campaign-scorecard-v2', 'authorization': pin, 'identity': grant['identity'],
             'status': 'ACCEPTED_RESEARCH_ONLY' if complete else 'PARTIAL_PROPOSALS_ONLY',
             'rows': rows, 'proposedPoints': sum(row['points'] for row in numeric),
-            'proposedRatedWeight': weight, 'openWeight': sum(row['weight'] for row in rows.values()) - weight,
-            'genuineNRWeight': 0, 'acceptedPoints': sum(row['points'] for row in accepted),
+            'proposedRatedWeight': weight, 'openWeight': sum(row['weight'] for row in rows.values()) - weight - nr_weight,
+            'genuineNRWeight': nr_weight, 'acceptedPoints': sum(row['points'] for row in accepted),
             'acceptedWeight': sum(row['weight'] for row in accepted),
-            'fullResearchScore': sum(row['points'] for row in accepted) if complete else None,
+            'fullResearchScore': sum(row['points'] for row in accepted) if complete and not nr else None,
             'publicationAuthorized': False, 'productionAuthorized': False, 'scoreWrites': 0}
 
 
@@ -169,7 +277,9 @@ def run(args, universe, request, pin, grant):
                     continue
                 proposals = proposal_inventory(store, pin, grant, matrix)
                 reviews = load_reviews(store, state, key_pin, pin, grant, proposals)
-                if rubric in state['selected'] and proposals[state['selected'][rubric]]['receipt']['status'] == 'NATIVE_PROPOSED_NUMERIC':
+                if rubric in state['selected'] and (
+                    rubric in reviews or proposals[state['selected'][rubric]]['receipt']['status'] == 'NATIVE_PROPOSED_NUMERIC'
+                ):
                     if (reviews.get(rubric) or {}).get('disposition') not in CHALLENGES:
                         atomic(regular(store / ('blocked-' + rubric + '-' + submitted + '.json')),
                                {'rubric': rubric, 'submissionHash': submitted,

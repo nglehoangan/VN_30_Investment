@@ -96,3 +96,79 @@ class CampaignReviewTests(unittest.TestCase):
                                     for rubric in matrix if rubric != revised))
                 self.assertFalse(accepted['productionAuthorized'])
                 self.assertFalse(accepted['publicationAuthorized'])
+
+    def test_genuine_nr_requires_economic_exhaustion(self):
+        rubric = 'GQ-INC'
+        output = {'rubricId': rubric, 'points': None,
+                  'routes': {'B': {'points': None, 'gaps': ['NORMALIZED_ALIGNED_INCREMENTAL_CAPITAL_UNAVAILABLE']},
+                             'A': {'points': None, 'gaps': ['DEPLOYMENT_ATTRIBUTION_UNRESOLVED']}}}
+        proposal = {'rubric': rubric, 'receipt': {'status': 'NATIVE_UNQUALIFIED', 'output': output,
+                    'outputHash': digest_json(output)}, 'evidence': {'fixture': {}}}
+        row = {'blockers': ['Economic ambiguity'], 'economicNR': {'code': 'MATERIAL_COMPARABILITY_GAP',
+               'whyNoBand': 'Unresolved attribution can change the assessed band',
+               'routes': {key: {'statement': 'Economic route exhausted in fixture', 'refs': ['fixture']}
+                          for key in output['routes']}}}
+        campaign.validate_economic_nr(row, proposal)
+        row['economicNR']['routes'].pop('A')
+        with self.assertRaisesRegex(ValueError, 'CAMPAIGN_GENUINE_NR_ECONOMIC_BASIS'):
+            campaign.validate_economic_nr(row, proposal)
+        row['economicNR']['routes']['A'] = {'statement': 'Incomplete work', 'refs': ['fixture']}
+        output['routes']['A']['gaps'] = ['NO_PROFILE_ANALYST_PROPOSAL']
+        proposal['receipt']['outputHash'] = digest_json(output)
+        with self.assertRaisesRegex(ValueError, 'CAMPAIGN_GENUINE_NR_ROUTE_UNRESOLVED'):
+            campaign.validate_economic_nr(row, proposal)
+
+    def test_signed_historical_carry_has_exclusive_expiry(self):
+        with TemporaryDirectory(dir=worker.ROOT / 'outputs/vn30-rollout/acceptance') as directory:
+            store = Path(directory)
+            private, public = store / 'private.pem', store / 'public.pem'
+            subprocess.run(['openssl', 'genrsa', '-out', str(private), '2048'], capture_output=True, check=True)
+            subprocess.run(['openssl', 'rsa', '-in', str(private), '-pubout', '-out', str(public)],
+                           capture_output=True, check=True)
+
+            def pin(path):
+                return {'path': str(path.relative_to(worker.ROOT)), 'sha256': sha256_file(path)}
+
+            old_identity = {'ticker': 'MBB', 'sector': 'BANK', 'methodology': worker.METHOD, 'cutoff': '2026-06-30'}
+            old_grant = {'contract': worker.CAMPAIGN, 'status': 'OWNER_AUTHORIZED',
+                         'identity': old_identity, 'methodologyPins': {}, 'analyst': 'Analyst', 'reviewer': 'Reviewer'}
+            grant_file = store / 'grant.json'
+            atomic_json(grant_file, old_grant)
+            auth = pin(grant_file)
+            output = {'rubricId': 'BQ-MOAT', 'points': 2, 'band': 'Fixture'}
+            prior = {'contract': 'vn30-wr01-native-proposal-v2', 'identity': old_identity, 'authorization': auth,
+                     'rubric': 'BQ-MOAT', 'receipt': {'status': 'NATIVE_PROPOSED_NUMERIC', 'output': output,
+                     'outputHash': digest_json(output)}, 'evidence': {
+                         'annual': {'periodEnd': '2025-12-31', 'availableBy': '2026-03-30'}}}
+            prior_file = store / 'proposal.json'
+            atomic_json(prior_file, prior)
+            body = {'contract': 'vn30-wr01-campaign-review-v2', 'authorization': auth['sha256'],
+                    'identity': old_identity, 'author': 'Reviewer',
+                    'rows': {'BQ-MOAT': {'proposalHash': digest_json(prior), 'disposition': campaign.ACCEPTED,
+                             'blockers': [], 'checks': {k: {'statement': 'Fixture', 'refs': ['annual']}
+                                                          for k in worker.CHECKS}}}}
+            signature = subprocess.run(['openssl', 'dgst', '-sha256', '-sign', str(private)],
+                                       input=canonical_json(body).encode(), capture_output=True, check=True).stdout.hex()
+            review = store / 'review.json'
+            atomic_json(review, {'payload': body, 'sha256': digest_json(body), 'signature': signature})
+            current_grant = old_grant | {'identity': old_identity | {'cutoff': '2026-11-30'}}
+            current = {'rubric': 'BQ-MOAT', 'evidence': {'update': {}}}
+            applicability = {'reviewedAt': '2026-11-30', 'applicable': True, 'materialInvalidation': False,
+                             'basis': {'statement': 'Fixture no intervening invalidation', 'refs': ['update']},
+                             'nextReviewTrigger': 'Next annual disclosure', 'expiresOn': '2027-03-31'}
+            sources = [{'ref': 'annual', 'role': 'DECISIVE', 'periodic': True, 'periodEnd': '2025-12-31',
+                        'publicationDate': '2026-03-30', 'nextPublicationBases': {'ISSUER_SCHEDULE': {
+                            'date': '2027-03-31', 'authority': 'Fixture calendar', 'calculation': 'Issuer schedule',
+                            'limitations': 'Fixture', 'confidence': 'Fixture'}}}]
+            row = {'blockers': [], 'historical': {'priorProposal': pin(prior_file), 'priorReview': pin(review),
+                                                  'applicability': applicability, 'decisiveEvidence': sources}}
+            with patch.object(campaign, 'read', return_value={
+                    'grants': [auth], 'reviewerKeys': {auth['sha256']: pin(public)}}):
+                self.assertEqual(campaign.validate_historical(row, current, current_grant)['originCutoff'], '2026-06-30')
+                applicability['materialInvalidation'] = True
+                with self.assertRaisesRegex(ValueError, 'DATED_APPLICABILITY_REQUIRED'):
+                    campaign.validate_historical(row, current, current_grant)
+                applicability['materialInvalidation'] = False
+                applicability['expiresOn'] = '2026-11-30'
+                with self.assertRaisesRegex(ValueError, 'PROVISIONAL_EXPIRY_OR_TRIGGER_REQUIRED'):
+                    campaign.validate_historical(row, current, current_grant)
