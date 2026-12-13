@@ -14,13 +14,9 @@ Prepare one required ticker, pinned universe, sector, cutoff, evidence purpose a
 5. Emit the pinned manifest, extracted observations, qualification candidates and precise rejections. Keep production and formal authority unchanged. See the [WP5 v1.1 evidence schema and runner contract](../../docs/03%20SCORING/WP5_VALUATION_FORWARD_RETURN_AMENDMENT_v1.1.json).
 
 
-### WP5 bounded shareholder IRR
+### WP5 valuation research
 
-For one ticker and cutoff, use the [scoped VAL-RET v1.2 amendment](../../docs/03%20SCORING/WP5_VALUATION_FORWARD_RETURN_AMENDMENT_v1.2.json). Distinguish qualified point, conservative case, single-band range, unexplained cross-band range and sensitivity only. Low or negative supported returns can score; zero points and N/R are distinct. Qualify the complete coherent uncertainty set, endpoints and material adverse cases. Review entitlement, terminal horizon, distribution credit and contraction. Use admitted analyst forecasts as evidence, and qualify material bounds independently. Exclude irrelevant model dependencies. Keep the existing cumulative workflow, price and share binding, counterevidence, model and band lineage, exact assessment record and research-only authority.
-
-### WP5 v2.0 analyst-driven valuation
-
-Use the [assessment skill method and evidence contract](../equity-s1-s5-assessment/SKILL.md#wp5-v20-analyst-driven-valuation) for this research. This skill retains its own operational scope.
+Use the [single WP5 public information and forecast policy](../equity-s1-s5-assessment/SKILL.md#wp5-public-information-and-forecast-policy) for valuation methods, input qualification and Analyst judgment. Apply this skill’s existing operational and authorization scope.
 
 ### WP6 Risk & Governance research
 

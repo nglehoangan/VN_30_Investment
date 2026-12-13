@@ -71,25 +71,9 @@ Apply the [WP4 baseline](../../docs/03%20SCORING/WP4_INDUSTRY_COMPETITIVE_POSITI
 Separate invalid market scope, no external industry evidence, PX03 comparator mismatch, unsupported capability, unsupported cycle channel, evidence rejection, stale provisional history and genuinely out-of-scope rows.
 
 
-### Approved Valuation & Forward Return research routes
+### WP5 valuation research
 
-For one ticker and the pinned cutoff, apply the [WP5 baseline](../../docs/03%20SCORING/WP5_VALUATION_FORWARD_RETURN_AMENDMENT_v1.0.json). Select the sector method, qualify the exact raw close and share basis, and distinguish reported or annualized earnings from supported normalized economics. Prefer detailed Method B, then bounded quantitative Method A with canonical ceilings 6/8, 6/8 and 3/4. Separate enterprise WACC, equity discount rate, shareholder IRR and investor hurdle rate.
-
-Record assumption provenance, materiality, scope, downside, counterevidence and freshness before scoring. Preserve the scenario, no-rerating, reverse return and conservative impairment analyses. Sensitivities convey no scoring authority. A change in raw price requires fresh band assessment even when the financial model remains eligible. A material share or financial change requires model review. Retain genuine N/R and its dependency blockers. Bind predecessor Effective Scores through the serial cumulative workflow and retain reproducible research receipts. Preserve formal gates and publication restrictions.
-
-
-### Valuation v1.1 external research and independent rubric eligibility
-
-Use the [external research intake skill](../vn30-external-research-evidence/SKILL.md) for approved inputs only. Bind material dependencies, cross-check and adverse evidence per rubric/model/route/period. Keep publication eligibility, source-family revisions, investor corporate-action entitlement and terminal horizon traceable. Explicit zero dividend credit makes no payout prediction. Same-basis no-rerating may use the scale-free return when normalized economics, growth, dilution and contraction review qualify. Preserve independent conservative MOS, price-bound recalculation, sensitivity-only labels, exact replay and research authority.
-
-
-### WP5 bounded shareholder IRR
-
-For one ticker and cutoff, use the [scoped VAL-RET v1.2 amendment](../../docs/03%20SCORING/WP5_VALUATION_FORWARD_RETURN_AMENDMENT_v1.2.json). Distinguish qualified point, conservative case, single-band range, unexplained cross-band range and sensitivity only. Low or negative supported returns can score; zero points and N/R are distinct. Qualify the complete coherent uncertainty set, endpoints and material adverse cases. Review entitlement, terminal horizon, distribution credit and contraction. Use admitted analyst forecasts as evidence, and qualify material bounds independently. Exclude irrelevant model dependencies. Keep the existing cumulative workflow, price and share binding, counterevidence, model and band lineage, exact assessment record and research-only authority.
-
-### WP5 v2.0 analyst-driven valuation
-
-Use the [assessment skill method and evidence contract](../equity-s1-s5-assessment/SKILL.md#wp5-v20-analyst-driven-valuation) for this research. This skill retains its own operational scope.
+Use the [single WP5 public information and forecast policy](../equity-s1-s5-assessment/SKILL.md#wp5-public-information-and-forecast-policy) for valuation methods, input qualification and Analyst judgment. Apply this skill’s existing operational and authorization scope.
 
 ### WP6 Risk & Governance research
 

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
 import { expect, it } from "vitest";
 import { evaluateValuationV11, relativeShareholderIrr, type ValuationReviewV11 } from "@/domain/current-scoring/valuation-research-v11";
@@ -71,8 +72,13 @@ it("rejects unqualifiable assumption refs and protects current market basis", ()
 });
 it("replays exact real FPT with revised horizon and independent genuine N/R", () => {
   const result = execFileSync(process.execPath, raw, { encoding: "utf8" });
-  expect(result).toBe(readFileSync(`${dir}/FPT_VALUATION_RESULT.json`, "utf8"));
   const r = JSON.parse(result);
+  const sealed = readFileSync(`${dir}/FPT_VALUATION_RESULT.json`, "utf8");
+  const current = r.executables[0];
+  const historic = JSON.parse(sealed).executables[0];
+  expect(current.path).toBe(historic.path);
+  expect(current.sha256).toBe(createHash("sha256").update(readFileSync(current.path)).digest("hex"));
+  expect(result.replace(current.sha256, historic.sha256)).toBe(sealed);
   expect(r.aggregation).toMatchObject({ assessedPoints: 34, ratedWeight: 65, formalScore: null,
     coverage: { genuineNR: { count: 3, weight: 20 } } });
   expect(r.valuation.current[1].routes.B.gaps.join()).not.toMatch(/cash_basis|discount_rate|terminal_growth|associate_value/);

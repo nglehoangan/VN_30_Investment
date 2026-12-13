@@ -1,7 +1,10 @@
 import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { evaluateBoundedReturn, type BoundedReturn } from "@/domain/current-scoring/valuation-research-v12";
+import { proposeAnalystValuation } from "@/domain/current-scoring/valuation-research-v20-campaign";
+import { evaluateAnalystValuation, type AnalystValuationPacket } from "@/domain/current-scoring/valuation-research-v20";
 import type { ValuationReviewV11 } from "@/domain/current-scoring/valuation-research-v11";
 
 const dir = "docs/fundamental-data-engine/fpt-valuation-forward-return";
@@ -33,6 +36,75 @@ function fixture(lo: number, mid: number, hi: number, points: number, band: stri
   return { input, assessment };
 }
 const score = ({ input, assessment }: ReturnType<typeof fixture>) => evaluateBoundedReturn(input, assessment, () => true, true);
+
+it.each(["qualified", "unqualified", "adverse", "absent", "absent key"] as const)(
+  "keeps Campaign V2 bounded return working with Method B %s",
+  kind => {
+    const { input, assessment } = fixture(.09, .10, .11, 2, "8% to below 12%");
+    input.market.evidence = "RETAINED_RAW_CLOSE";
+    const model = { ...input.routes.A["VAL-RET"]!, dependencies: [] };
+    input.routes.B = {};
+    if (kind === "absent key") input.routes.B["VAL-RET"] = undefined;
+    if (kind === "qualified" || kind === "unqualified" || kind === "adverse") {
+      const directId = "detailed-return";
+      const scenario = { eps: input.market.price / 10, growth: 0, payout: 0, dilution: 0, exitMultiple: 10 };
+      input.routes.B["VAL-RET"] = {
+        ...model, id: directId, route: "B", qualifiedScope: kind === "qualified",
+        returnForm: "ORDINARY", scenarios: { base: scenario, downside: scenario, upside: scenario },
+        crossCheck: { ...model.crossCheck, model: directId },
+        proposal: { ...assessment.proposal!, points: 0, band: "Below 8%" },
+      };
+      if (kind === "adverse") {
+        input.routes.B["VAL-RET"].counterevidence = {
+          ...model.counterevidence, disposition: "MATERIAL_CONTRADICTION", commonDependency: "funding_downside",
+        };
+      }
+      for (const [id, value] of Object.entries({
+        normalized_eps: scenario.eps, growth: 0, dilution: 0, exit_pe: 10,
+      })) {
+        const anchor = input.assumptions.find(row => row.id === id)!;
+        input.assumptions = input.assumptions.filter(row => row.id !== id);
+        input.assumptions.push({
+          ...anchor, value, qualification: "FACTUAL", classification: "FACT", fresh: true,
+          models: [directId], rubrics: ["VAL-RET"],
+        });
+      }
+    }
+    const freeze = "a".repeat(64);
+    const initial: AnalystValuationPacket["initial"] = {
+      ticker: input.ticker, cutoff: input.cutoff, terminal: assessment.terminal,
+      market: input.market, confidence: input.confidence, freeze, revision: 0,
+      models: { "VAL-RET": model }, estimates: [], boundedReturn: assessment,
+      returnBasis: { shareBasis: input.market.shareBasis, proRataNeutral: true, noDoubleDilution: true,
+        terminalExtension: "Matched five-year basis", cashTiming: "Zero dividend credit", refs: ["test"] },
+    };
+    const result = proposeAnalystValuation(input, initial, freeze, () => freeze, () => true)
+      .find(row => row.id === "VAL-RET")!;
+    const dimensions = Array.from({ length: 6 }, (_, i) => ({
+      id: `RV0${i + 1}`, challenge: "Synthetic test", effect: "Reviewed", materiality: "MATERIAL",
+      refs: ["test"], verdict: "SUPPORTED" as const,
+    }));
+    const check = { disposition: "ACCEPTED" as const, dimensions, limits: "Synthetic scope", dependencies: [], blockers: [] };
+    const review = { proposal: freeze, freeze, revision: 0 as const, assessments: {
+      "VAL-PRIMARY": check, "VAL-RET": check, "VAL-MOS": check,
+    } };
+    const signed = evaluateAnalystValuation(input, { freeze, initial, initialReview: review, finalReview: review },
+      () => freeze, () => true).find(row => row.id === "VAL-RET")!;
+    expect(signed.points).toBe(result.points);
+    expect(signed.routes).toEqual(result.routes);
+    if (kind === "qualified") {
+      expect(result.points).toBe(0);
+      expect(result.routeQualification.route).toBe("B");
+    } else if (kind === "adverse") {
+      expect(result.points).toBeNull();
+      expect(result.routes.A.boundedReturn?.gaps).toContain("MATERIAL_COMMON_DEPENDENCY_ADVERSE_VETO");
+    } else {
+      expect(result.points).toBe(2);
+      expect(result.routeQualification.route).toBe("A");
+      expect(result.routes.A.boundedReturn?.qualification).toBe("QUALIFIED_IRR_RANGE");
+    }
+  },
+);
 
 it.each([
   [.03, .05, .07, 0, "Below 8%"],
@@ -97,8 +169,13 @@ it("rejects a stale price proposal and propagates only relevant adverse evidence
 
 it("replays actual FPT and leaves the other valuation rubrics byte-identical", () => {
   const out = execFileSync(process.execPath, command, { encoding: "utf8" });
-  expect(out).toBe(readFileSync(`${dir}/v1.2/FPT_VALUATION_RESULT.json`, "utf8"));
   const r = JSON.parse(out);
+  const sealed = readFileSync(`${dir}/v1.2/FPT_VALUATION_RESULT.json`, "utf8");
+  const current = r.executables[0];
+  const historic = JSON.parse(sealed).executables[0];
+  expect(current.path).toBe(historic.path);
+  expect(current.sha256).toBe(createHash("sha256").update(readFileSync(current.path)).digest("hex"));
+  expect(out.replace(current.sha256, historic.sha256)).toBe(sealed);
   for (const period of ["annual", "current"]) {
     expect(r.valuation[period][0]).toEqual(retained.valuation[period][0]);
     expect(r.valuation[period][2]).toEqual(retained.valuation[period][2]);

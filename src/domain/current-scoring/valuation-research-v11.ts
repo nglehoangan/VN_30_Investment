@@ -139,6 +139,7 @@ export function evaluateValuationV11(input: ValuationReviewV11, usable: (ref: st
     const B = check("B"), A = check("A");
     const fallback = input.routes.A[id];
     const adverse = fallback && Object.values(input.routes.B).find(model => {
+      if (!model) return false;
       const counter = model.counterevidence;
       return model.cutoff === cutoff && model.route === "B" &&
         ["INVALIDATED", "MATERIAL_CONTRADICTION"].includes(counter.disposition) &&

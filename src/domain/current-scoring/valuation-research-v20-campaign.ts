@@ -38,6 +38,7 @@ export type AnalystValuationPacket = {
   freeze: string; initial: Proposal; initialReview: Review; revision?: Proposal; finalReview: Review;
 };
 const dimensions = ["RV01", "RV02", "RV03", "RV04", "RV05", "RV06"];
+const isRetainedOperand = (row: Assumption) => row.classification === "FACT" || row.classification === "DERIVED";
 const filled = (fields: string[]) => fields.every(field => typeof field === "string" && field.trim().length > 0);
 
 export function evaluateAnalystValuation(baseline: ValuationReviewV11, packet: AnalystValuationPacket,
@@ -80,7 +81,8 @@ function runValuation(baseline: ValuationReviewV11,
       const ids = proposal.estimates.filter(row => row.rubrics.includes(id)).map(row => row.id);
       return new Set(ids).size !== ids.length;
     }) ||
-      proposal.estimates.some(row => baseline.assumptions.some(source => source.id === row.id && source.classification === "FACT")) ?
+      proposal.estimates.some(row => baseline.assumptions.some(source => source.id === row.id && isRetainedOperand(source) &&
+        source.rubrics.some(rubric => row.rubrics.includes(rubric)))) ?
       ["DUPLICATE_ESTIMATE_OR_FACT_OVERRIDE"] : []),
   ];
   const assessed = (review: Review | undefined, product: Proposal, id: Id, initialPass: boolean) => {
@@ -124,7 +126,7 @@ function runValuation(baseline: ValuationReviewV11,
       ...(changedWithoutReview ? ["UNREQUESTED_MODEL_REVISION"] : []),
       ...(invalidReturnBasis ? ["INVESTOR_ENTITLEMENT_OR_TERMINAL_BASIS_UNQUALIFIED"] : []), ...(!validEstimates ? ["ANALYST_ESTIMATE_LINEAGE"] : []),
       ...(!m || !m.dependencies.every(key => estimateIds.has(key) ||
-        baseline.assumptions.some(row => row.id === key && row.classification === "FACT")) ? ["MODEL_DEPENDENCIES_UNBOUND"] : []),
+        baseline.assumptions.some(row => row.id === key && isRetainedOperand(row) && row.rubrics.includes(id))) ? ["MODEL_DEPENDENCIES_UNBOUND"] : []),
       ...(m?.method === "NORMALIZED_EARNINGS" && (m.valueRange || m.conservativeValue !== undefined) ?
         ["NORMALIZED_EARNINGS_OUTPUT_MUST_BE_CALCULATED"] : [])];
     const converted: Assumption[] = estimates.map(row => ({ ...row, classification: "ESTIMATE",
@@ -134,11 +136,17 @@ function runValuation(baseline: ValuationReviewV11,
       assumptions: [...baseline.assumptions.filter(row => !estimateIds.has(row.id)), ...converted],
       routes: { B: {}, A: { [id]: qualified } } };
     const a = evaluateValuationV11(candidate, usable, synthetic).find(row => row.id === id)!;
-    const bounded = id === "VAL-RET" && qualified && proposal.boundedReturn ?
-      evaluateBoundedReturn(candidate, proposal.boundedReturn, usable, synthetic) : null;
-    const fallback = bounded && a.points === null && bounded.points !== null ? bounded : a;
     const b = evaluateValuationV11({ ...baseline, routes: { A: {}, B: baseline.routes.B } },
       usable, synthetic).find(row => row.id === id)!;
+    const detailedReturn = baseline.routes.B["VAL-RET"];
+    // Carry detailed counterevidence into the fallback. Method B is selected
+    // above on its own inputs, so Method A estimates cannot qualify it here.
+    const bounded = id === "VAL-RET" && b.points === null && qualified && proposal.boundedReturn ?
+      evaluateBoundedReturn({ ...candidate, routes: { ...candidate.routes, B: {
+        ...baseline.routes.B,
+        ...(detailedReturn ? { "VAL-RET": { ...detailedReturn, proposal: undefined } } : {}),
+      } } }, proposal.boundedReturn, usable, synthetic) : null;
+    const fallback = bounded && a.points === null && bounded.points !== null ? bounded : a;
     const adverseCheck = evaluateValuationV11({ ...baseline,
       routes: { B: baseline.routes.B, A: { [id]: qualified } } }, usable, synthetic).find(row => row.id === id)!.routes.A;
     const veto = adverseCheck.adverseVeto;

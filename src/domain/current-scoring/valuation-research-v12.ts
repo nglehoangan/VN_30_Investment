@@ -46,8 +46,9 @@ function calculatePath(price: number, path: Path) {
 
 export function evaluateBoundedReturn(input: ValuationReviewV11, assessment: BoundedReturn,
   usable: (ref: string, cutoff: string, assumptionId?: string) => boolean, synthetic = false) {
+  const direct = input.routes.B["VAL-RET"];
   const legacy = evaluateValuationV11({ ...input, routes: {
-    B: { "VAL-RET": input.routes.B["VAL-RET"] },
+    B: direct ? { "VAL-RET": direct } : {},
     A: { "VAL-RET": input.routes.A["VAL-RET"] },
   } }, usable, synthetic).find(row => row.id === "VAL-RET")!;
   const { cutoff, market } = input;
@@ -78,6 +79,7 @@ export function evaluateBoundedReturn(input: ValuationReviewV11, assessment: Bou
   if (!assessment.investorEntitlement.comparableBasis || !assessment.investorEntitlement.noDoubleDilution ||
       !assessment.investorEntitlement.rationale.trim()) gaps.push("INVESTOR_ENTITLEMENT_OR_DILUTION_UNALIGNED");
   const crossCheckAdverse = Object.values(input.routes.B).find(model => {
+    if (!model) return false;
     const e = model.counterevidence;
     return model.cutoff === cutoff && model.route === "B" && e.commonDependency &&
       (required.has(e.commonDependency) || rows[e.commonDependency]?.material) &&

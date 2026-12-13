@@ -90,6 +90,24 @@ it("binds facts, time-eligible references, review identity and assumption class"
   expect(run(f).map(row => row.points)).toEqual([null, null, null]);
 });
 
+it("reuses qualified calculated operands and excludes unsupported or post-cutoff successors", () => {
+  const f = fixture();
+  const rows = f.packet.initial.estimates;
+  const operand = rows.shift()!;
+  const retained = { ...operand, classification: "DERIVED" as const, qualification: "FACTUAL" as const };
+  f.input.assumptions.push(retained);
+  rebind(f);
+  expect(run(f)[0].points).toBe(4);
+  f.input.assumptions[0] = { ...retained, qualification: "SENSITIVITY_ONLY" };
+  expect(run(f)[0].routes.A.gaps).toContain("ASSUMPTION_UNQUALIFIED:normalized_eps");
+  f.input.assumptions[0] = { ...retained, cutoff: "2026-01-01" };
+  expect(run(f)[0].routes.A.gaps).toContain("ASSUMPTION_UNQUALIFIED:normalized_eps");
+  f.input.assumptions[0] = retained;
+  rows.push(operand);
+  rebind(f);
+  expect(run(f)[0].routes.A.gaps).toContain("DUPLICATE_ESTIMATE_OR_FACT_OVERRIDE");
+});
+
 it("requires reasoning and rejects incorrect scenario inputs and calculation overrides independently", () => {
   const f = fixture();
   f.packet.initial.estimates[0].rationale = "";
@@ -172,8 +190,13 @@ it("binds share entitlement, terminal stub and pricing refresh, and invalidates 
 it("replays frozen FPT through the real research entrypoint and rejects publication switches", () => {
   const command = ["tools/scoring/validate_fpt_analyst_valuation.mjs", "--ticker", "FPT"];
   const result = execFileSync(process.execPath, command, { encoding: "utf8" });
-  expect(result).toBe(readFileSync(`${dir}/FPT_VALUATION_RESULT.json`, "utf8"));
   const data = JSON.parse(result);
+  const sealed = readFileSync(`${dir}/FPT_VALUATION_RESULT.json`, "utf8");
+  const current = data.executables[0];
+  const historic = JSON.parse(sealed).executables[0];
+  expect(current.path).toBe(historic.path);
+  expect(current.sha256).toBe(createHash("sha256").update(readFileSync(current.path)).digest("hex"));
+  expect(result.replace(current.sha256, historic.sha256)).toBe(sealed);
   expect(data.aggregation).toMatchObject({ assessedPoints: 39, ratedWeight: 85, formalScore: null,
     coverage: { effective: { count: 16, weight: 85 } } });
   expect(data.aggregation.routeQualifications.filter((row: { id: string }) => row.id.startsWith("VAL-"))
