@@ -121,7 +121,7 @@ def prepare_research(raw, universe, financial_index=None):
 
 
 
-def run_financial_research(raw, universe, store, index, *, prior=None, assess=None, verified=None, applicable=None,
+def run_financial_research(raw, universe, store, index=None, *, prior=None, assess=None, verified=None, applicable=None,
                            native_bundle=None):
     """Run FR checkpoints through the sequential queue and existing trusted adapters.
 
@@ -132,6 +132,14 @@ def run_financial_research(raw, universe, store, index, *, prior=None, assess=No
         raise ValueError('FR_ISOLATED_RESEARCH_SCOPE_REQUIRED')
     if raw.get('parameters', {}).get('validationMode') or raw.get('parameters', {}).get('rubric'):
         raise ValueError('FR_FULL_RESEARCH_CONTEXT_REQUIRED')
+    if index is None:
+        if native_bundle is None:
+            raise ValueError('FR_DISCLOSURE_INDEX_REQUIRED')
+        registration = json.loads(pinned(ROOT, native_bundle))
+        source = registration.get('disclosureIndex')
+        if source is None:
+            raise ValueError('FR_DISCLOSURE_INDEX_REQUIRED')
+        index = json.loads(pinned(ROOT, source))
     planned = prepare_research(raw, universe, index)
     bound = {**raw, 'parameters': {**raw.get('parameters', {}), 'financialIndexSha256': digest(index)}}
     plan = planned['financialReporting']['plan']

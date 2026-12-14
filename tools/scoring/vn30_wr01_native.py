@@ -5,7 +5,7 @@ from pathlib import Path
 
 from tools.maintenance.common import digest_json, sha256_file
 from tools.scoring.delegated_approval import require, verify_signature
-from control import ROOT, pinned
+from control import ROOT, pinned, read
 from runtime import SG01_CONTRACT
 
 MODULES = {
@@ -77,7 +77,7 @@ def exact_alternates(receipts, matrix, registry):
 
 
 def execute(freeze, owner, inputs, *, recheck, lease, reviewer=None, reviewer_key=None, reviewer_key_hash=None,
-            proposal_only=False, prospective_lifecycle=None):
+            proposal_only=False, prospective_lifecycle=None, dated_workpaper=None):
     """Return native receipts or explicit dependencies, with no synthesized economic judgments."""
     policy = json.loads(pinned(ROOT, SG01_CONTRACT))
     catalog_pin = policy["wr01"]["researchCatalog"]
@@ -94,6 +94,16 @@ def execute(freeze, owner, inputs, *, recheck, lease, reviewer=None, reviewer_ke
             require(source in freeze["dependencies"][rubric], "WR01_NATIVE_INPUT_NOT_FROZEN")
             source_pin = freeze["sources"][source]["pin"]
         packet = json.loads(pinned(ROOT, source_pin))
+        if dated_workpaper is not None:
+            require(proposal_only and len(inputs) == 1 and source_pin == dated_workpaper,
+                    "FR_WORKPAPER_SCOPE")
+            require(packet["contract"] == "vn30-fr-dated-analyst-workpaper-v1" and
+                    packet["identity"]["ticker"] == freeze["identity"]["ticker"] and
+                    packet["identity"]["sector"] == freeze["identity"]["sector"] and
+                    packet["author"] == owner, "FR_WORKPAPER_IDENTITY")
+            assessment = packet["checkpoints"][freeze["identity"]["cutoff"]][rubric]["assessment"]
+            packet = {"contract": "vn30-wr01-native-input-v1", "identity": freeze["identity"],
+                      "author": owner, "rubric": rubric, "assessment": assessment}
         family = rubric.split("-")[0]
         compound = family in GROUPS
         fields = {"contract", "identity", "author", "rubric", "assessment"}
@@ -292,6 +302,29 @@ class FinancialNativeAdapter:
         self.lease = None
         self.verified_rows = {}
         self.history_errors = []
+        self.predecessors = self.discover_predecessors()
+        self.workpaper_pin = self.bundle.get("datedWorkpaper")
+        self.workpaper = json.loads(pinned(ROOT, self.workpaper_pin)) if self.workpaper_pin else None
+
+    def discover_predecessors(self):
+        """Use the existing authorized acceptance register before Analyst-provided bindings."""
+        from tools.scoring.vn30_research_worker import WR01
+
+        registry = read(WR01 / "RESEARCH_EXECUTION_AUTHORIZATIONS.json")
+        rows = {}
+        for pin in registry.get("financialPredecessorAcceptances", []):
+            acceptance = json.loads(pinned(ROOT, pin))
+            if acceptance.get("identity") != {
+                key: self.bundle["identity"][key] for key in ("ticker", "sector", "securityId")
+            }:
+                continue
+            rubric = acceptance["rubric"]
+            require(rubric in MODULES, "FR_REGISTERED_PREDECESSOR_RUBRIC")
+            rows.setdefault(rubric, []).append({
+                "acceptance": pin, "proposal": acceptance["proposal"], "review": acceptance["review"],
+                "signedProposals": acceptance["signedProposals"],
+            })
+        return rows
 
     def recheck(self):
         pinned(ROOT, self.pin)
@@ -301,6 +334,15 @@ class FinancialNativeAdapter:
 
         at = entry["date"]
         binding = self.bundle["inputs"].get(at, {}).get(rubric)
+        workpaper_pin = None
+        if binding is None and self.workpaper:
+            row = self.workpaper["checkpoints"].get(at, {}).get(rubric)
+            if row is not None:
+                if not row.get("assessment"):
+                    return {"status": "OPEN", "points": None, "reason": row["reason"],
+                            "workpaper": self.workpaper_pin}
+                binding = {"input": self.workpaper_pin, "sources": row["sources"]}
+                workpaper_pin = self.workpaper_pin
         if binding is None:
             return {"status": "OPEN", "points": None, "reason": "FR_DATED_NATIVE_INPUT_UNBOUND"}
         request = {**self.context["request"], "referenceDate": at}
@@ -311,13 +353,13 @@ class FinancialNativeAdapter:
             evidence = campaign_evidence(grant, {"request": request}, rubric, binding["sources"])
             receipt = execute(evidence, self.bundle["analyst"], {rubric: binding["input"]},
                               recheck=self.recheck, lease=self.lease, proposal_only=True,
-                              prospective_lifecycle=financial_lifecycle_pins())[rubric]
+                              prospective_lifecycle=financial_lifecycle_pins(), dated_workpaper=workpaper_pin)[rubric]
         except (KeyError, TypeError, ValueError, OSError) as error:
             return {"status": "OPEN", "points": None, "reason": str(error)}
         native = receipt.get("output", {})
         if native.get("points") is not None and binding.get("acceptance"):
             try:
-                accepted = self._accepted(rubric, binding["acceptance"])
+                accepted = self.verify_predecessor(rubric, binding["acceptance"])
                 proposal = json.loads(pinned(ROOT, accepted["evidence"]))
                 require(accepted["cutoff"] == at and proposal["receipt"]["inputHash"] == receipt["inputHash"]
                         and accepted["points"] == native["points"]
@@ -331,7 +373,7 @@ class FinancialNativeAdapter:
                 "reason": ("FR_INDEPENDENT_ACCEPTANCE_REQUIRED" if native.get("points") is not None else
                            receipt.get("reason", "FR_NATIVE_ECONOMIC_QUALIFICATION_REQUIRED"))}
 
-    def _accepted(self, rubric, evidence):
+    def verify_predecessor(self, rubric, evidence):
         from tools.scoring import vn30_campaign_review as campaign
         from tools.scoring import vn30_research_worker as worker
 
@@ -371,9 +413,11 @@ class FinancialNativeAdapter:
 
     def prior(self, rubric, at):
         rows = []
-        for candidate in self.bundle.get("acceptedPredecessors", {}).get(rubric, []):
+        candidates = (self.predecessors.get(rubric, []) +
+                      self.bundle.get("acceptedPredecessors", {}).get(rubric, []))
+        for candidate in {digest_json(row): row for row in candidates}.values():
             try:
-                row = self._accepted(rubric, candidate)
+                row = self.verify_predecessor(rubric, candidate)
                 if row["acceptedOn"] <= at:
                     self.verified_rows[row["id"]] = row
                     rows.append(row)

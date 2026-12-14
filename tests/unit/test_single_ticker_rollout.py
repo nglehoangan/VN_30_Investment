@@ -397,9 +397,6 @@ class FinancialNativeIntegrationTests(unittest.TestCase):
 
             retained = ROOT / 'outputs/vn30-rollout/acceptance/mbb-2026-11-30/MBB_FH-BS_CAMPAIGN_NATIVE_INPUT_04.json'
             assessment = read(retained)['assessment']
-            native = write('input.json', {'contract': 'vn30-wr01-native-input-v1', 'author': 'Codex',
-                                         'rubric': 'FH-BS', 'identity': {**identity, 'cutoff': at},
-                                         'assessment': assessment})
             filing = ROOT / 'data/manual-download/MBB/MBB__BCTC__2026-Q3__CONSOLIDATED__bd5b2bad6c4c.pdf'
             capital = ROOT / 'data/manual-extracted-pdf/notes/MBB.json'
             def evidence(path, period, published, locator):
@@ -407,11 +404,16 @@ class FinancialNativeIntegrationTests(unittest.TestCase):
                         'scope': 'CONSOLIDATED', 'unit': 'TEXT_AND_REPORTED_UNITS', 'locator': locator,
                         'sourcePolicy': 'QUALIFIED_PUBLIC_RESEARCH', 'qualificationBasis': 'Retained issuer filing.',
                         'qualification': 'QUALIFIED_PUBLIC_RESEARCH', 'pin': pin(path)}
-            manifest = write('bundle.json', {'contract': 'vn30-fr-native-inputs-v1', 'identity': identity,
-                'indexHash': digest(index), 'analyst': 'Codex', 'inputs': {at: {'FH-BS': {'input': native,
+            workpaper = write('workpaper.json', {
+                'contract': 'vn30-fr-dated-analyst-workpaper-v1', 'identity': identity, 'author': 'Codex',
+                'checkpoints': {at: {'FH-BS': {'assessment': assessment,
                     'sources': {'Q3': evidence(filing, '2026-09-30', at, 'physical pages 3–4, 31–34'),
-                                'FYCAR': evidence(capital, '2025-12-31', '2026-05-26', '/documents/16/pages/4')}}}}})
-            result = run_financial_research(raw, universe, store, index, native_bundle=manifest)
+                                'FYCAR': evidence(capital, '2025-12-31', '2026-05-26', '/documents/16/pages/4')}}}},
+            })
+            manifest = write('bundle.json', {'contract': 'vn30-fr-native-inputs-v1', 'identity': identity,
+                'indexHash': digest(index), 'disclosureIndex': write('index.json', index),
+                'analyst': 'Codex', 'inputs': {}, 'datedWorkpaper': workpaper})
+            result = run_financial_research(raw, universe, store, native_bundle=manifest)
             self.assertEqual(result['status'], 'COMPLETED', result)
             trace = result['evidence'][0]['report']
             first = next(row for row in trace['checkpoints'][0]['rows'] if row['rubric'] == 'FH-BS')
@@ -420,6 +422,12 @@ class FinancialNativeIntegrationTests(unittest.TestCase):
             self.assertEqual(first['disposition'], 'OPEN')
             self.assertIsNone(first['effective'])
             self.assertEqual(sum(row['weight'] for row in trace['rows']), 100)
+            from tools.scoring.vn30_campaign_review import financial_review_subject
+            package = financial_review_subject(trace, read(Path(docs) / 'bundle.json'), at,
+                                               analyst='Codex', reviewer='Independent Reviewer')
+            self.assertEqual(package['proposalScope'], ['FH-BS'])
+            self.assertEqual(package['status'], 'AWAITING_REGISTERED_INDEPENDENT_REVIEW')
+
 
     def test_prospective_wr01_requires_exact_fr_receipt(self):
         from tools.scoring.vn30_research_worker import financial_trace

@@ -334,3 +334,39 @@ def finalize_package(store, scorecard, state, proposals):
         os.replace(staged, target)
     finally:
         staged.unlink(missing_ok=True)
+
+
+def financial_review_subject(report, bundle, cutoff, *, analyst, reviewer):
+    """Build one unsigned review subject from native FR proposal receipts."""
+    require(analyst and reviewer and analyst != reviewer, "CAMPAIGN_REVIEW_ROLES_REQUIRED")
+    checkpoint = next((row for row in report["checkpoints"] if row["date"] == cutoff), None)
+    require(checkpoint is not None, "FR_REVIEW_CHECKPOINT_REQUIRED")
+    proposals = {}
+    for row in checkpoint["rows"]:
+        current = row.get("current") or {}
+        native = current.get("native") or {}
+        if row["rubric"] not in checkpoint["rubrics"] or native.get("status") != "NATIVE_NUMERIC":
+            continue
+        outcome = native["output"]
+        require(row["assessmentId"] == checkpoint["assessmentId"] and
+                outcome["rubricId"] == row["rubric"] and native["outputHash"] == digest(outcome) and
+                type(outcome["points"]) is int and 0 <= outcome["points"] <= row["weight"],
+                "FR_REVIEW_NATIVE_PROPOSAL_BINDING")
+        for code in native["modulePins"]:
+            pinned(worker.ROOT, code)
+        pinned(worker.ROOT, native["source"])
+        require(sha256_file(worker.ROOT / "tools/scoring/vn30_wr01_native.mjs") == native["runnerHash"],
+                "FR_REVIEW_NATIVE_RUNNER_DRIFT")
+        artifact = {"rubric": row["rubric"], "weight": row["weight"], "assessmentId": row["assessmentId"],
+                    "source": native["source"], "native": native}
+        proposals[row["rubric"]] = {"proposalHash": digest(artifact), **artifact}
+    require(proposals, "FR_REVIEW_NATIVE_PROPOSALS_REQUIRED")
+    return {"contract": "vn30-fr-independent-review-subject-v1", "scope": "ISOLATED_RETROSPECTIVE_RESEARCH",
+            "identity": {**bundle["identity"], "cutoff": cutoff}, "requestedFRCutoff": report["cutoff"],
+            "frCheckpoint": checkpoint["assessmentId"], "disclosureIndexHash": bundle["indexHash"],
+            "disclosureEvents": checkpoint["events"], "analyst": analyst, "reviewer": reviewer,
+            "status": "AWAITING_REGISTERED_INDEPENDENT_REVIEW", "proposalScope": sorted(proposals),
+            "proposals": proposals,
+            "reviewRequirements": {"checks": sorted(worker.CHECKS), "exactProposalHash": True,
+                                   "independentSignature": True, "registeredReviewerKey": True,
+                                   "recordActualAcceptanceDate": True, "productionAuthority": False}}

@@ -222,6 +222,126 @@
       "dependencies": "Review owning source and exact receipts. Preserve historical artifact identities and policy boundaries.",
       "verification": "Reproduced with same normalized diagnostic on both isolated repository runs on 2026-12-05.",
       "originalReference": "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/RG_RISK_FINAL_REMEDIATION_VALIDATION.md#full-repository-failure-differential"
+    },
+    {
+      "id": "SG01_NATIVE_CATALOG_PIN_DRIFT",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "REPRODUCED_PRE_EXISTING",
+      "description": "Historical SG-01 readiness catalog rejects the retained WP5 and shared effective-score module pins. Preserve the historical catalog; register any successor separately.",
+      "verification": {
+        "date": "2026-12-14",
+        "baseline": "bc28b3f5 prior FR closure reported the same issue",
+        "check": "test_single_ticker_rollout.RolloutTests.test_bank_readiness_reuses_checkpoint_and_keeps_authority_separate",
+        "result": "UNIVERSE_SOURCE_HASH_MISMATCH"
+      }
+    },
+    {
+      "id": "VNM_RETAINED_EVIDENCE_PIN_DRIFT",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "REPRODUCED_PRE_EXISTING",
+      "description": "Historical VNM verification still reports a single scoring evidence source pin mismatch.",
+      "verification": {
+        "date": "2026-12-14",
+        "baseline": "bc28b3f5 prior FR closure reported the same issue",
+        "check": "docs/fundamental-data-engine/vnm-complete-scorecard/2026-11-11/validate.py",
+        "result": "src/domain/scoring/evidence.ts"
+      }
+    },
+    {
+      "id": "FPT_COMPANY_EXECUTABLE_AUTHORITY_DRIFT",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "REPRODUCED_PRE_EXISTING",
+      "description": "Existing FPT Company Assessment release fixture fails the exact executable Owner subject check; retained accepted publication must remain untouched.",
+      "verification": {
+        "date": "2026-12-14",
+        "baseline": "bc28b3f5 prior FR closure reported the same issue",
+        "check": "test_vn30_company_assessment_release.CompanyRelease.test_actual_packet_storage_catalog_read_and_revocation",
+        "result": "COMPANY_EXACT_OWNER_APPROVAL_REQUIRED"
+      }
+    },
+    {
+      "id": "TCB_PARTIAL_METHODOLOGY_CONFLICT",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "REPRODUCED_PRE_EXISTING",
+      "description": "Existing TCB isolated partial materialization fixture fails on stored methodology identity. The economic replay remains a different check.",
+      "verification": {
+        "date": "2026-12-14",
+        "baseline": "bc28b3f5 prior FR closure reported the same issue",
+        "check": "test_partial_company_assessment.PartialCompanyAssessmentTests.test_immutable_partial_release_with_isolated_exact_authorities",
+        "result": "COMPANY_METHODOLOGY_CONFLICT"
+      }
+    },
+    {
+      "id": "ACB_ADMISSION_CLOCK_TYPE",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "REPRODUCED_PRE_EXISTING",
+      "description": "Repository typecheck retains two Clock/Instant type errors in the ACB admission adapter at lines 73 and 97.",
+      "verification": {
+        "date": "2026-12-14",
+        "baseline": "bc28b3f5 prior FR closure reported the same issue",
+        "check": "app/server/acb-bank-admission.ts",
+        "result": "TS2345 / TS2322"
+      }
+    },
+    {
+      "id": "FR_UNIVERSAL_DISCLOSURE_DISCOVERY",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "DEFERRED",
+      "description": "Discover issuer disclosures with qualified publication chronology, restatement identity and holiday-aware cutoff for every supported sector.",
+      "dependencies": "Existing FR01–FR12 mandatory enforcement and sector contracts.",
+      "origin": {
+        "ticker": "MBB",
+        "cutoff": "2026-11-30",
+        "recordedOn": "2026-12-14"
+      }
+    },
+    {
+      "id": "FR_UNIVERSAL_NATIVE_INPUT_PREPARATION",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "DEFERRED",
+      "description": "Prepare native financial workpapers from qualified retained data across approved sector routes under the existing runner.",
+      "dependencies": "Existing FR01–FR12 mandatory enforcement and sector contracts.",
+      "origin": {
+        "ticker": "MBB",
+        "cutoff": "2026-11-30",
+        "recordedOn": "2026-12-14"
+      }
+    },
+    {
+      "id": "FR_UNIVERSAL_ACCEPTANCE_AND_INHERITANCE",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "DEFERRED",
+      "description": "Validate sector-wide signed acceptance, exact predecessor scope, evidence chronology and applicability with retained replays.",
+      "dependencies": "Existing FR01–FR12 mandatory enforcement and sector contracts.",
+      "origin": {
+        "ticker": "MBB",
+        "cutoff": "2026-11-30",
+        "recordedOn": "2026-12-14"
+      }
+    },
+    {
+      "id": "FR_PROSPECTIVE_COMPANY_RECEIPT_INTEGRATION",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "DEFERRED",
+      "description": "Complete prospective trusted receipt registration and end-to-end Company Assessment consumption using an eligible signed issuer receipt.",
+      "dependencies": "Existing FR01–FR12 mandatory enforcement and sector contracts.",
+      "origin": {
+        "ticker": "MBB",
+        "cutoff": "2026-11-30",
+        "recordedOn": "2026-12-14"
+      }
+    },
+    {
+      "id": "FR_UNIVERSAL_ENFORCEMENT_VALIDATION",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "DEFERRED",
+      "description": "Verify FR01–FR12 on all prospective execution paths and prove fail-closed behavior while keeping historical executable pins and publications intact.",
+      "dependencies": "Existing FR01–FR12 mandatory enforcement and sector contracts.",
+      "origin": {
+        "ticker": "MBB",
+        "cutoff": "2026-11-30",
+        "recordedOn": "2026-12-14"
+      }
     }
   ]
 }

@@ -11,6 +11,48 @@ from vn30_company_assessment import PURPOSE, candidate, executable_proposal, rev
 SECTOR_PROFILES = {'BANK': 'CURRENT_BANK_DATASET'}
 
 
+
+def prepare_financial_profile(identity, registration):
+    """Read the exact server-registered FR input for Company Assessment review."""
+    from tools.scoring.annual_reassessment import require_financial_execution
+    from tools.scoring.vn30_wr01_native import FinancialNativeAdapter
+
+    research = registration["financialResearchIdentity"]
+    require_identity = ("ticker", "cutoff", "sector", "securityId")
+    if any(research.get(key) != identity[key] for key in require_identity) or research.get("universe") != identity["universe"]:
+        raise ValueError("FR_COMPANY_RECEIPT_IDENTITY")
+    trace = require_financial_execution(research, registration.get("financialReporting"))
+    adapter = FinancialNativeAdapter({"request": {**identity, "referenceDate": identity["cutoff"]}},
+                                     trace["nativeBundle"])
+    rows = []
+    for row in trace["rows"]:
+        effective = row["effective"]
+        original = effective["original"] if effective else None
+        if original and (original["ticker"] != identity["ticker"] or original["sector"] != identity["sector"] or
+                         original["rubric"] != row["rubric"] or
+                         not original["cutoff"] <= original["acceptedOn"] <= identity["cutoff"] <= original["expiresOn"]):
+            raise ValueError("FR_COMPANY_EFFECTIVE_SCOPE_OR_EXPIRY")
+        if original:
+            if adapter.verify_predecessor(row["rubric"], original["binding"]) != original:
+                raise ValueError("FR_COMPANY_ACCEPTED_LINEAGE_BINDING")
+            if effective["basis"] == "INHERITED" and adapter.applicable(
+                original, row["rubric"], trace["checkpoints"][-1]
+            ) != "APPLICABLE":
+                raise ValueError("FR_COMPANY_INHERITED_APPLICABILITY_UNQUALIFIED")
+        rows.append({"id": row["rubric"], "weight": row["weight"], "disposition": row["disposition"],
+                     "effectivePoints": original["points"] if original else None, "effectiveLineage": effective})
+    from control import digest
+
+    subject = {"identity": identity, "financialReporting": registration["financialReporting"], "rubrics": rows}
+    rated = sum(row["weight"] for row in rows if row["effectivePoints"] is not None)
+    if not rated:
+        raise ValueError("FR_COMPANY_ACCEPTED_EFFECTIVE_COVERAGE_REQUIRED")
+    return {**identity, "profile": "FR_COMPANY_ASSESSMENT", "status": "FR_COMPANY_REVIEW_CANDIDATE",
+            "stage": "REVIEW", "candidate": subject, "candidateHash": digest(subject),
+            "ratedWeight": rated, "companyAssessmentScore": None,
+            "blockers": ["COMPANY_INDEPENDENT_FORMAL_REVIEW_REQUIRED",
+                         "COMPANY_EXACT_EXECUTABLE_OWNER_AUTHORIZATION_REQUIRED"]}
+
 def prepare_company(args):
     symbol, cutoff = ticker(args.ticker), day(args.cutoff)
     report = {'ticker': symbol, 'cutoff': cutoff, 'purpose': PURPOSE,
@@ -31,8 +73,11 @@ def prepare_company(args):
                 'reviewRequest': review_request(packet), 'executableProposal': executable_proposal(packet)}
     historical = (symbol, cutoff) in {('ACB', '2026-11-30'), ('TCB', '2026-11-30')}
     if not historical:
-        # This read-only entry point cannot confer trust on a caller's receipt.
-        # A future profile must bind FR in its authorized server registration.
+        from vn30_company_assessment_release import registry_entry
+
+        registered = registry_entry(symbol)
+        if registered and registered.get("cutoff") == cutoff and registered.get("profile") == "FR_COMPANY_ASSESSMENT":
+            return prepare_financial_profile(identity, registered)
         return {**identity, 'status': 'BLOCKED', 'stage': 'FINANCIAL_REPORTING',
                 'blockers': ['FR_COMPANY_TRUSTED_EXECUTION_RECEIPT_REQUIRED']}
     profile = SECTOR_PROFILES.get(request['sector'])
