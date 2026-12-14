@@ -8,6 +8,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Owner financial reporting baseline and incremental scoring (2026-12-14)
+
+Apply [FR01–FR12](docs/03%20SCORING/FINANCIAL_REPORTING_BASELINE_AND_INCREMENTAL_SCORING.md) to every prospective VN30 assessment. Discover an eligible reporting baseline, progress through public disclosures in date order, and evaluate historical applicability for each unresolved rubric. Use the rollout coordinator and existing rubric services. Preserve exact historical replay, review, authority and publication contracts.
+
 ## Owner single-ticker architecture amendment (2026-11-18)
 
 - Every ticker-processing Skill invocation accepts exactly one required ticker. Reject ALL, wildcard, arrays, joined symbols and repeated ticker arguments. Use `skills/vn30-rollout-orchestrator/references/single-ticker-contract.md` and its prepare guard with a pinned VN30 universe version/reference date.

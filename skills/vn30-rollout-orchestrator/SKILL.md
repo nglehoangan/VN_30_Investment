@@ -5,6 +5,9 @@ description: Plan a versioned VN30 rollout and coordinate exactly one ticker Ski
 
 # Sequential VN30 rollout
 
+For all prospective full scoring assessments apply the mandatory [FR01–FR12 financial reporting baseline and incremental scoring](../../docs/03%20SCORING/FINANCIAL_REPORTING_BASELINE_AND_INCREMENTAL_SCORING.md). Keep scoped diagnostics and exact retained replays under their existing contracts.
+
+
 Use for a requested list/universe rollout, not as a batch argument to a ticker-processing Skill. Existing corpus rebuilders, PDF queues and portfolio/DCA workflows are not substitutes for this execution queue.
 
 Read [single-ticker contract](references/single-ticker-contract.md) for invocation and identity rules; read [queue contract](references/queue-contract.md) for dispatch, persistence and recovery. Reuse the existing execution Skills and their fetching, sector analysis, valuation and admission logic. Structural N/R remediation is a read-only research stage with its own prepared identity.

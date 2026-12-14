@@ -1,6 +1,8 @@
 """Read-only SEGM v1.2 planning over pinned, reviewed evidence indexes."""
 
 from decimal import Decimal, InvalidOperation
+from hashlib import sha256
+from pathlib import Path
 import json
 from zoneinfo import ZoneInfo
 
@@ -305,3 +307,168 @@ def evaluate_annual(job, packet):
                      'reviewDependencies': sorted(DECISION_INPUTS | {'valuation', 'required_return'}), 'authorityEffect': 'NONE'},
         'authorityEffect': 'NONE', 'packetHash': digest(packet),
     }
+
+
+# FR01–FR12 orchestration. The existing host supplies scoped evidence and review
+# adapters. This layer selects checkpoints and preserves decisions and lineage.
+FINANCIAL_REPORT_KINDS = {'ANNUAL', 'QUARTERLY', 'INTERIM'}
+MARKET_SENSITIVE = {rubric for rubric, dependencies in RUBRIC_DEPENDENCIES.items() if 'price' in dependencies}
+FINANCIAL_REPORTING_POLICY = 'docs/03 SCORING/FINANCIAL_REPORTING_BASELINE_AND_INCREMENTAL_SCORING.md'
+
+
+def financial_reporting_plan(subject, index):
+    """Prepare the complete event order from a source-qualified disclosure index."""
+    require(index['ticker'] == subject['ticker'] and index['sector'] == subject['sector']
+            and index['cutoff'] == subject['referenceDate'], 'FR_INDEX_IDENTITY')
+    cutoff = day(index['cutoff'])
+    seen, eligible, excluded = set(), [], []
+    for event in index['events']:
+        identity = event['id']
+        require(identity and identity not in seen and event['source'], 'FR_EVENT_IDENTITY')
+        seen.add(identity)
+        kind = event['kind']
+        require(kind in FINANCIAL_REPORT_KINDS | {'MATERIAL_EVENT'}, 'FR_EVENT_KIND')
+        published = day(event['publishedOn']) if event.get('publishedOn') else None
+        period = day(event['periodEnd'])
+        dependencies = set(event['dependencies'])
+        require(dependencies <= KEYS, 'FR_UNKNOWN_DEPENDENCY')
+        require(not published or period <= published, 'FR_PUBLICATION_PRECEDES_EVENT')
+        if not published or published > cutoff or event['qualified'] is not True:
+            excluded.append({'id': identity, 'reason': 'AFTER_CUTOFF' if published and published > cutoff
+                             else 'DISCLOSURE_NOT_QUALIFIED'})
+            continue
+        eligible.append(event)
+    eligible.sort(key=lambda event: (event['publishedOn'], event['periodEnd'], event['id']))
+    reports = [event for event in eligible if event['kind'] in FINANCIAL_REPORT_KINDS]
+    reusable = [event for event in reports if event['id'] in index.get('acceptedBaselineReports', [])]
+    # A final FY is the normal opening reporting anchor. Interims are next in
+    # the chain, or the opening report if no eligible annual report exists.
+    choices = reusable or [event for event in reports if event['kind'] == 'ANNUAL'] or reports
+    baseline = max(choices, key=lambda event: (event['periodEnd'], event['publishedOn'], event['id']), default=None)
+    if baseline is None:
+        return {'baseline': None, 'checkpoints': [], 'excluded': excluded, 'blocker': 'FR_NO_ELIGIBLE_REPORT'}
+    checkpoints = [{
+        'date': baseline['publishedOn'], 'kind': 'BASELINE',
+        'events': [event for event in eligible if event['publishedOn'] == baseline['publishedOn']],
+        'rubrics': list(RUBRIC_DEPENDENCIES),
+    }]
+    for event in eligible:
+        if event['publishedOn'] <= baseline['publishedOn']:
+            continue
+        if checkpoints[-1]['date'] != event['publishedOn']:
+            checkpoints.append({'date': event['publishedOn'], 'kind': 'DISCLOSURE', 'events': [], 'rubrics': []})
+        checkpoints[-1]['events'].append(event)
+    if checkpoints[-1]['date'] != cutoff:
+        checkpoints.append({'date': cutoff, 'kind': 'FINAL', 'events': [], 'rubrics': []})
+    for entry in checkpoints[1:]:
+        changed = {dep for event in entry['events'] for dep in event['dependencies']}
+        entry['rubrics'] = [rubric for rubric, keys in RUBRIC_DEPENDENCIES.items() if changed.intersection(keys)]
+    # Refresh is required even when a market feed has no newly indexed event.
+    checkpoints[-1]['marketRefresh'] = sorted(MARKET_SENSITIVE)
+    checkpoints[-1]['rubrics'] = [rubric for rubric in RUBRIC_DEPENDENCIES
+                                  if rubric in checkpoints[-1]['rubrics'] or rubric in MARKET_SENSITIVE]
+    return {'baseline': baseline, 'checkpoints': checkpoints, 'excluded': excluded, 'blocker': None}
+
+
+def execute_financial_reporting(subject, plan, *, prior, assess, verified, applicable, checkpoint):
+    """Drive existing adapters one rubric at a time. Return a research trace."""
+    definitions = Path(__file__).resolve().parents[2] / METHODOLOGY
+    rubric_map = _rubrics({'path': METHODOLOGY, 'sha256': sha256(definitions.read_bytes()).hexdigest()})
+    if plan['blocker']:
+        return {'status': 'BLOCKED', 'reason': plan['blocker'], 'rows': [], 'checkpoints': []}
+    predecessor, history, invalidated, rows, lineage = None, {}, {}, {}, []
+
+    def usable(candidate, rubric, at):
+        if not candidate or candidate.get('ticker') != subject['ticker'] or candidate.get('sector') != subject['sector'] or candidate.get('rubric') != rubric:
+            return False
+        points = candidate.get('points')
+        return (
+            candidate.get('status') in {'CONFIRMED_CURRENT', 'PROVISIONAL'}
+            and type(points) is int and 0 <= points <= rubric_map[rubric]['max']
+            and all(candidate.get(key) for key in ('id', 'methodology', 'evidence', 'review', 'expiresOn', 'acceptedOn'))
+            and day(candidate['cutoff']) <= day(candidate['acceptedOn']) <= at <= day(candidate['expiresOn'])
+            and verified(candidate, rubric, at) is True
+        )
+
+    for entry in plan['checkpoints']:
+        at = entry['date']
+        assessment_id = digest({'subject': subject, 'checkpoint': entry, 'predecessor': predecessor})
+        for rubric in RUBRIC_DEPENDENCIES:
+            previous = rows.get(rubric)
+            candidates = history.setdefault(rubric, [])
+            disqualified = invalidated.setdefault(rubric, {})
+            if entry is plan['checkpoints'][0]:
+                accepted = [candidate for candidate in prior(rubric, at) if usable(candidate, rubric, at)]
+                candidates.extend(sorted(accepted, key=lambda row: (row['cutoff'], row['acceptedOn'], row['id']), reverse=True))
+            outcomes = []
+            effective = None
+            reused_baseline = False
+            if previous is None or rubric in entry['rubrics']:
+                if previous is None and candidates and applicable(candidates[0], rubric, entry) == 'APPLICABLE':
+                    current = candidates[0]
+                    reused_baseline = True
+                else:
+                    current = assess(rubric, entry, assessment_id, previous, tuple(candidates))
+                    if current and current.get('points') is not None and (
+                        current.get('cutoff') != at or not usable(current, rubric, at)
+                    ):
+                        current = {**current, 'status': 'OPEN', 'proposedPoints': current['points'],
+                                   'points': None, 'reason': 'FR_CURRENT_REVIEW_OR_APPLICABILITY_UNQUALIFIED'}
+                    if current and current.get('status') == 'N/R' and verified(current, rubric, at) is not True:
+                        current = {**current, 'status': 'OPEN', 'reason': 'FR_GENUINE_NR_REVIEW_REQUIRED'}
+            else:
+                current = previous['current']
+            if usable(current, rubric, at) and current['cutoff'] == at and rubric in entry['rubrics']:
+                effective = {'basis': current['status'], 'original': current}
+                if not candidates or candidates[0]['id'] != current['id']:
+                    candidates.insert(0, current)
+            else:
+                # Evaluate each predecessor, including on OPEN. A contradiction
+                # or invalidation is a stop, since older results may share it.
+                for candidate in candidates:
+                    if candidate['id'] in disqualified:
+                        outcomes.append({'id': candidate['id'], 'reason': disqualified[candidate['id']]})
+                        continue
+                    if not usable(candidate, rubric, at):
+                        outcomes.append({'id': candidate['id'], 'reason': 'EXPIRED_OR_UNVERIFIED'})
+                        continue
+                    decision = applicable(candidate, rubric, entry)
+                    require(decision in {'APPLICABLE', 'INCOMPATIBLE', 'CONTRADICTED', 'MATERIAL_INVALIDATION',
+                                         'REVIEW_REQUIRED', 'MARKET_RECALCULATION_REQUIRED'}, 'FR_APPLICABILITY_DISPOSITION')
+                    if rubric in entry.get('marketRefresh', []) and decision == 'APPLICABLE':
+                        decision = 'MARKET_RECALCULATION_REQUIRED'
+                    outcomes.append({'id': candidate['id'], 'reason': decision})
+                    if decision == 'APPLICABLE':
+                        effective = {'basis': 'INHERITED', 'original': candidate}
+                        break
+                    if decision in {'CONTRADICTED', 'MATERIAL_INVALIDATION'}:
+                        disqualified.update({row['id']: decision for row in candidates})
+                    if decision != 'INCOMPATIBLE':
+                        break
+            unaffected = previous is not None and rubric not in entry['rubrics']
+            rows[rubric] = {
+                'rubric': rubric, 'assessmentId': assessment_id, 'predecessor': predecessor,
+                'disposition': current.get('status', 'OPEN') if current else 'OPEN',
+                'current': current, 'effective': effective,
+                'historicalApplicability': outcomes,
+                'historicalApplicabilityStatus': ('EVALUATED' if outcomes else 'CURRENT_NUMERIC_PRECEDENCE'
+                                                  if effective else 'NO_ELIGIBLE_PREDECESSOR'),
+                'reuse': unaffected or reused_baseline,
+            }
+        state = {'assessmentId': assessment_id, 'predecessor': predecessor, **entry, 'rows': list(rows.values())}
+        checkpoint('FR_CHECKPOINT', state)
+        lineage.append(state)
+        predecessor = assessment_id
+    coverage = {basis: {'count': 0, 'points': 0, 'weight': 0} for basis in (
+        'CONFIRMED_CURRENT', 'PROVISIONAL', 'INHERITED', 'OPEN', 'N/R',
+    )}
+    for rubric, row in rows.items():
+        effective = row['effective']
+        basis = effective['basis'] if effective else 'N/R' if row['disposition'] == 'N/R' else 'OPEN'
+        coverage[basis]['count'] += 1
+        coverage[basis]['weight'] += rubric_map[rubric]['max']
+        if effective:
+            coverage[basis]['points'] += effective['original']['points']
+    return {'status': 'COMPLETE_TRACE', 'baseline': plan['baseline'], 'cutoff': subject['referenceDate'],
+            'checkpoints': lineage, 'rows': list(rows.values()), 'coverage': coverage,
+            'formalScore': None, 'rankingEligible': False}

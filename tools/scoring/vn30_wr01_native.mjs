@@ -66,6 +66,11 @@ function compoundRow(rows) {
   assert(row);
   const route = row.routeQualification?.route;
   const selected = route ? row.routes[route] : null;
+  if (row.provisionalForecast?.status === "PROVISIONAL") {
+    // The historical receipt contract cannot represent freshly provisional
+    // effective coverage. Keep it in the explicit research result.
+    return { ...row, points: null, rubricId: rubric, route, band: null };
+  }
   return { ...row, rubricId: rubric, route, band: selected?.band ?? selected?.model?.band ?? null };
 }
 

@@ -2,8 +2,9 @@ import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { evaluateAnalystValuation, type AnalystValuationPacket } from "@/domain/current-scoring/valuation-research-v20";
+import { evaluateAnalystValuation, reconcileValuationForecast, WP5_PROVISIONAL_AMENDMENT, type ForecastRoute, type AnalystValuationPacket } from "@/domain/current-scoring/valuation-research-v20";
 import type { ValuationReviewV11 } from "@/domain/current-scoring/valuation-research-v11";
+import { summarizeProvisionalForecastCoverage } from "@/domain/current-scoring/research-effective-score";
 
 const dir = "docs/fundamental-data-engine/fpt-valuation-forward-return/v2.0";
 const digest = (data: unknown) => createHash("sha256").update(JSON.stringify(data)).digest("hex");
@@ -223,3 +224,121 @@ it("invokes the native compound bridge on controlled fixture inputs", () => {
     expect(result.band).toBeTruthy();
   }
 }, 30_000);
+
+function forecastFixture(id: Id) {
+  const f = fixture();
+  const model = f.packet.initial.models[id]!;
+  delete f.packet.initial.models[id];
+  const candidate: ForecastRoute = {
+    model,
+    selection: { reference: "Conservative", rationale: reason, alternatives: reason,
+      counterevidence: reason, uncertainty: reason, fullQualificationGap: reason, refs,
+      plausibleBands: [model.proposal!.band], confidence: "LOW" },
+    applicability: { expiresOn: "2026-06-30", forecastThrough: "2030-12-31",
+      annualCutoff: "2026-12-31", triggers: ["Audited statements"] },
+  };
+  f.packet.initial.provisionalForecast = { amendment: WP5_PROVISIONAL_AMENDMENT, rows: { [id]: { A: candidate } } };
+  f.packet.forecastContext = { asOf: "2026-02-01", materialInvalidation: false };
+  const sign = (selected = candidate) => {
+    f.packet.initialReview.assessments[id].provisionalForecast = {
+      candidate: digest(selected), disposition: "ACCEPTED_WITH_LIMITATIONS", reviewedOn: "2026-01-15",
+    };
+    rebind(f);
+  };
+  sign();
+  return { f, candidate, sign };
+}
+
+it("keeps confirmed precedence and independently reviewed provisional zero separate from official scoring", () => {
+  const { f, candidate, sign } = forecastFixture("VAL-RET");
+  candidate.selection.plausibleBands.push("8% to below 12%");
+  const bandNames = ["Below 8%", "8% to below 12%"];
+  expect(candidate.selection.plausibleBands).toEqual(bandNames);
+  sign();
+  const accepted = run(f)[1];
+  expect(accepted.provisionalForecast).toMatchObject({ status: "PROVISIONAL", points: 0,
+    formalScore: null, rankingEligible: false, confidence: "LOW" });
+  candidate.selection.confidence = "HIGH";
+  sign();
+  expect(run(f)[1].provisionalForecast).toMatchObject({ points: 0, confidence: "HIGH" });
+  f.packet.initial.models["VAL-RET"] = candidate.model;
+  sign();
+  expect(run(f)[1]).toMatchObject({ points: 0 });
+  expect(run(f)[1].provisionalForecast).toBeUndefined();
+});
+
+it("requires independent review and expires or invalidates forecasts", () => {
+  const { f } = forecastFixture("VAL-MOS");
+  expect(run(f)[2].provisionalForecast).toMatchObject({ status: "PROVISIONAL", points: 1 });
+  f.packet.forecastContext!.asOf = "2026-07-01";
+  expect(run(f)[2].provisionalForecast?.status).toBe("OPEN");
+  f.packet.forecastContext!.asOf = "2026-02-01";
+  f.packet.forecastContext!.materialInvalidation = true;
+  expect(run(f)[2].provisionalForecast?.status).toBe("OPEN");
+  f.packet.forecastContext!.materialInvalidation = false;
+  delete f.packet.finalReview.assessments["VAL-MOS"].provisionalForecast;
+  expect(run(f)[2].provisionalForecast?.status).toBe("OPEN");
+});
+
+it("rejects arbitrary probabilities, unsupported assumptions and missing impairment review", () => {
+  const { f, candidate, sign } = forecastFixture("VAL-MOS");
+  Object.assign(candidate.selection, { probabilities: [0.8, 0.2] });
+  sign();
+  expect(run(f)[2].provisionalForecast?.gaps).toContain("A:REFERENCE_SCENARIO_UNQUALIFIED");
+  Reflect.deleteProperty(candidate.selection, "probabilities");
+  candidate.model.impairmentReviewed = false;
+  sign();
+  expect(run(f)[2].provisionalForecast?.status).toBe("OPEN");
+  candidate.model.impairmentReviewed = true;
+  f.packet.initial.estimates.find(value => value.rubrics.includes("VAL-MOS"))!.refs = ["outside-freeze"];
+  sign();
+  expect(run(f)[2].provisionalForecast?.status).toBe("OPEN");
+});
+
+it("tries provisional detailed B before bounded A and falls back only on a qualification gap", () => {
+  const id = "VAL-PRIMARY";
+  const { f, candidate, sign } = forecastFixture(id);
+  const detailed = structuredClone(candidate);
+  detailed.model.route = "B";
+  f.packet.initial.provisionalForecast!.rows[id]!.B = detailed;
+  sign();
+  expect(run(f)[0].provisionalForecast).toMatchObject({ status: "PROVISIONAL", route: "A", points: 4 });
+  const retained = f.packet.initial.estimates.filter(row => row.rubrics.includes(id));
+  f.packet.initial.estimates = f.packet.initial.estimates.filter(row => !row.rubrics.includes(id));
+  f.input.assumptions.push(...retained.map(row => ({ ...row, classification: "FACT" as const, qualification: "FACTUAL" as const })));
+  sign(detailed);
+  expect(run(f)[0].provisionalForecast).toMatchObject({ status: "PROVISIONAL", route: "B", points: 4 });
+  sign();
+  expect(run(f)[0].provisionalForecast?.status).toBe("OPEN");
+  f.input.routes.B[id] = { ...detailed.model, proposal: undefined, counterevidence: {
+    refs, disposition: "MATERIAL_CONTRADICTION", rationale: reason, commonDependency: "normalized_eps",
+  } };
+  sign(detailed);
+  expect(run(f)[0].provisionalForecast?.gaps).toContain("B:MATERIAL_COMMON_DEPENDENCY_ADVERSE_VETO");
+});
+
+it("reconciles comparable later actuals in a linked successor without amending the original forecast", () => {
+  const forecast = { proposalHash: "a".repeat(64), asOf: cutoff, periodEnd: "2026-12-31",
+    metric: "EPS", unit: "VND", basis: "ordinary", estimate: 100 };
+  const actual = { availableBy: "2027-03-31", periodEnd: forecast.periodEnd, metric: forecast.metric,
+    unit: forecast.unit, basis: forecast.basis, value: 95, ref: refs[0] };
+  const successor = { cutoff: "2027-03-31", assessmentHash: "b".repeat(64), explanation: reason };
+  expect(reconcileValuationForecast(forecast, actual, successor, ref => refs.includes(ref)))
+    .toMatchObject({ forecast, successor, error: -5 });
+  expect(reconcileValuationForecast(forecast, actual, { ...successor, cutoff: forecast.periodEnd }, () => true)).toBeNull();
+  expect(reconcileValuationForecast(forecast, { ...actual, basis: "diluted" }, successor, () => true)).toBeNull();
+});
+
+it("keeps proposals, accepted provisional coverage, official totals and rank distinct", () => {
+  const rows = [
+    { id: "VAL-PRIMARY", status: "CONFIRMED_CURRENT", points: 4 },
+    { id: "VAL-RET", status: "PROVISIONAL", points: 0, expiresOn: "2026-06-30", materialInvalidation: false },
+    { id: "VAL-MOS", status: "PROPOSED_ONLY", points: 1 },
+  ] as const;
+  expect(summarizeProvisionalForecastCoverage(rows, "2026-02-01")).toMatchObject({
+    confirmed: { weight: 8, points: 4 }, provisional: { weight: 8, points: 0 },
+    proposed: { weight: 4, points: 1 }, effective: { weight: 16, points: 4 },
+    formalScore: null, confirmedFullResearchScore: null, provisionalFullResearchScore: null, rankingEligible: false,
+  });
+  expect(summarizeProvisionalForecastCoverage(rows, "2026-07-01").effective.weight).toBe(8);
+});

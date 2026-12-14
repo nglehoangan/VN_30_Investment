@@ -9,6 +9,9 @@ from pathlib import Path
 from tempfile import gettempdir
 from control import ROOT, SKILLS, PURPOSES, Universe, Rollout, Worker, prepare, read, digest, pinned, ticker
 from membership_lifecycle import resolve_universe
+from tools.scoring.annual_reassessment import (
+    FINANCIAL_REPORTING_POLICY, execute_financial_reporting, financial_reporting_plan,
+)
 
 
 SG01_CONTRACT = {'path': 'docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_SG01_CONTRACT.json',
@@ -58,10 +61,16 @@ def prepare_sg01(raw, output):
     return output
 
 
-def prepare_research(raw, universe):
+def prepare_research(raw, universe, financial_index=None):
     output = prepare(raw, universe)
     params = raw.get('parameters', {})
     sector = raw.get('sector')
+    if raw['skill'] == 'equity-s1-s5-assessment' and not params.get('validationMode') and not params.get('rubric'):
+        output['financialReporting'] = {
+            'policy': FINANCIAL_REPORTING_POLICY, 'required': True,
+            'plan': financial_reporting_plan(output['request'], financial_index) if financial_index is not None else None,
+            'blocker': 'FR_DISCLOSURE_INDEX_REQUIRED' if financial_index is None else None,
+        }
     if params.get('validationMode') == 'SG01_SCOPE_PLAN':
         return prepare_sg01(raw, output)
     if params.get('validationMode') == 'UNIFIED_RESOLUTION_PLAN':
@@ -110,6 +119,37 @@ def prepare_research(raw, universe):
     output.update(operationKey=key, executionId='exec-' + key[:24])
     return output
 
+
+
+def run_financial_research(raw, universe, store, index, *, prior, assess, verified, applicable):
+    """Run FR checkpoints through the sequential queue and existing trusted adapters.
+
+    The host authenticates every adapter and the indexed evidence before invoking
+    this function. Queue results confer no assessment or publication authority.
+    """
+    if raw.get('skill') != 'equity-s1-s5-assessment' or raw.get('purpose') != 'RETROSPECTIVE_RESEARCH':
+        raise ValueError('FR_ISOLATED_RESEARCH_SCOPE_REQUIRED')
+    if raw.get('parameters', {}).get('validationMode') or raw.get('parameters', {}).get('rubric'):
+        raise ValueError('FR_FULL_RESEARCH_CONTEXT_REQUIRED')
+    planned = prepare_research(raw, universe, index)
+    bound = {**raw, 'parameters': {**raw.get('parameters', {}), 'financialIndexSha256': digest(index)}}
+    plan = planned['financialReporting']['plan']
+    rollout = Rollout(store, universe)
+    queue = rollout.plan([bound])
+
+    def execute(context, checkpoint):
+        report = execute_financial_reporting(context['request'], plan, prior=prior, assess=assess,
+                                            verified=verified, applicable=applicable, checkpoint=checkpoint)
+        response = {'ticker': raw['ticker'], 'executionId': context['executionId']}
+        if report['status'] == 'BLOCKED':
+            return {**response, 'status': 'BLOCKED', 'blockers': [report['reason']]}
+        return {**response, 'status': 'COMPLETED',
+                'evidence': [{'subjectTicker': raw['ticker'], 'kind': 'FR_RESEARCH_TRACE', 'report': report}]}
+
+    # Assessments are artifacts supplied by the host. The queue preserves
+    # completed requests by operation key. Interrupted external effects must
+    # be reconciled by the host before a retry.
+    return rollout.run_next(queue, Worker(raw['skill'], execute), retry_ticker=raw['ticker'])
 
 
 RETAINED_BINDINGS = 'docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_RETAINED_EXECUTION_BINDINGS.json'
@@ -187,6 +227,7 @@ def main(argv=None):
             command.add_argument('--exchange')
             command.add_argument('--sector')
             command.add_argument('--parameters-json')
+            command.add_argument('--financial-index')
         if name in ('plan', 'status'):
             command.add_argument('--store', required=True)
         if name == 'plan': command.add_argument('--requests-json', required=True)
@@ -236,7 +277,7 @@ def main(argv=None):
                    'purpose': args.purpose, 'parameters': read(args.parameters_json) if args.parameters_json else {}}
         if args.exchange: request['exchange'] = args.exchange
         if args.sector: request['sector'] = args.sector
-        output = prepare_research(request, universe)
+        output = prepare_research(request, universe, read(args.financial_index) if args.financial_index else None)
     elif args.operation == 'inventory':
         output = universe.inventory(args.reference_date)
     else:

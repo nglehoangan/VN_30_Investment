@@ -135,3 +135,42 @@ export function buildResearchDecisionScoreInput(
     investmentActionable: false, formalDecisionAuthorized: false,
   };
 }
+
+/** Research-only projection. No proposal or expired result enters effective coverage. */
+export function summarizeProvisionalForecastCoverage(rows: readonly {
+  id: RubricId; points: number | null;
+  status: "CONFIRMED_CURRENT" | "PROPOSED_ONLY" | "PROVISIONAL" | "OPEN" | "N/R";
+  expiresOn?: string; materialInvalidation?: boolean;
+}[], asOf: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf) || !Number.isFinite(Date.parse(asOf)))
+    throw Error("INVALID_RESEARCH_CUTOFF");
+  const totals = { proposed: { points: 0, weight: 0 }, confirmed: { points: 0, weight: 0 },
+    provisional: { points: 0, weight: 0 }, open: { points: 0, weight: 0 }, genuineNR: { points: 0, weight: 0 } };
+  const indexed = new Map(rows.map(row => [row.id, row]));
+  if (indexed.size !== rows.length || rows.some(row => !RUBRICS.some(rule => rule.id === row.id)))
+    throw Error("INVALID_RESEARCH_RUBRIC");
+  for (const rule of RUBRICS) {
+    const row = indexed.get(rule.id);
+    const status = row?.status ?? "OPEN";
+    const points = row?.points ?? null;
+    if ((status === "OPEN" || status === "N/R") ? points !== null :
+        points === null || !Number.isInteger(points) || points < 0 || points > rule.max)
+      throw Error("INVALID_RESEARCH_RUBRIC");
+    const bucket = status === "CONFIRMED_CURRENT" ? "confirmed" :
+      status === "N/R" ? "genuineNR" : status === "PROVISIONAL" && row?.expiresOn &&
+      /^\d{4}-\d{2}-\d{2}$/.test(row.expiresOn) && Number.isFinite(Date.parse(row.expiresOn)) &&
+      asOf <= row.expiresOn && row.materialInvalidation === false ? "provisional" : "open";
+    totals[bucket].weight += rule.max;
+    if (bucket === "confirmed" || bucket === "provisional") totals[bucket].points += points!;
+    if (status === "PROPOSED_ONLY") {
+      totals.proposed.weight += rule.max;
+      totals.proposed.points += points!;
+    }
+  }
+  const effective = { points: totals.confirmed.points + totals.provisional.points,
+    weight: totals.confirmed.weight + totals.provisional.weight };
+  const complete = totals.open.weight === 0 && totals.genuineNR.weight === 0;
+  return { ...totals, effective, confirmedFullResearchScore: complete && !totals.provisional.weight ? effective.points : null,
+    provisionalFullResearchScore: complete && totals.provisional.weight ? effective.points : null,
+    formalScore: null, rankingEligible: false, investmentActionable: false };
+}

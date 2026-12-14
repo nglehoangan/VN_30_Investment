@@ -286,3 +286,87 @@ class RolloutTests(unittest.TestCase):
 
 
 if __name__=='__main__': unittest.main()
+
+
+class FinancialReportingRolloutTests(unittest.TestCase):
+    def test_prepare_rejects_future_report_and_uses_disclosure_as_baseline_date(self):
+        req = request()
+        index = self.index(req)
+        index['cutoff'] = req['referenceDate'] = '2026-09-01'
+        index['events'][0]['publishedOn'] = '2026-09-05'
+        index['events'].append(self.event('earlier', 'ANNUAL', '2024-12-31', '2025-03-10'))
+        prepared = prepare_research(req, Universe(VERSION), index)
+        plan = prepared['financialReporting']['plan']
+        self.assertEqual(plan['baseline']['id'], 'earlier')
+        self.assertEqual(plan['checkpoints'][0]['date'], '2025-03-10')
+        self.assertIn({'id': 'annual', 'reason': 'AFTER_CUTOFF'}, plan['excluded'])
+
+    @staticmethod
+    def event(id, kind, period, disclosure):
+        return dict(id=id, kind=kind, periodEnd=period, publishedOn=disclosure, qualified=True,
+                    dependencies=['earnings'], source='synthetic regression only')
+
+    def index(self, req):
+        return dict(ticker=req['ticker'], sector=req['sector'], cutoff=req['referenceDate'],
+                    events=[self.event('annual', 'ANNUAL', '2025-12-31', '2026-03-10'),
+                            self.event('q2', 'INTERIM', '2026-06-30', '2026-08-06'),
+                            self.event('q1', 'QUARTERLY', '2026-03-31', '2026-04-28')])
+
+    def test_real_queue_preserves_open_and_zero_successor_across_sectors(self):
+        from runtime import run_financial_research
+
+        for sector in Universe(VERSION).sectors:
+            for disposition, expires in [('APPLICABLE', '2026-12-01'), ('CONTRADICTED', '2026-12-01'),
+                                         ('MATERIAL_INVALIDATION', '2026-12-01'), ('APPLICABLE', '2026-08-01')]:
+                with tempfile.TemporaryDirectory() as tmp:
+                    req = request('MBB', sector)
+                    invoked = []
+
+                    def score(id, rubric, points, at, status='CONFIRMED_CURRENT', expiry=expires):
+                        return dict(id=id, ticker='MBB', sector=sector, rubric=rubric, points=points,
+                                    status=status, cutoff=at, acceptedOn=at, methodology='synthetic',
+                                    expiresOn=expiry, evidence='synthetic evidence', review='independent test review')
+
+                    def prior(rubric, at):
+                        return [score('baseline', rubric, 3, at)] if rubric == 'BQ-EQ' else []
+
+                    def assess(rubric, event, assessment_id, previous, history):
+                        at = event['date']
+                        invoked.append((rubric, at))
+                        if rubric == 'BQ-EQ' and at == '2026-04-28':
+                            return score('successor', rubric, 0, at, 'PROVISIONAL')
+                        if rubric == 'VAL-RET' and at == req['referenceDate']:
+                            return score('unsigned', rubric, 2, at)
+                        return dict(status='OPEN', points=None, reason='synthetic gap')
+
+                    def applicable(candidate, rubric, event):
+                        return disposition if event['date'] == '2026-08-06' else 'APPLICABLE'
+
+                    args = dict(prior=prior, assess=assess, applicable=applicable,
+                                verified=lambda row, rubric, cutoff: row['id'] != 'unsigned')
+                    result = run_financial_research(req, Universe(VERSION), tmp, self.index(req), **args)
+                    self.assertEqual(result['status'], 'COMPLETED', result)
+                    report = result['evidence'][0]['report']
+                    checkpoints = report['checkpoints']
+                    self.assertEqual([row['date'] for row in checkpoints],
+                                     ['2026-03-10', '2026-04-28', '2026-08-06', '2026-10-30'])
+                    self.assertNotIn(('BQ-EQ', '2026-03-10'), invoked)
+                    self.assertEqual(checkpoints[1]['predecessor'], checkpoints[0]['assessmentId'])
+                    row = next(row for row in checkpoints[1]['rows'] if row['rubric'] == 'BQ-EQ')
+                    self.assertEqual(row['effective']['basis'], 'PROVISIONAL')
+                    self.assertEqual(row['effective']['original']['points'], 0)
+                    final = {row['rubric']: row for row in report['rows']}
+                    self.assertEqual(final['BQ-EQ']['disposition'], 'OPEN')
+                    if disposition == 'APPLICABLE' and expires == '2026-12-01':
+                        self.assertEqual(final['BQ-EQ']['effective']['basis'], 'INHERITED')
+                        self.assertEqual(final['BQ-EQ']['effective']['original']['id'], 'successor')
+                    else:
+                        self.assertIsNone(final['BQ-EQ']['effective'])
+                    self.assertIn(('VAL-RET', req['referenceDate']), invoked)
+                    self.assertEqual(final['VAL-RET']['current']['proposedPoints'], 2)
+                    self.assertIsNone(final['VAL-RET']['effective'])
+                    self.assertNotIn(('IC-IND', '2026-04-28'), invoked)
+                    self.assertIn(('IC-IND', '2026-03-10'), invoked)
+                    count = len(invoked)
+                    self.assertEqual(result, run_financial_research(req, Universe(VERSION), tmp, self.index(req), **args))
+                    self.assertEqual(count, len(invoked))

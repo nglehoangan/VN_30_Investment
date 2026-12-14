@@ -134,6 +134,10 @@ it("keeps a crossing range N/R unless an independently supported conservative ca
 
 it("requires material qualification and completeness while leaving nonmaterial CoE unresolved", () => {
   const f = fixture(.03, .05, .07, 0, "Below 8%");
+  f.assessment.dependencies.exact_marginal_funding_quote = {
+    status: "UNBOUNDED", material: false, refs: [],
+    rationale: "No dependence on an exact quote after the material funding downside is bounded.",
+  };
   expect(score(f).points).toBe(0);
   f.assessment.uncertainty.excluded = [{ scenario: "distribution", material: true, reason: "Not reviewed" }];
   expect(score(f).boundedReturn.gaps).toContain("ECONOMIC_UNCERTAINTY_SET_UNQUALIFIED");
@@ -141,6 +145,23 @@ it("requires material qualification and completeness while leaving nonmaterial C
   f.assessment.dependencies.growth.status = "SENSITIVITY_ONLY";
   expect(score(f).points).toBeNull();
   expect(score(f).boundedReturn.gaps).toContain("BOUNDED_DEPENDENCY_UNQUALIFIED:growth");
+});
+
+it("rejects a mutually inconsistent funded case despite qualified individual assumptions", () => {
+  const f = fixture(.04, .09, .13, 2, "8% to below 12%");
+  f.assessment.conservativeCase = {
+    scenarioId: "mid", independentlySupported: true,
+    status: "QUALIFIED", refs: ["test"], rationale: "Analyst forecast grounded in eligible public evidence",
+  };
+  expect(score(f).points).toBe(2);
+  f.assessment.counter = {
+    status: "QUALIFIED", refs: ["test"], materialContradiction: true,
+    rationale: "The retained earnings and funding path cannot finance the same asset growth at this payout.",
+  };
+  const result = score(f);
+  expect(result.points).toBeNull();
+  expect(result.boundedReturn.gaps).toContain("BOUNDED_COUNTEREVIDENCE_UNRESOLVED");
+  expect(result.boundedReturn.gaps).not.toContain("BOUNDED_DEPENDENCY_UNQUALIFIED:growth");
 });
 
 it("checks zero-credit, exact horizon, comparable entitlements and terminal economics", () => {
