@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { evaluateBoundedReturn, type BoundedReturn } from "@/domain/current-scoring/valuation-research-v12";
-import { proposeAnalystValuation } from "@/domain/current-scoring/valuation-research-v20-campaign";
+import { proposeAnalystValuation, WP5_PROVISIONAL_AMENDMENT } from "@/domain/current-scoring/valuation-research-v20-campaign";
 import { evaluateAnalystValuation, type AnalystValuationPacket } from "@/domain/current-scoring/valuation-research-v20";
 import type { ValuationReviewV11 } from "@/domain/current-scoring/valuation-research-v11";
 
@@ -212,4 +212,40 @@ it("replays actual FPT and leaves the other valuation rubrics byte-identical", (
 it.each([[.08, 2, "8% to below 12%"], [.12, 4, "12% to below 15%"], [.15, 6, "15% to below 18%"]] as const)
 ("assigns the exact lower boundary %s to its canonical band", (lo, points, band) => {
   expect(score(fixture(lo, lo + .005, lo + .01, points, band)).points).toBe(points);
+});
+
+it("qualifies an independently supported bounded conservative zero through the provisional entry point", () => {
+  const { input, assessment } = fixture(.01, .05, .11, 0, "Below 8%");
+  input.market.evidence = "RETAINED_RAW_CLOSE";
+  input.routes.B = {};
+  const model = { ...input.routes.A["VAL-RET"]!, dependencies: [] };
+  assessment.conservativeCase = { scenarioId: "mid", independentlySupported: true, status: "QUALIFIED",
+    refs: ["test"], rationale: "Funded operations and documented exit reflect an independent conservative case." };
+  const rationale = "Independently supported conservative case within a material cross-band valuation range.";
+  const freeze = "c".repeat(64);
+  const expiry = new Date(input.cutoff + "T00:00:00Z");
+  expiry.setUTCDate(expiry.getUTCDate() + 30);
+  const until = expiry.toISOString().slice(0, 10);
+  const initial: AnalystValuationPacket["initial"] = {
+    ticker: input.ticker, cutoff: input.cutoff, terminal: assessment.terminal,
+    market: input.market, confidence: input.confidence, freeze, revision: 0,
+    models: {}, estimates: [],
+    returnBasis: { shareBasis: input.market.shareBasis, proRataNeutral: true, noDoubleDilution: true,
+      terminalExtension: rationale, cashTiming: rationale, refs: ["test"] },
+    provisionalForecast: { amendment: WP5_PROVISIONAL_AMENDMENT, rows: { "VAL-RET": { A: {
+      model, boundedReturn: assessment,
+      selection: { reference: "Conservative", rationale, alternatives: rationale, counterevidence: rationale,
+        uncertainty: rationale, fullQualificationGap: rationale, refs: ["test"],
+        plausibleBands: ["Below 8%", "8% to below 12%"], confidence: "LOW" },
+      applicability: { expiresOn: until, forecastThrough: assessment.terminal,
+        annualCutoff: until, triggers: ["Later annual release"] },
+    } } } },
+  };
+  const run = () => proposeAnalystValuation(input, initial, freeze, () => freeze, () => true)
+    .find(row => row.id === "VAL-RET")!;
+  expect(run().provisionalForecast?.gaps).toEqual([]);
+  expect(run().provisionalForecast).toMatchObject({ status: "PROPOSED_ONLY", points: 0, band: "Below 8%" });
+  assessment.dependencies.dilution.status = "SENSITIVITY_ONLY";
+  expect(run().provisionalForecast).toMatchObject({ status: "OPEN", points: null,
+    gaps: expect.arrayContaining(["A:BOUNDED_DEPENDENCY_UNQUALIFIED:dilution"]) });
 });

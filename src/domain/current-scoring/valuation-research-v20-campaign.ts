@@ -187,6 +187,7 @@ function runValuation(baseline: ValuationReviewV11,
 export const WP5_PROVISIONAL_AMENDMENT = "7111a3b50c07907aca026019854fa4168b2826d0c40fc17fd189ba13666ac589";
 export type ForecastRoute = {
   model: Model;
+  boundedReturn?: BoundedReturn;
   selection: {
     reference: string; rationale: string; alternatives: string; counterevidence: string;
     uncertainty: string; fullQualificationGap: string; refs: string[];
@@ -225,7 +226,8 @@ export function validateProvisionalForecast(
     if (!d || !t || !model || !filled([d.reference, d.rationale, d.alternatives, d.counterevidence,
       d.uncertainty, d.fullQualificationGap]) ||
       !Array.isArray(d.refs) || !d.refs.length || !d.refs.every(ref => usable(ref, cutoff)) ||
-      !Array.isArray(d.plausibleBands) || !d.plausibleBands.includes(model.proposal?.band ?? "") ||
+      !Array.isArray(d.plausibleBands) || !d.plausibleBands.includes(
+        (candidate.boundedReturn?.proposal ?? model.proposal)?.band ?? "") ||
       d.plausibleBands.some(label => !rubric.bands.some(band => band.label === label)) ||
       !["HIGH", "MEDIUM", "LOW"].includes(d.confidence) ||
       Object.keys(d).some(key => !["reference", "rationale", "alternatives", "counterevidence", "uncertainty",
@@ -251,15 +253,24 @@ export function validateProvisionalForecast(
       reject("MATERIAL_COMMON_DEPENDENCY_ADVERSE_VETO");
       continue;
     }
-    const checked = evaluateValuationV11({ ...data, routes: {
+    const input = { ...data, routes: {
       B: route === "B" ? { [id]: model } : baseline.routes.B,
       A: route === "A" ? { [id]: model } : {},
-    } }, usable, synthetic).find(row => row.id === id)!.routes[route];
+    } };
+    const native = evaluateValuationV11(input, usable, synthetic).find(row => row.id === id)!;
+    const bounded = id === "VAL-RET" && route === "A" && native.routes.A.points === null && candidate.boundedReturn
+      ? evaluateBoundedReturn(input, candidate.boundedReturn, usable, synthetic) : undefined;
+    const checked = bounded?.routes.A ?? native.routes[route];
+    if (bounded?.boundedReturn.adverseVeto) {
+      reject("MATERIAL_COMMON_DEPENDENCY_ADVERSE_VETO");
+      continue;
+    }
     if (checked.points === null) {
       gaps.push(...checked.gaps.map(gap => route + ":" + gap));
       continue;
     }
-    if (id === "VAL-RET" && (checked.downside === null || checked.noRerating === null ||
+    const boundedContraction = bounded?.boundedReturn.paths.some(path => path.multipleFactor < 1);
+    if (id === "VAL-RET" && !boundedContraction && (checked.downside === null || checked.noRerating === null ||
       !(model.returnForm === "SCALE_FREE_ZERO_CREDIT"
         ? (model.scaleFree?.downside.multipleFactor ?? 1) < 1
         : model.scenarios && model.scenarios.downside.exitMultiple < model.scenarios.base.exitMultiple))) {

@@ -180,3 +180,21 @@ class AnnualReassessmentTests(TestCase):
         self.assertEqual(result['ratedWeight'], 14)
         self.assertEqual(result['states']['N/R'], 21)
         self.assertEqual(result['totalWeight'], 100)
+
+
+class FinancialWeightTests(TestCase):
+    def test_canonical_registry_and_original_mbb_scorecard_agree(self):
+        from hashlib import sha256
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[2]
+        path = root / engine.METHODOLOGY
+        canonical = engine._rubrics({'path': engine.METHODOLOGY, 'sha256': sha256(path.read_bytes()).hexdigest()})
+        scorecard = root / ('outputs/vn30-rollout/acceptance/mbb-2026-11-30/'
+                            'scorecard-96fb4e48a431fd017e1b7cdcbdbde130eb1ee67987014f252cc7293530f8c53e.json')
+        import json
+        retained = json.loads(scorecard.read_text())
+        self.assertEqual(len(canonical), 23)
+        self.assertEqual(sum(rule['max'] for rule in canonical.values()), 100)
+        self.assertEqual({key: rule['max'] for key, rule in canonical.items()},
+                         {key: rule['weight'] for key, rule in retained['rows'].items()})

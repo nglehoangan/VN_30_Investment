@@ -193,7 +193,7 @@ class StandingExecution:
         require((request["ticker"], request["referenceDate"]) != ("MBB", "2026-11-30"),
                 "MBB_SUCCESSOR_REVIEWER_DISPOSITION_PENDING")
         retained_fields = {"retainedNativeCandidates", "signedEvidenceApplicability"}
-        require(set(self.subject) - ({"nativeInputs", "historicalReplayInputs"} | retained_fields)
+        require(set(self.subject) - ({"nativeInputs", "historicalReplayInputs", "financialReporting"} | retained_fields)
                 == {"contract", "freeze", "analyst", "reviewer"}
                 and self.subject["contract"] == "vn30-standing-wr01-subject-v1", "STANDING_WR01_SUBJECT_FIELDS")
         retained = set(self.subject) & retained_fields
@@ -227,6 +227,8 @@ class StandingExecution:
             atomic_json(path, self.selected, immutable=True)
         grant = {**POLICY, "identity": identity, "freeze": freeze_pin, "analyst": binding["analyst"],
                  "reviewer": binding["reviewer"], "alternateRoutes": {}, "incremental": None}
+        if "financialReporting" in self.subject:
+            grant["financialReporting"] = self.subject["financialReporting"]
         return {"contract": CONTRACT, "sha256": digest_json(self.selected), **self.selected}, grant
 
     def verify_retained_bindings(self, store, identity):

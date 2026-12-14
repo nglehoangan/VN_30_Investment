@@ -21,6 +21,23 @@ NR_CODES = {'DATA_MAPPING_GAP', 'DATA_UTILIZATION_GAP', 'SOURCE_QUALIFICATION_GA
             'ANALYTICAL_METHOD_GAP', 'MATERIAL_COMPARABILITY_GAP', 'MATERIAL_ECONOMIC_INSUFFICIENCY'}
 
 
+# Only these already-registered exact historical grants retain their prior
+# resolver semantics. Newly registered subjects cannot select this behavior.
+HISTORICAL_EXECUTION_GRANTS = frozenset({
+    'fc6727bbe3875dd73b4d0a622c7780e630991302e9dde8365a953864e2605374',
+    'c5f4101709c56fd1869541557d578b32aad11029b6cacc6e011aa81af886c2f3',
+    'e63c43608c9f65ccfe9b9541ffacf86c6720bfb1a496aff9ed612860aa68342a',
+})
+
+
+def financial_trace(pin, grant):
+    if pin['sha256'] in HISTORICAL_EXECUTION_GRANTS:
+        return None
+    from tools.scoring.annual_reassessment import require_financial_execution
+
+    return require_financial_execution(grant['identity'], grant.get('financialReporting'))
+
+
 def text(value):
     return isinstance(value, str) and bool(value.strip())
 
@@ -56,18 +73,20 @@ def authorization(args, context, worker):
                     'implementation': campaign_implementation(), 'methodologyPins': methodology_pins(),
                     **CAMPAIGN_POLICY}
         require(args.mode == MODES[0] and
-                set(grant) == set(expected) | {'ownerDirection', 'analyst', 'reviewer'} and
+                set(grant) - {'financialReporting'} == set(expected) | {'ownerDirection', 'analyst', 'reviewer'} and
                 all(grant[key] == value for key, value in expected.items()),
                 'RESEARCH_CAMPAIGN_AUTHORITY_SCOPE')
         validate_roles(grant)
+        financial_trace(pin, grant)
         return pin, grant
     expected = {'contract': 'vn30-wr01-grant-v1', 'status': 'OWNER_AUTHORIZED',
                 'identity': identity, 'worker': digest(worker), 'methodologyPins': methodology_pins(), **POLICY}
     require(all(grant.get(key) == value for key, value in expected.items()) and
-            set(grant) == set(expected) | {'ownerDirection', 'freeze', 'analyst', 'reviewer',
+            set(grant) - {'financialReporting'} == set(expected) | {'ownerDirection', 'freeze', 'analyst', 'reviewer',
                                           'alternateRoutes', 'incremental'},
             'RESEARCH_EXECUTION_AUTHORITY_SCOPE')
     validate_roles(grant)
+    financial_trace(pin, grant)
     return pin, grant
 
 
@@ -308,7 +327,7 @@ def validate_calculations(entries):
             raise ValueError('ASSESSMENT_ARITHMETIC_MISMATCH') from None
 
 
-def validate_judgment(key, proposal, review, eligible, rubric, alternate, rej_requests):
+def validate_judgment(key, proposal, review, eligible, rubric, alternate, rej_requests, *, allow_open=False):
     require(review['proposalHash'] == digest(proposal), 'REVIEW_PROPOSAL_HASH_MISMATCH')
     judgment = proposal['judgment']
     points = proposal['points']
@@ -329,6 +348,10 @@ def validate_judgment(key, proposal, review, eligible, rubric, alternate, rej_re
     require(isinstance(blockers, list) and all(b['code'] in {f'RB0{i}' for i in range(1, 6)} and
             all(text(b[field]) for field in ('challenge', 'requirement', 'defect', 'effectOnBand', 'alternative'))
             for b in blockers), 'REVIEW_BLOCKER_CONTRACT')
+    if points is None and allow_open and review['disposition'] == 'RETAIN_OPEN':
+        require(judgment['band'] is None and text(judgment['dependency']) and text(judgment['whyNoBand'])
+                and blockers, 'FR_OPEN_REVIEW_REQUIRED')
+        return
     if points is None:
         require(judgment['band'] is None and proposal['nrCode'] in NR_CODES and text(judgment['dependency']) and
                 text(judgment['whyNoBand']) and review['disposition'] == 'RETAIN_NR' and blockers,
@@ -382,9 +405,30 @@ def resolve_rows(dispatch, freeze, matrix, grant, prior, analyst, reviewer, lock
         refs = set(freeze['dependencies'][key])
         alternate = grant['alternateRoutes'].get(key, {})
         current = proposal['current']
-        validate_judgment(key, current, review['current'], refs, rubric, alternate, rej_requests)
+        validate_judgment(key, current, review['current'], refs, rubric, alternate, rej_requests,
+                          allow_open=bool(dispatch.get('financialReporting')))
         direct = current['points']
         effective, origin, carry = direct, None, None
+        if dispatch.get('financialReporting'):
+            trace = financial_trace(dispatch['authorization'], grant)
+            verified = next(row for row in trace['rows'] if row['rubric'] == key)
+            effective_row = verified['effective']
+            original = effective_row['original'] if effective_row else None
+            expected = original['points'] if effective_row and effective_row['basis'] != 'INHERITED' else None
+            require(direct == expected, 'FR_WR01_CURRENT_SCORE_DRIFT')
+            require(verified['disposition'] != 'N/R' or review['current']['disposition'] == 'RETAIN_NR',
+                    'FR_GENUINE_NR_REVIEW_REQUIRED')
+            result_status = ('PROVISIONAL_CURRENT' if effective_row and effective_row['basis'] == 'PROVISIONAL'
+                             else 'PROVISIONAL' if effective_row and effective_row['basis'] == 'INHERITED'
+                             else 'CONFIRMED_CURRENT' if direct is not None
+                             else 'N/R' if verified['disposition'] == 'N/R' else 'OPEN')
+            results[key] = {'id': key, 'max': rubric['maximum'], 'category': rubric['category'],
+                            'directCurrentPoints': direct, 'effectivePoints': original['points'] if original else None,
+                            'status': result_status, 'assessmentCutoff': cutoff,
+                            'historicalOrigin': original if effective_row and effective_row['basis'] == 'INHERITED' else None,
+                            'applicability': verified['historicalApplicability'],
+                            'proposal': proposal, 'review': review}
+            continue
         historical = proposal.get('historical')
         require((historical is None) == (review.get('historical') is None), 'HISTORICAL_REVIEW_REQUIRED')
         if historical is not None:
@@ -411,15 +455,24 @@ def resolve_rows(dispatch, freeze, matrix, grant, prior, analyst, reviewer, lock
     return list(results.values())
 
 
-def aggregate(rows):
+def aggregate(rows, *, financial=False):
     groups = {'effective': [row for row in rows if row['effectivePoints'] is not None]}
     groups.update({name: [row for row in rows if row['status'] == status] for name, status in
                    [('confirmedCurrent', 'CONFIRMED_CURRENT'), ('provisional', 'PROVISIONAL'), ('genuineNR', 'N/R')]})
+    if financial:
+        groups['open'] = [row for row in rows if row['status'] == 'OPEN']
+        groups['provisionalCurrent'] = [row for row in rows if row['status'] == 'PROVISIONAL_CURRENT']
     coverage = {name: {'count': len(group), 'weight': sum(row['max'] for row in group),
                        'points': sum(row['effectivePoints'] or 0 for row in group)} for name, group in groups.items()}
     full = coverage['effective']['points'] if len(groups['effective']) == 23 else None
     coverage['completedAssessments'] = len(rows)
-    validate_coverage(rows, coverage, full)
+    if financial:
+        require(len(rows) == 23 and len({row['id'] for row in rows}) == 23 and
+                sum(row['max'] for row in rows) == 100 and
+                sum(group['count'] for key, group in coverage.items()
+                    if key not in ('effective', 'completedAssessments')) == 23, 'FR_RESEARCH_RUBRIC_SCOPE')
+    else:
+        validate_coverage(rows, coverage, full)
     categories = {}
     for row in rows:
         category = categories.setdefault(row['category'], {'max': 0, 'ratedWeight': 0, 'assessedPoints': 0,
@@ -428,7 +481,7 @@ def aggregate(rows):
         if row['effectivePoints'] is not None:
             category['ratedWeight'] += row['max']
             category['assessedPoints'] += row['effectivePoints']
-        category['includesProvisional'] |= row['status'] == 'PROVISIONAL'
+        category['includesProvisional'] |= row['status'] in ('PROVISIONAL', 'PROVISIONAL_CURRENT')
     for category in categories.values():
         category['points'] = category['assessedPoints'] if category['max'] == category['ratedWeight'] else None
     return coverage, full, categories
@@ -444,6 +497,7 @@ def execute(args, universe, request):
         require(not args.authorization and not args.reviewer, 'STANDING_WR01_REQUIRES_SIGNED_REVIEW_PATH')
         worker = standing.worker_identity(worker)
         pin, grant = standing.authorize(args, context, worker, universe)
+    trace = None if getattr(standing, "retained", None) else financial_trace(pin, grant)
     require(args.store is not None, 'ISOLATED_SCRATCH_STORE_REQUIRED')
     store = Path(args.store).resolve()
     require(isolated_store(ROOT, args.store), 'ISOLATED_SCRATCH_STORE_REQUIRED')
@@ -454,7 +508,7 @@ def execute(args, universe, request):
             for source in method['approvalAndSources']:
                 pinned(ROOT, source)
     matrix = {row['rubric']: row for row in read(DIRECTORY / 'VN30_23_RUBRIC_ASSESSMENT_MATRIX.json')['rubrics']}
-    if grant['contract'] == CAMPAIGN:
+    if grant.get('contract') == CAMPAIGN:
         return execute_campaign(args, pin, grant, context, matrix, registry, store, universe)
     for key, routes in grant['alternateRoutes'].items():
         require(key in matrix, 'INVALID_ALTERNATE_RUBRIC')
@@ -507,6 +561,8 @@ def execute(args, universe, request):
             grant['alternateRoutes'] = exact_alternates(native, matrix, registry) | replay_routes
             dispatch['alternateRoutes'] = grant['alternateRoutes']
             dispatch['nativeResults'] = native
+        if trace is not None:
+            dispatch['financialReporting'] = grant['financialReporting']
         base = {'queueId': queue, 'executionId': job['executionId'], 'dispatchHash': digest(dispatch)}
         for name in ('DISPATCH.json', 'ANALYST.json', 'REVIEW.json', 'REQUEST.json', 'STATE.json'):
             require(not (home / name).is_symlink(), 'EXECUTION_PATH_ALIAS_REJECTED')
@@ -599,7 +655,7 @@ def execute(args, universe, request):
         record('EXECUTABLE_VALIDATION', {'effectiveRowsHash': digest(rows)})
         record('ASSESSMENT_ADOPTION', {'scope': POLICY['outputScope'], 'reviewHash': digest(reviewer)})
         record('PREFLIGHT', {'executionAuthorization': pin, 'permissions': bound_job['permissions']})
-        coverage, total, categories = aggregate(rows)
+        coverage, total, categories = aggregate(rows, financial=trace is not None)
         pending = [{'id': row['id'], 'status': row['status'],
                     'limitations': row['proposal']['current']['judgment']['limitations'],
                     'dependency': row['proposal']['current']['judgment'].get('dependency')}

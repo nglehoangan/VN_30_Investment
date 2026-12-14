@@ -47,7 +47,9 @@ def _rubrics(pin):
     text = source(pin).read_text().split('export const RUBRICS = deepFreeze(', 1)[1]
     definitions, _ = json.JSONDecoder().raw_decode(text)
     rubric_map = {row['id']: row for row in definitions}
-    require(rubric_map.keys() == RUBRIC_DEPENDENCIES.keys(), 'RUBRIC_DEPENDENCY_MAP_INCOMPLETE')
+    require(len(definitions) == len(rubric_map) == 23 and rubric_map.keys() == RUBRIC_DEPENDENCIES.keys(),
+            'RUBRIC_DEPENDENCY_MAP_INCOMPLETE')
+    require(sum(row['max'] for row in rubric_map.values()) == 100, 'RUBRIC_CANONICAL_WEIGHT_TOTAL')
     return rubric_map
 
 
@@ -397,14 +399,20 @@ def execute_financial_reporting(subject, plan, *, prior, assess, verified, appli
             previous = rows.get(rubric)
             candidates = history.setdefault(rubric, [])
             disqualified = invalidated.setdefault(rubric, {})
-            if entry is plan['checkpoints'][0]:
-                accepted = [candidate for candidate in prior(rubric, at) if usable(candidate, rubric, at)]
-                candidates.extend(sorted(accepted, key=lambda row: (row['cutoff'], row['acceptedOn'], row['id']), reverse=True))
+            if previous is None or rubric in entry['rubrics']:
+                known_ids = {row['id'] for row in candidates}
+                for candidate in prior(rubric, at):
+                    if usable(candidate, rubric, at) and candidate['id'] not in known_ids:
+                        candidates.append(candidate)
+                        known_ids.add(candidate['id'])
+                candidates.sort(key=lambda row: (row['cutoff'], row['acceptedOn'], row['id']), reverse=True)
             outcomes = []
             effective = None
             reused_baseline = False
             if previous is None or rubric in entry['rubrics']:
-                if previous is None and candidates and applicable(candidates[0], rubric, entry) == 'APPLICABLE':
+                if (candidates and candidates[0]['id'] not in disqualified and
+                        (previous is None or candidates[0]['cutoff'] == at) and
+                        applicable(candidates[0], rubric, entry) == 'APPLICABLE'):
                     current = candidates[0]
                     reused_baseline = True
                 else:
@@ -447,7 +455,7 @@ def execute_financial_reporting(subject, plan, *, prior, assess, verified, appli
                         break
             unaffected = previous is not None and rubric not in entry['rubrics']
             rows[rubric] = {
-                'rubric': rubric, 'assessmentId': assessment_id, 'predecessor': predecessor,
+                'rubric': rubric, 'weight': rubric_map[rubric]['max'], 'assessmentId': assessment_id, 'predecessor': predecessor,
                 'disposition': current.get('status', 'OPEN') if current else 'OPEN',
                 'current': current, 'effective': effective,
                 'historicalApplicability': outcomes,
@@ -472,3 +480,40 @@ def execute_financial_reporting(subject, plan, *, prior, assess, verified, appli
     return {'status': 'COMPLETE_TRACE', 'baseline': plan['baseline'], 'cutoff': subject['referenceDate'],
             'checkpoints': lineage, 'rows': list(rows.values()), 'coverage': coverage,
             'formalScore': None, 'rankingEligible': False}
+
+
+def require_financial_execution(identity, pin):
+    """Verify an FR trace from a pin supplied by existing execution authority."""
+    require(isinstance(pin, dict) and set(pin) == {'path', 'sha256'}, 'FR_EXECUTION_RECEIPT_REQUIRED')
+    record = artifact(pin)
+    require(record.get('contract') == 'vn30-fr-native-execution-v1' and
+            record.get('identity') == identity, 'FR_EXECUTION_RECEIPT_SCOPE')
+    index = artifact(record['index'])
+    cutoff = identity['cutoff']
+    subject = {**identity, 'referenceDate': cutoff}
+    plan = financial_reporting_plan(subject, index)
+    trace = record['trace']
+    require(trace['status'] == 'COMPLETE_TRACE' and trace['cutoff'] == cutoff and
+            trace['baseline'] == plan['baseline'] and trace.get('nativeBundle'), 'FR_EXECUTION_RECEIPT_BASELINE')
+    bundle = artifact(trace['nativeBundle'])
+    require(bundle['contract'] == 'vn30-fr-native-inputs-v1' and bundle['indexHash'] == digest(index) and
+            all(bundle['identity'][field] == identity[field] for field in ('ticker', 'sector', 'cutoff')),
+            'FR_EXECUTION_RECEIPT_NATIVE_SCOPE')
+    require(len(trace['checkpoints']) == len(plan['checkpoints']), 'FR_EXECUTION_RECEIPT_CHECKPOINTS')
+    previous = None
+    for recorded, expected in zip(trace['checkpoints'], plan['checkpoints']):
+        require(all(recorded.get(key) == value for key, value in expected.items()) and
+                recorded['predecessor'] == previous, 'FR_EXECUTION_RECEIPT_LINEAGE')
+        require(len(recorded['rows']) == len(RUBRIC_DEPENDENCIES) and
+                {row['rubric'] for row in recorded['rows']} == set(RUBRIC_DEPENDENCIES) and
+                all(row['assessmentId'] == recorded['assessmentId'] and row['predecessor'] == previous
+                    for row in recorded['rows']), 'FR_EXECUTION_RECEIPT_RUBRICS')
+        for row in recorded['rows']:
+            current = row.get('current') or {}
+            if row['rubric'] in expected['rubrics']:
+                require(current.get('native') or current.get('evidence') and current.get('review') or
+                        current.get('reason') in record.get('authorizedOpenReasons', []),
+                        'FR_REQUIRED_NATIVE_OPERATION_UNVERIFIED')
+        previous = recorded['assessmentId']
+    require(trace['rows'] == trace['checkpoints'][-1]['rows'], 'FR_EXECUTION_RECEIPT_FINAL_ROWS')
+    return trace

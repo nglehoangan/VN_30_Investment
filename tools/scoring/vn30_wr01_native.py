@@ -76,7 +76,8 @@ def exact_alternates(receipts, matrix, registry):
 
 
 
-def execute(freeze, owner, inputs, *, recheck, lease, reviewer=None, reviewer_key=None, reviewer_key_hash=None, proposal_only=False):
+def execute(freeze, owner, inputs, *, recheck, lease, reviewer=None, reviewer_key=None, reviewer_key_hash=None,
+            proposal_only=False, prospective_lifecycle=None):
     """Return native receipts or explicit dependencies, with no synthesized economic judgments."""
     policy = json.loads(pinned(ROOT, SG01_CONTRACT))
     catalog_pin = policy["wr01"]["researchCatalog"]
@@ -111,7 +112,10 @@ def execute(freeze, owner, inputs, *, recheck, lease, reviewer=None, reviewer_ke
         if rubric in {"FH-LIQ", "FH-STRESS"}:
             require(assessment["full"]["id"] == rubric, "WR01_NATIVE_ASSESSMENT_RUBRIC")
         field = f"src/domain/current-scoring/{module}.ts"
-        all_pins = catalog[rubric]["sourceModules"] + catalog[rubric]["lifecycleModules"]
+        lifecycle = catalog[rubric]["lifecycleModules"]
+        if proposal_only and prospective_lifecycle:
+            lifecycle = [prospective_lifecycle.get(pin["path"], pin) for pin in lifecycle]
+        all_pins = catalog[rubric]["sourceModules"] + lifecycle
         require(any(pin["path"] == field for pin in all_pins), "WR01_NATIVE_SELECTOR_NOT_REGISTERED")
         for pin in all_pins:
             pinned(ROOT, pin)
@@ -255,3 +259,163 @@ def assemble_analyst(dispatch, freeze, submission):
     verify_proposal(rows, receipts, dispatch["alternateRoutes"])
     return {"contract": "vn30-wr01-analyst-v1", "dispatchHash": submission["dispatchHash"],
             "identity": identity, "author": submission["author"], "rows": rows}
+
+
+FR_APPROVED_RESEARCH_REGISTRY = {
+    "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_RESEARCH_METHODOLOGY_REGISTRY_v1.5.json",
+    "sha256": "d975de3badd1360584aa6bbe6304d435c775a1277ed27d21d800f00ddd276d49",
+}
+EFFECTIVE_SCORE_MODULE = "src/domain/current-scoring/research-effective-score.ts"
+
+
+def financial_lifecycle_pins():
+    # Use the already registered successor of the shared coverage module.
+    # Native scoring source pins and the exact archived SG-01 catalog stay fixed.
+    registry = json.loads(pinned(ROOT, FR_APPROVED_RESEARCH_REGISTRY))
+    method = next(row for row in registry["methods"] if row["id"] == "WP5_2.1")
+    pin = next(pin for pin in method["prospectiveResearchImplementation"] if pin["path"] == EFFECTIVE_SCORE_MODULE)
+    pinned(ROOT, pin)
+    return {EFFECTIVE_SCORE_MODULE: pin}
+
+
+class FinancialNativeAdapter:
+    """Existing WR01 selectors and signed review, scoped to one FR evidence bundle."""
+
+    def __init__(self, context, bundle_pin):
+        self.context = context
+        self.pin = bundle_pin
+        self.bundle = json.loads(pinned(ROOT, bundle_pin))
+        request = context["request"]
+        require(self.bundle["contract"] == "vn30-fr-native-inputs-v1" and
+                all(self.bundle["identity"].get(key) == request[key] for key in ("ticker", "sector", "securityId")) and
+                self.bundle["identity"]["cutoff"] == request["referenceDate"], "FR_NATIVE_BUNDLE_IDENTITY")
+        self.lease = None
+        self.verified_rows = {}
+        self.history_errors = []
+
+    def recheck(self):
+        pinned(ROOT, self.pin)
+
+    def assess(self, rubric, entry, assessment_id, previous, history):
+        from tools.scoring.vn30_research_worker import campaign_evidence
+
+        at = entry["date"]
+        binding = self.bundle["inputs"].get(at, {}).get(rubric)
+        if binding is None:
+            return {"status": "OPEN", "points": None, "reason": "FR_DATED_NATIVE_INPUT_UNBOUND"}
+        request = {**self.context["request"], "referenceDate": at}
+        identity = {**self.bundle["identity"], "cutoff": at}
+        grant = {"identity": identity}
+        try:
+            require(self.lease is not None, "FR_SERIAL_LEASE_REQUIRED")
+            evidence = campaign_evidence(grant, {"request": request}, rubric, binding["sources"])
+            receipt = execute(evidence, self.bundle["analyst"], {rubric: binding["input"]},
+                              recheck=self.recheck, lease=self.lease, proposal_only=True,
+                              prospective_lifecycle=financial_lifecycle_pins())[rubric]
+        except (KeyError, TypeError, ValueError, OSError) as error:
+            return {"status": "OPEN", "points": None, "reason": str(error)}
+        native = receipt.get("output", {})
+        if native.get("points") is not None and binding.get("acceptance"):
+            try:
+                accepted = self._accepted(rubric, binding["acceptance"])
+                proposal = json.loads(pinned(ROOT, accepted["evidence"]))
+                require(accepted["cutoff"] == at and proposal["receipt"]["inputHash"] == receipt["inputHash"]
+                        and accepted["points"] == native["points"]
+                        and proposal["receipt"]["output"]["band"] == native["band"], "FR_NATIVE_ACCEPTANCE_RESULT_DRIFT")
+                self.verified_rows[accepted["id"]] = accepted
+                return accepted
+            except (KeyError, TypeError, ValueError, OSError) as error:
+                self.history_errors.append({"rubric": rubric, "reason": str(error)})
+        return {"status": "OPEN", "points": None, "proposedPoints": native.get("points"),
+                "proposedBand": native.get("band"), "native": receipt,
+                "reason": ("FR_INDEPENDENT_ACCEPTANCE_REQUIRED" if native.get("points") is not None else
+                           receipt.get("reason", "FR_NATIVE_ECONOMIC_QUALIFICATION_REQUIRED"))}
+
+    def _accepted(self, rubric, evidence):
+        from tools.scoring import vn30_campaign_review as campaign
+        from tools.scoring import vn30_research_worker as worker
+
+        proposal = json.loads(pinned(ROOT, evidence["proposal"]))
+        grant_pin = proposal["authorization"]
+        registry = worker.read(worker.WR01 / "RESEARCH_EXECUTION_AUTHORIZATIONS.json")
+        require(grant_pin in registry["grants"], "FR_PREDECESSOR_GRANT_UNREGISTERED")
+        require(evidence["acceptance"] in registry.get("financialPredecessorAcceptances", []),
+                "FR_DATED_PREDECESSOR_ACCEPTANCE_UNREGISTERED")
+        grant = json.loads(pinned(ROOT, grant_pin))
+        require(grant["status"] == "OWNER_AUTHORIZED" and grant["contract"] == worker.CAMPAIGN and
+                proposal["identity"] == grant["identity"] and proposal["rubric"] == rubric and
+                proposal["receipt"]["status"] == "NATIVE_PROPOSED_NUMERIC" and
+                digest_json(proposal["receipt"]["output"]) == proposal["receipt"]["outputHash"],
+                "FR_PREDECESSOR_PROPOSAL_BINDING")
+        ident = grant["identity"]
+        require(ident["ticker"] == self.bundle["identity"]["ticker"] and
+                ident["sector"] == self.bundle["identity"]["sector"], "FR_PREDECESSOR_IDENTITY")
+        key = registry.get("reviewerKeys", {}).get(grant_pin["sha256"])
+        require(key is not None, "FR_PREDECESSOR_REVIEWER_KEY_UNREGISTERED")
+        envelope = json.loads(pinned(ROOT, evidence["review"]))
+        # Verification needs every proposal signed by the independent envelope.
+        proposals = {digest_json(p): p for p in (json.loads(pinned(ROOT, pin)) for pin in evidence["signedProposals"])}
+        body = campaign.verify_review(envelope, key, grant_pin, grant, proposals)
+        require(body["rows"][rubric]["disposition"] == campaign.ACCEPTED and
+                body["rows"][rubric]["proposalHash"] == digest_json(proposal), "FR_PREDECESSOR_REVIEW_NOT_ACCEPTED")
+        # The exact accepted history binding and receipt date are supplied by
+        # the authorized host; a proposal or current retrieval cannot date it.
+        acceptance = json.loads(pinned(ROOT, evidence["acceptance"]))
+        require(acceptance["status"] == "ACCEPTED_RESEARCH_ONLY" and acceptance["proposal"] == evidence["proposal"] and
+                acceptance["review"] == evidence["review"], "FR_PREDECESSOR_ACCEPTANCE_BINDING")
+        return {"id": digest_json(proposal), "ticker": ident["ticker"], "sector": ident["sector"],
+                "rubric": rubric, "cutoff": ident["cutoff"], "methodology": ident["methodology"],
+                "points": proposal["receipt"]["output"]["points"], "status": "CONFIRMED_CURRENT",
+                "acceptedOn": acceptance["acceptedOn"], "expiresOn": acceptance["expiresOn"],
+                "evidence": evidence["proposal"], "review": evidence["review"], "binding": evidence}
+
+    def prior(self, rubric, at):
+        rows = []
+        for candidate in self.bundle.get("acceptedPredecessors", {}).get(rubric, []):
+            try:
+                row = self._accepted(rubric, candidate)
+                if row["acceptedOn"] <= at:
+                    self.verified_rows[row["id"]] = row
+                    rows.append(row)
+            except (KeyError, TypeError, ValueError, OSError) as error:
+                self.history_errors.append({"rubric": rubric, "reason": str(error)})
+        return rows
+
+    def verified(self, candidate, rubric, at):
+        return self.verified_rows.get(candidate.get("id")) == candidate
+
+    def applicable(self, candidate, rubric, entry):
+        from tools.scoring import vn30_campaign_review as campaign
+        from tools.scoring import vn30_research_worker as worker
+
+        at = entry["date"]
+        if at == candidate["cutoff"]:
+            return "APPLICABLE"
+        proof = self.bundle.get("historicalReviews", {}).get(at, {}).get(rubric)
+        if proof is None:
+            return "REVIEW_REQUIRED"
+        try:
+            # Only the registered independent reviewer may confirm carry.
+            body = json.loads(pinned(ROOT, proof["envelope"]))["payload"]
+            current = json.loads(pinned(ROOT, proof["currentProposal"]))
+            auth = current["authorization"]
+            registry = worker.read(worker.WR01 / "RESEARCH_EXECUTION_AUTHORIZATIONS.json")
+            require(auth in registry["grants"], "FR_HISTORICAL_GRANT_UNREGISTERED")
+            grant = json.loads(pinned(ROOT, auth))
+            key = registry.get("reviewerKeys", {}).get(auth["sha256"])
+            require(key is not None and grant["identity"]["cutoff"] == at and current["rubric"] == rubric and
+                    grant["identity"]["ticker"] == candidate["ticker"] and grant["identity"]["sector"] == candidate["sector"],
+                    "FR_HISTORICAL_REVIEW_SCOPE")
+            proposals = {digest_json(p): p for p in (json.loads(pinned(ROOT, pin)) for pin in proof["signedProposals"])}
+            envelope = json.loads(pinned(ROOT, proof["envelope"]))
+            campaign.verify_review(envelope, key, auth, grant, proposals)
+            row = body["rows"][rubric]
+            require(row["proposalHash"] == digest_json(current), "FR_HISTORICAL_CURRENT_PROPOSAL_BINDING")
+            if row["disposition"] in campaign.CHALLENGES:
+                return "REVIEW_REQUIRED"
+            require(row["disposition"] == campaign.RETAIN_HISTORY and
+                    row["historical"]["priorProposal"] == candidate["evidence"] and
+                    row["historical"]["priorReview"] == candidate["review"], "FR_HISTORICAL_PREDECESSOR_BINDING")
+            return "APPLICABLE"
+        except (KeyError, TypeError, ValueError, OSError):
+            return "REVIEW_REQUIRED"

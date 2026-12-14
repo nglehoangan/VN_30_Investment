@@ -328,7 +328,7 @@ class FinancialReportingRolloutTests(unittest.TestCase):
                                     expiresOn=expiry, evidence='synthetic evidence', review='independent test review')
 
                     def prior(rubric, at):
-                        return [score('baseline', rubric, 3, at)] if rubric == 'BQ-EQ' else []
+                        return [score('baseline', rubric, 3, at)] if rubric == 'BQ-EQ' and at == '2026-03-10' else []
 
                     def assess(rubric, event, assessment_id, previous, history):
                         at = event['date']
@@ -370,3 +370,62 @@ class FinancialReportingRolloutTests(unittest.TestCase):
                     count = len(invoked)
                     self.assertEqual(result, run_financial_research(req, Universe(VERSION), tmp, self.index(req), **args))
                     self.assertEqual(count, len(invoked))
+
+
+class FinancialNativeIntegrationTests(unittest.TestCase):
+    def test_real_selector_runs_from_fr_queue_and_unsigned_proposal_stays_open(self):
+        import hashlib
+        from runtime import run_financial_research
+
+        raw = {**request('MBB', 'BANK'), 'referenceDate': '2026-11-30'}
+        universe = Universe('vn30-20260803-lifecycle-20261130')
+        identity = {'ticker': 'MBB', 'cutoff': '2026-11-30', 'sector': 'BANK',
+                    'securityId': universe.eligible('MBB', '2026-11-30')['securityId']}
+        at = '2026-10-30'
+        index = {'ticker': 'MBB', 'sector': 'BANK', 'cutoff': identity['cutoff'], 'events': [
+            {'id': 'q3', 'kind': 'INTERIM', 'periodEnd': '2026-09-30', 'publishedOn': at,
+             'qualified': True, 'source': 'MBB Q3 filing', 'dependencies': ['earnings', 'asset_quality']},
+        ]}
+        with tempfile.TemporaryDirectory(dir=ROOT / 'outputs') as docs, tempfile.TemporaryDirectory() as store:
+            def pin(path):
+                return {'path': str(path.relative_to(ROOT)), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+
+            def write(name, value):
+                path = Path(docs) / name
+                path.write_text(json.dumps(value))
+                return pin(path)
+
+            retained = ROOT / 'outputs/vn30-rollout/acceptance/mbb-2026-11-30/MBB_FH-BS_CAMPAIGN_NATIVE_INPUT_04.json'
+            assessment = read(retained)['assessment']
+            native = write('input.json', {'contract': 'vn30-wr01-native-input-v1', 'author': 'Codex',
+                                         'rubric': 'FH-BS', 'identity': {**identity, 'cutoff': at},
+                                         'assessment': assessment})
+            filing = ROOT / 'data/manual-download/MBB/MBB__BCTC__2026-Q3__CONSOLIDATED__bd5b2bad6c4c.pdf'
+            capital = ROOT / 'data/manual-extracted-pdf/notes/MBB.json'
+            def evidence(path, period, published, locator):
+                return {'ticker': 'MBB', 'cutoff': at, 'periodEnd': period, 'availableBy': published,
+                        'scope': 'CONSOLIDATED', 'unit': 'TEXT_AND_REPORTED_UNITS', 'locator': locator,
+                        'sourcePolicy': 'QUALIFIED_PUBLIC_RESEARCH', 'qualificationBasis': 'Retained issuer filing.',
+                        'qualification': 'QUALIFIED_PUBLIC_RESEARCH', 'pin': pin(path)}
+            manifest = write('bundle.json', {'contract': 'vn30-fr-native-inputs-v1', 'identity': identity,
+                'indexHash': digest(index), 'analyst': 'Codex', 'inputs': {at: {'FH-BS': {'input': native,
+                    'sources': {'Q3': evidence(filing, '2026-09-30', at, 'physical pages 3–4, 31–34'),
+                                'FYCAR': evidence(capital, '2025-12-31', '2026-05-26', '/documents/16/pages/4')}}}}})
+            result = run_financial_research(raw, universe, store, index, native_bundle=manifest)
+            self.assertEqual(result['status'], 'COMPLETED', result)
+            trace = result['evidence'][0]['report']
+            first = next(row for row in trace['checkpoints'][0]['rows'] if row['rubric'] == 'FH-BS')
+            self.assertEqual(first['current']['native']['status'], 'NATIVE_NUMERIC')
+            self.assertEqual(first['current']['proposedPoints'], 3)
+            self.assertEqual(first['disposition'], 'OPEN')
+            self.assertIsNone(first['effective'])
+            self.assertEqual(sum(row['weight'] for row in trace['rows']), 100)
+
+    def test_prospective_wr01_requires_exact_fr_receipt(self):
+        from tools.scoring.vn30_research_worker import financial_trace
+
+        grant = {'identity': {'ticker': 'MBB', 'sector': 'BANK', 'cutoff': '2026-12-01'}}
+        with self.assertRaisesRegex(ValueError, 'FR_EXECUTION_RECEIPT_REQUIRED'):
+            financial_trace({'sha256': '0' * 64}, grant)
+        with self.assertRaisesRegex(ValueError, 'FR_EXECUTION_RECEIPT_REQUIRED'):
+            financial_trace({'sha256': '0' * 64}, {**grant, 'financialReporting': {'status': 'COMPLETE_TRACE'}})

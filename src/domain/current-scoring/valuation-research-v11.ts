@@ -1,4 +1,6 @@
 import { RUBRICS } from "@/domain/scoring/methodology";
+import { latestCompletedHoseSession } from "@/domain/market-boundary/completed-session";
+import { HOSE_HOLIDAYS_2026, type HoseCalendar } from "@/domain/market-boundary/hose-calendar";
 import { shareholderIrr, returnBand, marginOfSafety, valuationMethods, valuationIds,
   type Assumption, type ValuationReview } from "./valuation-research";
 
@@ -28,10 +30,33 @@ export function relativeShareholderIrr(path: Path) {
   return (path.years.reduce((f, y) => f * (1 + y.growth) / (1 + y.dilution), path.multipleFactor)) ** 0.2 - 1;
 }
 
+const hoseResearchCalendar: HoseCalendar = {
+  version: "hose-calendar-2026-v1",
+  validFrom: "2026-01-01",
+  validThrough: "2026-12-31",
+  holidayDates: HOSE_HOLIDAYS_2026,
+  evidence: {
+    id: "hose-calendar-2026-v1",
+    hash: "a9b50fff672f84d4dd25d73f85c0c3623ab9b1545955fc9fa383af658f6ce25f",
+    knownAt: "2026-04-29T01:50:00.000Z",
+    effectiveAt: "2026-01-01T00:00:00.000Z",
+  },
+};
+
+export function valuationSessionMatches(exchange: string, cutoff: string, observed: string, synthetic = false) {
+  if (synthetic || exchange !== "HOSE" || !cutoff.startsWith("2026-")) return observed === cutoff;
+  try {
+    return observed === latestCompletedHoseSession(cutoff + "T16:59:59.999Z", hoseResearchCalendar);
+  } catch {
+    return false;
+  }
+}
+
 export function evaluateValuationV11(input: ValuationReviewV11, usable: (ref: string, cutoff: string, assumptionId?: string) => boolean,
   synthetic = false) {
   const { market, cutoff, confidence } = input;
-  const marketOk = market.ticker === input.ticker && market.exchange === input.exchange && market.date === cutoff && market.verifiedPrice &&
+  const marketOk = market.ticker === input.ticker && market.exchange === input.exchange &&
+    valuationSessionMatches(market.exchange, cutoff, market.date, synthetic) && market.verifiedPrice &&
     market.verifiedShares && market.rawField === "GiaDongCua" && market.shareBasis.trim() &&
     Number.isFinite(market.price) && market.price > 0 && Number.isSafeInteger(market.shares) && market.shares > 0 &&
     market.evidence === (synthetic ? "SYNTHETIC_TEST" : "RETAINED_RAW_CLOSE");

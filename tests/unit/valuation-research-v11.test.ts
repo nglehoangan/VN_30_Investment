@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
 import { expect, it } from "vitest";
-import { evaluateValuationV11, relativeShareholderIrr, type ValuationReviewV11 } from "@/domain/current-scoring/valuation-research-v11";
+import { evaluateValuationV11, relativeShareholderIrr, valuationSessionMatches, type ValuationReviewV11 } from "@/domain/current-scoring/valuation-research-v11";
 
 const dir = "docs/fundamental-data-engine/fpt-valuation-forward-return/v1.1";
 const read = (name: string) => JSON.parse(readFileSync(`${dir}/${name}`, "utf8"));
@@ -89,4 +89,16 @@ it("replays exact real FPT with revised horizon and independent genuine N/R", ()
     s.terminal === "2031-11-13" && !s.qualified)).toBe(true);
   expect(r.investmentDecisionInput.formalDecisionAuthorized).toBe(false);
   expect(spawnSync(process.execPath, [...raw, "--publish"]).status).toBe(1);
+});
+
+it("selects the completed HOSE session and rejects missing, stale and future dates", () => {
+  expect(valuationSessionMatches("HOSE", "2026-04-30", "2026-04-29")).toBe(true);
+  expect(valuationSessionMatches("HOSE", "2026-05-03", "2026-04-29")).toBe(true);
+  expect(valuationSessionMatches("HOSE", "2026-04-29", "2026-04-29")).toBe(true);
+  expect(valuationSessionMatches("HOSE", "2026-04-29", "2026-04-28")).toBe(false);
+  expect(valuationSessionMatches("HOSE", "2026-04-30", "2026-04-30")).toBe(false);
+  expect(valuationSessionMatches("HOSE", "2026-04-30", "2026-05-04")).toBe(false);
+  expect(valuationSessionMatches("HOSE", "2026-04-30", "")).toBe(false);
+  expect(valuationSessionMatches("HOSE", "2027-04-30", "2027-04-29")).toBe(false);
+  expect(valuationSessionMatches("HNX", "2026-04-30", "2026-04-29")).toBe(false);
 });

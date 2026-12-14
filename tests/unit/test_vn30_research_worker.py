@@ -25,6 +25,11 @@ class WorkerTransaction(unittest.TestCase):
         self.patch = patch('tools.scoring.vn30_research_worker.WR01', self.inputs)
         self.patch.start()
         self.addCleanup(self.patch.stop)
+        # This class exercises the legacy, pre-FR transaction/replay contract.
+        # The prospective receipt gate and real FR queue have separate tests.
+        historical_gate = patch('tools.scoring.vn30_research_worker.financial_trace', return_value=None)
+        historical_gate.start()
+        self.addCleanup(historical_gate.stop)
         self.matrix = {row['rubric']: row for row in readiness.read(
             readiness.DIRECTORY / 'VN30_23_RUBRIC_ASSESSMENT_MATRIX.json')['rubrics']}
         self.universe = readiness.Universe('vn30-20260803-reviewed-20261115')

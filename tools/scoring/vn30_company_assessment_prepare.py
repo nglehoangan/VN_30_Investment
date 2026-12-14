@@ -29,6 +29,12 @@ def prepare_company(args):
         packet = candidate(symbol, cutoff, identity['universeVersion'])
         return {**identity, 'sector': packet['identity']['sector'], 'status': 'CANDIDATE', 'candidate': packet,
                 'reviewRequest': review_request(packet), 'executableProposal': executable_proposal(packet)}
+    historical = (symbol, cutoff) in {('ACB', '2026-11-30'), ('TCB', '2026-11-30')}
+    if not historical:
+        # This read-only entry point cannot confer trust on a caller's receipt.
+        # A future profile must bind FR in its authorized server registration.
+        return {**identity, 'status': 'BLOCKED', 'stage': 'FINANCIAL_REPORTING',
+                'blockers': ['FR_COMPANY_TRUSTED_EXECUTION_RECEIPT_REQUIRED']}
     profile = SECTOR_PROFILES.get(request['sector'])
     if profile is None:
         return {**identity, 'status': 'BLOCKED', 'stage': 'ROUTING', 'blockers': ['COMPANY_SECTOR_PROFILE_UNREGISTERED']}

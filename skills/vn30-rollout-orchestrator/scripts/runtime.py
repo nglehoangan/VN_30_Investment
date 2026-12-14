@@ -121,7 +121,8 @@ def prepare_research(raw, universe, financial_index=None):
 
 
 
-def run_financial_research(raw, universe, store, index, *, prior, assess, verified, applicable):
+def run_financial_research(raw, universe, store, index, *, prior=None, assess=None, verified=None, applicable=None,
+                           native_bundle=None):
     """Run FR checkpoints through the sequential queue and existing trusted adapters.
 
     The host authenticates every adapter and the indexed evidence before invoking
@@ -134,15 +135,31 @@ def run_financial_research(raw, universe, store, index, *, prior, assess, verifi
     planned = prepare_research(raw, universe, index)
     bound = {**raw, 'parameters': {**raw.get('parameters', {}), 'financialIndexSha256': digest(index)}}
     plan = planned['financialReporting']['plan']
+    adapter = None
+    if native_bundle is not None:
+        from tools.scoring.vn30_wr01_native import FinancialNativeAdapter
+
+        adapter = FinancialNativeAdapter(planned, native_bundle)
+        if adapter.bundle['indexHash'] != digest(index):
+            raise ValueError('FR_NATIVE_DISCLOSURE_INDEX_BINDING')
+        prior, assess, verified, applicable = adapter.prior, adapter.assess, adapter.verified, adapter.applicable
+        bound['parameters']['financialNativeBundle'] = native_bundle
+    if not all(callable(service) for service in (prior, assess, verified, applicable)):
+        raise ValueError('FR_TRUSTED_NATIVE_ADAPTER_REQUIRED')
     rollout = Rollout(store, universe)
     queue = rollout.plan([bound])
 
     def execute(context, checkpoint):
+        if adapter is not None:
+            adapter.lease = rollout.lock_fd
         report = execute_financial_reporting(context['request'], plan, prior=prior, assess=assess,
                                             verified=verified, applicable=applicable, checkpoint=checkpoint)
         response = {'ticker': raw['ticker'], 'executionId': context['executionId']}
         if report['status'] == 'BLOCKED':
             return {**response, 'status': 'BLOCKED', 'blockers': [report['reason']]}
+        if adapter is not None:
+            report['nativeBundle'] = native_bundle
+            report['historicalReviewBlockers'] = adapter.history_errors
         return {**response, 'status': 'COMPLETED',
                 'evidence': [{'subjectTicker': raw['ticker'], 'kind': 'FR_RESEARCH_TRACE', 'report': report}]}
 
