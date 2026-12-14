@@ -15,6 +15,12 @@ type Model = Omit<Original, "crossCheckResolved" | "proposals" | "counterevidenc
   crossCheck: { rubric: Id; model: string; status: "RESOLVED" | "NOT_MATERIAL" | "MATERIAL_CONTRADICTION";
     refs: string[]; reason: string; commonAssumptions?: string[] };
   counterevidence: Original["counterevidence"] & { commonDependency?: string };
+  impairmentAssessment?: {
+    treatment: "REFLECTED_IN_MODEL" | "INCREMENTAL_ESTIMATE" | "NO_MATERIAL_RESIDUAL" | "MATERIAL_UNMODELED";
+    refs: string[];
+    lossBridge: string;
+    incrementalLossPerShare?: number;
+  };
   dividendCredit?: "ZERO_CREDIT" | "QUALIFIED_DISTRIBUTIONS";
   returnForm?: "ORDINARY" | "SCALE_FREE_ZERO_CREDIT";
   scaleFree?: { foundation: { comparable: boolean; description: string; refs: string[] };
@@ -53,7 +59,7 @@ export function valuationSessionMatches(exchange: string, cutoff: string, observ
 }
 
 export function evaluateValuationV11(input: ValuationReviewV11, usable: (ref: string, cutoff: string, assumptionId?: string) => boolean,
-  synthetic = false) {
+  synthetic = false, feasibilityAmendment = false) {
   const { market, cutoff, confidence } = input;
   const marketOk = market.ticker === input.ticker && market.exchange === input.exchange &&
     valuationSessionMatches(market.exchange, cutoff, market.date, synthetic) && market.verifiedPrice &&
@@ -132,6 +138,13 @@ export function evaluateValuationV11(input: ValuationReviewV11, usable: (ref: st
         exitMultiple: market.price / scenarios.base.eps }) : null;
       const conservativeValue = m.conservativeValue ?? (m.method === "NORMALIZED_EARNINGS" ? valueRange?.[0] : undefined);
       const mos = conservativeValue === undefined ? null : marginOfSafety(market.price, conservativeValue);
+      const impairment = m.impairmentAssessment;
+      const supportedImpairment = impairment && impairment.lossBridge.trim() &&
+        impairment.refs.length > 0 && impairment.refs.every(ref => usable(ref, cutoff)) &&
+        (impairment.treatment === "INCREMENTAL_ESTIMATE"
+          ? Number.isFinite(impairment.incrementalLossPerShare) && impairment.incrementalLossPerShare! > 0
+          : (impairment.treatment === "REFLECTED_IN_MODEL" || impairment.treatment === "NO_MATERIAL_RESIDUAL") &&
+            impairment.incrementalLossPerShare === undefined);
       const max = route === "A" ? ceilings[id] : rubric.max;
       const inferred = irr !== null ? returnBand(irr) : null;
       const band = p && rubric.bands.find(b => b.label === p.band && p.points >= b.min && p.points <= b.max);
@@ -155,6 +168,7 @@ export function evaluateValuationV11(input: ValuationReviewV11, usable: (ref: st
           upside === null || downside > irr ||
           (p && p.points >= 6 && noRerating < 0.15)) ? ["QUALIFIED_RETURN_SCENARIOS_REQUIRED"] : []),
         ...(id === "VAL-MOS" && (mos === null || !m.impairmentReviewed) ? ["CONSERVATIVE_VALUE_AND_IMPAIRMENT_REVIEW_REQUIRED"] : []),
+        ...(id === "VAL-MOS" && feasibilityAmendment && !supportedImpairment ? ["MATERIAL_IMPAIRMENT_ASSESSMENT_REQUIRED"] : []),
         ...(!p ? ["NO_ANALYST_BAND_PROPOSED"] : []), ...(invalidProposal ? ["CANONICAL_BAND_OR_CEILING"] : []),
       ];
       return { model: m.id, method: m.method, points: p && !gaps.length ? p.points : null,

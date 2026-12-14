@@ -342,6 +342,17 @@
         "cutoff": "2026-11-30",
         "recordedOn": "2026-12-14"
       }
+    },
+    {
+      "id": "FPT_HISTORICAL_WP1_WORKFLOW_REPLAY_MISMATCH",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "REPRODUCED",
+      "description": "The FPT historical WP5 successor workflow stops in the untouched WP1/FH predecessor comparison at WP1_WORKFLOW_REPLAY_MISMATCH. Direct pinned native WP5 economic replay still matches.",
+      "verification": {
+        "date": "2026-12-14",
+        "command": "tools/scoring/vn30_analyst_valuation_successor.py --ticker FPT --cutoff 2026-11-13 --universe-version vn30-20260803-reviewed-20261115"
+      },
+      "dependencies": "Diagnose exact historical WP1 workflow metadata with original pins and preserve retained publications."
     }
   ]
 }

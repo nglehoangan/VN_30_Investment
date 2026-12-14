@@ -126,6 +126,14 @@ def execute(freeze, owner, inputs, *, recheck, lease, reviewer=None, reviewer_ke
         if proposal_only and prospective_lifecycle:
             lifecycle = [prospective_lifecycle.get(pin["path"], pin) for pin in lifecycle]
         all_pins = catalog[rubric]["sourceModules"] + lifecycle
+        if family == "VAL":
+            initial = assessment["packet"]["initial"]
+            amendment = initial.get("feasibilityAmendment")
+            if amendment is not None or (prospective_lifecycle and
+                                         freeze["identity"]["cutoff"] >= WP5_FEASIBILITY_EFFECTIVE):
+                require(amendment == WP5_FEASIBILITY_AMENDMENT, "WP5_FEASIBILITY_AMENDMENT_UNBOUND")
+                registered = wp5_feasibility_pins()
+                all_pins = [registered.pop(pin["path"], pin) for pin in all_pins] + list(registered.values())
         require(any(pin["path"] == field for pin in all_pins), "WR01_NATIVE_SELECTOR_NOT_REGISTERED")
         for pin in all_pins:
             pinned(ROOT, pin)
@@ -275,7 +283,25 @@ FR_APPROVED_RESEARCH_REGISTRY = {
     "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_RESEARCH_METHODOLOGY_REGISTRY_v1.5.json",
     "sha256": "d975de3badd1360584aa6bbe6304d435c775a1277ed27d21d800f00ddd276d49",
 }
+WP5_FEASIBILITY_AMENDMENT = "b1eb70563e9000db0ae8b9719257df90cd98a438b785de368e497e7e8fecb7bd"
+WP5_FEASIBILITY_EFFECTIVE = "2026-12-14"
+WP5_FEASIBILITY_REGISTRY = {
+    "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_RESEARCH_METHODOLOGY_REGISTRY_v1.6.json",
+    "sha256": "3569d89335f646d4e145b0b04eed52ee50bd7d60e0d5d073846fd9e1f457ff49",
+}
 EFFECTIVE_SCORE_MODULE = "src/domain/current-scoring/research-effective-score.ts"
+
+
+def wp5_feasibility_pins():
+    registry = json.loads(pinned(ROOT, WP5_FEASIBILITY_REGISTRY))
+    method = next(row for row in registry["methods"] if row["id"] == "WP5_2.2")
+    require(method["status"] == "APPROVED_RESEARCH" and
+            method["effectiveDate"] == WP5_FEASIBILITY_EFFECTIVE and
+            any(pin["sha256"] == WP5_FEASIBILITY_AMENDMENT for pin in method["approvalAndSources"]),
+            "WP5_FEASIBILITY_REGISTRATION_UNBOUND")
+    for pin in method["approvalAndSources"]:
+        pinned(ROOT, pin)
+    return {pin["path"]: pin for pin in method["prospectiveResearchImplementation"]}
 
 
 def financial_lifecycle_pins():

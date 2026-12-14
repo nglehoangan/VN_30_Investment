@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { evaluateAnalystValuation, reconcileValuationForecast, WP5_PROVISIONAL_AMENDMENT, type ForecastRoute, type AnalystValuationPacket } from "@/domain/current-scoring/valuation-research-v20";
 import type { ValuationReviewV11 } from "@/domain/current-scoring/valuation-research-v11";
+import { valuationMethods } from "@/domain/current-scoring/valuation-research";
+import { WP5_FEASIBILITY_AMENDMENT } from "@/domain/current-scoring/valuation-research-v20-campaign";
 import { summarizeProvisionalForecastCoverage } from "@/domain/current-scoring/research-effective-score";
 
 const dir = "docs/fundamental-data-engine/fpt-valuation-forward-return/v2.0";
@@ -67,6 +69,56 @@ function rebind({ packet }: Fixture) {
   packet.initialReview.proposal = digest(packet.initial);
   packet.finalReview = structuredClone(packet.initialReview);
 }
+
+it.each(Object.entries(valuationMethods).flatMap(([sector, methods]) =>
+  methods.map(method => [sector as ValuationReviewV11["sector"], method] as const)))(
+  "accepts documented forward inputs for %s / %s across all three rubrics",
+  (sector, method) => {
+    const f = fixture();
+    f.input.sector = sector;
+    f.packet.initial.feasibilityAmendment = WP5_FEASIBILITY_AMENDMENT;
+    f.packet.initial.models["VAL-MOS"]!.impairmentAssessment = {
+      treatment: "REFLECTED_IN_MODEL", lossBridge: "Conservative earnings include the scoped losses once.", refs,
+    };
+    for (const id of Object.keys(f.packet.initial.models) as Id[]) {
+      const model = f.packet.initial.models[id]!;
+      model.method = method;
+      if (id === "VAL-RET" || method === "NORMALIZED_EARNINGS") continue;
+      const template = f.packet.initial.estimates.find(row => row.rubrics.includes(id))!;
+      const inputs = { cash_basis: 10, discount_rate: .12, terminal_growth: .03 };
+      f.packet.initial.estimates = f.packet.initial.estimates.filter(row => !row.rubrics.includes(id));
+      for (const [key, value] of Object.entries(inputs)) {
+        f.packet.initial.estimates.push({ ...template, id: key, value, period: "2030",
+          commonDependency: key });
+      }
+      model.dependencies = Object.keys(inputs);
+      f.packet.initialReview.assessments[id].dependencies = model.dependencies;
+      if (id === "VAL-PRIMARY") model.valueRange = [80, 100, 120];
+      if (id === "VAL-MOS") model.conservativeValue = 80;
+    }
+    rebind(f);
+    expect(run(f).map(row => row.points)).toEqual([4, 0, 1]);
+  },
+);
+
+it("qualifies single-model Method A and rejects material unmodeled impairment", () => {
+  const f = fixture();
+  f.packet.initial.feasibilityAmendment = WP5_FEASIBILITY_AMENDMENT;
+  const mos = f.packet.initial.models["VAL-MOS"]!;
+  mos.impairmentAssessment = {
+    treatment: "REFLECTED_IN_MODEL", lossBridge: "The conservative forecast embeds the recurring loss once.", refs,
+  };
+  rebind(f);
+  expect(run(f).map(row => row.points)).toEqual([4, 0, 1]);
+  mos.impairmentAssessment.treatment = "MATERIAL_UNMODELED";
+  rebind(f);
+  expect(run(f)[2].routes.A.gaps).toContain("MATERIAL_IMPAIRMENT_ASSESSMENT_REQUIRED");
+  expect(run(f)[2].points).toBeNull();
+  mos.impairmentAssessment.treatment = "REFLECTED_IN_MODEL";
+  mos.impairmentAssessment.incrementalLossPerShare = 2;
+  rebind(f);
+  expect(run(f)[2].points).toBeNull();
+});
 
 it("qualifies reasonable estimates with optional external support absent and retains zero and negative IRR", () => {
   const f = fixture();

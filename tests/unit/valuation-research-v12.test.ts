@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { evaluateBoundedReturn, type BoundedReturn } from "@/domain/current-scoring/valuation-research-v12";
-import { proposeAnalystValuation, WP5_PROVISIONAL_AMENDMENT } from "@/domain/current-scoring/valuation-research-v20-campaign";
+import { proposeAnalystValuation, WP5_PROVISIONAL_AMENDMENT, WP5_FEASIBILITY_AMENDMENT } from "@/domain/current-scoring/valuation-research-v20-campaign";
 import { evaluateAnalystValuation, type AnalystValuationPacket } from "@/domain/current-scoring/valuation-research-v20";
 import type { ValuationReviewV11 } from "@/domain/current-scoring/valuation-research-v11";
 
@@ -37,12 +37,48 @@ function fixture(lo: number, mid: number, hi: number, points: number, band: stri
 }
 const score = ({ input, assessment }: ReturnType<typeof fixture>) => evaluateBoundedReturn(input, assessment, () => true, true);
 
-it.each(["qualified", "unqualified", "adverse", "absent", "absent key"] as const)(
+it("qualifies the selected BR05 case without qualifying unrelated range boundaries", () => {
+  const {input, assessment} = fixture(.03, .06, .13, 0, "Below 8%");
+  input.routes.B = {};
+  assessment.scoringBasis = "CONSERVATIVE_CASE";
+  assessment.uncertainty.complete = false;
+  assessment.uncertainty.status = "SENSITIVITY_ONLY";
+  assessment.uncertainty.excluded = [{scenario: "Upper exit endpoint", reason: "Illustrative expansion", material: false}];
+  assessment.conservativeCase = {scenarioId: "mid", independentlySupported: true,
+    refs: ["test"], status: "QUALIFIED", rationale: "Supported operating path with no favorable rerating"};
+  assessment.paths[2].multipleFactor = 2.5;
+  const evaluate = (approved = true) => evaluateBoundedReturn(input, assessment, () => true, true, approved);
+  expect(evaluate(false).points).toBeNull();
+  expect(evaluate()).toMatchObject({points: 0, boundedReturn: {
+    qualification: "QUALIFIED_CONSERVATIVE_CASE", qualifiedRange: null,
+    selectedCaseNoRerating: expect.any(Number),
+  }});
+  input.market.evidence = "RETAINED_RAW_CLOSE";
+  const freeze = "a".repeat(64);
+  const initial: AnalystValuationPacket["initial"] = {
+    feasibilityAmendment: WP5_FEASIBILITY_AMENDMENT, freeze, revision: 0,
+    ticker: input.ticker, cutoff: input.cutoff, terminal: assessment.terminal, market: input.market,
+    confidence: input.confidence, estimates: [], models: input.routes.A, boundedReturn: assessment,
+    returnBasis: {shareBasis: input.market.shareBasis, proRataNeutral: true, noDoubleDilution: true,
+      terminalExtension: "Matched horizon", cashTiming: "Zero credit", refs: ["test"]},
+  };
+  expect(proposeAnalystValuation(input, initial, freeze, () => freeze, () => true)[1].points).toBe(0);
+  input.market.evidence = "SYNTHETIC_TEST";
+  assessment.counter.materialContradiction = true;
+  expect(evaluate().boundedReturn.gaps).toContain("BOUNDED_COUNTEREVIDENCE_UNRESOLVED");
+  expect(evaluate().points).toBeNull();
+  assessment.counter.materialContradiction = false;
+  assessment.dependencies.funding_downside.status = "SENSITIVITY_ONLY";
+  expect(evaluate().points).toBeNull();
+});
+
+it.each(["qualified", "unqualified", "adverse", "absent", "absent key", "BR05 evidence only"] as const)(
   "keeps Campaign V2 bounded return working with Method B %s",
   kind => {
     const { input, assessment } = fixture(.09, .10, .11, 2, "8% to below 12%");
     input.market.evidence = "RETAINED_RAW_CLOSE";
-    const model = { ...input.routes.A["VAL-RET"]!, dependencies: [] };
+    const model = { ...input.routes.A["VAL-RET"]!,
+      dependencies: kind === "BR05 evidence only" ? ["funding_downside"] : [] };
     input.routes.B = {};
     if (kind === "absent key") input.routes.B["VAL-RET"] = undefined;
     if (kind === "qualified" || kind === "unqualified" || kind === "adverse") {
@@ -85,8 +121,8 @@ it.each(["qualified", "unqualified", "adverse", "absent", "absent key"] as const
       refs: ["test"], verdict: "SUPPORTED" as const,
     }));
     const check = { disposition: "ACCEPTED" as const, dimensions, limits: "Synthetic scope", dependencies: [], blockers: [] };
-    const review = { proposal: freeze, freeze, revision: 0 as const, assessments: {
-      "VAL-PRIMARY": check, "VAL-RET": check, "VAL-MOS": check,
+    const review: AnalystValuationPacket["initialReview"] = { proposal: freeze, freeze, revision: 0, assessments: {
+      "VAL-PRIMARY": check, "VAL-RET": { ...check, dependencies: model.dependencies }, "VAL-MOS": check,
     } };
     const signed = evaluateAnalystValuation(input, { freeze, initial, initialReview: review, finalReview: review },
       () => freeze, () => true).find(row => row.id === "VAL-RET")!;
@@ -102,6 +138,30 @@ it.each(["qualified", "unqualified", "adverse", "absent", "absent key"] as const
       expect(result.points).toBe(2);
       expect(result.routeQualification.route).toBe("A");
       expect(result.routes.A.boundedReturn?.qualification).toBe("QUALIFIED_IRR_RANGE");
+    }
+    if (kind === "qualified") {
+      initial.freeze = "b".repeat(64);
+      const invalid = proposeAnalystValuation(input, initial, freeze, () => freeze, () => true)
+        .find(row => row.id === "VAL-RET")!;
+      expect(invalid.points).toBeNull();
+      expect(invalid.routes.B.gaps).toContain("DATA_FREEZE_OR_PROPOSAL_REVIEW_BINDING");
+    }
+    if (kind === "BR05 evidence only") {
+      review.assessments["VAL-PRIMARY"] = {
+        ...check, disposition: "REVISION_REQUIRED",
+        dependencies: ["primary"],
+        blockers: [{ code: "RB01", dependency: "primary", detail: "Primary-only challenge",
+          simplerModel: "Comparable earnings", range: "Check range" }],
+      };
+      const revision = structuredClone(initial);
+      Object.assign(revision, { revision: 1, previousProposal: freeze });
+      revision.boundedReturn!.uncertainty.rationale += " Unrequested edit.";
+      const revised = evaluateAnalystValuation(input, {
+        freeze, initial, initialReview: review, revision,
+        finalReview: { ...review, revision: 1 },
+      }, () => freeze, () => true).find(row => row.id === "VAL-RET")!;
+      expect(revised.points).toBeNull();
+      expect(revised.routes.A.gaps).toContain("UNREQUESTED_MODEL_REVISION");
     }
   },
 );

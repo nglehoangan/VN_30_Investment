@@ -4,6 +4,7 @@ import { evaluateBoundedReturn, type BoundedReturn } from "./valuation-research-
 import { evaluateValuationV11, type ValuationReviewV11 } from "./valuation-research-v11";
 
 export const VAL_V20_METHODOLOGY = "wp5-value-investing-analysis-v2.0.0";
+export const WP5_FEASIBILITY_AMENDMENT = "b1eb70563e9000db0ae8b9719257df90cd98a438b785de368e497e7e8fecb7bd";
 type Id = typeof valuationIds[number];
 type Estimate = Omit<Assumption, "qualification" | "classification"> & {
   classification: "ANALYST_ESTIMATE"; alternatives: string; historicalAnchor: string; externalAnchor: string | null;
@@ -20,6 +21,7 @@ type Proposal = {
     terminalExtension: string; cashTiming: string; refs: string[];
   };
   boundedReturn?: BoundedReturn;
+  feasibilityAmendment?: string;
   models: ValuationReviewV11["routes"]["A"];
   provisionalForecast?: { amendment: string; rows: Partial<Record<Id, Partial<Record<"A" | "B", ForecastRoute>>>> };
 };
@@ -62,6 +64,7 @@ function runValuation(baseline: ValuationReviewV11,
   synthetic: boolean, proposalOnly: boolean) {
   const { initial, initialReview, finalReview, revision, freeze } = packet;
   const proposal = revision ?? initial;
+  const feasibility = proposal.feasibilityAmendment === WP5_FEASIBILITY_AMENDMENT;
   const { cutoff, market } = baseline;
   const proposalBound = (product: Proposal, review?: Review) =>
     product.ticker === baseline.ticker && product.cutoff === cutoff &&
@@ -73,6 +76,8 @@ function runValuation(baseline: ValuationReviewV11,
   const terminal = new Date(cutoff + "T00:00:00Z");
   terminal.setUTCFullYear(terminal.getUTCFullYear() + 5);
   const common = [
+    ...(proposal.feasibilityAmendment !== initial.feasibilityAmendment ||
+      (proposal.feasibilityAmendment !== undefined && !feasibility) ? ["WP5_FEASIBILITY_AMENDMENT_UNBOUND"] : []),
     ...(!/^[a-f0-9]{64}$/.test(freeze) || !proposalBound(initial, initialReview) || !proposalBound(proposal, finalReview) ?
       ["DATA_FREEZE_OR_PROPOSAL_REVIEW_BINDING"] : []),
     ...(initial.revision !== 0 || initial.previousProposal ||
@@ -124,14 +129,17 @@ function runValuation(baseline: ValuationReviewV11,
     const changedWithoutReview = revision && !revisionsRequired.includes(id) &&
       (JSON.stringify(initial.models[id]) !== JSON.stringify(m) ||
         JSON.stringify(initial.provisionalForecast?.rows[id]) !== JSON.stringify(provisional) ||
+        (id === "VAL-RET" && JSON.stringify(initial.boundedReturn) !== JSON.stringify(proposal.boundedReturn)) ||
         JSON.stringify(initial.estimates.filter(row => row.rubrics.includes(id))) !== JSON.stringify(estimates));
     const returnBasis = proposal.returnBasis;
     const invalidReturnBasis = id === "VAL-RET" && (!returnBasis || returnBasis.shareBasis !== market.shareBasis ||
       !returnBasis.proRataNeutral || !returnBasis.noDoubleDilution || !filled([returnBasis.terminalExtension, returnBasis.cashTiming]) ||
       !returnBasis.refs.length || !returnBasis.refs.every(ref => usable(ref, cutoff)));
-    const gaps = [...common, ...(proposalOnly ? [] : [...assessed(initialReview, initial, id, true), ...assessed(finalReview, proposal, id, false)]),
+    const reviewGaps = [...common, ...(proposalOnly ? [] : [...assessed(initialReview, initial, id, true), ...assessed(finalReview, proposal, id, false)]),
       ...(changedWithoutReview ? ["UNREQUESTED_MODEL_REVISION"] : []),
-      ...(invalidReturnBasis ? ["INVESTOR_ENTITLEMENT_OR_TERMINAL_BASIS_UNQUALIFIED"] : []), ...(!validEstimates ? ["ANALYST_ESTIMATE_LINEAGE"] : []),
+      ...(invalidReturnBasis ? ["INVESTOR_ENTITLEMENT_OR_TERMINAL_BASIS_UNQUALIFIED"] : [])];
+    const methodGaps = [...reviewGaps, ...(!validEstimates ? ["ANALYST_ESTIMATE_LINEAGE"] : [])];
+    const gaps = [...methodGaps,
       ...(!m || !m.dependencies.every(key => estimateIds.has(key) ||
         baseline.assumptions.some(row => row.id === key && isRetainedOperand(row) && row.rubrics.includes(id))) ? ["MODEL_DEPENDENCIES_UNBOUND"] : []),
       ...(m?.method === "NORMALIZED_EARNINGS" && (m.valueRange || m.conservativeValue !== undefined) ?
@@ -142,23 +150,27 @@ function runValuation(baseline: ValuationReviewV11,
     const candidate = { ...baseline, confidence: proposal.confidence,
       assumptions: [...baseline.assumptions.filter(row => !estimateIds.has(row.id)), ...converted],
       routes: { B: {}, A: { [id]: qualified } } };
-    const a = evaluateValuationV11(candidate, usable, synthetic).find(row => row.id === id)!;
+    const a = evaluateValuationV11(candidate, usable, synthetic, feasibility).find(row => row.id === id)!;
     const b = evaluateValuationV11({ ...baseline, routes: { A: {}, B: baseline.routes.B } },
-      usable, synthetic).find(row => row.id === id)!;
+      usable, synthetic, feasibility).find(row => row.id === id)!;
+    const detailed = reviewGaps.length ? { ...b.routes.B, points: null, band: null,
+      gaps: [...b.routes.B.gaps, ...reviewGaps] } : b.routes.B;
     const detailedReturn = baseline.routes.B["VAL-RET"];
     // Carry detailed counterevidence into the fallback. Method B is selected
     // above on its own inputs, so Method A estimates cannot qualify it here.
-    const bounded = id === "VAL-RET" && b.points === null && qualified && proposal.boundedReturn ?
-      evaluateBoundedReturn({ ...candidate, routes: { ...candidate.routes, B: {
+    // BR05 binds its own dependencies, including every dependency declared by
+    // its model. A point-return estimate is not a second source requirement.
+    const bounded = id === "VAL-RET" && detailed.points === null && !methodGaps.length && m && proposal.boundedReturn ?
+      evaluateBoundedReturn({ ...baseline, confidence: proposal.confidence, routes: { A: { [id]: m }, B: {
         ...baseline.routes.B,
         ...(detailedReturn ? { "VAL-RET": { ...detailedReturn, proposal: undefined } } : {}),
-      } } }, proposal.boundedReturn, usable, synthetic) : null;
+      } } }, proposal.boundedReturn, usable, synthetic, feasibility) : null;
     const fallback = bounded && a.points === null && bounded.points !== null ? bounded : a;
     const adverseCheck = evaluateValuationV11({ ...baseline,
       routes: { B: baseline.routes.B, A: { [id]: qualified } } }, usable, synthetic).find(row => row.id === id)!.routes.A;
     const veto = adverseCheck.adverseVeto;
-    const selected = b.points !== null ? b : fallback;
-    const chosen = veto && b.points === null ? { ...a, points: null, validity: "N/R", basis: null,
+    const selected = detailed.points !== null ? b : fallback;
+    const chosen = veto && detailed.points === null ? { ...a, points: null, validity: "N/R", basis: null,
       routeQualification: { ...a.routeQualification, route: null, model: null } } : selected;
     const forecast = chosen.points === null && provisional ? validateProvisionalForecast(
       id, provisional, baseline, candidate, usable, synthetic, digest,
@@ -166,20 +178,22 @@ function runValuation(baseline: ValuationReviewV11,
         ? finalReview.assessments[id].provisionalForecast : undefined, packet.forecastContext, proposalOnly,
       [...gaps.filter(gap => gap !== "MODEL_DEPENDENCIES_UNBOUND"),
         ...(proposal.provisionalForecast?.amendment !== WP5_PROVISIONAL_AMENDMENT ? ["PROVISIONAL_AMENDMENT_UNBOUND"] : []),
-        ...(veto || bounded?.boundedReturn.adverseVeto ? ["MATERIAL_COMMON_DEPENDENCY_ADVERSE_VETO"] : [])],
+        ...(veto || bounded?.boundedReturn.adverseVeto ? ["MATERIAL_COMMON_DEPENDENCY_ADVERSE_VETO"] : [])], feasibility,
     ) : undefined;
     const acceptedForecast = forecast?.status === "PROVISIONAL";
     return { ...chosen,
       ...(forecast ? { provisionalForecast: forecast } : {}),
       ...(acceptedForecast ? { points: forecast.points, validity: "PROVISIONAL" as const, basis: forecast.basis } : {}),
       financialPeriod: estimates[0]?.period ?? chosen.financialPeriod,
-      routeQualification: { ...chosen.routeQualification, methodology: VAL_V20_METHODOLOGY, freeze,
+      routeQualification: { ...chosen.routeQualification,
+        methodology: feasibility ? "wp5-historical-valuation-feasibility-v2.2.0" : VAL_V20_METHODOLOGY, freeze,
         ...(acceptedForecast ? { route: forecast.route } : {}),
         proposal: finalReview?.proposal ?? digest(initial), disposition: finalReview?.assessments[id]?.disposition ?? null },
-      routes: { B: b.routes.B, A: { ...fallback.routes.A, adverseVeto: veto,
+      routes: { B: detailed, A: { ...fallback.routes.A, adverseVeto: veto,
         ...(veto ? { points: null, band: null } : {}),
         ...(bounded ? { boundedReturn: bounded.boundedReturn } : {}),
-        gaps: [...fallback.routes.A.gaps, ...gaps, ...(veto ? ["MATERIAL_COMMON_DEPENDENCY_ADVERSE_VETO"] : [])] } },
+        gaps: [...fallback.routes.A.gaps, ...(fallback === bounded ? methodGaps : gaps),
+          ...(veto ? ["MATERIAL_COMMON_DEPENDENCY_ADVERSE_VETO"] : [])] } },
     };
   });
 }
@@ -210,7 +224,7 @@ export function validateProvisionalForecast(
   baseline: ValuationReviewV11, fallback: ValuationReviewV11,
   usable: (ref: string, cutoff: string) => boolean, synthetic: boolean,
   digest: (candidate: unknown) => string, review: ForecastReview | undefined,
-  context: ForecastContext | undefined, proposalOnly: boolean, eligibilityGaps: readonly string[],
+  context: ForecastContext | undefined, proposalOnly: boolean, eligibilityGaps: readonly string[], feasibility = false,
 ) {
   const { cutoff } = baseline;
   const anniversary = new Date(cutoff + "T00:00:00Z");
@@ -257,9 +271,9 @@ export function validateProvisionalForecast(
       B: route === "B" ? { [id]: model } : baseline.routes.B,
       A: route === "A" ? { [id]: model } : {},
     } };
-    const native = evaluateValuationV11(input, usable, synthetic).find(row => row.id === id)!;
+    const native = evaluateValuationV11(input, usable, synthetic, feasibility).find(row => row.id === id)!;
     const bounded = id === "VAL-RET" && route === "A" && native.routes.A.points === null && candidate.boundedReturn
-      ? evaluateBoundedReturn(input, candidate.boundedReturn, usable, synthetic) : undefined;
+      ? evaluateBoundedReturn(input, candidate.boundedReturn, usable, synthetic, feasibility) : undefined;
     const checked = bounded?.routes.A ?? native.routes[route];
     if (bounded?.boundedReturn.adverseVeto) {
       reject("MATERIAL_COMMON_DEPENDENCY_ADVERSE_VETO");
