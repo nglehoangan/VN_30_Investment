@@ -79,6 +79,8 @@ Bind accepted predecessor categories for a single ticker and an approved IC cand
 
 ### WP5 valuation research
 
+For prospective BANK WP5 after exact signed v3.0 activation, resolve the version once during Prepare and submit only that executable to the existing single-ticker native runner through FR baseline, affected disclosures and final market refresh. A blocked v3.0 rubric stays in the v3.0 checkpoint with its exact reason. Do not dispatch it to an earlier WP5 executable. Historical replay binds the original executable. Non-BANK resolves its own approved sector route. Before activation, perform v3.0 work only in the exact isolated [research scope](../../docs/03%20SCORING/WP5_ANALYST_FORECAST_METHODOLOGY_v3.0.md). The staged release preflight does not grant active authority.
+
 Use the [single WP5 public information and forecast policy](../equity-s1-s5-assessment/SKILL.md#wp5-public-information-and-forecast-policy) for valuation methods, input qualification and Analyst judgment. Apply this skill’s existing operational and authorization scope.
 
 ### WP6 Risk & Governance research

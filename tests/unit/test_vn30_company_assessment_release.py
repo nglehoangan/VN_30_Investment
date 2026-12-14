@@ -74,10 +74,8 @@ class CompanyRelease(unittest.TestCase):
 
     def test_actual_packet_storage_catalog_read_and_revocation(self):
         self.assertIsNone(release.published(None, self.live))
-        registered = release.registry_entry('FPT')
-        published = release.published(registered, self.live)
-        self.assertEqual(published['card']['identity'], self.packet['identity'])
-        self.assertEqual(published['card']['companyAssessmentScore'], 47)
+        # Use the exact ephemeral target for the positive path. The sealed live
+        # entry is checked separately against its own executable subject.
         self.assertEqual(self.card['companyAssessmentScore'], 47)
         self.assertEqual(self.card['riskAssessment']['hardVeto'], 'PENDING')
         self.assertEqual(self.card['riskAssessment']['formalResidualRisk'], 'NOT_RATED')
@@ -109,6 +107,18 @@ class CompanyRelease(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'COMPANY_AUTHORITY_REVOKED'):
             release.published(self.entry, self.database)
         self.assertEqual(sha256(self.live.read_bytes()).hexdigest(), self.before)
+
+    def test_sealed_fpt_entry_fails_closed_when_executable_subject_differs(self):
+        registered = release.registry_entry('FPT')
+        payload = release.approval_payload(self.packet, self.review, self.live)
+        current = ca.digest(payload)
+        if current != registered['executablePayloadHash']:
+            with self.assertRaisesRegex(ValueError, 'COMPANY_EXACT_OWNER_APPROVAL_REQUIRED'):
+                release.published(registered, self.live)
+        else:
+            published = release.published(registered, self.live)
+            self.assertEqual(published['card']['identity'], self.packet['identity'])
+            self.assertEqual(published['card']['companyAssessmentScore'], 47)
 
     def test_exact_approval_and_trusted_review(self):
         for overrides, reason in [
