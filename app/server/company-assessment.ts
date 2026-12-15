@@ -13,10 +13,22 @@ export async function loadCompanyAssessment(symbol: string): Promise<CompanyAsse
   const root = process.cwd();
   const database = loadDatabaseConfig(process.env, root);
   const script = resolve(/* turbopackIgnore: true */ root, "tools/scoring/vn30_company_assessment_release.py");
+  const snapshot = await execute("python3", [
+    "-B", "-m", "tools.scoring.vn30_snapshot_release", "--mode", "read",
+    "--ticker", symbol, "--database", database.filePath,
+  ], { cwd: root, encoding: "utf8", maxBuffer: 2_000_000, timeout: 10_000 });
+  const response = JSON.parse(snapshot.stdout) as {
+    registered: boolean;
+    result: CompanyAssessmentPublication | null;
+  };
+  if (response.registered) return checkPublication(response.result, symbol);
   const { stdout } = await execute("python3", [
     "-B", script, "--mode", "read", "--ticker", symbol, "--database", database.filePath,
   ], { cwd: root, encoding: "utf8", maxBuffer: 2_000_000, timeout: 10_000 });
-  const result = JSON.parse(stdout) as CompanyAssessmentPublication | null;
+  return checkPublication(JSON.parse(stdout) as CompanyAssessmentPublication | null, symbol);
+}
+
+function checkPublication(result: CompanyAssessmentPublication | null, symbol: string) {
   if (result && (result.card.contract !== "formal-company-assessment-v1" ||
       result.card.identity.ticker !== symbol || result.card.investmentActionability !== "BLOCKED" ||
       result.card.rankingEligibility !== "INELIGIBLE" || result.publication.scorecardId !== result.card.id)) {

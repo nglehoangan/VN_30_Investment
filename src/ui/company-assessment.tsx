@@ -11,6 +11,8 @@ export type CompanyAssessmentPublication = {
   card: {
     contract: string; id: string; identity: { ticker: string; cutoff: string };
     companyAssessmentScore: number; methodologyId: string; methodologyVersion: string;
+    scoringMode?: string; reviewDisposition?: string; reviewLimitations?: string; historicalPIT?: string;
+    reviewSources?: Record<string, { path: string; sha256: string }>;
     scoringValidity: string; investmentActionability: string; rankingEligibility: string; reviewMode: string;
     coverage: { effective: Coverage; confirmedCurrent: Coverage; provisional: Coverage; genuineNR: Coverage; completedAssessments: number };
     categories: { id: string; max: number; points: number }[];
@@ -40,6 +42,13 @@ export function CompanyAssessmentView({ data }: { data: CompanyAssessmentPublica
     <h1>{card.identity.ticker} — Company Assessment Score</h1>
     <p><strong>{card.companyAssessmentScore}/100</strong></p>
     <dl>
+      {card.scoringMode === "CURRENT_SNAPSHOT_SCORING" && <>
+        <dt>Scoring mode</dt><dd>Current snapshot</dd>
+        <dt>CIO review disposition</dt><dd>{card.reviewDisposition}</dd>
+        <dt>Historical PIT</dt><dd>{card.historicalPIT}</dd>
+        <dt>Review provenance</dt><dd>{Object.entries(card.reviewSources ?? {}).map(([label, source]) =>
+          <div key={label}>{source.path.split("/").at(-1)} <code>{source.sha256}</code></div>)}</dd>
+      </>}
       <dt>Economic cutoff</dt><dd>{card.identity.cutoff}</dd>
       <dt>Methodology</dt><dd>{card.methodologyId} ({card.methodologyVersion})</dd>
       <dt>Scoring validity</dt><dd>{card.scoringValidity}</dd>
@@ -52,6 +61,7 @@ export function CompanyAssessmentView({ data }: { data: CompanyAssessmentPublica
       <dt>Ranking eligibility</dt><dd>{card.rankingEligibility}</dd>
       <dt>Publication</dt><dd>{publication.scorecardId}</dd>
     </dl>
+    {card.reviewLimitations && <p>{card.reviewLimitations}</p>}
     <h2>Risk assessment</h2>
     <dl>
       <dt>Stage 0</dt><dd>{risk.stage0} ({risk.externalStage0})</dd>

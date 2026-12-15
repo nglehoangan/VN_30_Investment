@@ -238,6 +238,142 @@ def auto_context(args, report, universe):
     return operator, executor, select
 
 
+def resume_personal_owner(args, report, *, universe, member, symbol, cutoff, indexed_entry):
+    """Resolve the verified local Owner lane before the external operator lane."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from tools.scoring import vn30_personal_host as host
+    from tools.scoring.vn30_goal import qualified_sector
+
+    if (not args.personal_owner_subject or not args.personal_owner_approval or
+            args.mode != "resume" or args.delegation != "auto" or args.dry_run or
+            args.safe_retry or any((args.research_authorization, args.research_mode,
+                args.research_result_readback, args.store, args.sector, args.analyst,
+                args.reviewer, args.standing_subject, args.formal_lineage, args.signed_review,
+                args.reviewer_public_key, args.isolated_release_entry,
+                args.isolated_operator_store, args.isolated_executor, args.verify_port))):
+        raise ValueError("PERSONAL_OWNER_EXACT_RESUME_OPTIONS_REQUIRED")
+    if indexed_entry:
+        raise ValueError("FROZEN_LIFECYCLE_REQUIRES_SEPARATE_REASSESSMENT_CAMPAIGN")
+    activation = host.active(args.personal_owner_subject, args.personal_owner_approval)
+    request = {
+        "ticker": symbol, "cutoff": cutoff, "securityId": member["securityId"],
+        "exchange": member["exchange"], "sector": qualified_sector(symbol, member),
+        "universe": universe.pin, "purpose": "RETROSPECTIVE_RESEARCH",
+    }
+    scope = activation["subject"]["scope"]
+    if request["sector"] != "BANK":
+        raise ValueError("PERSONAL_OWNER_BANK_RESUME_SCOPE_REQUIRED")
+    if not Path(args.database).is_absolute():
+        raise ValueError("PERSONAL_OWNER_EXACT_DATABASE_PATH_REQUIRED")
+    if str(args.database) != scope["destination"] or args.database.resolve() != args.database:
+        raise ValueError("COMPANY_DATABASE_SCOPE")
+    binding = host.bank_binding(activation, request,
+                                datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date())
+    report.update(
+        status="BLOCKED_WITH_EXACT_DEPENDENCIES", resumeAt="challenge",
+        completedStages=["initialize", "membership", "security_sector", "delegation"],
+        delegationResolution={"mode": "auto", "status": "PERSONAL_OWNER_APPROVAL_VERIFIED",
+                              "approvalId": activation["approvalId"]},
+        personalOwner={"status": "PERSONAL_OWNER_MODE_ACTIVE", "binding": binding,
+                       "subjectSha256": activation["subjectSha256"]},
+        blockers=["PERSONAL_OWNER_MIXED_LINEAGE_ACCEPTANCE_REQUIRED",
+                  "FR_COMPANY_TRUSTED_EXECUTION_RECEIPT_REQUIRED"],
+        effectivePoints=None, publicationAuthorized=False,
+    )
+    from tools.scoring.vn30_personal_stages import proposal_checkpoint, stages, verify_consolidation
+
+    proposal = proposal_checkpoint(activation, request)
+    report["userFacingStages"] = stages(proposal)
+    if proposal:
+        report["verifiedProposalCheckpoint"] = proposal
+        report["blockers"].insert(0, "PERSONAL_OWNER_COMPLETE_SUBSTANTIVE_CIO_REVIEW_REQUIRED")
+        report["failureClass"] = "AUTHORIZATION_REQUIRED"
+    if args.personal_owner_consolidated_review:
+        if not proposal:
+            raise ValueError("PERSONAL_OWNER_PROPOSAL_CHECKPOINT_REQUIRED")
+        report["substantiveReviewIntake"] = verify_consolidation(
+            activation, proposal, args.personal_owner_consolidated_review)
+        report["blockers"][0] = "PERSONAL_OWNER_EXACT_REVIEW_ATTESTATION_AND_SUCCESSOR_INTAKE_REQUIRED"
+        report["userFacingStages"][2]["status"] = "SUBSTANTIVE_SOURCE_LINEAGE_VERIFIED"
+        from tools.scoring.vn30_company_candidate import prepare as prepare_preview
+
+        report["provisionalCompanyPreparation"] = prepare_preview(
+            activation, proposal, args.personal_owner_consolidated_review, report["substantiveReviewIntake"])
+        report["userFacingStages"][3]["status"] = "PROVISIONAL_COMPANY_PREVIEW_PREPARED"
+        from tools.scoring.vn30_current_snapshot import prepare as prepare_snapshot
+        from tools.maintenance.common import digest_json
+
+        snapshot = prepare_snapshot(proposal, report["substantiveReviewIntake"],
+                                    report["provisionalCompanyPreparation"])
+        report["currentSnapshotCandidate"] = snapshot
+        report["currentSnapshotCandidateSha256"] = digest_json(snapshot)
+        report["blockers"] = [
+            "SNAPSHOT_EXACT_REVIEW_ATTESTATION_AND_SUCCESSOR_INTAKE_REQUIRED",
+            "SNAPSHOT_TRUSTED_RECEIPT_ISSUANCE_REQUIRED",
+        ]
+    if args.snapshot_release_registration:
+        from tools.scoring.vn30_snapshot_release import close_production
+        from tools.maintenance.common import sha256_file
+
+        if not args.snapshot_release_subject or not args.snapshot_release_approval or args.target_stage != "close":
+            raise ValueError("SNAPSHOT_EXACT_FINAL_APPROVAL_REQUIRED")
+        registration = json.loads(args.snapshot_release_registration.read_bytes())
+        subject = {"path": str(args.snapshot_release_subject.resolve().relative_to(ROOT)),
+                   "sha256": sha256_file(args.snapshot_release_subject)}
+        identity = {key: request[key] for key in ("ticker", "cutoff", "exchange", "sector", "securityId", "universe")}
+        result = close_production(registration, subject, args.snapshot_release_approval, identity, args.database)
+        report.update(result, publicationAuthorized=True, blockers=[], resumeAt=None)
+        return report
+    if args.personal_owner_caller_subject or args.personal_owner_caller_approval or args.personal_owner_company_input:
+        from tools.scoring.vn30_personal_owner import load_approval
+
+        if not args.personal_owner_caller_subject or not args.personal_owner_caller_approval:
+            raise ValueError("PERSONAL_OWNER_EXACT_CALLER_APPROVAL_REQUIRED")
+        caller = load_approval(args.personal_owner_caller_approval, args.personal_owner_caller_subject,
+                               "PREPARE_COMPANY_ASSESSMENT")
+        caller_scope = caller["subject"]["scope"]
+        if (caller_scope["activationSubjectSha256"] != activation["subjectSha256"] or
+                caller_scope["repository"] != str(ROOT) or
+                caller_scope["destination"] != scope["destination"] or
+                caller_scope["caller"] != {"path":"tools/scoring/vn30_lifecycle.py",
+                                            "sha256":sha256(Path(__file__).read_bytes()).hexdigest()}):
+            raise ValueError("PERSONAL_OWNER_CALLER_BINDING")
+        report["personalOwner"]["callerApprovalId"] = caller["approvalId"]
+    if args.personal_owner_company_input:
+        from tools.scoring.vn30_company_assessment import PURPOSE
+
+        company = json.loads(args.personal_owner_company_input.read_bytes())
+        identity = {key: value for key, value in request.items() if key != "purpose"}
+        identity.update(purpose=PURPOSE, universeVersion=universe.pin["version"])
+        registration = company["registration"]
+        if registration["profile"] == "CURRENT_SNAPSHOT_SCORING":
+            from tools.scoring.vn30_current_snapshot import prepare_company as prepare_snapshot_company
+
+            if not args.personal_owner_consolidated_review:
+                raise ValueError("SNAPSHOT_COMPANY_REVIEW_INPUT_REQUIRED")
+            prepared = prepare_snapshot_company(
+                snapshot, registration["receipt"], company["receiptApprovalSubject"],
+                company["receiptApprovalId"], activation,
+            )
+            prepared["blockers"] = ["COMPANY_INDEPENDENT_FORMAL_REVIEW_REQUIRED",
+                                     "COMPANY_EXACT_EXECUTABLE_OWNER_AUTHORIZATION_REQUIRED"]
+        elif registration["profile"] == "FR_COMPANY_ASSESSMENT":
+            prepared = host.prepare_company(
+                args.personal_owner_subject, args.personal_owner_approval,
+                identity=identity, registration=registration,
+                receipt_approval_subject=company["receiptApprovalSubject"],
+                receipt_approval_id=company["receiptApprovalId"],
+            )
+        else:
+            raise ValueError("PERSONAL_OWNER_COMPANY_PROFILE_REQUIRED")
+        report.update(companyPrepare=prepared, resumeAt="CA01",
+                      blockers=prepared["blockers"])
+        report["completedStages"].append("formal_prepare")
+    return report
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--ticker", action="append", required=True)
@@ -267,6 +403,15 @@ def main(argv=None):
     parser.add_argument("--isolated-executor")
     parser.add_argument("--database", type=Path, default=ROOT / "data/vn30.sqlite")
     parser.add_argument("--verify-port", type=int, help="Verify an already running loopback deployment in replay mode")
+    parser.add_argument("--personal-owner-subject", type=Path)
+    parser.add_argument("--personal-owner-approval")
+    parser.add_argument("--personal-owner-company-input", type=Path)
+    parser.add_argument("--personal-owner-consolidated-review", type=Path)
+    parser.add_argument("--snapshot-release-registration", type=Path)
+    parser.add_argument("--snapshot-release-subject", type=Path)
+    parser.add_argument("--snapshot-release-approval")
+    parser.add_argument("--personal-owner-caller-subject", type=Path)
+    parser.add_argument("--personal-owner-caller-approval")
     args = parser.parse_args(argv)
     auto = args.delegation == "auto"
     if args.delegation not in (None, "auto", "none"):
@@ -305,6 +450,14 @@ def main(argv=None):
         report = {"ticker": symbol, "cutoff": cutoff, "universe": universe.pin, "security": member,
                   "mode": args.mode, "stageGraph": STAGES, "targetStage": args.target_stage,
                   "delegationId": args.delegation_id}
+        if any((args.personal_owner_subject, args.personal_owner_approval, args.personal_owner_company_input,
+                args.personal_owner_caller_subject, args.personal_owner_caller_approval,
+                args.personal_owner_consolidated_review, args.snapshot_release_registration,
+                args.snapshot_release_subject, args.snapshot_release_approval)):
+            result = resume_personal_owner(args, report, universe=universe, member=member,
+                                           symbol=symbol, cutoff=cutoff, indexed_entry=entry)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result["status"] == "PRODUCTION_CLOSED" else 1
         if args.formal_lineage:
             from tools.scoring.delegated_research_acceptance import read_formal_predecessor
 

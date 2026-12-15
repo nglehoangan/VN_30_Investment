@@ -1,0 +1,17 @@
+# Personal Owner Governance v2.0 user-space production baseline
+
+The enrolled credential uses a device-bound P-256 Secure Enclave key with `privateKeyUsage` and `userPresence`. The user-space backend stores its wrapped key representation, public key, signed exact approvals and signed revocations in a private application data directory under the Owner's Library. Each approval binds the subject bytes, explicit operations, Owner UID, Mac fingerprint, repository, executable pins and expiry. Issuance displays those same bytes, requires the exact terminal confirmation, and requests OS-mediated key use. Verification requires a separately trusted public-key fingerprint. Key generation alone does not activate trust. The legacy privileged reader and approval retain their original scope.
+
+The Owner validated Secure Enclave and device-owner authentication in the logged-in macOS desktop, enrolled the pinned public key and signed an activation-validation subject without sudo. Approval `43eadf57c35444df84001f57bde2171d` established interactive issuance only. The separate, verified MBB approval `697d3b4c8ce24a40a7e5f8d159e13d5d` expressly covered the production release. Reuse the enrolled key and qualified reader for new issuer subjects.
+
+## Trust limitations and remaining release gates
+
+A signed approval proves use of the pinned credential and integrity of the signed payload. The terminal confirmation is implemented by the executable; macOS user presence does not attest which bytes the terminal displayed. Software running as the same UID can alter a writable caller, misrepresent its prompt, replace an unanchored credential, delete a revocation, roll back a user-space audit directory, or access a database already writable by that UID. The user-space backend provides no privileged storage or anti-rollback guarantee. Never accept an arbitrary command-line fingerprint as a production trust anchor. Require separately approved credential and executable pins in the production verifier and preserve actual authentication and execution chronology.
+
+Production uses one complete issuer approval covering attestation, governed acceptance, receipt issuance, effective-score admission, materialization, publication and readback. The registered successor verifies the exact signed operations, pins, approval status and destination. Use the [canonical startup and readback procedure](../../maintenance/README.md#active-canonical-website).
+
+## Snapshot successor implementation status
+
+The user-space snapshot successor checks an exact host registration and the pinned local credential, requires signed review-attestation, acceptance, receipt and effective-admission scopes, then writes an immutable deterministic receipt in the user-private store. Reuse verifies the current approval and byte-for-byte receipt contents before Company Prepare. The receipt derives its trust from the exact signed authority; replaying a user-editable receipt alone cannot confer authority. The existing root-owned backend and historical Company registry remain unchanged.
+
+The MBB release passed actual signed authorization, production SQLite persistence and API and page readback. Isolated fault injection, tampering checks and resume tests preceded live execution. The workspace session may require sandbox authorization to write user-owned application state or reach localhost. That capability is distinct from the Owner signature and never substitutes for release authority.
