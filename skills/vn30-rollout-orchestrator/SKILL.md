@@ -42,6 +42,8 @@ Default new prompts to `delegation auto` and `resume yes`. Use the [delegation c
 
 ## Shared production trust and release
 
+For an explicitly enrolled local Mac, follow the [Personal Owner Mode procedure](../../docs/fundamental-data-engine/wp5-bank-v30-release/PERSONAL_OWNER_MODE.md). Use an exact Owner-attested substantive review only for the rubrics it actually covers.
+
 Use the [one-time host enrollment and issuer-specific release workflow](../../docs/fundamental-data-engine/wp5-bank-v30-release/SHARED_PRODUCTION_OPERATOR_WORKFLOW.md). The operator provisions the trusted store, executor, Owner trust, independent reviewer and FR issuer once for their qualified scope. A shared signed trust document does not replace per-assessment proposal authorization, a signed reviewer decision, a trusted FR receipt, Company destination authority or the separate publication grant. Resume the existing single-ticker lifecycle with the same cutoff and bound identity. Use the shared signed intake and FR dispatcher only after exact release approval and host registration. Preserve historical pins and application publication history.
 
 ## Public-data assessment routes

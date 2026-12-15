@@ -131,6 +131,8 @@ Define product, geographic, customer and segment scope before assessing. Industr
 
 ### WP5 public information and forecast policy
 
+For an explicitly enrolled local Mac, follow the [Personal Owner Mode procedure](../../docs/fundamental-data-engine/wp5-bank-v30-release/PERSONAL_OWNER_MODE.md). Use an exact Owner-attested substantive review only for the rubrics it actually covers.
+
 **Choose the execution version once.** Historical replay uses its exact original executable pin. For prospective BANK research, use the [v3.0 forecast and parameter policy](../../docs/03%20SCORING/WP5_ANALYST_FORECAST_METHODOLOGY_v3.0.md) after the host validates its signed activation and effective date. The activated BANK route executes qualified Method B before Method A within v3.0, including zero. A v3.0 OPEN or an invalid registration must not trigger a retry under v2.2, v2.1, v2.0 or v1.2. Until signed activation, v3.0 is available only within exact isolated authority. Use the active approved registry for current governed execution and for non-BANK sectors. BANK mappings do not extend to non-BANK sectors. Retain original files and publication pins for replay.
 
 
