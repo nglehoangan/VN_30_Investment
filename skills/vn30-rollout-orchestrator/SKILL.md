@@ -40,6 +40,10 @@ Keep sector-specific M3/M4 rules in `equity-s1-s5-assessment`; no VNM assumption
 
 Default new prompts to `delegation auto` and `resume yes`. Use the [delegation contract](references/delegation.md) with the qualified lifecycle service. Continue eligible preparation and direct-authority work when discovery cannot select a grant. Consolidate current approval subjects and distinguish later gates whose subjects still need to be created.
 
+## Shared production trust and release
+
+Use the [one-time host enrollment and issuer-specific release workflow](../../docs/fundamental-data-engine/wp5-bank-v30-release/SHARED_PRODUCTION_OPERATOR_WORKFLOW.md). The operator provisions the trusted store, executor, Owner trust, independent reviewer and FR issuer once for their qualified scope. A shared signed trust document does not replace per-assessment proposal authorization, a signed reviewer decision, a trusted FR receipt, Company destination authority or the separate publication grant. Resume the existing single-ticker lifecycle with the same cutoff and bound identity. Use the shared signed intake and FR dispatcher only after exact release approval and host registration. Preserve historical pins and application publication history.
+
 ## Public-data assessment routes
 
 Route each separately prepared ticker through the common 23-rubric public-data workflow before scheduling evidence improvement. Record the selected route and stop reason in the ticker checkpoint. Follow the [Approved Baseline v1.0 and stopping rules](../../docs/03%20SCORING/PUBLIC_DATA_PROXY_SPECIFICATION_23_RUBRICS.md#evidence-discovery-workflow-and-stopping-rule).
