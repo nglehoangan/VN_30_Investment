@@ -38,3 +38,7 @@ Retain the recovered source trees under `~/Library/Application Support/VN30/webs
 A committed Current Snapshot requires read-only replay: load the host registry, call `vn30_snapshot_release.execute(entry, PRODUCTION, write=False)`, and verify the result with `verify_website(entry["registration"]["websiteOrigin"], ticker, publication)`. The canonical site must match the full publication object from SQLite. A deployment retry must not rerun receipt issuance or publication.
 
 The ACB `Clock`/`Instant` diagnostics remain in the [maintenance backlog](SYSTEM_MAINTENANCE_BACKLOG.json). They block a clean repository typecheck and builds that require it. Approved website readback replays the retained releases without invoking the affected admission adapter. The next issuer's evidence preparation and registered snapshot publication reader do not depend on those two assignments.
+
+### Blocker prevention audit
+
+The [existing maintenance registry](SYSTEM_MAINTENANCE_BACKLOG.json) records the MBB blocker history, exact recovery contracts, automated coverage and open limitations. The [audit and replay evidence](MBB_BLOCKER_PREVENTION_AUDIT.md) distinguish live read-only verification, actual fixture results and future issuer prerequisites. Failed identity, grant, clock, executable and source checks remain fail-closed.

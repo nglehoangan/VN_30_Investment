@@ -196,10 +196,42 @@ def research_preflight(identity, grant_pin):
                     rubricIds=scope, nativeCatalog=catalog_pin, bindingCandidates=bindings)
 
 
+
+def published_snapshot(identity, database):
+    """Discover a committed snapshot from the trusted registry without mutating it."""
+    from tools.scoring import vn30_snapshot_release as release
+
+    entry = release.configured_entry(identity["ticker"])
+    if entry is None or entry["registration"]["identity"]["cutoff"] != identity["cutoff"]:
+        return None
+    registered = entry["registration"]["identity"]
+    if any(registered[key] != identity[key] for key in
+           ("ticker", "cutoff", "exchange", "sector", "securityId", "universe")):
+        raise ValueError("GOAL_PUBLISHED_SNAPSHOT_IDENTITY")
+    published = release.execute(entry, database, write=False)
+    report = {"status": "BLOCKED_WITH_EXACT_DEPENDENCIES", "targetStage": "close",
+              "goalIdentity": identity, "approvalId": entry["approvalId"]}
+    if published is None:
+        return {**report, "lifecycleStatus": "REGISTERED_SNAPSHOT_PUBLICATION_PENDING"}
+    card = published["card"]
+    report.update(scorecardId=card["id"], effectivePoints=card["companyAssessmentScore"],
+                  publicationHash=published["publicationHash"], readback={"sqlite": "VERIFIED"})
+    try:
+        report["readback"]["website"] = release.verify_website(
+            entry["registration"]["websiteOrigin"], identity["ticker"], published)
+    except (OSError, ValueError) as error:
+        return {**report, "lifecycleStatus": "PUBLISHED_WEBSITE_READBACK_BLOCKED", "reason": str(error)}
+    return {**report, "status": "TARGET_REACHED", "lifecycleStatus": "PRODUCTION_CLOSED",
+            "closedPublicationReused": True}
+
 def run_goal(*, args, universe, member, symbol, cutoff, handoff):
     sector = qualified_sector(symbol, member)
     identity = {"contract": "vn30-goal-v1", "ticker": symbol, "cutoff": cutoff, "sector": sector,
-                "securityId": member["securityId"], "universe": universe.pin}
+                "exchange": member["exchange"], "securityId": member["securityId"], "universe": universe.pin}
+    if args.target_stage == "close":
+        reused = published_snapshot(identity, args.database)
+        if reused is not None:
+            return reused
     store = Path(args.store or ROOT / "outputs/vn30-rollout" / "goal-campaigns").resolve()
     mbb = (symbol, cutoff) == ("MBB", "2026-11-30")
 
@@ -310,6 +342,8 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
                            "skill": "equity-s1-s5-assessment"}, universe)
         bank = prepare_bank(context, research.document(SG01_CONTRACT),
                             inventory=deps["inventory"]["inventory"])
+        if bank["nativePinBlockers"]:
+            return blocked(Blocker.IMPLEMENTATION, "SG01_NATIVE_CATALOG_PIN_DRIFT", preparation=bank)
         return complete(preparation=bank)
 
     graph = {
@@ -318,7 +352,7 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
         "security_sector": Operation(("membership",), lambda _: complete(sector=sector)),
         "inventory": Operation(("security_sector",), (lambda _: mbb_resume(identity)) if mbb else acquire_candidate,
                                refresh=True),
-        "normalize": Operation(("inventory",), (lambda _: complete(reused=MBB_SUCCESSOR)) if mbb else prepare_candidate),
+        "normalize": Operation(("inventory",), (lambda _: complete(reused=MBB_SUCCESSOR)) if mbb else prepare_candidate, refresh=not mbb),
         "challenge": Operation(("normalize", "inventory"), lambda deps: blocked(
             Blocker.REVIEW, "MBB_SUCCESSOR_REVIEWER_DISPOSITION_PENDING",
             **{key: value for key, value in deps["inventory"].items() if key != "status"}), True) if mbb else

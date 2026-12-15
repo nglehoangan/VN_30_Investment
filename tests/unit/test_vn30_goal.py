@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from tools.scoring import vn30_lifecycle
-from tools.scoring.vn30_goal import Blocker, Operation, blocked, complete, drive
+from tools.scoring.vn30_goal import Blocker, Operation, blocked, complete, drive, published_snapshot
 from control import Rollout
 
 
@@ -41,7 +41,11 @@ class GoalTests(unittest.TestCase):
                 drive(store, {"ticker": "MBB"}, graph, "target")
 
     def test_mbb_stops_at_existing_review_and_formal_deferral(self):
-        with TemporaryDirectory() as temp, patch("tools.scoring.vn30_goal.research.run") as run:
+        with (TemporaryDirectory() as temp,
+              patch("tools.scoring.vn30_goal.published_snapshot", return_value=None),
+              patch("tools.scoring.vn30_goal.mbb_resume", return_value=complete(
+                  reviewer="ChatGPT CIO", consumedCorrections=1)),
+              patch("tools.scoring.vn30_goal.research.run") as run):
             command = ("--mode", "goal", "--ticker", "MBB", "--cutoff", "2026-11-30",
                        "--target-stage", "close", "--store", str(Path(temp) / "goal"))
             reports = []
@@ -60,3 +64,19 @@ class GoalTests(unittest.TestCase):
             self.assertEqual(first["blockers"]["dataset_admission"]["code"], "MBB_FORMAL_CAPITAL_DEFERRAL")
             self.assertEqual(first["waiting"]["execution_authority"], ["challenge"])
             run.assert_not_called()
+
+
+    def test_closed_publication_replay_is_read_only_and_rejects_wrong_scope(self):
+        identity = {"ticker": "VCB", "cutoff": "2026-11-30", "exchange": "HOSE",
+                    "sector": "BANK", "securityId": "fixture-security", "universe": {"version": "fixture"}}
+        entry = {"registration": {"identity": identity.copy(), "websiteOrigin": "http://127.0.0.1:3000"},
+                 "approvalId": "fixture"}
+        publication = {"card": {"id": "fixture", "companyAssessmentScore": 0}, "publicationHash": "fixture"}
+        with (patch("tools.scoring.vn30_snapshot_release.configured_entry", return_value=entry),
+              patch("tools.scoring.vn30_snapshot_release.execute", return_value=publication) as execute,
+              patch("tools.scoring.vn30_snapshot_release.verify_website", return_value="VERIFIED")):
+            self.assertEqual(published_snapshot(identity, Path("/fixture.sqlite"))["effectivePoints"], 0)
+            execute.assert_called_once_with(entry, Path("/fixture.sqlite"), write=False)
+            self.assertIsNone(published_snapshot({**identity, "cutoff": "2026-11-29"}, Path("/fixture.sqlite")))
+            with self.assertRaisesRegex(ValueError, "GOAL_PUBLISHED_SNAPSHOT_IDENTITY"):
+                published_snapshot({**identity, "sector": "INDUSTRIAL"}, Path("/fixture.sqlite"))

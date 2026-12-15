@@ -4,6 +4,7 @@ from copy import deepcopy
 import json
 import os
 from pathlib import Path
+import shutil
 import socket
 import sqlite3
 import subprocess
@@ -25,9 +26,8 @@ CASE = ROOT / ("outputs/vn30-rollout/acceptance/mbb-2026-11-30/"
                "WP5_HISTORICAL_NORMALIZED_CANDIDATE")
 
 
-def pin(path):
-    path = Path(path)
-    return {"path": str(path.relative_to(ROOT)), "sha256": sha256_file(path)}
+def pin(path, root):
+    return {"path": str(path.relative_to(root)), "sha256": sha256_file(path)}
 
 
 def inventory(db):
@@ -38,16 +38,31 @@ def inventory(db):
             "Opt in to launch the real Next.js API on macOS")
 class SnapshotReleaseE2E(TestCase):
     def test_user_approval_through_http(self):
-        with TemporaryDirectory(dir="/private/tmp") as tmp, TemporaryDirectory(dir=ROOT) as inputs:
-            home, inputs = Path(tmp), Path(inputs)
+        with TemporaryDirectory(dir="/private/tmp") as tmp:
+            home = Path(tmp)
+            project = home / "project"
+            project.mkdir()
+            for directory in ("app", "src", "tools", "skills", "prisma"):
+                shutil.copytree(ROOT / directory, project / directory)
+            for filename in ("package.json", "next.config.ts", "tsconfig.json", "proxy.ts", "pnpm-lock.yaml"):
+                shutil.copy2(ROOT / filename, project / filename)
+            (project / "node_modules").symlink_to(ROOT / "node_modules", target_is_directory=True)
+            (project / "data").mkdir()
+            (project / "data/vn30.sqlite").symlink_to(release.PRODUCTION)
+            inputs = project / "fixture-inputs"
+            inputs.mkdir()
             store = home / "credential"
             store.mkdir(mode=0o700)
             db = home / "fixture.sqlite"
             with closing(release.company.open_db(release.PRODUCTION)) as live, closing(sqlite3.connect(db)) as copy:
                 live.backup(copy)
                 before = inventory(copy)
-            source = json.loads((CASE / "MBB_CURRENT_SNAPSHOT_RESUME.json").read_text())
-            candidate = source["currentSnapshotCandidate"]
+            replay_candidate = os.getenv("VN30_SNAPSHOT_REPLAY_CANDIDATE")
+            if replay_candidate:
+                candidate = json.loads(Path(replay_candidate).read_text())
+            else:
+                source = json.loads((CASE / "MBB_CURRENT_SNAPSHOT_RESUME.json").read_text())
+                candidate = source["currentSnapshotCandidate"]
             self.assertEqual(digest_json(candidate), "6328a9d939d15b30f47c999ba40de3a9e5ac574261185b5318b00e239e67c500")
             candidate["destination"] = str(db)
             candidate_path = inputs / "candidate.json"
@@ -59,7 +74,9 @@ class SnapshotReleaseE2E(TestCase):
                                            "-outform", "DER"], stderr=subprocess.DEVNULL)
             public = der[-65:]
             owner.save(store / "public-key", public)
-            pins = [pin(ROOT / name) for name in (
+            review_path = inputs / "review.json"
+            shutil.copy2(CASE / "MBB_FINAL_CIO_REVIEW_23.json", review_path)
+            pins = [pin(project / name, project) for name in (
                 "tools/scoring/vn30_snapshot_release.py", "tools/scoring/vn30_user_snapshot_successor.py",
                 "tools/scoring/vn30_personal_owner_user.py", "tools/scoring/vn30_owner_presence.swift",
                 "tools/scoring/vn30_current_snapshot.py", "tools/scoring/vn30_company_assessment_release.py",
@@ -68,14 +85,14 @@ class SnapshotReleaseE2E(TestCase):
             registration = {
                 "contract": release.RELEASE, "environment": "ISOLATED_FIXTURE",
                 "identity": candidate["identity"], "destination": str(db),
-                "candidate": pin(candidate_path), "candidateSha256": digest_json(candidate),
-                "review": pin(CASE / "MBB_FINAL_CIO_REVIEW_23.json"),
+                "candidate": pin(candidate_path, project), "candidateSha256": digest_json(candidate),
+                "review": pin(review_path, project),
                 "publishedContract": release.company.PUBLICATION,
                 "approvalStore": str(store), "credentialPublicKeySha256": owner.digest(public),
                 "releaseExecutable": pins[0], "successorExecutable": pins[1], "executablePins": pins,
             }
             subject = {
-                "contract": owner.SUBJECT, "ownerUid": os.getuid(), "repository": str(ROOT),
+                "contract": owner.SUBJECT, "ownerUid": os.getuid(), "repository": str(project),
                 "machine": owner.machine(), "expiresAt": "2099-12-31T23:59:59+07:00",
                 "historicalPitEligible": False, "investmentActionability": False, "executablePins": pins,
                 "operations": sorted(successor.REQUIRED_OPERATIONS | release.OPERATIONS),
@@ -99,33 +116,54 @@ class SnapshotReleaseE2E(TestCase):
             owner.save(store / f"{approval_id}.json",
                        owner.canonical({"payload": approval, "signature": signature}))
             entry = {"registration": registration, "approvalId": approval_id,
-                     "approvalSubject": pin(subject_path)}
+                     "approvalSubject": pin(subject_path, project)}
             registry = home / "registry.json"
             registry.write_bytes(owner.canonical({"contract": release.RELEASE, "entries": [entry]}))
+            def execute(registration_entry, database, *, write=False):
+                code = """
+import json, sqlite3, sys
+from tools.scoring import vn30_snapshot_release as release
+entry, path, write = json.load(sys.stdin)
+try:
+    print(json.dumps({"result": release.execute(entry, path, write=write)}))
+except (ValueError, sqlite3.IntegrityError) as error:
+    print(json.dumps({"error": str(error), "type": type(error).__name__}))
+"""
+                result = subprocess.run(["python3", "-B", "-c", code], cwd=project, text=True,
+                                        input=json.dumps([registration_entry, str(database), write]),
+                                        capture_output=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                body = json.loads(result.stdout)
+                if "error" in body:
+                    error_type = sqlite3.IntegrityError if body["type"] == "IntegrityError" else ValueError
+                    raise error_type(body["error"])
+                return body["result"]
+
             with self.assertRaisesRegex(ValueError, "SNAPSHOT_RELEASE_DESTINATION"):
-                release.execute(entry, release.PRODUCTION, write=True)
+                execute(entry, release.PRODUCTION, write=True)
             altered = deepcopy(entry)
             altered["registration"]["candidateSha256"] = "0" * 64
             with self.assertRaisesRegex(ValueError, "SNAPSHOT_SUCCESSOR_REGISTRATION"):
-                release.execute(altered, db, write=True)
+                execute(altered, db, write=True)
             original_candidate = candidate_path.read_bytes()
             candidate_path.write_bytes(b"{}")
             with self.assertRaisesRegex(ValueError, "WP5_HOST_PIN_MISMATCH"):
-                release.execute(entry, db, write=True)
+                execute(entry, db, write=True)
             candidate_path.write_bytes(original_candidate)
             # Simulate a publication failure after the score insert. The transaction must roll back.
             with closing(sqlite3.connect(db)) as copy, copy:
                 copy.execute("CREATE TRIGGER fixture_fault BEFORE INSERT ON analytical_artifact "
                              "BEGIN SELECT RAISE(ABORT,'fixture publication fault'); END")
             with self.assertRaisesRegex(sqlite3.IntegrityError, "fixture publication fault"):
-                release.execute(entry, db, write=True)
+                execute(entry, db, write=True)
             with closing(sqlite3.connect(db)) as copy, copy:
                 self.assertEqual(inventory(copy), before)
-                self.assertIsNone(copy.execute("SELECT id FROM current_score_artifact WHERE id LIKE 'mbb-snapshot-%'").fetchone())
+                pending_id = f"mbb-snapshot-{candidate['identity']['cutoff']}-{approval_id}"
+                self.assertIsNone(copy.execute("SELECT id FROM current_score_artifact WHERE id=?", (pending_id,)).fetchone())
                 copy.execute("DROP TRIGGER fixture_fault")
-            published = release.execute(entry, db, write=True)
-            self.assertEqual(release.execute(entry, db, write=True), published)
-            self.assertEqual(release.execute(entry, db), published)
+            published = execute(entry, db, write=True)
+            self.assertEqual(execute(entry, db, write=True), published)
+            self.assertEqual(execute(entry, db), published)
             with closing(sqlite3.connect(db)) as copy:
                 after = inventory(copy)
             self.assertEqual([row for row in after if row[0] != published["card"]["id"]], before)
@@ -138,9 +176,10 @@ class SnapshotReleaseE2E(TestCase):
                        VN30_SNAPSHOT_RELEASE_REGISTRY_SHA256=sha256_file(registry),
                        NEXT_TELEMETRY_DISABLED="1")
             with (home / "next.log").open("w+") as log:
-                server = subprocess.Popen([str(ROOT / "node_modules/.bin/next"), "dev", "--hostname",
-                                           "127.0.0.1", "--port", str(port)], cwd=ROOT, env=env,
-                                          stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+                server = subprocess.Popen([str(ROOT / "node_modules/.bin/next"), "dev", "--webpack",
+                                           "--hostname", "127.0.0.1", "--port", str(port)],
+                                          cwd=project, env=env, stdout=log, stderr=subprocess.STDOUT,
+                                          start_new_session=True)
                 try:
                     url = f"http://127.0.0.1:{port}/api/company-assessment/MBB"
                     deadline = time.monotonic() + 75
@@ -152,7 +191,7 @@ class SnapshotReleaseE2E(TestCase):
                         except HTTPError as error:
                             log.seek(0)
                             self.fail(f"HTTP {error.code}: {log.read()[-6000:]}")
-                        except (URLError, TimeoutError):
+                        except (URLError, TimeoutError, ConnectionError):
                             if server.poll() is not None or time.monotonic() > deadline:
                                 log.seek(0)
                                 self.fail(log.read()[-6000:])
@@ -180,5 +219,6 @@ class SnapshotReleaseE2E(TestCase):
                 finally:
                     import signal
 
-                    os.killpg(server.pid, signal.SIGTERM)
-                    server.wait(timeout=10)
+                    if server.poll() is None:
+                        os.killpg(server.pid, signal.SIGTERM)
+                        server.wait(timeout=10)

@@ -114,11 +114,25 @@ def prepare_bank(context, policy, *, inventory=None):
     if inventory is None:
         inventory = issuer_inventory(symbol)
     rows = {}
+    pin_checks = {}
     for rubric in matrix:
         key = rubric['rubric']
         native = catalog[key]
+        drift = []
         for pin in native['sourceModules'] + native['lifecycleModules']:
-            pinned(ROOT, pin)
+            reference = (pin['path'], pin['sha256'])
+            if reference not in pin_checks:
+                try:
+                    pinned(ROOT, pin)
+                    pin_checks[reference] = None
+                except ValueError as error:
+                    if str(error) not in ('UNIVERSE_SOURCE_HASH_MISMATCH', 'SOURCE_PATH_ESCAPE_OR_MISSING'):
+                        raise
+                    path = (ROOT / pin['path']).resolve()
+                    observed = sha256(path.read_bytes()).hexdigest() if path.is_relative_to(ROOT) and path.is_file() else None
+                    pin_checks[reference] = {'pin': pin, 'observedSha256': observed, 'reason': str(error)}
+            if pin_checks[reference]:
+                drift.append(pin)
         rows[key] = {
             'nativeOrder': native['nativeOrder'],
             'nativeModulePins': native['sourceModules'],
@@ -135,9 +149,12 @@ def prepare_bank(context, policy, *, inventory=None):
             'historicalRule': rubric['provisionalApplicability'],
             'historicalStatus': 'REQUIRES_EXACT_PRIOR_AND_APPLICABILITY_REVIEW',
             'bindingStatus': native['bindingStatus'],
-            'status': 'EVIDENCE_AND_BINDING_REVIEW_REQUIRED',
+            'status': 'EXECUTABLE_PIN_DRIFT' if drift else 'EVIDENCE_AND_BINDING_REVIEW_REQUIRED',
+            'unresolvedExecutablePins': drift,
             'approvedExternalTransitions': [],
         }
+
+    from tools.scoring.wp5_bank_host import METHOD as wp5_method, MODULE as wp5_module
 
     worker = resolve_worker(MODES[0], request['sector'])
     return {
@@ -152,6 +169,11 @@ def prepare_bank(context, policy, *, inventory=None):
                                            'consolidation and attribution', 'native unit and sign',
                                            'availability and source hash']},
         'rubrics': rows,
+        'nativePinBlockers': [row for row in pin_checks.values() if row],
+        'bankValuationRoute': {
+            'methodology': wp5_method, 'module': wp5_module,
+            'state': 'EXACT_HOST_AND_ISSUER_SCOPE_REQUIRED', 'legacyFallbackAllowed': False,
+        },
         'freezeReview': {'status': 'CANDIDATE_ONLY', 'qualifiedSources': {},
                          'unresolvedDependencies': list(rows)},
         'reviewAssignment': {'status': 'PENDING_DISTINCT_IDENTITIES', 'scope': list(rows),
@@ -176,6 +198,8 @@ def bind_retained_mapping(context, policy, mapping_path, campaign):
             packet['contract'] != VERSION or mapping['status'] != 'REVIEW_CANDIDATE_ONLY' or
             not (ROOT / predecessor['path']).resolve().is_relative_to(campaign)):
         raise ValueError('BANK_MAPPING_PREDECESSOR_SCOPE')
+    if packet.get('nativePinBlockers'):
+        raise ValueError('SG01_NATIVE_CATALOG_PIN_DRIFT')
     rubric_ids = set(policy['wr01']['rubrics'])
     if set(mapping['rubrics']) != rubric_ids or set(packet['rubrics']) != rubric_ids:
         raise ValueError('BANK_MAPPING_RUBRIC_SCOPE')
