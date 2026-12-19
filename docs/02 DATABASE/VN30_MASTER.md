@@ -1103,3 +1103,9 @@ Focused accounting checks also confirm:
 **Status:** `PRODUCTION-READY — RE-REVIEWED; AWAITING USER APPROVAL`
 
 Do not proceed to `SECTOR_MASTER.md` until this file has been reviewed and explicitly approved.
+
+## Effective membership lifecycle for scoring
+
+**VN30_EFFECTIVE_MEMBERSHIP_LIFECYCLE_v1.0.** Qualify official membership centrally once per effective membership period. The rollout universe registry pins the governing profile and event review. Native Prepare, Company Assessment Prepare and rollout inventory can select the centrally qualified reference with `--universe-version effective`. Pin the concrete returned version for exact execution or historical replay. Ticker lookups perform no source acquisition and require no ticker-level membership approval.
+
+The effective member interval is half-open at an actual removal or replacement. Review cycle, data date, publication date, capture date, verification date, qualified coverage and effective boundaries remain separate fields. Unprocessed material events block effective selection on the event date. An index weight, listed quantity or free-float change alone preserves the identity interval. Apply split intervals or a successor profile only when official evidence establishes a corresponding effective change. Historical pins stay reproducible. [Review dates and rule sources](VN30_REVIEW_CYCLE_REFERENCE.md)

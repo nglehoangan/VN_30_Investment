@@ -1,0 +1,29 @@
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.782s
+
+OK
+E
+======================================================================
+ERROR: test_dynamic_sources_and_native_alternate (test_vn30_wr01_campaign.CampaignTest.test_dynamic_sources_and_native_alternate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nglehoangan/Documents/Working/VN_30_Investment/tests/unit/test_vn30_wr01_campaign.py", line 44, in test_dynamic_sources_and_native_alternate
+    self.assertEqual(worker.authorization(args, context, registered), (pin, grant))
+                     ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nglehoangan/Documents/Working/VN_30_Investment/tools/scoring/vn30_research_worker.py", line 80, in authorization
+    financial_trace(pin, grant)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/nglehoangan/Documents/Working/VN_30_Investment/tools/scoring/vn30_research_worker.py", line 38, in financial_trace
+    return require_financial_execution(grant['identity'], grant.get('financialReporting'))
+  File "/Users/nglehoangan/Documents/Working/VN_30_Investment/tools/scoring/annual_reassessment.py", line 487, in require_financial_execution
+    require(isinstance(pin, dict) and set(pin) == {'path', 'sha256'}, 'FR_EXECUTION_RECEIPT_REQUIRED')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nglehoangan/Documents/Working/VN_30_Investment/tools/scoring/structural_nr.py", line 26, in require
+    raise ValueError(reason)
+ValueError: FR_EXECUTION_RECEIPT_REQUIRED
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (errors=1)

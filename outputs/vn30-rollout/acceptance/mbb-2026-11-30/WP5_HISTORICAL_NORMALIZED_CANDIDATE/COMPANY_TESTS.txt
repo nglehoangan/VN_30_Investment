@@ -1,0 +1,28 @@
+E.......
+======================================================================
+ERROR: test_actual_packet_storage_catalog_read_and_revocation (test_vn30_company_assessment_release.CompanyRelease.test_actual_packet_storage_catalog_read_and_revocation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nglehoangan/Documents/Working/VN_30_Investment/tests/unit/test_vn30_company_assessment_release.py", line 78, in test_actual_packet_storage_catalog_read_and_revocation
+    published = release.published(registered, self.live)
+  File "/Users/nglehoangan/Documents/Working/VN_30_Investment/tools/scoring/vn30_company_assessment_release.py", line 318, in published
+    card = qualify(entry)
+  File "/Users/nglehoangan/Documents/Working/VN_30_Investment/tools/scoring/vn30_company_assessment_release.py", line 162, in qualify
+    authority = verify_owner(entry['executableAuthority'], 'company-assessment-executable-owner-v1',
+                             f'Approve exact company assessment scoring authority {payload_hash} for {ca.PURPOSE}',
+                             timestamp(policy['recordedAt']))
+  File "/Users/nglehoangan/Documents/Working/VN_30_Investment/tools/scoring/vn30_company_assessment_release.py", line 92, in verify_owner
+    require(receipt['contract'] == contract and receipt['ownerAuthority'] == 'PROJECT_OWNER' and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            receipt['statement'] == statement and statement in pinned(ROOT, receipt['ownerSource']).decode(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'COMPANY_EXACT_OWNER_APPROVAL_REQUIRED')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nglehoangan/Documents/Working/VN_30_Investment/tools/scoring/vn30_research_readiness.py", line 21, in require
+    raise ValueError(code)
+ValueError: COMPANY_EXACT_OWNER_APPROVAL_REQUIRED
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.632s
+
+FAILED (errors=1)

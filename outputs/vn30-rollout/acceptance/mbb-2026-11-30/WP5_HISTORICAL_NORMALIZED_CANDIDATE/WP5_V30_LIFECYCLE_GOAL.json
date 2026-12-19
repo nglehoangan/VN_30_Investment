@@ -1,0 +1,137 @@
+{
+  "status": "BLOCKED_WITH_EXACT_DEPENDENCIES",
+  "targetStage": "close",
+  "goalIdentity": {
+    "contract": "vn30-goal-v1",
+    "ticker": "MBB",
+    "cutoff": "2026-11-30",
+    "sector": "BANK",
+    "securityId": "ff699c86-8eaf-4178-af14-0b38fd5b1255",
+    "universe": {
+      "version": "vn30-20260803-lifecycle-20261130",
+      "registryEntryHash": "156a7a11913374b1d4c7e6c783f20babc73dcbb7bc8349b576f3de84b244bf1a",
+      "profile": {
+        "path": "docs/fundamental-data-engine/vn30-membership-lifecycle/2026-12-01/MARKET_PROFILE.json",
+        "sha256": "b5fa339cbfb0facd91159726f3465851d61dcd84cf2acd5eb8554abaa29a5d48"
+      }
+    }
+  },
+  "concurrency": 1,
+  "completedStages": [
+    "initialize",
+    "membership",
+    "security_sector"
+  ],
+  "blockers": {
+    "inventory": {
+      "status": "BLOCKED",
+      "class": "IMPLEMENTATION_DEFECT",
+      "code": "GOAL_ADAPTER_REJECTED",
+      "detail": "UNIVERSE_SOURCE_HASH_MISMATCH"
+    }
+  },
+  "waiting": {
+    "normalize": [
+      "inventory"
+    ],
+    "dataset_admission": [
+      "normalize"
+    ],
+    "challenge": [
+      "normalize",
+      "inventory"
+    ],
+    "execution_authority": [
+      "challenge"
+    ],
+    "assess": [
+      "execution_authority"
+    ],
+    "effective_scores": [
+      "assess",
+      "execution_authority"
+    ],
+    "research_adoption": [
+      "effective_scores",
+      "execution_authority",
+      "challenge"
+    ],
+    "consumer": [
+      "dataset_admission",
+      "research_adoption"
+    ],
+    "formal_prepare": [
+      "consumer"
+    ],
+    "CA01": [
+      "formal_prepare"
+    ],
+    "register_executable": [
+      "CA01"
+    ],
+    "CA02": [
+      "register_executable"
+    ],
+    "official_score": [
+      "CA02"
+    ],
+    "persist_scorecard": [
+      "official_score"
+    ],
+    "materialize": [
+      "persist_scorecard"
+    ],
+    "qualify_release": [
+      "materialize"
+    ],
+    "CA03": [
+      "qualify_release"
+    ],
+    "publish": [
+      "CA03"
+    ],
+    "deploy": [
+      "publish"
+    ],
+    "api_verify": [
+      "deploy"
+    ],
+    "website_verify": [
+      "api_verify"
+    ],
+    "historical_verify": [
+      "website_verify"
+    ],
+    "database_integrity": [
+      "historical_verify"
+    ],
+    "close": [
+      "database_integrity"
+    ]
+  },
+  "reusedReceipts": 0,
+  "operations": {
+    "initialize": {
+      "status": "COMPLETED"
+    },
+    "membership": {
+      "status": "COMPLETED",
+      "security": {
+        "exchange": "HOSE",
+        "securityId": "ff699c86-8eaf-4178-af14-0b38fd5b1255",
+        "ticker": "MBB"
+      }
+    },
+    "security_sector": {
+      "status": "COMPLETED",
+      "sector": "BANK"
+    },
+    "inventory": {
+      "status": "BLOCKED",
+      "class": "IMPLEMENTATION_DEFECT",
+      "code": "GOAL_ADAPTER_REJECTED",
+      "detail": "UNIVERSE_SOURCE_HASH_MISMATCH"
+    }
+  },
+  "stopReason": "NO_FURTHER_ELIGIBLE_OPERATIONS"
+}

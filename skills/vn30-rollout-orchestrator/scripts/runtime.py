@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""Planning-only CLI: no network, live Skill dispatch, scoring, deployment or publication."""
+import argparse
+import hashlib
+import json
+import sys
+import subprocess
+from pathlib import Path
+from tempfile import gettempdir
+from control import ROOT, SKILLS, PURPOSES, Universe, Rollout, Worker, prepare, read, digest, pinned, ticker
+from membership_lifecycle import resolve_universe
+from tools.scoring.annual_reassessment import (
+    FINANCIAL_REPORTING_POLICY, execute_financial_reporting, financial_reporting_plan,
+)
+
+
+SG01_CONTRACT = {'path': 'docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_SG01_CONTRACT.json',
+                 'sha256': '8c89fe18543f0372e270aa579936c2b231a4f13d29f13ee49c7391bb483afb50'}
+
+
+# One archived implementation identity used by immutable SG-01 and MBB receipts.
+_WR01_V1_PATH = "tools/scoring/vn30_research_worker.py"
+_WR01_V1_HASH = "1007925104567a599e0ff1452c6d00317399d3141e1f6cd355d6e7ffe8857dff"
+_WR01_V1_ARCHIVE = ("docs/fundamental-data-engine/vn30-research-consolidation/wr01-v1.0/"
+                   "VN30_RESEARCH_WORKER_1_0.py.txt")
+
+
+def historical_wr01_source(root, pin):
+    """Resolve the exact old worker for receipt verification, never for dispatch."""
+    if (pin["path"], pin["sha256"]) == (_WR01_V1_PATH, _WR01_V1_HASH):
+        pin = {**pin, "path": _WR01_V1_ARCHIVE}
+    return pinned(root, pin)
+
+
+def prepare_sg01(raw, output):
+    plan = json.loads(pinned(ROOT, SG01_CONTRACT))
+    assessment = plan['proposedAssessment']
+    request = output['request']
+    identity = {'ticker': request['ticker'], 'securityId': request['securityId'], 'exchange': request['exchange'],
+                'cutoff': request['referenceDate'], 'sector': request.get('sector'), 'purpose': request['purpose']}
+    if (raw['skill'] != 'equity-s1-s5-assessment' or
+            request['parameters'] != {'validationMode': 'SG01_SCOPE_PLAN'} or request['bindings'] or
+            request['universe']['version'] != assessment['universeVersion'] or
+            any(assessment[key] != value for key, value in identity.items())):
+        raise ValueError('SG01_EXACT_PLANNING_SCOPE_REQUIRED')
+    for key in ('predecessorPolicy', 'existingLifecycle'):
+        pinned(ROOT, plan['personalMac'][key])
+    historical_wr01_source(ROOT, plan['wr01']['worker'])
+    for key in ('registry', 'researchCatalog', 'rubricMatrix'):
+        pinned(ROOT, plan['wr01'][key])
+    for key in ('releaseContract', 'partialContract'):
+        pinned(ROOT, plan['companyAssessment'][key])
+    for key in ('standingPilotArchive', 'approvedDesign'):
+        pinned(ROOT, plan[key])
+    pinned(ROOT, assessment['deferral'])
+    request['sg01ScopePlan'] = {'contract': SG01_CONTRACT, 'rubrics': plan['wr01']['rubrics'],
+                                'status': assessment['eligibility'], 'blockers': assessment['blockers'],
+                                'approvalSubject': None, 'authorityGranted': False}
+    key = digest(request)
+    output.update(operationKey=key, executionId='exec-' + key[:24])
+    return output
+
+
+def prepare_research(raw, universe, financial_index=None):
+    output = prepare(raw, universe)
+    params = raw.get('parameters', {})
+    sector = raw.get('sector')
+    if raw['skill'] == 'equity-s1-s5-assessment' and not params.get('validationMode') and not params.get('rubric'):
+        output['financialReporting'] = {
+            'policy': FINANCIAL_REPORTING_POLICY, 'required': True,
+            'plan': financial_reporting_plan(output['request'], financial_index) if financial_index is not None else None,
+            'blocker': 'FR_DISCLOSURE_INDEX_REQUIRED' if financial_index is None else None,
+        }
+    if params.get('validationMode') == 'SG01_SCOPE_PLAN':
+        return prepare_sg01(raw, output)
+    if params.get('validationMode') == 'UNIFIED_RESOLUTION_PLAN':
+        if raw['skill'] != 'equity-s1-s5-assessment' or raw['purpose'] not in ('RETROSPECTIVE_RESEARCH', 'HISTORICAL_PIT'):
+            raise ValueError('UNIFIED_RESOLUTION_RESEARCH_PURPOSE_REQUIRED')
+        path = 'docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_RESOLUTION_PLAN_CATALOG.json'
+        content = (ROOT / path).read_bytes()
+        entry = json.loads(content)['rubrics'].get(params.get('rubric'))
+        if not entry or 'methodology' in params:
+            raise ValueError('UNIFIED_RESOLUTION_CANONICAL_RUBRIC_REQUIRED')
+        standing_path = 'docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_STANDING_EXECUTABLE_READINESS_MANIFEST.json'
+        standing_content = (ROOT / standing_path).read_bytes()
+        standing = json.loads(standing_content)
+        if standing['approvedContexts'] or standing['enabledExternalEdges']:
+            raise ValueError('UNIFIED_STANDING_SELECTION_NOT_ACTIVATED')
+        output['request']['rubricResolutionPlan'] = {
+            'catalog': path, 'sha256': hashlib.sha256(content).hexdigest(),
+            'rubric': params['rubric'], 'bindingStatus': entry['bindingStatus'],
+            'executableAuthorityGranted': False,
+            'standingReadinessManifest': standing_path,
+            'standingReadinessSha256': hashlib.sha256(standing_content).hexdigest(),
+            'standingPilotStatus': 'CLOSED_AUDIT_ONLY',
+        }
+        key = digest(output['request'])
+        output.update(operationKey=key, executionId='exec-' + key[:24])
+        return output
+    if params.get('rubric') != 'RG-RISK':
+        return output
+    if raw['skill'] != 'equity-s1-s5-assessment' or raw['purpose'] not in ('RETROSPECTIVE_RESEARCH', 'HISTORICAL_PIT'):
+        raise ValueError('RG_RISK_RESEARCH_PURPOSE_REQUIRED')
+    registry_path = 'docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_RESEARCH_METHODOLOGY_REGISTRY_v1.4.json'
+    registry_bytes = (ROOT / registry_path).read_bytes()
+    policy = json.loads(registry_bytes)['rgRiskSelection']
+    isolated = params.get('validationMode') == 'ISOLATED_CANDIDATE'
+    selected = policy['candidate' if isolated else 'active']
+    if not selected or selected['status'] != ('ISOLATED_CANDIDATE' if isolated else 'APPROVED_ACTIVE'):
+        raise ValueError('RG_RISK_METHODOLOGY_UNAVAILABLE')
+    mapping = selected['sectors'].get(sector)
+    if mapping is None or params.get('methodology', selected['version']) != selected['version']:
+        raise ValueError('RG_RISK_VERSION_OR_SECTOR_UNAVAILABLE')
+    output['request']['researchMethodology'] = {
+        'id': selected['version'], 'sector': mapping, 'status': selected['status'],
+        'registry': registry_path, 'registrySha256': hashlib.sha256(registry_bytes).hexdigest(),
+    }
+    key = digest(output['request'])
+    output.update(operationKey=key, executionId='exec-' + key[:24])
+    return output
+
+
+
+def run_financial_research(raw, universe, store, index=None, *, prior=None, assess=None, verified=None, applicable=None,
+                           native_bundle=None):
+    """Run FR checkpoints through the sequential queue and existing trusted adapters.
+
+    The host authenticates every adapter and the indexed evidence before invoking
+    this function. Queue results confer no assessment or publication authority.
+    """
+    if raw.get('skill') != 'equity-s1-s5-assessment' or raw.get('purpose') != 'RETROSPECTIVE_RESEARCH':
+        raise ValueError('FR_ISOLATED_RESEARCH_SCOPE_REQUIRED')
+    if raw.get('parameters', {}).get('validationMode') or raw.get('parameters', {}).get('rubric'):
+        raise ValueError('FR_FULL_RESEARCH_CONTEXT_REQUIRED')
+    if index is None:
+        if native_bundle is None:
+            raise ValueError('FR_DISCLOSURE_INDEX_REQUIRED')
+        registration = json.loads(pinned(ROOT, native_bundle))
+        source = registration.get('disclosureIndex')
+        if source is None:
+            raise ValueError('FR_DISCLOSURE_INDEX_REQUIRED')
+        index = json.loads(pinned(ROOT, source))
+    planned = prepare_research(raw, universe, index)
+    bound = {**raw, 'parameters': {**raw.get('parameters', {}), 'financialIndexSha256': digest(index)}}
+    plan = planned['financialReporting']['plan']
+    adapter = None
+    if native_bundle is not None:
+        from tools.scoring.vn30_wr01_native import FinancialNativeAdapter
+
+        adapter = FinancialNativeAdapter(planned, native_bundle)
+        if adapter.bundle['indexHash'] != digest(index):
+            raise ValueError('FR_NATIVE_DISCLOSURE_INDEX_BINDING')
+        prior, assess, verified, applicable = adapter.prior, adapter.assess, adapter.verified, adapter.applicable
+        bound['parameters']['financialNativeBundle'] = native_bundle
+    if not all(callable(service) for service in (prior, assess, verified, applicable)):
+        raise ValueError('FR_TRUSTED_NATIVE_ADAPTER_REQUIRED')
+    rollout = Rollout(store, universe)
+    queue = rollout.plan([bound])
+
+    def execute(context, checkpoint):
+        if adapter is not None:
+            adapter.lease = rollout.lock_fd
+        report = execute_financial_reporting(context['request'], plan, prior=prior, assess=assess,
+                                            verified=verified, applicable=applicable, checkpoint=checkpoint)
+        response = {'ticker': raw['ticker'], 'executionId': context['executionId']}
+        if report['status'] == 'BLOCKED':
+            return {**response, 'status': 'BLOCKED', 'blockers': [report['reason']]}
+        if adapter is not None:
+            report['nativeBundle'] = native_bundle
+            report['historicalReviewBlockers'] = adapter.history_errors
+        return {**response, 'status': 'COMPLETED',
+                'evidence': [{'subjectTicker': raw['ticker'], 'kind': 'FR_RESEARCH_TRACE', 'report': report}]}
+
+    # Assessments are artifacts supplied by the host. The queue preserves
+    # completed requests by operation key. Interrupted external effects must
+    # be reconciled by the host before a retry.
+    return rollout.run_next(queue, Worker(raw['skill'], execute), retry_ticker=raw['ticker'])
+
+
+RETAINED_BINDINGS = 'docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_RETAINED_EXECUTION_BINDINGS.json'
+
+RETAINED_BINDINGS_SHA256 = 'e8e22cd90ceaafbab363c7b507e4f52f9cbdbae088a0c4f64260597bb91404b3'
+
+
+def validate_retained_resolution(symbol, cutoff, version, store):
+    """Run an exact retained native compound under the existing single-ticker queue."""
+    root = Path(store).resolve()
+    scratch = Path(gettempdir()).resolve()
+    if root == scratch or not root.is_relative_to(scratch) or root.is_relative_to(ROOT):
+        raise ValueError('ISOLATED_TEMP_STORE_REQUIRED')
+    symbol = ticker(symbol)
+    manifest_bytes = (ROOT / RETAINED_BINDINGS).read_bytes()
+    if hashlib.sha256(manifest_bytes).hexdigest() != RETAINED_BINDINGS_SHA256:
+        raise ValueError('UNIFIED_RETAINED_BINDINGS_HASH_MISMATCH')
+    manifest = json.loads(manifest_bytes)
+    entry = manifest['contexts'].get(symbol)
+    if (manifest['status'] != 'EXACT_RETAINED_VALIDATION_ONLY' or manifest['prospectiveExecutionEnabled'] is not False
+            or not entry or entry['purpose'] != 'EXACT_REPLAY' or entry['cutoff'] != cutoff
+            or entry['externalTransitions']):
+        raise ValueError('EXACT_RETAINED_VALIDATION_SCOPE_REQUIRED')
+    universe = resolve_universe(version, cutoff, ROOT)
+    request = {'ticker': symbol, 'referenceDate': cutoff, 'sector': entry['sector'],
+               'skill': 'equity-s1-s5-assessment', 'purpose': 'RETROSPECTIVE_RESEARCH',
+               'parameters': {'validationMode': 'EXACT_UNIFIED_REPLAY', 'bindingHash': digest(entry),
+                              'manifestSha256': hashlib.sha256(manifest_bytes).hexdigest()}}
+    prepared = prepare(request, universe)
+    if prepared['request']['securityId'] != entry['securityId']:
+        raise ValueError('EXACT_RETAINED_SECURITY_BINDING_REQUIRED')
+    rollout = Rollout(root, universe)
+    pins = [manifest[k] for k in ('catalog', 'worker', 'resolver')]
+    pins += [entry[k] for k in ('executable', 'retainedAuthority', 'retainedComparison')]
+    # Recheck even when serial retry returns the cached result.
+    for pin in pins:
+        pinned(ROOT, pin)
+    queue = rollout.plan([request])
+
+    def invoke(context, checkpoint):
+        resume = context['resume']
+        if resume is None:
+            result = subprocess.run(['node', str(ROOT / manifest['worker']['path']), '--ticker', symbol],
+                                    cwd=ROOT, capture_output=True, text=True, timeout=120, check=True)
+            report = json.loads(result.stdout)
+        else:
+            if resume['step'] != 'UNIFIED_RETAINED_NATIVE_VALIDATED' or resume['payload']['bindingHash'] != digest(entry):
+                raise ValueError('EXACT_UNIFIED_CHECKPOINT_BINDING_REQUIRED')
+            report = resume['payload']['report']
+        if report['ticker'] != symbol or report['cutoff'] != cutoff or report['invocations'] != 1 or report['rows'] != 23:
+            raise ValueError('EXACT_UNIFIED_NATIVE_RESULT_REQUIRED')
+        if resume is None:
+            checkpoint('UNIFIED_RETAINED_NATIVE_VALIDATED', {'bindingHash': digest(entry), 'report': report})
+        return {'ticker': symbol, 'executionId': context['executionId'], 'status': 'COMPLETED',
+                'evidence': [{'subjectTicker': symbol, 'kind': 'EXACT_RETAINED_REPLAY_ONLY', 'report': report}]}
+
+    result = rollout.run_next(queue, Worker(request['skill'], invoke, 'IDEMPOTENT'), retry_ticker=symbol)
+    if result is None:
+        raise ValueError('UNIFIED_QUEUE_INTEGRITY_OR_RESULT_UNAVAILABLE')
+    return result
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    sub = parser.add_subparsers(dest='operation', required=True)
+    for name in ('prepare', 'inventory', 'plan', 'status'):
+        command = sub.add_parser(name, allow_abbrev=False)
+        command.add_argument('--universe-version', required=True)
+        if name in ('prepare', 'inventory'):
+            command.add_argument('--reference-date', required=True)
+        if name == 'prepare':
+            command.add_argument('--ticker', action='append', required=True)
+            command.add_argument('--skill', choices=SKILLS, required=True)
+            command.add_argument('--purpose', choices=PURPOSES, required=True)
+            command.add_argument('--exchange')
+            command.add_argument('--sector')
+            command.add_argument('--parameters-json')
+            command.add_argument('--financial-index')
+        if name in ('plan', 'status'):
+            command.add_argument('--store', required=True)
+        if name == 'plan': command.add_argument('--requests-json', required=True)
+        if name == 'status': command.add_argument('--queue-id', required=True)
+    bank = sub.add_parser('prepare-bank-readiness', allow_abbrev=False)
+    bank.add_argument('--ticker', action='append', required=True)
+    bank.add_argument('--reference-date', required=True)
+    bank.add_argument('--universe-version', required=True)
+    bank.add_argument('--store', required=True)
+    bank.add_argument('--read-only', action='store_true')
+    bank.add_argument('--retained-mapping', help='Resume an existing BANK preparation from its pinned mapping candidate')
+    validation = sub.add_parser('validate-retained-resolution', allow_abbrev=False)
+    validation.add_argument('--ticker', action='append', required=True)
+    validation.add_argument('--reference-date', required=True)
+    validation.add_argument('--universe-version', required=True)
+    validation.add_argument('--store', required=True)
+    execute = sub.add_parser('execute-runtime', allow_abbrev=False)
+    execute.add_argument('--function', choices=('formal_scoring','ranking','decision','portfolio_review','dca_review','post_trade_reconciliation'), required=True)
+    execute.add_argument('--scenario', choices=('initial','unchanged','price','financial','methodology','evidence_expiry','resume','retry'), default='initial')
+    execute.add_argument('--fixture', action='store_true')
+    execute.add_argument('--timeout', type=int, default=120)
+    args = parser.parse_args(argv)
+    if args.operation == 'execute-runtime':
+        if not args.fixture:
+            print(json.dumps({'status': 'BLOCKED_BY_DATA', 'reason': 'PRODUCTION_RUNTIME_REQUIRES_APPROVED_SNAPSHOT',
+                              'function': args.function, 'workersInvoked': 0}), file=sys.stderr)
+            return 1
+        result = subprocess.run(
+            [sys.executable, '-B', str(ROOT / 'tools/phase-f3/runtime_entrypoint.py'),
+             '--function', args.function, '--scenario', args.scenario, '--fixture',
+             '--timeout', str(args.timeout)],
+            cwd=ROOT, capture_output=True, text=True, encoding='utf-8', timeout=args.timeout,
+            check=False)
+        sys.stdout.write(result.stdout)
+        sys.stderr.write(result.stderr)
+        return result.returncode
+    if args.operation == 'prepare-bank-readiness':
+        from tools.scoring.vn30_issuer_preparation import checkpoint_bank, prepare_bank
+
+        if len(args.ticker) != 1:
+            parser.error('EXACTLY_ONE_TICKER_REQUIRED')
+        if args.read_only and args.retained_mapping:
+            parser.error('RETAINED_MAPPING_REQUIRES_CAMPAIGN_CHECKPOINT')
+        universe = resolve_universe(args.universe_version, args.reference_date, ROOT)
+        context = prepare({'ticker': args.ticker[0], 'referenceDate': args.reference_date,
+                           'skill': 'equity-s1-s5-assessment', 'sector': 'BANK',
+                           'purpose': 'RETROSPECTIVE_RESEARCH',
+                           'parameters': {'validationMode': 'BANK_READINESS_PREPARATION'}}, universe)
+        policy = json.loads(pinned(ROOT, SG01_CONTRACT))
+        output = (prepare_bank(context, policy) if args.read_only else
+                  checkpoint_bank(context, policy, args.store, universe, args.retained_mapping))
+        print(json.dumps(output, ensure_ascii=False, indent=2))
+        return 0
+    if args.operation == 'validate-retained-resolution':
+        if len(args.ticker) != 1:
+            parser.error('EXACTLY_ONE_TICKER_REQUIRED')
+        output = validate_retained_resolution(args.ticker[0], args.reference_date, args.universe_version, args.store)
+        print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
+        return 0 if output['status'] == 'COMPLETED' else 1
+    if args.operation == 'prepare' and len(args.ticker) != 1:
+        parser.error('EXACTLY_ONE_TICKER_REQUIRED; repeated --ticker is rejected')
+    universe = (resolve_universe(args.universe_version, args.reference_date, ROOT)
+                if args.operation in ('prepare', 'inventory') else Universe(args.universe_version, ROOT))
+    if args.operation == 'prepare':
+        request = {'ticker': args.ticker[0], 'skill': args.skill, 'referenceDate': args.reference_date,
+                   'purpose': args.purpose, 'parameters': read(args.parameters_json) if args.parameters_json else {}}
+        if args.exchange: request['exchange'] = args.exchange
+        if args.sector: request['sector'] = args.sector
+        output = prepare_research(request, universe, read(args.financial_index) if args.financial_index else None)
+    elif args.operation == 'inventory':
+        output = universe.inventory(args.reference_date)
+    else:
+        rollout = Rollout(args.store, universe)
+        output = ({'queueId': rollout.plan(read(args.requests_json)), 'concurrency': 1, 'workersInvoked': 0}
+                  if args.operation == 'plan' else rollout.status(args.queue_id))
+    print(json.dumps(output, ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    try: sys.exit(main())
+    except (ValueError, KeyError, OSError) as error:
+        print(json.dumps({'status': 'BLOCKED', 'reason': str(error), 'workersInvoked': 0}), file=sys.stderr)
+        sys.exit(1)

@@ -1,0 +1,543 @@
+{
+  "contract": "acb-final-approved-research-baseline-v1",
+  "version": "1.0",
+  "status": "APPROVED_RESEARCH_BASELINE",
+  "identity": {
+    "ticker": "ACB",
+    "sector": "BANK",
+    "economicCutoff": "2026-11-30"
+  },
+  "economicResearchLifecycle": "CLOSED",
+  "ownerAcceptance": {
+    "date": "2026-12-02",
+    "source": {
+      "path": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/ACB_FINAL_RESEARCH_OWNER_APPROVAL.txt",
+      "sha256": "a509ed280f7d88ddf66be3d4a718c9f3ae81f3685787ae5a32a189d60f5e8ec0"
+    },
+    "scope": "ISOLATED_RESEARCH_ONLY"
+  },
+  "approvedResult": {
+    "path": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/ACB_PUBLIC_INFORMATION_RESULT.json",
+    "sha256": "56965d7ae3e3b407e69be9b8c42270b44d8d2a7f151fe5010a0d18d0673bbb71"
+  },
+  "validation": {
+    "path": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/ACB_PUBLIC_INFORMATION_FINAL_RESOLUTION_REPORT.md",
+    "sha256": "4b8bf31fdcd590a0fa9b17c7444050f3ea3d201cfbed905ffe014f133db9614f"
+  },
+  "replay": {
+    "path": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/replay.mjs",
+    "sha256": "14640f1be201d4258e9414dfc6b9e7357fdd3a88cb425a28d0ec6cbed90f65c7"
+  },
+  "methodologyRegistry": {
+    "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_RESEARCH_METHODOLOGY_REGISTRY_v1.3.json",
+    "sha256": "2014869ba91c15d4425d16dff5820f2a304cc163347084cf339e1dc81cc3da62"
+  },
+  "approvedMethodologies": [
+    {
+      "id": "reasoned-residual-risk-distribution-discipline-v1.0",
+      "version": "1.0",
+      "status": "APPROVED_RESEARCH",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/REASONED_RESIDUAL_RISK_DISTRIBUTION_DISCIPLINE_AMENDMENT_v1.0.json",
+          "sha256": "2068bd633b939feef5b05cad8e9a47ed6c598a1e4c0cc0e94174604777dd719a"
+        }
+      ],
+      "executables": [
+        {
+          "path": "src/domain/current-scoring/reasoned-risk-distribution.ts",
+          "sha256": "b173d2de3a0cc43716f9d913472e7f560d3e88945aa00cd6b451d2f348e771e4"
+        }
+      ],
+      "rubrics": [
+        "RG-RISK",
+        "CA-DIST"
+      ],
+      "precedence": 5,
+      "predecessor": "WP6_1.0 and WP7_1.0/WP7_1.1 retain priority",
+      "scope": "ISOLATED_RESEARCH_ONLY",
+      "compatibleSectors": "BANK validated on ACB retained inputs; other sectors require separate qualification",
+      "effectiveDate": "2026-12-02",
+      "dateBasis": "Prospective isolated BANK research within validated scope. Historical execution remains pinned.",
+      "authorityRestrictions": "No formal scoring, publication, investment action, or automatic rescoring. Research candidate requires exact acceptance.",
+      "ownerAcceptance": {
+        "path": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/ACB_FINAL_RESEARCH_OWNER_APPROVAL.txt",
+        "sha256": "a509ed280f7d88ddf66be3d4a718c9f3ae81f3685787ae5a32a189d60f5e8ec0"
+      }
+    },
+    {
+      "id": "public-information-financial-analyst-v1.0",
+      "version": "1.0",
+      "status": "APPROVED_RESEARCH",
+      "authorityRestrictions": "Research only. No backfill, production or publication.",
+      "precedence": 5,
+      "predecessor": "Detailed, existing Method A and existing reasoned retain priority.",
+      "rubrics": [
+        "RG-RISK",
+        "CA-DIST"
+      ],
+      "compatibleSectors": "BANK only validated",
+      "approvalAndSources": [
+        {
+          "path": "docs/03 SCORING/PUBLIC_INFORMATION_FINANCIAL_ANALYST_STANDARD_v1.0.json",
+          "sha256": "9c5ff8fcd433e03440db712198905137104508a8ae6494c43590fd7a1ca8d561"
+        }
+      ],
+      "executables": [
+        {
+          "path": "src/domain/current-scoring/public-information-assessment.ts",
+          "sha256": "53202ab47ef10f8949bf0bc4701c12892473cd111cedf987aa16c1ce6d79c246"
+        }
+      ],
+      "scope": "ISOLATED_RESEARCH_ONLY",
+      "effectiveDate": "2026-12-02",
+      "dateBasis": "Prospective isolated BANK research within validated scope. Historical execution remains pinned.",
+      "ownerAcceptance": {
+        "path": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/ACB_FINAL_RESEARCH_OWNER_APPROVAL.txt",
+        "sha256": "a509ed280f7d88ddf66be3d4a718c9f3ae81f3685787ae5a32a189d60f5e8ec0"
+      }
+    }
+  ],
+  "acceptedPredecessorCampaigns": [
+    {
+      "path": "docs/fundamental-data-engine/acb-final-23-rubric-research/2026-11-30/ACB_WP1_BUSINESS_QUALITY_RESULT.json",
+      "sha256": "01495c6975b629354f6ff736c98cf85d1265263aa51d33493059f80c306d6d23"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-final-23-rubric-research/2026-11-30/ACB_WP4_INDUSTRY_COMPETITIVE_POSITION_RESULT.json",
+      "sha256": "f88045f028b7e25ad8420eca0a00f74660a223e1f919da640978666e6ea995a2"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-final-23-rubric-research/2026-11-30/ACB_FINAL_23_RUBRIC_RESEARCH_RESULT.json",
+      "sha256": "fad676261b2b0294f6c950b9a209bb47e744b2ff15648b0d33db6946febaacc7"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-final-23-rubric-research/2026-11-30/ACB_FINAL_EVIDENCE_MANIFEST.json",
+      "sha256": "d56319f046c2b28cbb824d5e90c21c8d3ec8b4cbbbd73742dddc0b84534497ad"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-wp5-wp6-wp7/2026-11-30/ACB_WP5_VALUATION_RESULT.json",
+      "sha256": "ac958749c95731281c107839069094ca45214f565dc53351c67fef76e0925ae5"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-wp5-wp6-wp7/2026-11-30/ACB_WP6_RISK_GOVERNANCE_RESULT.json",
+      "sha256": "6dbcd27aa25a21d73ed12be7445c8b2f35726bb44e784b1ef471f1764d07b7bb"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-wp5-wp6-wp7/2026-11-30/ACB_WP7_CAPITAL_ALLOCATION_RESULT.json",
+      "sha256": "37bd5935a5c0d4890c07cdb054f9c11164b57f49cd441f2673b06e60ee4817ad"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-wp5-wp6-wp7/2026-11-30/targeted-v1.1/result.json",
+      "sha256": "a0e76df0f6fc276efb75876d486549ae39602bda325a41c0af30cead376d4196"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-three-rubric-evidence/2026-11-30/ACB_THREE_RUBRIC_VALIDATION_RESULT.json",
+      "sha256": "ffb0a610990957091e77997df59b92db9716988d47e2dd594a801bcc70c17996"
+    }
+  ],
+  "protectedApprovedBaselines": [
+    {
+      "path": "docs/fundamental-data-engine/acb-bq-moat/2026-11-30/ACB_BQ_MOAT_APPROVED_RESEARCH_BASELINE_v1.0.json",
+      "sha256": "427c9c2e46645ec59160c7746c1e3ae73712ff8f0689f22ff2ea217f1d8ce134"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-wp2-financial-health/2026-11-30/ACB_WP2_FINANCIAL_HEALTH_APPROVED_RESEARCH_BASELINE_v1.0.json",
+      "sha256": "ad184b0d44ef9a14207e3f756155768c63ec9093a8733d8e809c8bd68dc9cbd3"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-wp3-growth-quality/2026-11-30/ACB_WP3_GROWTH_QUALITY_APPROVED_RESEARCH_BASELINE_v1.0.json",
+      "sha256": "e8b2300b952aafb803f1d4d589f1717f0d0fed1b997ff4ea3f2418c9bf82d4ba"
+    }
+  ],
+  "workPackages": {
+    "WP1": {
+      "points": 12,
+      "weight": 25,
+      "economicResearchLifecycle": "CLOSED"
+    },
+    "WP2": {
+      "points": 7,
+      "weight": 15,
+      "economicResearchLifecycle": "CLOSED"
+    },
+    "WP3": {
+      "points": 6,
+      "weight": 15,
+      "economicResearchLifecycle": "CLOSED"
+    },
+    "WP4": {
+      "points": 5,
+      "weight": 10,
+      "economicResearchLifecycle": "CLOSED"
+    },
+    "WP5": {
+      "points": 4,
+      "weight": 20,
+      "economicResearchLifecycle": "CLOSED"
+    },
+    "WP6": {
+      "points": 4,
+      "weight": 10,
+      "economicResearchLifecycle": "CLOSED"
+    },
+    "WP7": {
+      "points": 2,
+      "weight": 5,
+      "economicResearchLifecycle": "CLOSED"
+    }
+  },
+  "researchScore": 40,
+  "assessedWeight": 100,
+  "coverage": {
+    "CONFIRMED_CURRENT": {
+      "count": 19,
+      "points": 34,
+      "weight": 86
+    },
+    "PROVISIONAL": {
+      "count": 4,
+      "points": 6,
+      "weight": 14
+    }
+  },
+  "eligibleEffectiveScores": 23,
+  "genuineEffectiveNR": 0,
+  "preservedPriorEffectiveScores": 21,
+  "provisionalRubrics": {
+    "BQ-MOAT": [
+      3,
+      6
+    ],
+    "GQ-INC": [
+      2,
+      5
+    ],
+    "CA-REINV": [
+      1,
+      2
+    ],
+    "CA-DIST": [
+      0,
+      1
+    ]
+  },
+  "rubrics": {
+    "RG-RISK": {
+      "historicalPoints": 2,
+      "directCurrentPoints": 2,
+      "latestValidPoints": 2,
+      "score": {
+        "points": 2,
+        "method": "public-information-financial-analyst-v1.0",
+        "route": "PUBLIC_INFORMATION_FALLBACK",
+        "researchOnly": true,
+        "formalResidualRisk": "NOT_RATED",
+        "formalDistributionCapacity": "NOT_ASSESSED",
+        "productionEligible": false,
+        "publicationAuthorized": false,
+        "confidence": 6,
+        "validity": "CONFIRMED_CURRENT"
+      },
+      "confidence": 6,
+      "route": "PUBLIC_INFORMATION_FALLBACK",
+      "maximum": 4
+    },
+    "CA-DIST": {
+      "historicalPoints": 0,
+      "directCurrentPoints": null,
+      "latestValidPoints": 0,
+      "score": {
+        "id": "CA-DIST",
+        "points": 0,
+        "reviewCutoff": "2026-11-30",
+        "validity": "PROVISIONAL",
+        "basis": "LATEST_VALID_HISTORICAL_ASSESSMENT",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "total": 6
+        },
+        "routeQualification": {
+          "route": "A",
+          "researchOnly": true,
+          "synthetic": false,
+          "freeze": "54f47b4ef659bb0cd38af697b2bd7c7337b116f86d67aa2870234bef68572bee",
+          "proposal": "9148a612e35480989b481cfa58bd19008363b16959790536e825a03047c1e78f",
+          "disposition": "ACCEPTED_WITH_LIMITATIONS",
+          "limitation": "FY2025 distribution discipline only; no inference of future dividend capacity."
+        },
+        "routes": {
+          "B": {
+            "model": {
+              "route": "B",
+              "points": null,
+              "band": null,
+              "topics": {
+                "retention": [
+                  "parentCash",
+                  "parentCapital"
+                ],
+                "distribution": [
+                  "parentCash",
+                  "parentShares"
+                ],
+                "buyback_valuation": [
+                  "parentShares",
+                  "reviewedActions"
+                ],
+                "resilience": [
+                  "parentCapital",
+                  "parentCash"
+                ]
+              },
+              "rationale": "No direct matched-date parent prudential distribution decision and after-distribution capacity record",
+              "counterevidence": "Observed payout and preserved H1 regulatory capital support a bounded historical comparison; current capital sensitivities can cross a planning buffer.",
+              "limitation": "October–November treasury movements and the cutoff parent prudential operating and distribution evidence remain incomplete. Material 2026 payout, lower capital headroom and changed allocation prevent automatic FY2025 carry.",
+              "reopening": "Direct payment reconciliation, dated prudential distribution bridge or material treasury activity",
+              "confidence": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "overlapResolved": true,
+              "criteria": {
+                "parentCash": true,
+                "paidVsAnnounced": true,
+                "retentionEconomics": true,
+                "buybackDisposition": false,
+                "resilience": false
+              }
+            },
+            "points": null,
+            "gaps": [
+              "NO_DEFENSIBLE_BAND",
+              "buybackDisposition",
+              "resilience"
+            ]
+          },
+          "PROXY": {
+            "points": null,
+            "gaps": [
+              "NO_EVIDENCED_CANDIDATE"
+            ],
+            "model": null
+          },
+          "A": {
+            "model": {
+              "route": "A",
+              "points": null,
+              "band": null,
+              "topics": {
+                "retention": [
+                  "parentCash",
+                  "parentCapital"
+                ],
+                "distribution": [
+                  "parentCash",
+                  "parentShares"
+                ],
+                "buyback_valuation": [
+                  "parentShares",
+                  "reviewedActions"
+                ],
+                "resilience": [
+                  "parentCapital",
+                  "parentCash"
+                ]
+              },
+              "rationale": "Cash and entitlement are mapped through Q3. H1 and Q3 statements bound treasury activity within their populations. October–November treasury coverage and the dated prudential decision bridge remain open.",
+              "counterevidence": "Observed payout and preserved H1 regulatory capital support a bounded historical comparison; current capital sensitivities can cross a planning buffer.",
+              "limitation": "October–November treasury movements and the cutoff parent prudential operating and distribution evidence remain incomplete. Material 2026 payout, lower capital headroom and changed allocation prevent automatic FY2025 carry.",
+              "reopening": "Direct payment reconciliation, dated prudential distribution bridge or material treasury activity",
+              "confidence": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "overlapResolved": true,
+              "criteria": {
+                "parentCash": true,
+                "paidVsAnnounced": true,
+                "retentionEconomics": true,
+                "buybackDisposition": false,
+                "resilience": false
+              }
+            },
+            "points": null,
+            "gaps": [
+              "NO_DEFENSIBLE_BAND",
+              "buybackDisposition",
+              "resilience"
+            ]
+          }
+        },
+        "underlyingAssessmentCutoff": "2026-10-19",
+        "historicalAssessmentPoints": 0,
+        "currentReassessmentPoints": null,
+        "inheritance": {
+          "reviewed": true,
+          "unaffected": true,
+          "validUntil": "2026-11-30",
+          "rationale": "Cash savings, retained earnings and ordinary share reconciliation do not demonstrate a return advantage. No observed extraordinary buyback or disposal could change the premise."
+        }
+      },
+      "confidence": 6,
+      "route": "Historical Method A via PA05",
+      "maximum": 1
+    }
+  },
+  "ACBI": {
+    "disposition": "EMERGING_RISK_MONITOR",
+    "reassessmentTriggers": [
+      "Verified ACBI commencement",
+      "First eligible ACBI standalone financial statements",
+      "FY2026 ACB consolidated reporting",
+      "Material related-party transactions",
+      "New guarantees or contingencies",
+      "Material additional capital contribution",
+      "Regulatory or operational incidents",
+      "Adverse transaction economics"
+    ]
+  },
+  "treasury": {
+    "disposition": "COVERAGE_INCOMPLETE",
+    "endpoint": "https://finance.vietstock.vn/data/eventstransferdata",
+    "dividendEndpoint": "https://finance.vietstock.vn/data/eventstypedata",
+    "receipt": {
+      "path": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/treasury-receipt.json",
+      "sha256": "30336e150b413ace2c268d5381337ee9732f3ac38bf72318ec882fb80c35a851"
+    }
+  },
+  "evidence": [
+    {
+      "path": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/source-notes.json",
+      "sha256": "dc1fc5261f91024a2f56c6168d07cdc71ca3bfcb900bd43c922b35f500af8741"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/acbi-notice.html",
+      "sha256": "66396a942621a239eead8262eb1b860daf07fa01d9c074a2430f4165c6b52782"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-three-rubric-evidence/2026-11-30/ACB_CA_DIST_PRUDENTIAL_CAPITAL_BRIDGE.json",
+      "sha256": "480b3462e8667f5f6b956e1372f5488f2c57a121079d79bfa74d1b0783f32914"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-three-rubric-evidence/2026-11-30/ACB_THREE_RUBRIC_DOCUMENT_ACQUISITION_REGISTER.json",
+      "sha256": "33386806437a5da2d5ff21c9e6dd83c17f3b201ae00719452fd915e38cccb20a"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-three-rubric-evidence/2026-11-30/BANK_COMPETITIVE_EVIDENCE_DATASET.json",
+      "sha256": "844833c5ca3ca20dee764bd6b544bd5ffc9b1c855b7aa205e27c3955d3c78e66"
+    },
+    {
+      "path": "docs/fundamental-data-engine/acb-three-rubric-evidence/2026-11-30/BANK_TARGETED_EVIDENCE_CHECKLIST.md",
+      "sha256": "8a0aa87846002084895d2c980b31c451d6ba5f233e0a358cddf3a863717ba06e"
+    }
+  ],
+  "skills": [
+    {
+      "path": "skills/equity-s1-s5-assessment/SKILL.md",
+      "sha256": "642ef330c702ca6b399cc21e20671482962b233a746524f68b87561ee5f40b7e"
+    },
+    {
+      "path": "skills/fetch-vietstock-dividend-pdfs/SKILL.md",
+      "sha256": "32c240de96c3e1d9f563d3bd7585939346cb30f4721c607412f8b23a731409ed"
+    },
+    {
+      "path": "skills/vn30-evidence-coverage-closure/SKILL.md",
+      "sha256": "70d0eb6eb2e88718172cc44e70e52a7f4ea58947b2f9e38827a3af41d74b2ed7"
+    },
+    {
+      "path": "skills/vn30-external-research-evidence/SKILL.md",
+      "sha256": "170d2bd34fa785c07d7bf95b42a31f5ec77d9802925229b49bdbf2f41af81ed7"
+    },
+    {
+      "path": "skills/vn30-incremental-scoring/SKILL.md",
+      "sha256": "2319cf78ef5f479a4f5fc870f3141df4ac453c8e7b33c811e063ed664133e224"
+    },
+    {
+      "path": "skills/vn30-market-price-corporate-actions/SKILL.md",
+      "sha256": "f062182be5df282a6bb167c93024c1006f9f21ba9b05d6c87447011ca591ebf8"
+    },
+    {
+      "path": "skills/vn30-rollout-orchestrator/SKILL.md",
+      "sha256": "234226fb8a3c88dd5934bb04a9b82efab2167e7fd50eba09dc2f16ee1143cde5"
+    },
+    {
+      "path": "skills/vn30-structural-nr-remediation/SKILL.md",
+      "sha256": "60ae520fa473092fff0acb5f99b3a2c599297500fa1d1f231cbb53805b09150e"
+    }
+  ],
+  "collector": {
+    "path": "skills/fetch-vietstock-dividend-pdfs/scripts/fetch.py",
+    "sha256": "5d4067acb9778c527c15e8dba311c2f7eb264da94cc33c0e302eff8778327ae7"
+  },
+  "acceptedValidation": {
+    "typescript": "94/94",
+    "pythonSuccessor": "32/32",
+    "treasury": "2/2",
+    "fptPreservation": "2/2",
+    "byteIdenticalReplay": true,
+    "sqliteIntegrity": "ok",
+    "fptFrozen": "25/25"
+  },
+  "maintenanceItem": {
+    "id": "ACB-FINAL-RESEARCH-TYPECHECK",
+    "path": "docs/maintenance/SYSTEM_MAINTENANCE_BACKLOG.json",
+    "repositoryTypecheck": "INCOMPLETE"
+  },
+  "preservation": {
+    "sqlite": {
+      "path": "data/vn30.sqlite",
+      "sha256": "6a704557f118b49204486aa1c4296f6bbba5c4298618d8656bd510ee0b45e9e7"
+    },
+    "publications": {
+      "acb-official-limited-v4-20261030-60771d30b8aa": {
+        "current_score_artifact": "dabb1d9939ae0f126bcb591241779acdcd07db5343a4a13386b4078c673338ed",
+        "analytical_artifact": "d7bf7095aa984decbf521df18290f841dd7e502521a7192d4833767226059c88"
+      },
+      "fpt-company-2026-11-13-b4582df36439924b": {
+        "current_score_artifact": "519ebafa5e7b2b86679a516ec38742c70f5d5a1b5c5607d5919665ccce4cd937",
+        "analytical_artifact": "1aa03435093bd9764d80fcb2b2ff83da63e66c96d9458a1136668449b021c733"
+      }
+    },
+    "fpt": {
+      "path": "docs/fundamental-data-engine/fpt-consolidated-blocker-resolution/v1.0/lifecycle-closure/FPT_APPROVED_BASELINE_v1.0.json",
+      "sha256": "f783b14e45615013f52ec614e796836f9de0bf1b01f42eded2f7a991dc238ada"
+    },
+    "fptLifecycle": "CLOSED",
+    "fptPublishedScore": 47,
+    "fptCutoff": "2026-11-13",
+    "fptRgRisk": 1,
+    "fptCaDist": 1,
+    "currentACBPublication": "V4"
+  },
+  "governance": {
+    "formalCompanyAssessment": null,
+    "formalResidualRisk": "NOT_RATED",
+    "formalLiquidity": "NOT_ASSESSED",
+    "formalStress": "NOT_ASSESSED",
+    "M1": "PENDING",
+    "investmentActionability": "BLOCKED",
+    "rankingAuthorized": false,
+    "allocationAuthorized": false,
+    "tradingAuthorized": false,
+    "publicationAuthorized": false,
+    "formalDependencies": [
+      "BANK dataset admission",
+      "Exact Company Assessment binding",
+      "Scoped execution authority",
+      "Scoped publication authority"
+    ]
+  }
+}

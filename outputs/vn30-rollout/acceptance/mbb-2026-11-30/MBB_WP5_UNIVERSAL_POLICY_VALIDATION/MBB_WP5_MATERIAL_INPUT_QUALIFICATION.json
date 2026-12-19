@@ -1,0 +1,649 @@
+{
+  "identity": {
+    "cutoff": "2026-11-30",
+    "methodology": "vn30-unified-research-methodology-v1.0",
+    "mode": "full-research-assessment",
+    "sector": "BANK",
+    "ticker": "MBB",
+    "universe": {
+      "profile": {
+        "path": "docs/fundamental-data-engine/vn30-membership-lifecycle/2026-12-01/MARKET_PROFILE.json",
+        "sha256": "b5fa339cbfb0facd91159726f3465851d61dcd84cf2acd5eb8554abaa29a5d48"
+      },
+      "registryEntryHash": "156a7a11913374b1d4c7e6c783f20babc73dcbb7bc8349b576f3de84b244bf1a",
+      "version": "vn30-20260803-lifecycle-20261130"
+    }
+  },
+  "materialInputs": [
+    {
+      "after": "QUALIFIED",
+      "before": "QUALIFIED",
+      "classification": "FACT",
+      "input": "Cutoff and security identity",
+      "reason": "Pinned MBB and cutoff under existing retrospective scope.",
+      "retainedReferences": [
+        "PILOT"
+      ],
+      "value": {
+        "cutoff": "2026-11-30",
+        "methodology": "vn30-unified-research-methodology-v1.0",
+        "mode": "full-research-assessment",
+        "sector": "BANK",
+        "ticker": "MBB",
+        "universe": {
+          "profile": {
+            "path": "docs/fundamental-data-engine/vn30-membership-lifecycle/2026-12-01/MARKET_PROFILE.json",
+            "sha256": "b5fa339cbfb0facd91159726f3465851d61dcd84cf2acd5eb8554abaa29a5d48"
+          },
+          "registryEntryHash": "156a7a11913374b1d4c7e6c783f20babc73dcbb7bc8349b576f3de84b244bf1a",
+          "version": "vn30-20260803-lifecycle-20261130"
+        }
+      }
+    },
+    {
+      "after": "QUALIFIED_RETROSPECTIVE",
+      "before": "QUALIFIED_RETROSPECTIVE",
+      "classification": "FACT",
+      "input": "Raw close",
+      "reason": "Retained CaféF raw close, VND/share. No price reacquisition.",
+      "retainedReferences": [
+        "PRICE",
+        "ARCHIVE"
+      ],
+      "value": 18300
+    },
+    {
+      "after": "QUALIFIED_RETROSPECTIVE",
+      "before": "QUALIFIED_RETROSPECTIVE",
+      "classification": "FACT",
+      "input": "Share and investor entitlement basis",
+      "reason": "Retained same-cutoff share conclusion, November rights and split treatment. December documentation supports hindsight verification only. No carry of December share addition.",
+      "retainedReferences": [
+        "Q3",
+        "existing retrospective S4 receipt"
+      ],
+      "value": 10068749885
+    },
+    {
+      "after": "QUALIFIED",
+      "before": "QUALIFIED",
+      "classification": "FACT",
+      "input": "September group common equity",
+      "reason": "VND tn, parent group equity excluding noncontrolling interests. September is the last retained dated balance; no assertion of a November balance.",
+      "retainedReferences": [
+        "Q3"
+      ],
+      "value": 157.016763
+    },
+    {
+      "after": "FACTUAL_QUALIFICATION_ON_DERIVED_OPERAND",
+      "before": "ADMITTED_IN_PRIOR_NATIVE_PROPOSAL_AS_ANALYST_ESTIMATE",
+      "classification": "DERIVED",
+      "input": "Opening common book per share",
+      "reason": "VND/share. Exact arithmetic on retained September equity and the retrospectively qualified share count. Bound as immutable calculated input, not forecast.",
+      "retainedReferences": [
+        "Q3",
+        "PILOT",
+        "existing retrospective S4 receipt"
+      ],
+      "value": 15594.464535653722
+    },
+    {
+      "after": "QUALIFIED_CONDITIONAL_CALCULATIONS",
+      "before": "QUALIFIED_CONDITIONAL_CALCULATIONS",
+      "classification": "DERIVED",
+      "input": "Entry P/B and reverse profitability",
+      "reason": "Valid conditional checks on the prior model. They do not independently resolve terminal ROE or imply a valuation band.",
+      "retainedReferences": [
+        "TARGETED",
+        "PILOT"
+      ],
+      "value": {
+        "pb": 1.1734933224645576,
+        "reverseCentral": {
+          "ke": 0.09620000000000001,
+          "multiStageImpliedTerminalRoe": 0.09494502956870958,
+          "pilotTerminalRoe": 0.11126003695348541,
+          "pvFiveYearResidualIncomeVnd": 3069.028176286515,
+          "reconstructedPriceVnd": 18300.000000000004,
+          "steadyMarketImpliedRoe": 0.10560333807757905,
+          "steadyPriceAssumptions": "Same retrospective November P/B for all parameter comparisons; no December book effect.",
+          "terminalGrowth": 0.042,
+          "year1AverageRoe": 0.15982283205147912,
+          "year5BookPerLegacyShareVnd": 24849.090024034344,
+          "year5OpeningRoe": 0.11126003695348541
+        },
+        "reverseConservative": {
+          "ke": 0.10677499999999998,
+          "multiStageImpliedTerminalRoe": 0.12821129743532017,
+          "pilotTerminalRoe": 0.091662251174608,
+          "pvFiveYearResidualIncomeVnd": 105.51151496518047,
+          "reconstructedPriceVnd": 18300.0,
+          "steadyMarketImpliedRoe": 0.11870700325249992,
+          "steadyPriceAssumptions": "Same retrospective November P/B for all parameter comparisons; no December book effect.",
+          "terminalGrowth": 0.038,
+          "year1AverageRoe": 0.11467976778330585,
+          "year5BookPerLegacyShareVnd": 20669.84761206875,
+          "year5OpeningRoe": 0.091662251174608
+        }
+      }
+    },
+    {
+      "after": "QUALIFIED_DATED_ANCHORS",
+      "before": "QUALIFIED_DATED_ANCHORS",
+      "classification": "DERIVED",
+      "input": "Historical earnings normalization and ROE",
+      "reason": "Historical earnings bridge and matched average-equity returns. Ratios to current book are proxies, distinct from forward ROE.",
+      "retainedReferences": [
+        "FY25",
+        "FYBRIDGE",
+        "PILOT"
+      ],
+      "value": {
+        "normalizedToSeptemberBook": [
+          0.16362936994185776,
+          0.14496790384094213
+        ],
+        "normalizedVndTn": [
+          25.692554,
+          22.762391
+        ],
+        "reportedRoe": [
+          0.2451,
+          0.2209,
+          0.2157
+        ]
+      }
+    },
+    {
+      "after": "SUPPORTED_OPERATING_PROXY_ONLY",
+      "before": "SENSITIVITY_ONLY",
+      "classification": "ESTIMATED_CURRENT_VALUE",
+      "input": "Current funding and earning-asset base",
+      "reason": "VND tn inferred from NII and NIM. Useful as model scale. Wholesale repricing and paid cost of residual liabilities remain unbounded.",
+      "retainedReferences": [
+        "Q3",
+        "TCBS",
+        "VIETCAP"
+      ],
+      "value": 1654.7666666666669
+    },
+    {
+      "after": "QUALIFIED_BOUNDED_OPERAND",
+      "before": "MODEL_BOUND_ANALYST_ESTIMATE",
+      "classification": "MODEL_ASSUMPTION",
+      "input": "VND discount rate",
+      "reason": "Dated sovereign yield and premium anchor, with sensitivity to beta and sovereign spread. Optional exact external equity hurdle explicitly absent in the native input.",
+      "retainedReferences": [
+        "PILOT",
+        "BOND",
+        "ERP",
+        "MAS"
+      ],
+      "value": [
+        0.09620000000000001,
+        0.11262499999999999
+      ]
+    },
+    {
+      "after": "SUPPORTED_CENTRAL_AND_CONSERVATIVE_SCENARIOS_ONLY",
+      "before": "SENSITIVITY_ONLY",
+      "classification": "ANALYST_FORECAST",
+      "input": "Normalized forward earnings and average-equity common ROE",
+      "reason": "Operating projections have model support. No supported joint conservative funded profitability band, given sensitivity to unobserved marginal wholesale costs, credit normalization and earning-asset scale.",
+      "retainedReferences": [
+        "Q3",
+        "TCBS",
+        "MAS",
+        "PILOT"
+      ],
+      "value": {
+        "central": {
+          "year1AverageRoe": 0.15982283205147912,
+          "year1EarningsVndTn": 26.59372664416533
+        },
+        "conservative": {
+          "year1AverageRoe": 0.11467976778330585,
+          "year1EarningsVndTn": 17.226077123970907
+        }
+      }
+    },
+    {
+      "after": "SUPPORTED_SCENARIOS_ONLY",
+      "before": "SENSITIVITY_ONLY",
+      "classification": "ANALYST_FORECAST",
+      "input": "Funded growth and paid distributions",
+      "reason": "Matched earnings retention and financing paths are reproducible. Actual surplus availability, stressed growth feasibility and terminal payout are not established.",
+      "retainedReferences": [
+        "Q3",
+        "TCBS",
+        "PILOT"
+      ],
+      "value": {
+        "central": [
+          {
+            "bookClosingTn": 175.77331840212983,
+            "bookGrowth": 0.11945575137178088,
+            "commonEarningsTn": 26.59372664416533,
+            "depositGrowth": 0.10640000000000005,
+            "dispCashTn": 7.837171242035523,
+            "loanGrowth": 0.09533763826682318
+          },
+          {
+            "bookClosingTn": 194.58560666044582,
+            "bookGrowth": 0.1070258468653229,
+            "commonEarningsTn": 26.672746715321118,
+            "depositGrowth": 0.09000000000000008,
+            "dispCashTn": 7.860458457005134,
+            "loanGrowth": 0.08259452506626364
+          },
+          {
+            "bookClosingTn": 213.67538105026037,
+            "bookGrowth": 0.09810476076540664,
+            "commonEarningsTn": 27.066176647971837,
+            "depositGrowth": 0.07499999999999996,
+            "dispCashTn": 7.976402258157301,
+            "loanGrowth": 0.07000000000000006
+          },
+          {
+            "bookClosingTn": 231.99428541257933,
+            "bookGrowth": 0.08573240526015491,
+            "commonEarningsTn": 25.973209077440753,
+            "depositGrowth": 0.06000000000000005,
+            "dispCashTn": 7.65430471512179,
+            "loanGrowth": 0.056804366221865354
+          },
+          {
+            "bookClosingTn": 250.19927232185043,
+            "bookGrowth": 0.07847170406329318,
+            "commonEarningsTn": 25.811692768001016,
+            "depositGrowth": 0.050000000000000044,
+            "dispCashTn": 7.6067058587299,
+            "loanGrowth": 0.046910926542759857
+          }
+        ],
+        "conservative": [
+          {
+            "bookClosingTn": 156.28503076553667,
+            "bookGrowth": 0.08429258580937238,
+            "commonEarningsTn": 17.226077123970907,
+            "depositGrowth": 0.07879999999999998,
+            "dispCashTn": 5.076524928434226,
+            "loanGrowth": 0.06499999999999995
+          },
+          {
+            "bookClosingTn": 169.06095470516826,
+            "bookGrowth": 0.08174758565840134,
+            "commonEarningsTn": 18.11416977120602,
+            "depositGrowth": 0.07000000000000006,
+            "dispCashTn": 5.338245831574414,
+            "loanGrowth": 0.06000000000000005
+          },
+          {
+            "bookClosingTn": 182.4294365347374,
+            "bookGrowth": 0.07907492213611911,
+            "commonEarningsTn": 18.954319905811914,
+            "depositGrowth": 0.06000000000000005,
+            "dispCashTn": 5.585838076242771,
+            "loanGrowth": 0.05499999999999994
+          },
+          {
+            "bookClosingTn": 195.48175066075746,
+            "bookGrowth": 0.07154719311723956,
+            "commonEarningsTn": 18.506045833007335,
+            "depositGrowth": 0.050000000000000044,
+            "dispCashTn": 5.453731706987262,
+            "loanGrowth": 0.047499394333003764
+          },
+          {
+            "bookClosingTn": 208.1195257669847,
+            "bookGrowth": 0.06464938575345114,
+            "commonEarningsTn": 17.91829732911844,
+            "depositGrowth": 0.04499999999999993,
+            "dispCashTn": 5.280522222891205,
+            "loanGrowth": 0.04341435666105187
+          }
+        ]
+      }
+    },
+    {
+      "after": "QUALIFIED_MACRO_ANCHOR_CONDITIONAL_ON_FUNDED_PATH",
+      "before": "BOUNDED_ANALYST_MACRO_ANCHOR",
+      "classification": "MODEL_ASSUMPTION",
+      "input": "Terminal growth",
+      "reason": "Macro inflation anchors bound a prospective growth input. They do not qualify terminal franchise ROE or capacity to release excess capital.",
+      "retainedReferences": [
+        "MACRO",
+        "PILOT"
+      ],
+      "value": [
+        0.03,
+        0.038,
+        0.042,
+        0.048
+      ]
+    },
+    {
+      "after": "SENSITIVITY_ONLY",
+      "before": "SENSITIVITY_ONLY",
+      "classification": "MODEL_ASSUMPTION",
+      "input": "Terminal ROE, terminal payout and fair exit multiple",
+      "reason": "Opening/average equity bases are explicit. Peer multiples, capped year-five returns, Ke parity and residual-income cross-checks are indicative. None independently supports a joint contracting or neutral exit and sustainable payout.",
+      "retainedReferences": [
+        "TCBS",
+        "PILOT",
+        "TARGETED"
+      ],
+      "value": {
+        "central": {
+          "payout": 0.6225059675509637,
+          "roe": 0.11126003695348541,
+          "terminalPb": 1.2778604603964094
+        },
+        "conservative": {
+          "payout": 0.585434576250876,
+          "roe": 0.091662251174608,
+          "terminalPb": 0.7802581050470085
+        },
+        "downside": {
+          "payout": 0.3810247211112252,
+          "roe": 0.04846720220209436,
+          "terminalPb": 0.22350622937481834
+        },
+        "upside": {
+          "payout": 0.6451738106953981,
+          "roe": 0.1352775004969947,
+          "terminalPb": 1.8107365248339145
+        }
+      }
+    },
+    {
+      "after": "QUALIFIED_BOUNDED_ROUTE_TREATMENT",
+      "before": "QUALIFIED_BOUNDED_ROUTE_TREATMENT",
+      "classification": "MODEL_ASSUMPTION",
+      "input": "Zero dividend credit",
+      "reason": "Zero credited investor cash does not forecast zero actual payout. Growth still depends on retained capital and distributions.",
+      "retainedReferences": [
+        "PILOT",
+        "TARGETED"
+      ],
+      "value": 0
+    },
+    {
+      "after": "QUALIFIED_SCENARIO_CALCULATIONS",
+      "before": "QUALIFIED_SCENARIO_CALCULATIONS",
+      "classification": "DERIVED",
+      "input": "No-rerating and contraction",
+      "reason": "No-rerating arithmetic does not require a broker point forecast. A peer/parity contraction comparison lacks a qualified linked funded growth, exit and dilution case.",
+      "retainedReferences": [
+        "PILOT",
+        "TARGETED",
+        "TCBS"
+      ],
+      "value": {
+        "annualCleanSurplusGrowthFactors": 1.5934558039631121,
+        "exitPbForExactly8Pct": 1.0820800190040332,
+        "grossExitMarketMultipleAndOwnershipOnlyDilutionTests": {
+          "pb_0.850000_dil_0.000000": 0.02909546671670249,
+          "pb_0.850000_dil_0.019477": 0.02505521736420313,
+          "pb_1.000000_dil_0.000000": 0.06309452116062442,
+          "pb_1.000000_dil_0.019477": 0.05892079084144575,
+          "pb_1.100000_dil_0.000000": 0.08355364391910491,
+          "pb_1.100000_dil_0.019477": 0.07929959067542502,
+          "pb_1.173493_dil_0.000000": 0.09766042000893571,
+          "pb_1.173493_dil_0.019477": 0.09335098328062674
+        },
+        "noOpeningLossNoReratingDiagnostic": 0.09766042000893571,
+        "noReratingZeroCreditIrr": 0.09766042000893571,
+        "preCutoffFullOfferTermSensitivity": {
+          "assumedShares": 200000000,
+          "conditionalBookPerShareFactor": 0.9993699535149795,
+          "grossProceedsTn": 3.018,
+          "issuePriceVnd": 15090,
+          "noReratingZeroCreditIrr": 0.09752206971982091,
+          "parityZeroCreditIrr": 0.06296052759423731,
+          "scope": "Cutoff-visible planned terms only, assume gross cash at entry and equal subsequent growth. No realized proceeds, registration or extra return on cash is assumed."
+        },
+        "priorComputedIrr": 0.09766042000893571,
+        "shareholderBookFactorAfterRetainedOpeningStress": 1.5934558039631121
+      }
+    },
+    {
+      "after": "SENSITIVITY_ONLY",
+      "before": "SENSITIVITY_ONLY",
+      "classification": "MODEL_ASSUMPTION",
+      "input": "Dilution and recapitalization",
+      "reason": "Cutoff-visible plan and dated capital stresses support a conditional share/proceeds path. Effective future capital need, net subscription and price cannot be fixed from this evidence. Later completed placement kept outside the forecast.",
+      "retainedReferences": [
+        "TARGETED",
+        "PILOT"
+      ],
+      "value": {
+        "assumedShares": 200000000,
+        "conditionalBookPerShareFactor": 0.9993699535149795,
+        "grossProceedsTn": 3.018,
+        "issuePriceVnd": 15090,
+        "noReratingZeroCreditIrr": 0.09752206971982091,
+        "parityZeroCreditIrr": 0.06296052759423731,
+        "scope": "Cutoff-visible planned terms only, assume gross cash at entry and equal subsequent growth. No realized proceeds, registration or extra return on cash is assumed."
+      }
+    },
+    {
+      "after": "QUALIFIED_DATED_ANCHORS",
+      "before": "QUALIFIED_DATED_ANCHORS",
+      "classification": "FACT_AND_DERIVED_RECONCILIATION",
+      "input": "Historical provisions, write-offs, collateral and recoveries",
+      "reason": "Audited annual historical inputs are distinguished from 9M rounded public cross-checks. Recurring charge and prior-vintage recoveries do not measure incremental permanent impairment.",
+      "retainedReferences": [
+        "FY25",
+        "Q3",
+        "TARGETED"
+      ],
+      "value": {
+        "9M2026": {
+          "grossWriteoffAnnualizedPct": 0.8839246814675626,
+          "locator": "issuer Q3 notes 5–6 plus VISC p3 and Vietcap 9M recovery income",
+          "provisionChargeAnnualizedPct": null,
+          "provisionChargeCustomerLoansTn": null,
+          "recoveriesTn": 2.1,
+          "recoveryBasis": "Approximate recognized old-debt recovery income, separate from audited cash recoveries and no matching to write-offs",
+          "startEndAverageLoanProxyTn": 1186.0739065,
+          "writeoffLessRecoveryFlowAnnualizedPct": 0.6478517028230398,
+          "writeoffsUsingAllowanceTn": 7.863
+        },
+        "FY2023": {
+          "grossWriteoffAnnualizedPct": 1.2359639671593856,
+          "locator": "doc8 pp14/47/49",
+          "provisionChargeAnnualizedPct": 1.141241130446778,
+          "provisionChargeCustomerLoansTn": 6.114903,
+          "recoveriesTn": 1.711016,
+          "recoveryBasis": "Audited cash collected on previously written-off debt; dates and vintages differ from current write-offs",
+          "startEndAverageLoanProxyTn": 535.811656,
+          "writeoffLessRecoveryFlowAnnualizedPct": 0.9166323548586633,
+          "writeoffsUsingAllowanceTn": 6.622439
+        },
+        "FY2024": {
+          "grossWriteoffAnnualizedPct": 1.3543085383268707,
+          "locator": "doc9 pp14/50/52",
+          "provisionChargeAnnualizedPct": 1.3741762816164473,
+          "provisionChargeCustomerLoansTn": 9.534768,
+          "recoveriesTn": 2.45156,
+          "recoveryBasis": "Audited cash collected on previously written-off debt; dates and vintages differ from current write-offs",
+          "startEndAverageLoanProxyTn": 693.8533379999999,
+          "writeoffLessRecoveryFlowAnnualizedPct": 1.0009831501307846,
+          "writeoffsUsingAllowanceTn": 9.396915
+        },
+        "FY2025": {
+          "grossWriteoffAnnualizedPct": 1.3097529109530408,
+          "locator": "doc11 pp14/51/53",
+          "provisionChargeAnnualizedPct": 1.4715455085144653,
+          "provisionChargeCustomerLoansTn": 13.690356,
+          "recoveriesTn": 4.141692,
+          "recoveryBasis": "Audited cash collected on previously written-off debt; dates and vintages differ from current write-offs",
+          "startEndAverageLoanProxyTn": 930.338608,
+          "writeoffLessRecoveryFlowAnnualizedPct": 0.864571773205396,
+          "writeoffsUsingAllowanceTn": 12.185137
+        }
+      }
+    },
+    {
+      "after": "SENSITIVITY_ONLY",
+      "before": "SENSITIVITY_ONLY",
+      "classification": "MODEL_ASSUMPTION",
+      "input": "Incremental permanent impairment and value floor",
+      "reason": "Collateral realization and specific loss/allowance overlap could not be bounded. The loss grid and coverage top-up are scenarios rather than a qualified conservative permanent loss input.",
+      "retainedReferences": [
+        "Q3",
+        "TARGETED",
+        "PILOT"
+      ],
+      "value": {
+        "0.005": {
+          "10pctPlanningScreen": {
+            "at15090IncumbentDilution": 0.03892744578688393,
+            "buffer": 0.1,
+            "capitalRatio": 0.0960950746983198,
+            "immediateShortfallTn": 6.154099675200001,
+            "newSharesAt15090": 407826354,
+            "newSharesAt80PctOfNovemberQuote": 420362000,
+            "remainingRegulatoryCapitalTn": 151.4442972148,
+            "rwaReductionToBufferTn": 61.54099675200018,
+            "stressHistoricalRwaTn": 1575.9839689,
+            "yearsToRecoverAt14TnRetentionNoRwaGrowth": 0.4395785482285715
+          },
+          "8pctScreen": {
+            "at15090IncumbentDilution": 0.0,
+            "buffer": 0.08,
+            "capitalRatio": 0.0960950746983198,
+            "immediateShortfallTn": 0,
+            "newSharesAt15090": 0,
+            "newSharesAt80PctOfNovemberQuote": 0,
+            "remainingRegulatoryCapitalTn": 151.4442972148,
+            "rwaReductionToBufferTn": 0,
+            "stressHistoricalRwaTn": 1575.9839689,
+            "yearsToRecoverAt14TnRetentionNoRwaGrowth": 0.0
+          },
+          "incrementalPermanentLossBeforeTaxTn": 6.4406422150000004,
+          "lossAfterTaxIfRealizableTn": 5.152513772000001,
+          "lossIfNoTaxBenefitTn": 6.4406422150000004
+        },
+        "0.01": {
+          "10pctPlanningScreen": {
+            "at15090IncumbentDilution": 0.07654880686391216,
+            "buffer": 0.1,
+            "capitalRatio": 0.09200833121482141,
+            "immediateShortfallTn": 12.594741890199998,
+            "newSharesAt15090": 834641610,
+            "newSharesAt80PctOfNovemberQuote": 860296577,
+            "remainingRegulatoryCapitalTn": 145.0036549998,
+            "rwaReductionToBufferTn": 125.94741890199998,
+            "stressHistoricalRwaTn": 1575.9839689,
+            "yearsToRecoverAt14TnRetentionNoRwaGrowth": 0.8996244207285713
+          },
+          "8pctScreen": {
+            "at15090IncumbentDilution": 0.0,
+            "buffer": 0.08,
+            "capitalRatio": 0.09200833121482141,
+            "immediateShortfallTn": 0,
+            "newSharesAt15090": 0,
+            "newSharesAt80PctOfNovemberQuote": 0,
+            "remainingRegulatoryCapitalTn": 145.0036549998,
+            "rwaReductionToBufferTn": 0,
+            "stressHistoricalRwaTn": 1575.9839689,
+            "yearsToRecoverAt14TnRetentionNoRwaGrowth": 0.0
+          },
+          "incrementalPermanentLossBeforeTaxTn": 12.881284430000001,
+          "lossAfterTaxIfRealizableTn": 10.305027544000001,
+          "lossIfNoTaxBenefitTn": 12.881284430000001
+        },
+        "0.02": {
+          "10pctPlanningScreen": {
+            "at15090IncumbentDilution": 0.1435969177356778,
+            "buffer": 0.1,
+            "capitalRatio": 0.08383484424782464,
+            "immediateShortfallTn": 25.476026320199992,
+            "newSharesAt15090": 1688272122,
+            "newSharesAt80PctOfNovemberQuote": 1740165732,
+            "remainingRegulatoryCapitalTn": 132.1223705698,
+            "rwaReductionToBufferTn": 254.76026320200003,
+            "stressHistoricalRwaTn": 1575.9839689,
+            "yearsToRecoverAt14TnRetentionNoRwaGrowth": 1.8197161657285708
+          },
+          "8pctScreen": {
+            "at15090IncumbentDilution": 0.0,
+            "buffer": 0.08,
+            "capitalRatio": 0.08383484424782464,
+            "immediateShortfallTn": 0,
+            "newSharesAt15090": 0,
+            "newSharesAt80PctOfNovemberQuote": 0,
+            "remainingRegulatoryCapitalTn": 132.1223705698,
+            "rwaReductionToBufferTn": 0,
+            "stressHistoricalRwaTn": 1575.9839689,
+            "yearsToRecoverAt14TnRetentionNoRwaGrowth": 0.0
+          },
+          "incrementalPermanentLossBeforeTaxTn": 25.762568860000002,
+          "lossAfterTaxIfRealizableTn": 20.610055088000003,
+          "lossIfNoTaxBenefitTn": 25.762568860000002
+        },
+        "0.03": {
+          "10pctPlanningScreen": {
+            "at15090IncumbentDilution": 0.20156789114095028,
+            "buffer": 0.1,
+            "capitalRatio": 0.07566135728082785,
+            "immediateShortfallTn": 38.357310750200014,
+            "newSharesAt15090": 2541902634,
+            "newSharesAt80PctOfNovemberQuote": 2620034887,
+            "remainingRegulatoryCapitalTn": 119.24108613979999,
+            "rwaReductionToBufferTn": 383.5731075020003,
+            "stressHistoricalRwaTn": 1575.9839689,
+            "yearsToRecoverAt14TnRetentionNoRwaGrowth": 2.7398079107285724
+          },
+          "8pctScreen": {
+            "at15090IncumbentDilution": 0.04306489359759861,
+            "buffer": 0.08,
+            "capitalRatio": 0.07566135728082785,
+            "immediateShortfallTn": 6.837631372200022,
+            "newSharesAt15090": 453123351,
+            "newSharesAt80PctOfNovemberQuote": 467051323,
+            "remainingRegulatoryCapitalTn": 119.24108613979999,
+            "rwaReductionToBufferTn": 85.47039215250015,
+            "stressHistoricalRwaTn": 1575.9839689,
+            "yearsToRecoverAt14TnRetentionNoRwaGrowth": 0.48840224087143014
+          },
+          "incrementalPermanentLossBeforeTaxTn": 38.64385329,
+          "lossAfterTaxIfRealizableTn": 30.915082632000004,
+          "lossIfNoTaxBenefitTn": 38.64385329
+        }
+      }
+    },
+    {
+      "after": "QUALIFIED_HISTORICAL_CURRENT_UNQUALIFIED",
+      "before": "QUALIFIED_HISTORICAL_CURRENT_UNQUALIFIED",
+      "classification": "FACT",
+      "input": "Historical capital and RWA, current regulatory composition",
+      "reason": "FY2025 regulatory anchor is dated. No inference from group accounting equity, June deferral preserved.",
+      "retainedReferences": [
+        "PILOT",
+        "TARGETED"
+      ],
+      "value": {
+        "FY2025CAR": 0.1102,
+        "FY2025RwaVndTn": 1432.712699,
+        "currentComparableCapital": null
+      }
+    }
+  ],
+  "ownerAcceptance": "Universal operating policy and implementation corrections accepted prospectively. WP5 v2.0 sole active approved research methodology. This records the instruction, without extending any grant.",
+  "procedure": {
+    "path": "skills/equity-s1-s5-assessment/SKILL.md",
+    "sha256": "9e7534e412f74dae5ac2b5b19279f1db6f9d7dde4ae7fb3aeea6c0b8647b5a33"
+  },
+  "retainedPilot": {
+    "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/MBB_WP5_ESTIMATION_PILOT/MBB_E01_E07_VALUATION_WORKPAPERS.json",
+    "sha256": "0530d60c71f6d0b6a207f42abe0ae96e4de74a21ca3a4272abb99362b5b7aa5d"
+  },
+  "retainedTargeted": {
+    "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/MBB_WP5_TARGETED_RESOLUTION/MBB_WP5_TARGETED_ECONOMICS.json",
+    "sha256": "75606b7d2c115a9d0db13cb91ea3dcef060d309bb0f5a3d0b3ed5bad53dcceb5"
+  }
+}

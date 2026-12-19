@@ -1,0 +1,1423 @@
+{
+  "FPT": {
+    "command": [
+      "python3",
+      "-B",
+      "tools/scoring/vn30_research_readiness.py",
+      "--ticker",
+      "FPT",
+      "--cutoff",
+      "2026-11-13",
+      "--mode",
+      "dry-run",
+      "--universe-version",
+      "vn30-20260803-reviewed-20261115"
+    ],
+    "result": {
+      "status": "DRY_RUN_COMPLETE",
+      "mode": "dry-run",
+      "context": {
+        "contract": "single-ticker-execution-v1",
+        "executionId": "exec-f4e49c3c5ad0fcf9a4ed5ca4",
+        "operationKey": "f4e49c3c5ad0fcf9a4ed5ca4657471157f8196ee98695c9464352ad795fb36e0",
+        "request": {
+          "ticker": "FPT",
+          "skill": "equity-s1-s5-assessment",
+          "referenceDate": "2026-11-13",
+          "purpose": "RETROSPECTIVE_RESEARCH",
+          "sector": "INDUSTRIAL",
+          "parameters": {
+            "methodologyVersion": "vn30-unified-research-methodology-v1.0",
+            "executionMode": "dry-run",
+            "evidenceAcquisitionPolicy": "RETAINED_ONLY",
+            "outputScope": "READINESS_ONLY"
+          },
+          "exchange": "HOSE",
+          "securityId": "ec91b3cb-8eab-45ae-95e7-738bb3c7de52",
+          "universe": {
+            "version": "vn30-20260803-reviewed-20261115",
+            "registryEntryHash": "03b4681f42c9fb860c7e1d1f4e9d47b8fe18445539884b538eb774b7b6278c88",
+            "profile": {
+              "path": "docs/fundamental-data-engine/vnm-f1-membership-closure/2026-11-15/MARKET_PROFILE.json",
+              "sha256": "b20ee42da399e157e2e4d86e98a176f252a6bd7ce60780243024431656556ec3"
+            }
+          },
+          "bindings": []
+        },
+        "permissions": {
+          "assessmentApproved": false,
+          "formalAdmissionGranted": false,
+          "scoringAuthorized": false,
+          "deploymentAuthorized": false,
+          "publicationAuthorized": false,
+          "tradingAuthorized": false,
+          "historicalPitQualified": false
+        }
+      },
+      "retainedContext": {
+        "cutoff": "2026-11-13",
+        "sector": "INDUSTRIAL",
+        "purpose": "RETROSPECTIVE_RESEARCH",
+        "source": {
+          "path": "docs/fundamental-data-engine/fpt-capital-allocation/rej-v1.0/INPUT_PINS.json",
+          "sha256": "7a91c8bd220644aedd33587fb21798abe4ee4304dd45e3c7ad17bd0d79a13213"
+        },
+        "result": {
+          "path": "docs/fundamental-data-engine/fpt-capital-allocation/rej-v1.0/FPT_REJ_RESULT.json",
+          "sha256": "1499bd8c3c2cc5e693af6c498c32886bc4a92045bebe56598f04d931cc1935ba"
+        },
+        "sourceLane": "FPT retained research freezes"
+      },
+      "retainedInventoryStatus": "EXACT_CONTEXT_FOUND",
+      "retainedDataOrder": [
+        "retained source inventory",
+        "qualified observations",
+        "existing extracts and mappings",
+        "derivable observations",
+        "eligible mapping repairs",
+        "reuse approved assumptions and methods",
+        "authorized necessary acquisition only"
+      ],
+      "workersInvoked": 0,
+      "financialAssessmentsInvoked": 0,
+      "evidenceAcquired": 0,
+      "scoreWrites": 0,
+      "queue": {
+        "id": "queue-b6250702ecec6a2041746235",
+        "concurrency": 1,
+        "status": {
+          "queueId": "queue-b6250702ecec6a2041746235",
+          "concurrency": 1,
+          "jobs": [
+            {
+              "ticker": "FPT",
+              "executionId": "exec-f4e49c3c5ad0fcf9a4ed5ca4",
+              "attempt": 0,
+              "status": "PENDING"
+            }
+          ],
+          "permissions": {
+            "assessmentApproved": false,
+            "formalAdmissionGranted": false,
+            "scoringAuthorized": false,
+            "deploymentAuthorized": false,
+            "publicationAuthorized": false,
+            "tradingAuthorized": false,
+            "historicalPitQualified": false
+          }
+        }
+      },
+      "routePlan": [
+        {
+          "id": "BQ-EQ",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "BQ-MOAT",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "BQ-CASH",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "BQ-RES",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "FH-BS",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP2_1.0"
+          ],
+          "sectorDispatch": "BANK liquidity/capital, SECURITIES funding/margin, REAL_ESTATE maturity and pre-sales; nonfinancial obligations and cash",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "FH-LIQ",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP2_1.0",
+            "WP2_1.2",
+            "PUBLIC_PROXY"
+          ],
+          "sectorDispatch": "BANK liquidity/capital, SECURITIES funding/margin, REAL_ESTATE maturity and pre-sales; nonfinancial obligations and cash",
+          "proxy": "PX01",
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "FH-STRESS",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP2_1.0",
+            "WP2_1.2"
+          ],
+          "sectorDispatch": "BANK liquidity/capital, SECURITIES funding/margin, REAL_ESTATE maturity and pre-sales; nonfinancial obligations and cash",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "GQ-HIST",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP3_1.0"
+          ],
+          "sectorDispatch": "Use comparable sector drivers, BANK/SECURITIES financial capital where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "GQ-FWD",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP3_1.0"
+          ],
+          "sectorDispatch": "Use comparable sector drivers, BANK/SECURITIES financial capital where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "GQ-INC",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP3_1.0",
+            "PUBLIC_PROXY"
+          ],
+          "sectorDispatch": "Use comparable sector drivers, BANK/SECURITIES financial capital where applicable",
+          "proxy": "PX02",
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "IC-IND",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP4_1.0"
+          ],
+          "sectorDispatch": "Industry/product geography and cycle; issuer-specific scope",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "IC-POS",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP4_1.0",
+            "PUBLIC_PROXY"
+          ],
+          "sectorDispatch": "Industry/product geography and cycle; issuer-specific scope",
+          "proxy": "PX03",
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "IC-CYCLE",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP4_1.0"
+          ],
+          "sectorDispatch": "Industry/product geography and cycle; issuer-specific scope",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "VAL-PRIMARY",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP5_2.0"
+          ],
+          "sectorDispatch": "Sector model under WP5; no automatic industrial FCF for financial businesses",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "VAL-RET",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP5_2.0"
+          ],
+          "sectorDispatch": "Sector model under WP5; no automatic industrial FCF for financial businesses",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "VAL-MOS",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP5_2.0"
+          ],
+          "sectorDispatch": "Sector model under WP5; no automatic industrial FCF for financial businesses",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "RG-GOV",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP6_1.0"
+          ],
+          "sectorDispatch": "Sector-specific risks and separate formal gates",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "RG-RISK",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP6_1.0"
+          ],
+          "sectorDispatch": "Sector-specific risks and separate formal gates",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "RG-UNC",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP6_1.0"
+          ],
+          "sectorDispatch": "Sector-specific risks and separate formal gates",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "CA-REINV",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1",
+            "PUBLIC_PROXY",
+            "reasoned-economic-judgment-v1.0"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": "PX04",
+          "rej": "APPROVED_RUBRIC_ROUTE"
+        },
+        {
+          "id": "CA-DIST",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "CA-DIL",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1",
+            "PUBLIC_PROXY",
+            "reasoned-economic-judgment-v1.0"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": "PX05",
+          "rej": "APPROVED_RUBRIC_ROUTE"
+        },
+        {
+          "id": "CA-PSV",
+          "sector": "INDUSTRIAL",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        }
+      ],
+      "economicWorkerStatus": "GENERAL_FULL_AND_INCREMENTAL_ECONOMIC_WORKERS_NOT_REGISTERED"
+    }
+  },
+  "VNM": {
+    "command": [
+      "python3",
+      "-B",
+      "tools/scoring/vn30_research_readiness.py",
+      "--ticker",
+      "VNM",
+      "--cutoff",
+      "2026-10-30",
+      "--mode",
+      "dry-run",
+      "--universe-version",
+      "vn30-20260803-reviewed-20261115"
+    ],
+    "result": {
+      "status": "DRY_RUN_COMPLETE",
+      "mode": "dry-run",
+      "context": {
+        "contract": "single-ticker-execution-v1",
+        "executionId": "exec-5f4bbaddd91f91f44ae99119",
+        "operationKey": "5f4bbaddd91f91f44ae99119564da403832252e8480c61c42af086753683cbeb",
+        "request": {
+          "ticker": "VNM",
+          "skill": "equity-s1-s5-assessment",
+          "referenceDate": "2026-10-30",
+          "purpose": "RETROSPECTIVE_RESEARCH",
+          "sector": "RETAIL",
+          "parameters": {
+            "methodologyVersion": "vn30-unified-research-methodology-v1.0",
+            "executionMode": "dry-run",
+            "evidenceAcquisitionPolicy": "RETAINED_ONLY",
+            "outputScope": "READINESS_ONLY"
+          },
+          "exchange": "HOSE",
+          "securityId": "a243cd90-95b8-44f0-96a5-b6be0defeb87",
+          "universe": {
+            "version": "vn30-20260803-reviewed-20261115",
+            "registryEntryHash": "03b4681f42c9fb860c7e1d1f4e9d47b8fe18445539884b538eb774b7b6278c88",
+            "profile": {
+              "path": "docs/fundamental-data-engine/vnm-f1-membership-closure/2026-11-15/MARKET_PROFILE.json",
+              "sha256": "b20ee42da399e157e2e4d86e98a176f252a6bd7ce60780243024431656556ec3"
+            }
+          },
+          "bindings": []
+        },
+        "permissions": {
+          "assessmentApproved": false,
+          "formalAdmissionGranted": false,
+          "scoringAuthorized": false,
+          "deploymentAuthorized": false,
+          "publicationAuthorized": false,
+          "tradingAuthorized": false,
+          "historicalPitQualified": false
+        }
+      },
+      "retainedContext": {
+        "cutoff": "2026-10-30",
+        "sector": "RETAIL",
+        "source": {
+          "path": "docs/fundamental-data-engine/vnm-publication-blocker-closure/2026-11-18/real-rehearsal/SCORER_CURRENT_DATA_RECEIPT.json",
+          "sha256": "3c4d8900fa4115323ee84630f2d04fd75cac2836cbd15f2c645bb81e2cd4be95"
+        },
+        "result": {
+          "path": "docs/fundamental-data-engine/vnm-publication-blocker-closure/2026-11-18/real-rehearsal/ISOLATED_SCORECARD.json",
+          "sha256": "e8b15cf20f7c51676e8430f25c1d4270f9f7d3545c5f9905dabd1007e9437e2f"
+        },
+        "sourceLane": "VNM governed retained current data"
+      },
+      "retainedInventoryStatus": "EXACT_CONTEXT_FOUND",
+      "retainedDataOrder": [
+        "retained source inventory",
+        "qualified observations",
+        "existing extracts and mappings",
+        "derivable observations",
+        "eligible mapping repairs",
+        "reuse approved assumptions and methods",
+        "authorized necessary acquisition only"
+      ],
+      "workersInvoked": 0,
+      "financialAssessmentsInvoked": 0,
+      "evidenceAcquired": 0,
+      "scoreWrites": 0,
+      "queue": {
+        "id": "queue-a339a92ee72280195be4e5de",
+        "concurrency": 1,
+        "status": {
+          "queueId": "queue-a339a92ee72280195be4e5de",
+          "concurrency": 1,
+          "jobs": [
+            {
+              "ticker": "VNM",
+              "executionId": "exec-5f4bbaddd91f91f44ae99119",
+              "attempt": 0,
+              "status": "PENDING"
+            }
+          ],
+          "permissions": {
+            "assessmentApproved": false,
+            "formalAdmissionGranted": false,
+            "scoringAuthorized": false,
+            "deploymentAuthorized": false,
+            "publicationAuthorized": false,
+            "tradingAuthorized": false,
+            "historicalPitQualified": false
+          }
+        }
+      },
+      "routePlan": [
+        {
+          "id": "BQ-EQ",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "BQ-MOAT",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "BQ-CASH",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "BQ-RES",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "FH-BS",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP2_1.0"
+          ],
+          "sectorDispatch": "BANK liquidity/capital, SECURITIES funding/margin, REAL_ESTATE maturity and pre-sales; nonfinancial obligations and cash",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "FH-LIQ",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP2_1.0",
+            "WP2_1.2",
+            "PUBLIC_PROXY"
+          ],
+          "sectorDispatch": "BANK liquidity/capital, SECURITIES funding/margin, REAL_ESTATE maturity and pre-sales; nonfinancial obligations and cash",
+          "proxy": "PX01",
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "FH-STRESS",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP2_1.0",
+            "WP2_1.2"
+          ],
+          "sectorDispatch": "BANK liquidity/capital, SECURITIES funding/margin, REAL_ESTATE maturity and pre-sales; nonfinancial obligations and cash",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "GQ-HIST",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP3_1.0"
+          ],
+          "sectorDispatch": "Use comparable sector drivers, BANK/SECURITIES financial capital where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "GQ-FWD",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP3_1.0"
+          ],
+          "sectorDispatch": "Use comparable sector drivers, BANK/SECURITIES financial capital where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "GQ-INC",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP3_1.0",
+            "PUBLIC_PROXY"
+          ],
+          "sectorDispatch": "Use comparable sector drivers, BANK/SECURITIES financial capital where applicable",
+          "proxy": "PX02",
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "IC-IND",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP4_1.0"
+          ],
+          "sectorDispatch": "Industry/product geography and cycle; issuer-specific scope",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "IC-POS",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP4_1.0",
+            "PUBLIC_PROXY"
+          ],
+          "sectorDispatch": "Industry/product geography and cycle; issuer-specific scope",
+          "proxy": "PX03",
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "IC-CYCLE",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP4_1.0"
+          ],
+          "sectorDispatch": "Industry/product geography and cycle; issuer-specific scope",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "VAL-PRIMARY",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP5_2.0"
+          ],
+          "sectorDispatch": "Sector model under WP5; no automatic industrial FCF for financial businesses",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "VAL-RET",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP5_2.0"
+          ],
+          "sectorDispatch": "Sector model under WP5; no automatic industrial FCF for financial businesses",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "VAL-MOS",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP5_2.0"
+          ],
+          "sectorDispatch": "Sector model under WP5; no automatic industrial FCF for financial businesses",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "RG-GOV",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP6_1.0"
+          ],
+          "sectorDispatch": "Sector-specific risks and separate formal gates",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "RG-RISK",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP6_1.0"
+          ],
+          "sectorDispatch": "Sector-specific risks and separate formal gates",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "RG-UNC",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP6_1.0"
+          ],
+          "sectorDispatch": "Sector-specific risks and separate formal gates",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "CA-REINV",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1",
+            "PUBLIC_PROXY",
+            "reasoned-economic-judgment-v1.0"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": "PX04",
+          "rej": "APPROVED_RUBRIC_ROUTE"
+        },
+        {
+          "id": "CA-DIST",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "CA-DIL",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1",
+            "PUBLIC_PROXY",
+            "reasoned-economic-judgment-v1.0"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": "PX05",
+          "rej": "APPROVED_RUBRIC_ROUTE"
+        },
+        {
+          "id": "CA-PSV",
+          "sector": "RETAIL",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        }
+      ],
+      "economicWorkerStatus": "GENERAL_FULL_AND_INCREMENTAL_ECONOMIC_WORKERS_NOT_REGISTERED"
+    }
+  },
+  "ACB": {
+    "command": [
+      "python3",
+      "-B",
+      "tools/scoring/vn30_research_readiness.py",
+      "--ticker",
+      "ACB",
+      "--cutoff",
+      "2026-10-30",
+      "--mode",
+      "dry-run",
+      "--universe-version",
+      "vn30-20260803-reviewed-20261115"
+    ],
+    "result": {
+      "status": "DRY_RUN_COMPLETE",
+      "mode": "dry-run",
+      "context": {
+        "contract": "single-ticker-execution-v1",
+        "executionId": "exec-0f2c6c349b309d08087ee77e",
+        "operationKey": "0f2c6c349b309d08087ee77ebaa929e3b2745b6b4b6fae98a874b3d6be88d7c3",
+        "request": {
+          "ticker": "ACB",
+          "skill": "equity-s1-s5-assessment",
+          "referenceDate": "2026-10-30",
+          "purpose": "RETROSPECTIVE_RESEARCH",
+          "sector": "BANK",
+          "parameters": {
+            "methodologyVersion": "vn30-unified-research-methodology-v1.0",
+            "executionMode": "dry-run",
+            "evidenceAcquisitionPolicy": "RETAINED_ONLY",
+            "outputScope": "READINESS_ONLY"
+          },
+          "exchange": "HOSE",
+          "securityId": "658fafbe-65b3-4176-999f-d4d32e1bd838",
+          "universe": {
+            "version": "vn30-20260803-reviewed-20261115",
+            "registryEntryHash": "03b4681f42c9fb860c7e1d1f4e9d47b8fe18445539884b538eb774b7b6278c88",
+            "profile": {
+              "path": "docs/fundamental-data-engine/vnm-f1-membership-closure/2026-11-15/MARKET_PROFILE.json",
+              "sha256": "b20ee42da399e157e2e4d86e98a176f252a6bd7ce60780243024431656556ec3"
+            }
+          },
+          "bindings": []
+        },
+        "permissions": {
+          "assessmentApproved": false,
+          "formalAdmissionGranted": false,
+          "scoringAuthorized": false,
+          "deploymentAuthorized": false,
+          "publicationAuthorized": false,
+          "tradingAuthorized": false,
+          "historicalPitQualified": false
+        }
+      },
+      "retainedContext": {
+        "cutoff": "2026-10-30",
+        "sector": "BANK",
+        "source": {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-22-v4/V4_ROUTE_CANDIDATE.json",
+          "sha256": "2b139ffa9e6531f8e8f9455a9f18e0cf7a29398361f2befe112a4e00030a0c91"
+        },
+        "result": {
+          "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-22-v4/V4_SCORE_READBACK.json",
+          "sha256": "e4d424975f9936142cc19a5fbef0e0042e8184bcdfc8d1955b28e2c903d1f2f3"
+        },
+        "sourceLane": "ACB V4 exact BANK candidate and stored data acceptance"
+      },
+      "retainedInventoryStatus": "EXACT_CONTEXT_FOUND",
+      "retainedDataOrder": [
+        "retained source inventory",
+        "qualified observations",
+        "existing extracts and mappings",
+        "derivable observations",
+        "eligible mapping repairs",
+        "reuse approved assumptions and methods",
+        "authorized necessary acquisition only"
+      ],
+      "workersInvoked": 0,
+      "financialAssessmentsInvoked": 0,
+      "evidenceAcquired": 0,
+      "scoreWrites": 0,
+      "queue": {
+        "id": "queue-caa172c8bd008af839ecd9ee",
+        "concurrency": 1,
+        "status": {
+          "queueId": "queue-caa172c8bd008af839ecd9ee",
+          "concurrency": 1,
+          "jobs": [
+            {
+              "ticker": "ACB",
+              "executionId": "exec-0f2c6c349b309d08087ee77e",
+              "attempt": 0,
+              "status": "PENDING"
+            }
+          ],
+          "permissions": {
+            "assessmentApproved": false,
+            "formalAdmissionGranted": false,
+            "scoringAuthorized": false,
+            "deploymentAuthorized": false,
+            "publicationAuthorized": false,
+            "tradingAuthorized": false,
+            "historicalPitQualified": false
+          }
+        }
+      },
+      "routePlan": [
+        {
+          "id": "BQ-EQ",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "BQ-MOAT",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "BQ-CASH",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "BQ-RES",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "FH-BS",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP2_1.0"
+          ],
+          "sectorDispatch": "BANK liquidity/capital, SECURITIES funding/margin, REAL_ESTATE maturity and pre-sales; nonfinancial obligations and cash",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "FH-LIQ",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP2_1.0",
+            "WP2_1.2",
+            "PUBLIC_PROXY"
+          ],
+          "sectorDispatch": "BANK liquidity/capital, SECURITIES funding/margin, REAL_ESTATE maturity and pre-sales; nonfinancial obligations and cash",
+          "proxy": "PX01",
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "FH-STRESS",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP2_1.0",
+            "WP2_1.2"
+          ],
+          "sectorDispatch": "BANK liquidity/capital, SECURITIES funding/margin, REAL_ESTATE maturity and pre-sales; nonfinancial obligations and cash",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "GQ-HIST",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP3_1.0"
+          ],
+          "sectorDispatch": "Use comparable sector drivers, BANK/SECURITIES financial capital where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "GQ-FWD",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP3_1.0"
+          ],
+          "sectorDispatch": "Use comparable sector drivers, BANK/SECURITIES financial capital where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "GQ-INC",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP3_1.0",
+            "PUBLIC_PROXY"
+          ],
+          "sectorDispatch": "Use comparable sector drivers, BANK/SECURITIES financial capital where applicable",
+          "proxy": "PX02",
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "IC-IND",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP4_1.0"
+          ],
+          "sectorDispatch": "Industry/product geography and cycle; issuer-specific scope",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "IC-POS",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP4_1.0",
+            "PUBLIC_PROXY"
+          ],
+          "sectorDispatch": "Industry/product geography and cycle; issuer-specific scope",
+          "proxy": "PX03",
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "IC-CYCLE",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP4_1.0"
+          ],
+          "sectorDispatch": "Industry/product geography and cycle; issuer-specific scope",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "VAL-PRIMARY",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP5_2.0"
+          ],
+          "sectorDispatch": "Sector model under WP5; no automatic industrial FCF for financial businesses",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "VAL-RET",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP5_2.0"
+          ],
+          "sectorDispatch": "Sector model under WP5; no automatic industrial FCF for financial businesses",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "VAL-MOS",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP5_2.0"
+          ],
+          "sectorDispatch": "Sector model under WP5; no automatic industrial FCF for financial businesses",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "RG-GOV",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP6_1.0"
+          ],
+          "sectorDispatch": "Sector-specific risks and separate formal gates",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "RG-RISK",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP6_1.0"
+          ],
+          "sectorDispatch": "Sector-specific risks and separate formal gates",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "RG-UNC",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP6_1.0"
+          ],
+          "sectorDispatch": "Sector-specific risks and separate formal gates",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "CA-REINV",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1",
+            "PUBLIC_PROXY",
+            "reasoned-economic-judgment-v1.0"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": "PX04",
+          "rej": "APPROVED_RUBRIC_ROUTE"
+        },
+        {
+          "id": "CA-DIST",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "CA-DIL",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1",
+            "PUBLIC_PROXY",
+            "reasoned-economic-judgment-v1.0"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": "PX05",
+          "rej": "APPROVED_RUBRIC_ROUTE"
+        },
+        {
+          "id": "CA-PSV",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        }
+      ],
+      "economicWorkerStatus": "GENERAL_FULL_AND_INCREMENTAL_ECONOMIC_WORKERS_NOT_REGISTERED"
+    }
+  },
+  "TCB": {
+    "command": [
+      "python3",
+      "-B",
+      "tools/scoring/vn30_research_readiness.py",
+      "--ticker",
+      "TCB",
+      "--cutoff",
+      "2026-10-30",
+      "--mode",
+      "dry-run",
+      "--universe-version",
+      "vn30-20260803-reviewed-20261115"
+    ],
+    "result": {
+      "status": "DRY_RUN_COMPLETE",
+      "mode": "dry-run",
+      "context": {
+        "contract": "single-ticker-execution-v1",
+        "executionId": "exec-e0264d20ea9afcde90caec6b",
+        "operationKey": "e0264d20ea9afcde90caec6b4bef1e806164274c2bb1f93ab885d1978e716d1b",
+        "request": {
+          "ticker": "TCB",
+          "skill": "equity-s1-s5-assessment",
+          "referenceDate": "2026-10-30",
+          "purpose": "RETROSPECTIVE_RESEARCH",
+          "sector": "BANK",
+          "parameters": {
+            "methodologyVersion": "vn30-unified-research-methodology-v1.0",
+            "executionMode": "dry-run",
+            "evidenceAcquisitionPolicy": "RETAINED_ONLY",
+            "outputScope": "READINESS_ONLY"
+          },
+          "exchange": "HOSE",
+          "securityId": "2a3c69b1-08aa-473c-bbd5-92d096a0d23a",
+          "universe": {
+            "version": "vn30-20260803-reviewed-20261115",
+            "registryEntryHash": "03b4681f42c9fb860c7e1d1f4e9d47b8fe18445539884b538eb774b7b6278c88",
+            "profile": {
+              "path": "docs/fundamental-data-engine/vnm-f1-membership-closure/2026-11-15/MARKET_PROFILE.json",
+              "sha256": "b20ee42da399e157e2e4d86e98a176f252a6bd7ce60780243024431656556ec3"
+            }
+          },
+          "bindings": []
+        },
+        "permissions": {
+          "assessmentApproved": false,
+          "formalAdmissionGranted": false,
+          "scoringAuthorized": false,
+          "deploymentAuthorized": false,
+          "publicationAuthorized": false,
+          "tradingAuthorized": false,
+          "historicalPitQualified": false
+        }
+      },
+      "retainedContext": {
+        "cutoff": "2026-10-30",
+        "sector": "BANK",
+        "source": {
+          "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_PUBLICATION_ACCEPTANCE_CANDIDATE.json",
+          "sha256": "b7517cd79d2a80941f5f568a7f8eb3dc84b189b0fea7edea9c2303b15c834784"
+        },
+        "result": {
+          "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_FINAL_SCORE_ARTIFACT.json",
+          "sha256": "5c4bfe87749c8eee163cb7d86e20452dbb2994652bb4313c904a83a3d521d4cc"
+        },
+        "sourceLane": "TCB isolated BANK score and exact publication subject (blocked)"
+      },
+      "retainedInventoryStatus": "EXACT_CONTEXT_FOUND",
+      "retainedDataOrder": [
+        "retained source inventory",
+        "qualified observations",
+        "existing extracts and mappings",
+        "derivable observations",
+        "eligible mapping repairs",
+        "reuse approved assumptions and methods",
+        "authorized necessary acquisition only"
+      ],
+      "workersInvoked": 0,
+      "financialAssessmentsInvoked": 0,
+      "evidenceAcquired": 0,
+      "scoreWrites": 0,
+      "queue": {
+        "id": "queue-fc28a36d09387158b9ca2706",
+        "concurrency": 1,
+        "status": {
+          "queueId": "queue-fc28a36d09387158b9ca2706",
+          "concurrency": 1,
+          "jobs": [
+            {
+              "ticker": "TCB",
+              "executionId": "exec-e0264d20ea9afcde90caec6b",
+              "attempt": 0,
+              "status": "PENDING"
+            }
+          ],
+          "permissions": {
+            "assessmentApproved": false,
+            "formalAdmissionGranted": false,
+            "scoringAuthorized": false,
+            "deploymentAuthorized": false,
+            "publicationAuthorized": false,
+            "tradingAuthorized": false,
+            "historicalPitQualified": false
+          }
+        }
+      },
+      "routePlan": [
+        {
+          "id": "BQ-EQ",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "BQ-MOAT",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "BQ-CASH",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "BQ-RES",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP1_current"
+          ],
+          "sectorDispatch": "Sector-adjusted return/cash; BANK and SECURITIES use financial-sector economics",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "FH-BS",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP2_1.0"
+          ],
+          "sectorDispatch": "BANK liquidity/capital, SECURITIES funding/margin, REAL_ESTATE maturity and pre-sales; nonfinancial obligations and cash",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "FH-LIQ",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP2_1.0",
+            "WP2_1.2",
+            "PUBLIC_PROXY"
+          ],
+          "sectorDispatch": "BANK liquidity/capital, SECURITIES funding/margin, REAL_ESTATE maturity and pre-sales; nonfinancial obligations and cash",
+          "proxy": "PX01",
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "FH-STRESS",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP2_1.0",
+            "WP2_1.2"
+          ],
+          "sectorDispatch": "BANK liquidity/capital, SECURITIES funding/margin, REAL_ESTATE maturity and pre-sales; nonfinancial obligations and cash",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "GQ-HIST",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP3_1.0"
+          ],
+          "sectorDispatch": "Use comparable sector drivers, BANK/SECURITIES financial capital where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "GQ-FWD",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP3_1.0"
+          ],
+          "sectorDispatch": "Use comparable sector drivers, BANK/SECURITIES financial capital where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "GQ-INC",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP3_1.0",
+            "PUBLIC_PROXY"
+          ],
+          "sectorDispatch": "Use comparable sector drivers, BANK/SECURITIES financial capital where applicable",
+          "proxy": "PX02",
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "IC-IND",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP4_1.0"
+          ],
+          "sectorDispatch": "Industry/product geography and cycle; issuer-specific scope",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "IC-POS",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP4_1.0",
+            "PUBLIC_PROXY"
+          ],
+          "sectorDispatch": "Industry/product geography and cycle; issuer-specific scope",
+          "proxy": "PX03",
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "IC-CYCLE",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP4_1.0"
+          ],
+          "sectorDispatch": "Industry/product geography and cycle; issuer-specific scope",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "VAL-PRIMARY",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP5_2.0"
+          ],
+          "sectorDispatch": "Sector model under WP5; no automatic industrial FCF for financial businesses",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "VAL-RET",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP5_2.0"
+          ],
+          "sectorDispatch": "Sector model under WP5; no automatic industrial FCF for financial businesses",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "VAL-MOS",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP5_2.0"
+          ],
+          "sectorDispatch": "Sector model under WP5; no automatic industrial FCF for financial businesses",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "RG-GOV",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP6_1.0"
+          ],
+          "sectorDispatch": "Sector-specific risks and separate formal gates",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "RG-RISK",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP6_1.0"
+          ],
+          "sectorDispatch": "Sector-specific risks and separate formal gates",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "RG-UNC",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP6_1.0"
+          ],
+          "sectorDispatch": "Sector-specific risks and separate formal gates",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "CA-REINV",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1",
+            "PUBLIC_PROXY",
+            "reasoned-economic-judgment-v1.0"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": "PX04",
+          "rej": "APPROVED_RUBRIC_ROUTE"
+        },
+        {
+          "id": "CA-DIST",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        },
+        {
+          "id": "CA-DIL",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1",
+            "PUBLIC_PROXY",
+            "reasoned-economic-judgment-v1.0"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": "PX05",
+          "rej": "APPROVED_RUBRIC_ROUTE"
+        },
+        {
+          "id": "CA-PSV",
+          "sector": "BANK",
+          "approvedSources": [
+            "WP7_1.0",
+            "WP7_1.1"
+          ],
+          "sectorDispatch": "Sector-appropriate deployment; use bank capital and parent cash where applicable",
+          "proxy": null,
+          "rej": "GENERAL_RESEARCH_PRINCIPLES_ONLY"
+        }
+      ],
+      "economicWorkerStatus": "GENERAL_FULL_AND_INCREMENTAL_ECONOMIC_WORKERS_NOT_REGISTERED"
+    }
+  }
+}

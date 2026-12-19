@@ -1,0 +1,1098 @@
+{
+  "version": 2,
+  "classes": [
+    "ACTIVE_RUNTIME",
+    "RESEARCH_ONLY",
+    "HISTORICAL_REPLAY",
+    "PUBLICATION_ONLY",
+    "TEST_ONLY",
+    "ARCHIVED"
+  ],
+  "functions": [
+    {
+      "function": "intake",
+      "agent": "vn30-intake-agent",
+      "skill": "vn30-rollout-orchestrator",
+      "harness": "control.Rollout",
+      "inputArtifacts": [],
+      "outputArtifact": "REQUEST",
+      "prerequisites": [
+        "PINNED_IDENTITY"
+      ],
+      "approvalGates": [
+        "MEMBERSHIP"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false,
+      "status": "ACTIVE_RUNTIME",
+      "implementation": "HANDOFF_ONLY",
+      "classification": "ACTIVE_RUNTIME",
+      "dispatch": true,
+      "executionEnvelope": "src/domain/agent/index.ts#ExecutionEnvelope",
+      "inputSchema": "src/domain/artifact/index.ts#ArtifactId",
+      "outputSchema": "src/domain/artifact/index.ts#Artifact",
+      "blockerFormat": "handoff.blocker",
+      "nextAction": "handoff.token",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ]
+    },
+    {
+      "function": "data_readiness",
+      "agent": "vn30-data-readiness-agent",
+      "skill": "vn30-market-price-corporate-actions",
+      "harness": "control.Rollout",
+      "inputArtifacts": [
+        "REQUEST"
+      ],
+      "outputArtifact": "MARKET_REVIEW",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "REQUEST"
+      ],
+      "approvalGates": [
+        "SOURCE_ADMISSION"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false,
+      "status": "ACTIVE_RUNTIME",
+      "implementation": "HANDOFF_ONLY",
+      "classification": "RESEARCH_ONLY",
+      "dispatch": true,
+      "executionEnvelope": "src/domain/agent/index.ts#ExecutionEnvelope",
+      "inputSchema": "src/domain/artifact/index.ts#ArtifactId",
+      "outputSchema": "src/domain/artifact/index.ts#Artifact",
+      "blockerFormat": "handoff.blocker",
+      "nextAction": "handoff.token",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ]
+    },
+    {
+      "function": "evidence",
+      "agent": "vn30-evidence-agent",
+      "skill": "vn30-evidence-coverage-closure",
+      "harness": "control.Rollout",
+      "inputArtifacts": [
+        "REQUEST"
+      ],
+      "outputArtifact": "EVIDENCE_REVIEW",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "REQUEST"
+      ],
+      "approvalGates": [
+        "EVIDENCE_REVIEW"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false,
+      "status": "ACTIVE_RUNTIME",
+      "implementation": "HANDOFF_ONLY",
+      "classification": "RESEARCH_ONLY",
+      "dispatch": true,
+      "executionEnvelope": "src/domain/agent/index.ts#ExecutionEnvelope",
+      "inputSchema": "src/domain/artifact/index.ts#ArtifactId",
+      "outputSchema": "src/domain/artifact/index.ts#Artifact",
+      "blockerFormat": "handoff.blocker",
+      "nextAction": "handoff.token",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ]
+    },
+    {
+      "function": "company_assessment",
+      "agent": "vn30-assessment-agent",
+      "skill": "equity-s1-s5-assessment",
+      "harness": "control.Rollout",
+      "inputArtifacts": [
+        "EVIDENCE_REVIEW"
+      ],
+      "outputArtifact": "ASSESSMENT_REVIEW",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "EVIDENCE_REVIEW"
+      ],
+      "approvalGates": [
+        "INDEPENDENT_REVIEW"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false,
+      "status": "ACTIVE_RUNTIME",
+      "implementation": "HANDOFF_ONLY",
+      "classification": "RESEARCH_ONLY",
+      "dispatch": true,
+      "executionEnvelope": "src/domain/agent/index.ts#ExecutionEnvelope",
+      "inputSchema": "src/domain/artifact/index.ts#ArtifactId",
+      "outputSchema": "src/domain/artifact/index.ts#Artifact",
+      "blockerFormat": "handoff.blocker",
+      "nextAction": "handoff.token",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ]
+    },
+    {
+      "function": "incremental_scoring",
+      "agent": "vn30-scoring-agent",
+      "skill": "vn30-incremental-scoring",
+      "harness": "control.Rollout",
+      "inputArtifacts": [
+        "ASSESSMENT_REVIEW",
+        "MARKET_REVIEW"
+      ],
+      "outputArtifact": "DELTA_REVIEW",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "ASSESSMENT_REVIEW",
+        "MARKET_REVIEW"
+      ],
+      "approvalGates": [
+        "EXACT_SCORING_AUTHORITY"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false,
+      "status": "ACTIVE_RUNTIME",
+      "implementation": "HANDOFF_ONLY",
+      "classification": "RESEARCH_ONLY",
+      "dispatch": true,
+      "executionEnvelope": "src/domain/agent/index.ts#ExecutionEnvelope",
+      "inputSchema": "src/domain/artifact/index.ts#ArtifactId",
+      "outputSchema": "src/domain/artifact/index.ts#Artifact",
+      "blockerFormat": "handoff.blocker",
+      "nextAction": "handoff.token",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ]
+    },
+    {
+      "function": "publication",
+      "agent": "vn30-publication-agent",
+      "skill": "vn30-scoring-publication-hygiene",
+      "harness": "control.Rollout",
+      "inputArtifacts": [
+        "DELTA_REVIEW"
+      ],
+      "outputArtifact": "PUBLICATION_CHECK",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "DELTA_REVIEW"
+      ],
+      "approvalGates": [
+        "SEPARATE_PUBLICATION_AUTHORITY"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false,
+      "status": "ACTIVE_RUNTIME",
+      "implementation": "HANDOFF_ONLY",
+      "classification": "PUBLICATION_ONLY",
+      "dispatch": true,
+      "executionEnvelope": "src/domain/agent/index.ts#ExecutionEnvelope",
+      "inputSchema": "src/domain/artifact/index.ts#ArtifactId",
+      "outputSchema": "src/domain/artifact/index.ts#Artifact",
+      "blockerFormat": "handoff.blocker",
+      "nextAction": "handoff.token",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ]
+    },
+    {
+      "function": "formal_scoring",
+      "agent": "vn30-scoring-agent",
+      "skill": null,
+      "harness": null,
+      "status": "PLANNED",
+      "implementation": "IMPLEMENTATION_PENDING",
+      "dispatch": false,
+      "authorityScope": "NONE",
+      "canScore": false,
+      "canRank": false,
+      "canPublish": false,
+      "canTrade": false,
+      "canAllocate": false
+    },
+    {
+      "function": "ranking",
+      "agent": "vn30-ranking-agent",
+      "skill": null,
+      "harness": null,
+      "status": "PLANNED",
+      "implementation": "IMPLEMENTATION_PENDING",
+      "dispatch": false,
+      "authorityScope": "NONE",
+      "canScore": false,
+      "canRank": false,
+      "canPublish": false,
+      "canTrade": false,
+      "canAllocate": false
+    },
+    {
+      "function": "decision",
+      "agent": "vn30-decision-agent",
+      "skill": null,
+      "harness": null,
+      "status": "PLANNED",
+      "implementation": "IMPLEMENTATION_PENDING",
+      "dispatch": false,
+      "authorityScope": "NONE",
+      "canScore": false,
+      "canRank": false,
+      "canPublish": false,
+      "canTrade": false,
+      "canAllocate": false
+    },
+    {
+      "function": "portfolio_review",
+      "agent": "vn30-portfolio-agent",
+      "skill": null,
+      "harness": null,
+      "status": "PLANNED",
+      "implementation": "IMPLEMENTATION_PENDING",
+      "dispatch": false,
+      "authorityScope": "NONE",
+      "canScore": false,
+      "canRank": false,
+      "canPublish": false,
+      "canTrade": false,
+      "canAllocate": false
+    },
+    {
+      "function": "dca_review",
+      "agent": "vn30-portfolio-agent",
+      "skill": null,
+      "harness": null,
+      "status": "PLANNED",
+      "implementation": "IMPLEMENTATION_PENDING",
+      "dispatch": false,
+      "authorityScope": "NONE",
+      "canScore": false,
+      "canRank": false,
+      "canPublish": false,
+      "canTrade": false,
+      "canAllocate": false
+    },
+    {
+      "function": "post_trade_reconciliation",
+      "agent": "vn30-portfolio-agent",
+      "skill": null,
+      "harness": null,
+      "status": "PLANNED",
+      "implementation": "IMPLEMENTATION_PENDING",
+      "dispatch": false,
+      "authorityScope": "NONE",
+      "canScore": false,
+      "canRank": false,
+      "canPublish": false,
+      "canTrade": false,
+      "canAllocate": false
+    }
+  ],
+  "aliases": {
+    "market": "data_readiness"
+  },
+  "responsibilities": {
+    "equity-s1-s5-assessment": {
+      "upstream": "vn30-evidence-coverage-closure",
+      "downstream": "vn30-rollout-orchestrator",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "No supported band or reviewed proposal delivered",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores",
+      "input": "Eligible frozen facts and issuer/cutoff scope",
+      "output": "Proposal, confidence and counterevidence"
+    },
+    "vn30-evidence-coverage-closure": {
+      "upstream": "vn30-external-research-evidence",
+      "downstream": "equity-s1-s5-assessment",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "Retained coverage exhausted or documented mapping/source blocker",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores",
+      "input": "Ticker-scoped inventory, period and source references",
+      "output": "Utilization audit and admissible observations"
+    },
+    "vn30-incremental-scoring": {
+      "upstream": "equity-s1-s5-assessment",
+      "downstream": "vn30-rollout-orchestrator",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "Affected scope resolved or needs new approval",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores",
+      "input": "Baseline, eligible changes and dated applicability",
+      "output": "Direct/historical/Effective disposition"
+    },
+    "vn30-rollout-orchestrator": {
+      "upstream": "vn30-incremental-scoring",
+      "downstream": "vn30-scoring-publication-hygiene",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "Owner review at scoped finish or explicit gate denial",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores",
+      "input": "Ticker, cutoff, approved sector/method and purpose",
+      "output": "Bound plan and isolated receipts"
+    },
+    "vn30-structural-nr-remediation": {
+      "upstream": "vn30-evidence-coverage-closure",
+      "downstream": "equity-s1-s5-assessment",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "Bounded pass exhausted, genuine N/R or reviewed fix",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores",
+      "input": "Persisted gap and route trace",
+      "output": "Root cause, supported correction or escalation"
+    },
+    "vn30-scoring-publication-hygiene": {
+      "upstream": "vn30-rollout-orchestrator",
+      "downstream": null,
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "Read-only acceptance or stop on absent publication authority",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores",
+      "input": "Pinned result, lineage and exact authority",
+      "output": "Index, integrity and publication disposition"
+    },
+    "vn30-external-research-evidence": {
+      "upstream": "vn30-evidence-coverage-closure",
+      "downstream": "equity-s1-s5-assessment",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "Reuse sufficient, intake unauthorized or bounded source action complete",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores",
+      "input": "Directed research scope and retained evidence inventory",
+      "output": "Scoped source provenance, limitations and pointers"
+    }
+  },
+  "referenceOnly": [
+    "vn30-external-research-evidence",
+    "vn30-structural-nr-remediation"
+  ],
+  "outsideResearchMatrix": [
+    "vn30-market-price-corporate-actions"
+  ],
+  "replayOnly": [
+    {
+      "ticker": "TCB",
+      "path": "tools/scoring/vn30_score_worker.mjs",
+      "sha256": "09d1e5376a2e70850686aaa3f567d4aac557610e02c1e218f10505d338de8886",
+      "classification": "HISTORICAL_REPLAY",
+      "disposition": "KEEP_ACTIVE_REPLAY",
+      "dispatch": false,
+      "handoffType": "HISTORICAL_REPLAY_HANDOFF"
+    }
+  ],
+  "skillWrappers": [
+    {
+      "route": "evidence",
+      "skill": "vn30-evidence-coverage-closure",
+      "agent": "vn30-evidence-agent",
+      "handoffType": "RESEARCH_HANDOFF",
+      "wrapper": "skills/vn30-rollout-orchestrator/scripts/handoff.py#Handoff.wrap",
+      "harness": "control.Rollout",
+      "inputSchema": "src/domain/agent/index.ts#SkillRequest",
+      "outputSchema": "src/domain/agent/index.ts#SkillResult",
+      "inputArtifacts": [
+        "REQUEST"
+      ],
+      "outputArtifact": "EVIDENCE_REVIEW",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "REQUEST"
+      ],
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ],
+      "approvalGates": [
+        "EVIDENCE_REVIEW"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "purpose": "RETROSPECTIVE_RESEARCH",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false
+    },
+    {
+      "route": "company_assessment",
+      "skill": "equity-s1-s5-assessment",
+      "agent": "vn30-assessment-agent",
+      "handoffType": "ASSESSMENT_HANDOFF",
+      "wrapper": "skills/vn30-rollout-orchestrator/scripts/handoff.py#Handoff.wrap",
+      "harness": "control.Rollout",
+      "inputSchema": "src/domain/agent/index.ts#SkillRequest",
+      "outputSchema": "src/domain/agent/index.ts#SkillResult",
+      "inputArtifacts": [
+        "EVIDENCE_REVIEW"
+      ],
+      "outputArtifact": "ASSESSMENT_REVIEW",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "EVIDENCE_REVIEW"
+      ],
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ],
+      "approvalGates": [
+        "INDEPENDENT_REVIEW"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "purpose": "RETROSPECTIVE_RESEARCH",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false
+    },
+    {
+      "route": "incremental_scoring",
+      "skill": "vn30-incremental-scoring",
+      "agent": "vn30-scoring-agent",
+      "handoffType": "INCREMENTAL_SUCCESSOR_HANDOFF",
+      "wrapper": "skills/vn30-rollout-orchestrator/scripts/handoff.py#Handoff.wrap",
+      "harness": "control.Rollout",
+      "inputSchema": "src/domain/agent/index.ts#SkillRequest",
+      "outputSchema": "src/domain/agent/index.ts#SkillResult",
+      "inputArtifacts": [
+        "ASSESSMENT_REVIEW",
+        "MARKET_REVIEW"
+      ],
+      "outputArtifact": "DELTA_REVIEW",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "ASSESSMENT_REVIEW",
+        "MARKET_REVIEW"
+      ],
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ],
+      "approvalGates": [
+        "EXACT_SCORING_AUTHORITY"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "purpose": "RETROSPECTIVE_RESEARCH",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false
+    },
+    {
+      "route": "data_readiness",
+      "skill": "vn30-market-price-corporate-actions",
+      "agent": "vn30-data-readiness-agent",
+      "handoffType": "RESEARCH_HANDOFF",
+      "wrapper": "skills/vn30-rollout-orchestrator/scripts/handoff.py#Handoff.wrap",
+      "harness": "control.Rollout",
+      "inputSchema": "src/domain/agent/index.ts#SkillRequest",
+      "outputSchema": "src/domain/agent/index.ts#SkillResult",
+      "inputArtifacts": [
+        "REQUEST"
+      ],
+      "outputArtifact": "MARKET_REVIEW",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "REQUEST"
+      ],
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ],
+      "approvalGates": [
+        "SOURCE_ADMISSION"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "purpose": "RETROSPECTIVE_RESEARCH",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false
+    },
+    {
+      "route": "publication",
+      "skill": "vn30-scoring-publication-hygiene",
+      "agent": "vn30-publication-agent",
+      "handoffType": "PUBLICATION_HANDOFF",
+      "wrapper": "skills/vn30-rollout-orchestrator/scripts/handoff.py#Handoff.wrap",
+      "harness": "control.Rollout",
+      "inputSchema": "src/domain/agent/index.ts#SkillRequest",
+      "outputSchema": "src/domain/agent/index.ts#SkillResult",
+      "inputArtifacts": [
+        "DELTA_REVIEW"
+      ],
+      "outputArtifact": "PUBLICATION_CHECK",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "DELTA_REVIEW"
+      ],
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ],
+      "approvalGates": [
+        "SEPARATE_PUBLICATION_AUTHORITY"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "purpose": "RETROSPECTIVE_RESEARCH",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false
+    },
+    {
+      "route": "external",
+      "skill": "vn30-external-research-evidence",
+      "agent": "vn30-evidence-agent",
+      "handoffType": "RESEARCH_HANDOFF",
+      "wrapper": "skills/vn30-rollout-orchestrator/scripts/handoff.py#Handoff.wrap",
+      "harness": "control.Rollout",
+      "inputSchema": "src/domain/agent/index.ts#SkillRequest",
+      "outputSchema": "src/domain/agent/index.ts#SkillResult",
+      "inputArtifacts": [
+        "EVIDENCE_REVIEW"
+      ],
+      "outputArtifact": "EXTERNAL_REVIEW",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "EVIDENCE_REVIEW"
+      ],
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ],
+      "approvalGates": [
+        "DIRECTED_SOURCE_SCOPE"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "purpose": "RETROSPECTIVE_RESEARCH",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false
+    },
+    {
+      "route": "structural",
+      "skill": "vn30-structural-nr-remediation",
+      "agent": "vn30-assessment-agent",
+      "handoffType": "RESEARCH_HANDOFF",
+      "wrapper": "skills/vn30-rollout-orchestrator/scripts/handoff.py#Handoff.wrap",
+      "harness": "control.Rollout",
+      "inputSchema": "src/domain/agent/index.ts#SkillRequest",
+      "outputSchema": "src/domain/agent/index.ts#SkillResult",
+      "inputArtifacts": [
+        "ASSESSMENT_REVIEW"
+      ],
+      "outputArtifact": "NR_DIAGNOSTIC",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "ASSESSMENT_REVIEW"
+      ],
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ],
+      "approvalGates": [
+        "PERSISTED_GAP_REVIEW"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "purpose": "RETROSPECTIVE_RESEARCH",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false
+    },
+    {
+      "route": "pdf",
+      "skill": "read-pdf-json-first",
+      "agent": "vn30-evidence-agent",
+      "handoffType": "RESEARCH_HANDOFF",
+      "wrapper": "skills/vn30-rollout-orchestrator/scripts/handoff.py#Handoff.wrap",
+      "harness": "control.Rollout",
+      "inputSchema": "src/domain/agent/index.ts#SkillRequest",
+      "outputSchema": "src/domain/agent/index.ts#SkillResult",
+      "inputArtifacts": [
+        "REQUEST"
+      ],
+      "outputArtifact": "PDF_REFERENCE",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "REQUEST"
+      ],
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ],
+      "approvalGates": [
+        "RETAINED_JSON_FIRST"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "purpose": "RETROSPECTIVE_RESEARCH",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false
+    },
+    {
+      "route": "cafef",
+      "skill": "fetch-cafef-price-history",
+      "agent": "vn30-data-readiness-agent",
+      "handoffType": "RESEARCH_HANDOFF",
+      "wrapper": "skills/vn30-rollout-orchestrator/scripts/handoff.py#Handoff.wrap",
+      "harness": "control.Rollout",
+      "inputSchema": "src/domain/agent/index.ts#SkillRequest",
+      "outputSchema": "src/domain/agent/index.ts#SkillResult",
+      "inputArtifacts": [
+        "REQUEST"
+      ],
+      "outputArtifact": "RAW_CLOSE_REFERENCE",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "REQUEST"
+      ],
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ],
+      "approvalGates": [
+        "RAW_ONLY"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "purpose": "RETROSPECTIVE_RESEARCH",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false
+    },
+    {
+      "route": "vietstock",
+      "skill": "fetch-vietstock-dividend-pdfs",
+      "agent": "vn30-data-readiness-agent",
+      "handoffType": "RESEARCH_HANDOFF",
+      "wrapper": "skills/vn30-rollout-orchestrator/scripts/handoff.py#Handoff.wrap",
+      "harness": "control.Rollout",
+      "inputSchema": "src/domain/agent/index.ts#SkillRequest",
+      "outputSchema": "src/domain/agent/index.ts#SkillResult",
+      "inputArtifacts": [
+        "REQUEST"
+      ],
+      "outputArtifact": "ACTION_REFERENCE",
+      "prerequisites": [
+        "PINNED_IDENTITY",
+        "REQUEST"
+      ],
+      "checkpoints": [
+        "REQUEST_VALIDATED",
+        "IDENTITY_BOUND",
+        "INPUTS_VALIDATED",
+        "ANALYSIS_COMPLETED",
+        "REVIEW_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "ARTIFACT_PERSISTED",
+        "READBACK_VERIFIED",
+        "CLOSED"
+      ],
+      "approvalGates": [
+        "DOCUMENT_SCOPE"
+      ],
+      "authorityScope": "HANDOFF_ONLY",
+      "purpose": "RETROSPECTIVE_RESEARCH",
+      "retryPolicy": "IDEMPOTENT",
+      "resumePolicy": "LAST_VERIFIED_CHECKPOINT",
+      "crossTickerProtection": "PINNED_SINGLE_TICKER",
+      "canScore": false,
+      "canRank": false,
+      "canAllocate": false,
+      "canPublish": false,
+      "canTrade": false
+    }
+  ],
+  "researchSuccessor": {
+    "path": "skills/vn30-rollout-orchestrator/scripts/incremental.py",
+    "entrypoint": "IncrementalRunner.run",
+    "function": "incremental_scoring",
+    "skill": "vn30-incremental-scoring",
+    "contract": "research-successor-v1",
+    "authorityScope": "RESEARCH_ONLY",
+    "canScore": false,
+    "canPublish": false,
+    "canTrade": false,
+    "canAllocate": false,
+    "canRank": false
+  },
+  "phaseF": {
+    "status": "BLOCKED_BY_APPROVED_SNAPSHOT_ADAPTER",
+    "approvedSnapshotAdapter": {
+      "status": "IMPLEMENTED_VALIDATED_READ_ONLY",
+      "entrypoint": "skills/vn30-rollout-orchestrator/scripts/approved_snapshot_adapter.py#ApprovedSnapshotAdapter",
+      "retainedPilot": {
+        "status": "VALIDATED_READ_ONLY_ACB",
+        "ticker": "ACB",
+        "cutoff": "2026-11-30",
+        "purpose": "COMPANY_ASSESSMENT_ONLY",
+        "formalScoringAuthorized": false,
+        "rankingEligibility": "INELIGIBLE",
+        "investmentActionability": "BLOCKED",
+        "dispatch": false
+      },
+      "requiredArtifactKinds": [
+        "APPROVED_EVIDENCE_FREEZE",
+        "APPROVED_DATA_SNAPSHOT",
+        "APPROVED_COMPANY_ASSESSMENT",
+        "APPROVED_SCORECARD",
+        "APPROVED_PORTFOLIO_SNAPSHOT",
+        "APPROVED_METHODOLOGY_IDENTITY",
+        "APPROVED_SECTOR_NORMALIZATION"
+      ],
+      "requiredBindings": [
+        "exactArtifactId",
+        "bodyHash",
+        "ticker",
+        "cutoff",
+        "universeVersion",
+        "methodologyHash",
+        "approvalAndAuthorityScope",
+        "sourceAndLineageHashes"
+      ],
+      "fixturePromotion": false
+    },
+    "dispatch": false,
+    "authorityScope": "NONE",
+    "canScore": false,
+    "canRank": false,
+    "canAllocate": false,
+    "canPublish": false,
+    "canTrade": false,
+    "phaseF3": {
+      "status": "PHASE_F3_TECHNICAL_ACCEPTANCE_PASS_RUNTIME_GATED",
+      "e2e": "ORCHESTRATOR_REGISTRY_ADAPTER_INCREMENTAL_BRIDGE_BUSINESS_ENGINE_ARTIFACT_CHECKPOINT_RESUME",
+      "runtimeDispatchEnabled": false,
+      "productionSQLite": "UNAVAILABLE",
+      "productionAuthorization": "BLOCKED_BY_DATA_OR_AUTHORITY"
+    },
+    "phaseG": {
+      "status": "PHASE_G_CONSOLIDATION_PASS_RUNTIME_GATED",
+      "cleanupAuthorized": true,
+      "runtimeDispatchEnabled": false
+    },
+    "phaseH": {
+      "status": "PHASE_H_TECHNICAL_ACCEPTANCE_PASS_RUNTIME_GATED",
+      "productionSQLite": "UNAVAILABLE",
+      "fullAcceptance": false,
+      "runtimeDispatchEnabled": false
+    },
+    "functions": [
+      {
+        "function": "formal_scoring",
+        "existingService": "src/application/scoring/engine.ts#ScoringEngine.score",
+        "existingMath": "src/domain/scoring/scorecard.ts#calculateScorecard",
+        "inputArtifacts": [
+          "APPROVED_COMPANY_ASSESSMENT",
+          "APPROVED_EVIDENCE_FREEZE",
+          "APPROVED_DATA_SNAPSHOT",
+          "APPROVED_METHODOLOGY_IDENTITY",
+          "APPROVED_SECTOR_NORMALIZATION"
+        ],
+        "outputArtifact": "FORMAL_SCORECARD",
+        "exactDependency": "Bind the approved Company Assessment/evidence/snapshot lineage to ScoreInput and the existing scoring-dataset authorization for the same ticker and cutoff.",
+        "status": "IMPLEMENTED",
+        "implementation": "INTEGRATION_VALIDATED",
+        "implementationStatus": "IMPLEMENTED",
+        "integrationTestStatus": "INTEGRATION_VALIDATED",
+        "realArtifactBindingStatus": "BLOCKED_BY_AUTHORITY",
+        "runtimeAuthorizationStatus": "BLOCKED_BY_AUTHORITY",
+        "runtimeDispatchEnabled": false,
+        "dispatch": false
+      },
+      {
+        "function": "ranking",
+        "existingService": "src/application/scoring/engine.ts#ScoringEngine.rank",
+        "existingMath": "src/domain/ranking/rank.ts#rankScorecards",
+        "inputArtifacts": [
+          "APPROVED_SCORECARD",
+          "APPROVED_METHODOLOGY_IDENTITY",
+          "APPROVED_SECTOR_NORMALIZATION",
+          "PINNED_WHOLE_UNIVERSE"
+        ],
+        "outputArtifact": "FULL_AND_ACTIONABLE_RANKING",
+        "exactDependency": "Bind all 30 pinned universe identities to their approved scorecard or explicit non-scorable disposition before invoking the existing full-universe ranker; separate actionable, non-actionable, research-only, and not-reliably-scorable candidates.",
+        "status": "IMPLEMENTED",
+        "implementation": "INTEGRATION_VALIDATED",
+        "implementationStatus": "IMPLEMENTED",
+        "integrationTestStatus": "INTEGRATION_VALIDATED",
+        "realArtifactBindingStatus": "BLOCKED_BY_AUTHORITY",
+        "runtimeAuthorizationStatus": "BLOCKED_BY_AUTHORITY",
+        "runtimeDispatchEnabled": false,
+        "dispatch": false
+      },
+      {
+        "function": "decision",
+        "existingService": "src/application/decision/engine.ts#DecisionEngine.create",
+        "existingMath": "src/domain/decision/engine.ts#decide",
+        "inputArtifacts": [
+          "APPROVED_SCORECARD",
+          "APPROVED_RANKING",
+          "APPROVED_VALUATION",
+          "APPROVED_RISK",
+          "APPROVED_PORTFOLIO_SNAPSHOT",
+          "APPROVED_METHODOLOGY_IDENTITY",
+          "APPROVED_OWNERSHIP_STATE"
+        ],
+        "outputArtifact": "FORMAL_DECISION",
+        "exactDependency": "Read exact persisted formal upstream artifacts and bind the current portfolio, sector exposure, cash, drawdown, opportunity comparators, ownership, and M4 method approvals into DecisionEngine.create.",
+        "status": "IMPLEMENTED",
+        "implementation": "INTEGRATION_VALIDATED",
+        "implementationStatus": "IMPLEMENTED",
+        "integrationTestStatus": "INTEGRATION_VALIDATED",
+        "realArtifactBindingStatus": "BLOCKED_BY_AUTHORITY",
+        "runtimeAuthorizationStatus": "BLOCKED_BY_AUTHORITY",
+        "runtimeDispatchEnabled": false,
+        "dispatch": false
+      },
+      {
+        "function": "portfolio_review",
+        "existingService": "src/application/workflow/engine.ts#WorkflowEngine.create",
+        "existingMath": "src/domain/workflow/reviews.ts#createReview",
+        "inputArtifacts": [
+          "APPROVED_PORTFOLIO_SNAPSHOT",
+          "APPROVED_DECISIONS",
+          "APPROVED_RANKING",
+          "APPROVED_REVIEW_EVIDENCE"
+        ],
+        "outputArtifact": "PORTFOLIO_REVIEW",
+        "exactDependency": "Bind the approved M6.3 snapshot, reconciliation and holdings/cost basis to current decisions, thesis evidence, risk/concentration, opportunity cost, behavioral review, and review triggers.",
+        "status": "IMPLEMENTED",
+        "implementation": "INTEGRATION_VALIDATED",
+        "implementationStatus": "IMPLEMENTED",
+        "integrationTestStatus": "INTEGRATION_VALIDATED",
+        "realArtifactBindingStatus": "BLOCKED_BY_AUTHORITY",
+        "runtimeAuthorizationStatus": "BLOCKED_BY_AUTHORITY",
+        "runtimeDispatchEnabled": false,
+        "dispatch": false
+      },
+      {
+        "function": "dca_review",
+        "existingService": "src/application/workflow/engine.ts#WorkflowEngine.createMonthlyReview",
+        "existingMath": "src/domain/workflow/allocation.ts#allocate",
+        "inputArtifacts": [
+          "APPROVED_CONTRIBUTION",
+          "APPROVED_PORTFOLIO_SNAPSHOT",
+          "APPROVED_SCORECARDS",
+          "APPROVED_RANKING",
+          "APPROVED_DECISIONS",
+          "APPROVED_RISK_AND_OPPORTUNITY"
+        ],
+        "outputArtifact": "DCA_RECOMMENDATION",
+        "exactDependency": "Bind posted contribution/cash refresh and the approved scoring-to-lot chain to the existing monthly workflow; enforce the 100-share minimum and post-trade weight, preserve HOLD CASH, and require human confirmation without treating recommendation as execution.",
+        "status": "IMPLEMENTED",
+        "implementation": "INTEGRATION_VALIDATED",
+        "implementationStatus": "IMPLEMENTED",
+        "integrationTestStatus": "INTEGRATION_VALIDATED",
+        "realArtifactBindingStatus": "BLOCKED_BY_AUTHORITY",
+        "runtimeAuthorizationStatus": "BLOCKED_BY_AUTHORITY",
+        "runtimeDispatchEnabled": false,
+        "dispatch": false
+      },
+      {
+        "function": "post_trade_reconciliation",
+        "existingService": "src/application/portfolio/engine.ts#PortfolioEngine.snapshot",
+        "existingMath": "src/domain/portfolio/reconciliation.ts#reconcilePortfolio",
+        "inputArtifacts": [
+          "APPROVED_RECOMMENDATION",
+          "HUMAN_APPROVAL",
+          "ACTUAL_BROKER_FILL",
+          "LEDGER_TRANSACTION",
+          "BROKER_RECONCILIATION_EVIDENCE"
+        ],
+        "outputArtifact": "POST_TRADE_RECONCILIATION",
+        "exactDependency": "Bind a human-approved recommendation to independently received actual broker fills and committed ledger transactions including quantity, cash, fee, and tax evidence; never infer fills from recommendation fields.",
+        "status": "IMPLEMENTED",
+        "implementation": "INTEGRATION_VALIDATED",
+        "implementationStatus": "IMPLEMENTED",
+        "integrationTestStatus": "INTEGRATION_VALIDATED",
+        "realArtifactBindingStatus": "BLOCKED_BY_DATA",
+        "runtimeAuthorizationStatus": "BLOCKED_BY_DATA",
+        "runtimeDispatchEnabled": false,
+        "dispatch": false
+      }
+    ]
+  }
+}

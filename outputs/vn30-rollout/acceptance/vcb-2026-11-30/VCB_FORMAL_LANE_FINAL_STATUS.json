@@ -1,0 +1,63 @@
+{
+  "contract": "vn30-vcb-formal-lane-final-status-v1",
+  "status": "SIGNED_FORMAL_REQUESTS_NOT_ACTIVATED",
+  "ticker": "VCB",
+  "cutoff": "2026-11-30",
+  "sector": "BANK",
+  "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+  "universeVersion": "vn30-20260803-lifecycle-20261130",
+  "completed": {
+    "nativeExecutableRequalificationReplay": "19/19 VCB authority suites pass",
+    "ownerReviewerNativeRegistrationSignatures": true,
+    "formalSubjectSigned": true,
+    "formalRequestPayloadsSigned": true,
+    "disposableDatasetMigrationRehearsal": true,
+    "windowsDualHostCandidate": true,
+    "macosDualHostCandidate": true
+  },
+  "signedArtifacts": [
+    "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_FORMAL_AUTHORITY_SIGNED_ENVELOPE.json",
+    "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_NATIVE_EXECUTABLE_REGISTRATION_SIGNATURES.json",
+    "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_NATIVE_REGISTRY_CATALOG_REQUEST.SIGNED_ENVELOPE.json",
+    "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_CURRENT_DATASET_ADMISSION_REQUEST.SIGNED_ENVELOPE.json",
+    "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_CA01_CA02_FORMAL_REQUEST.SIGNED_ENVELOPE.json"
+  ],
+  "blockedFormalGates": [
+    "native registry/catalog activation",
+    "exact admitted VCB financial dataset",
+    "exact formal CA01 review",
+    "exact formal CA02 executable registration",
+    "formal Owner scoring authorization",
+    "formal score persistence",
+    "publication",
+    "production"
+  ],
+  "activationProcedure": {
+    "windows": [
+      "Provision an exact VCB formal route in vn30-score-routes.json",
+      "Register exact adapter, reference, assessment and executable pins",
+      "Create current_admission/current_dataset rows in a disposed rehearsal first",
+      "Require exact trusted FR native execution receipt",
+      "Run CA01 independent formal review",
+      "Run CA02 exact executable registration",
+      "Use the signed Owner payload to enable formal scoring",
+      "Persist isolated formal scorecard before publication"
+    ],
+    "macos": [
+      "Install the exact same public-key and subject pins in the macOS operator store",
+      "Copy only canonical payload/signature candidates, never private keys",
+      "Enroll exact VCB registry/catalog and FR receipt",
+      "Run CA01/CA02 with macOS independent reviewer",
+      "Require exact signed Owner formal scoring authority",
+      "Persist and verify isolated formal scorecard",
+      "Separate publication/production as CA03"
+    ]
+  },
+  "formalAdmissionGranted": false,
+  "formalScoringAuthorized": false,
+  "publicationAuthorized": false,
+  "productionActivated": false,
+  "tradingAuthorized": false,
+  "ledgerPostingAuthorized": false,
+  "portfolioActionAuthorized": false
+}

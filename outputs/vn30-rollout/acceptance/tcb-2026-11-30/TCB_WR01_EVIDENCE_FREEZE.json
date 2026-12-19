@@ -1,0 +1,697 @@
+{
+  "contract": "vn30-wr01-freeze-v1",
+  "dependencies": {
+    "BQ-CASH": [
+      "historical-BQ-CASH",
+      "q3-balance",
+      "h1-bank",
+      "parent-earnings",
+      "h1-statement-pdf",
+      "h1-capital-pdf",
+      "q3-statement-pdf"
+    ],
+    "BQ-EQ": [
+      "historical-BQ-EQ",
+      "q3-balance",
+      "h1-bank",
+      "parent-earnings",
+      "h1-statement-pdf",
+      "h1-capital-pdf",
+      "q3-statement-pdf"
+    ],
+    "BQ-MOAT": [
+      "historical-BQ-MOAT",
+      "q3-bank-metrics",
+      "incremental-rubric-review"
+    ],
+    "BQ-RES": [
+      "historical-BQ-RES",
+      "q3-balance",
+      "q3-bank-metrics",
+      "public-rubric-review",
+      "q3-statement-pdf"
+    ],
+    "CA-DIL": [
+      "historical-CA-DIL",
+      "stock-dividend",
+      "incremental-rubric-review",
+      "stock-dividend-pdf"
+    ],
+    "CA-DIST": [
+      "historical-CA-DIST",
+      "cash-dividend"
+    ],
+    "CA-PSV": [
+      "historical-CA-PSV",
+      "q3-balance",
+      "parent-earnings",
+      "cash-dividend",
+      "stock-dividend",
+      "stock-dividend-pdf",
+      "q3-statement-pdf"
+    ],
+    "CA-REINV": [
+      "historical-CA-REINV",
+      "q3-balance",
+      "incremental-rubric-review",
+      "q3-statement-pdf"
+    ],
+    "FH-BS": [
+      "historical-FH-BS",
+      "q3-balance",
+      "q3-bank-metrics",
+      "h1-bank",
+      "h1-statement-pdf",
+      "h1-capital-pdf",
+      "q3-statement-pdf"
+    ],
+    "FH-LIQ": [
+      "historical-FH-LIQ",
+      "q3-balance",
+      "q3-bank-metrics",
+      "h1-bank",
+      "public-rubric-review",
+      "h1-statement-pdf",
+      "h1-capital-pdf",
+      "q3-statement-pdf"
+    ],
+    "FH-STRESS": [
+      "historical-FH-STRESS",
+      "q3-balance",
+      "q3-bank-metrics",
+      "h1-bank",
+      "h1-statement-pdf",
+      "h1-capital-pdf",
+      "q3-statement-pdf"
+    ],
+    "GQ-FWD": [
+      "historical-GQ-FWD",
+      "q3-balance",
+      "q3-bank-metrics",
+      "q3-statement-pdf"
+    ],
+    "GQ-HIST": [
+      "historical-GQ-HIST",
+      "q3-balance",
+      "h1-bank",
+      "parent-earnings",
+      "h1-statement-pdf",
+      "h1-capital-pdf",
+      "q3-statement-pdf"
+    ],
+    "GQ-INC": [
+      "historical-GQ-INC",
+      "q3-balance",
+      "parent-earnings",
+      "incremental-rubric-review",
+      "q3-statement-pdf"
+    ],
+    "IC-CYCLE": [
+      "historical-IC-CYCLE",
+      "q3-balance",
+      "q3-bank-metrics",
+      "q3-statement-pdf"
+    ],
+    "IC-IND": [
+      "historical-IC-IND",
+      "public-rubric-review"
+    ],
+    "IC-POS": [
+      "historical-IC-POS",
+      "q3-bank-metrics",
+      "public-rubric-review"
+    ],
+    "RG-GOV": [
+      "historical-RG-GOV",
+      "incremental-rubric-review"
+    ],
+    "RG-RISK": [
+      "historical-RG-RISK",
+      "q3-balance",
+      "q3-bank-metrics",
+      "h1-bank",
+      "public-rubric-review",
+      "h1-statement-pdf",
+      "h1-capital-pdf",
+      "q3-statement-pdf"
+    ],
+    "RG-UNC": [
+      "historical-RG-UNC",
+      "q3-balance",
+      "q3-bank-metrics",
+      "q3-statement-pdf"
+    ],
+    "VAL-MOS": [
+      "historical-VAL-MOS",
+      "q3-balance",
+      "parent-earnings",
+      "stock-dividend",
+      "valuation-review",
+      "stock-dividend-pdf",
+      "q3-statement-pdf"
+    ],
+    "VAL-PRIMARY": [
+      "historical-VAL-PRIMARY",
+      "q3-balance",
+      "parent-earnings",
+      "stock-dividend",
+      "valuation-review",
+      "stock-dividend-pdf",
+      "q3-statement-pdf"
+    ],
+    "VAL-RET": [
+      "historical-VAL-RET",
+      "q3-balance",
+      "parent-earnings",
+      "cash-dividend",
+      "stock-dividend",
+      "valuation-review",
+      "stock-dividend-pdf",
+      "q3-statement-pdf"
+    ]
+  },
+  "evidencePolicy": "RETAINED_ONLY",
+  "identity": {
+    "cutoff": "2026-11-30",
+    "methodology": "vn30-unified-research-methodology-v1.0",
+    "mode": "full-research-assessment",
+    "sector": "BANK",
+    "ticker": "TCB",
+    "universe": {
+      "profile": {
+        "path": "docs/fundamental-data-engine/vn30-membership-lifecycle/2026-12-01/MARKET_PROFILE.json",
+        "sha256": "b5fa339cbfb0facd91159726f3465851d61dcd84cf2acd5eb8554abaa29a5d48"
+      },
+      "registryEntryHash": "156a7a11913374b1d4c7e6c783f20babc73dcbb7bc8349b576f3de84b244bf1a",
+      "version": "vn30-20260803-lifecycle-20261130"
+    }
+  },
+  "sectorNormalization": "BANK common equity, parent earnings, bank capital and funding; equity valuation and event-aligned share basis.",
+  "sources": {
+    "cash-dividend": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/verifiedHistoricalResearch/cashDividend",
+      "periodEnd": "2026-06-10",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_VALUATION_EVIDENCE_AND_DOCUMENT_GAPS.json",
+        "sha256": "5b0462d9244e0a12d42cd0805a6b47eac59e9a138fe0ef55892fe76f3c3d1d68"
+      },
+      "qualification": "VERIFIED scoped historical action; scheduled date is not an investor receipt",
+      "scope": "Issuer FY2025 cash distribution in 2026",
+      "ticker": "TCB",
+      "unit": "VND and shares"
+    },
+    "h1-bank": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/facts and /documents",
+      "periodEnd": "2026-06-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_BANK_SOURCE_CATALOG.json",
+        "sha256": "7d66de64ca315f34baf272fb27b0edb1cac8c3cac0f0919f7ef71d5489fb3d12"
+      },
+      "qualification": "VERIFIED historical mapped facts only",
+      "scope": "Consolidated H1 financial and regulatory capital disclosures",
+      "ticker": "TCB",
+      "unit": "million VND and percent as declared"
+    },
+    "h1-capital-pdf": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "H1 consolidated regulatory capital and capital adequacy tables",
+      "periodEnd": "2026-06-30",
+      "pin": {
+        "path": "data/manual-download/TCB/TCB__REGULATORY_CAPITAL__2026H1__CONSOLIDATED__96eb45c3fb1b.pdf",
+        "sha256": "96eb45c3fb1b16eda3582aed795e7eaacaf53a41090cec85edfafef533fb6b91"
+      },
+      "qualification": "VERIFIED retained document bytes; use only reviewed locators or qualify new mappings",
+      "scope": "CONSOLIDATED",
+      "ticker": "TCB",
+      "unit": "percent and declared monetary unit"
+    },
+    "h1-statement-pdf": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "Physical pages 8–9 and 11 for mapped facts; page 68 for distributions",
+      "periodEnd": "2026-06-30",
+      "pin": {
+        "path": "data/manual-download/TCB/TCB__FINANCIAL__2026H1__CONSOLIDATED__4669008f5b9f.pdf",
+        "sha256": "4669008f5b9f3f3504997fd1f7a08a786d250999a8f8de583fa0f08725aece45"
+      },
+      "qualification": "VERIFIED retained document bytes; use only reviewed locators or qualify new mappings",
+      "scope": "CONSOLIDATED",
+      "ticker": "TCB",
+      "unit": "million VND"
+    },
+    "historical-BQ-CASH": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/2 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-BQ-EQ": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/0 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-BQ-MOAT": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/1 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-BQ-RES": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/3 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-CA-DIL": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/21 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-CA-DIST": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/20 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-CA-PSV": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/22 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-CA-REINV": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/19 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-FH-BS": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/4 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-FH-LIQ": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/5 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-FH-STRESS": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/6 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-GQ-FWD": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/8 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-GQ-HIST": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/7 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-GQ-INC": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/9 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-IC-CYCLE": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/12 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-IC-IND": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/10 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-IC-POS": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/11 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-RG-GOV": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/16 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-RG-RISK": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/17 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-RG-UNC": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/18 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-VAL-MOS": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/15 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-VAL-PRIMARY": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/13 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "historical-VAL-RET": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/rubrics/14 and keyed /observations",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_RESEARCH_CLOSURE.json",
+        "sha256": "e6162faf1ea87617017bb88df0ea68ce21b956d77cbda720ddb1762e35146b64"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "incremental-rubric-review": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/sources, /incrementalReturns, /esopBreakEvenSensitivity and /rubrics",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_REMAINING_FIVE_RUBRIC_RESEARCH_REVIEW.json",
+        "sha256": "641e6a8d1de4f11918c035ffa6b51fbb0524a2de0d2b1b9248401b37de45a814"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "parent-earnings": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/verifiedHistoricalResearch/parentNPAT",
+      "periodEnd": "2026-09-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_VALUATION_EVIDENCE_AND_DOCUMENT_GAPS.json",
+        "sha256": "5b0462d9244e0a12d42cd0805a6b47eac59e9a138fe0ef55892fe76f3c3d1d68"
+      },
+      "qualification": "VERIFIED reported inputs and reproducible LTM; no normalization claim",
+      "scope": "Common parent reported earnings before welfare adjustment",
+      "ticker": "TCB",
+      "unit": "VND"
+    },
+    "public-rubric-review": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/sources, /segment, /liquidity, /regulatoryRisk and /rubrics",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_FIVE_PUBLIC_SOURCE_RUBRIC_REVIEW.json",
+        "sha256": "4bf0ff3fc44f9fb38d76090f4cc269bdb78e3cdf4d23c6aa0ba2ca91e3fb6d43"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    },
+    "q3-balance": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/fhBS/q3Financial",
+      "periodEnd": "2026-09-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_FH_BS_CA_DIL_CUTOFF_REVIEW.json",
+        "sha256": "82750892a4a021f3058c9a04cceaaebb53f785f79335ef93bbe0467fd9537403"
+      },
+      "qualification": "VERIFIED retained reviewed values; financial PDF pages 7–8",
+      "scope": "Consolidated Q3 balance sheet",
+      "ticker": "TCB",
+      "unit": "million VND"
+    },
+    "q3-bank-metrics": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/fhBS/issuerMetrics",
+      "periodEnd": "2026-09-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_FH_BS_CA_DIL_CUTOFF_REVIEW.json",
+        "sha256": "82750892a4a021f3058c9a04cceaaebb53f785f79335ef93bbe0467fd9537403"
+      },
+      "qualification": "CONSERVATIVE reported measures; funding and capital review required",
+      "scope": "Consolidated issuer CAR, Tier 1, NPL, coverage, CASA and regulatory LDR",
+      "ticker": "TCB",
+      "unit": "percent"
+    },
+    "q3-statement-pdf": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "Physical pages 7–8 and 10 for verified balance and parent profit",
+      "periodEnd": "2026-09-30",
+      "pin": {
+        "path": "data/manual-download/TCB/TCB__FINANCIAL__2026Q3__CONSOLIDATED__fd82d64db310.pdf",
+        "sha256": "fd82d64db310dbdbbbf8a60ae092025eeac42717fe9ad9ce26622103237b0199"
+      },
+      "qualification": "VERIFIED retained document bytes; use only reviewed locators or qualify new mappings",
+      "scope": "CONSOLIDATED",
+      "ticker": "TCB",
+      "unit": "million VND"
+    },
+    "stock-dividend": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/outstandingBefore, /sharesIssued, /outstandingAfter",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_VERIFIED_SHARE_CHANGE.json",
+        "sha256": "7b18350ca78b17f06be909e8b86b2ff942bd8d072c3f0d31a1e854bb4bd2a691"
+      },
+      "qualification": "VERIFIED event only; subsequent changes and investor entitlement require own review",
+      "scope": "TCB issuer post-issue outstanding shares",
+      "ticker": "TCB",
+      "unit": "shares"
+    },
+    "stock-dividend-pdf": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "Report 0615 Sections II–III",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "data/manual-download/TCB/TCB__CORPORATE_ACTION__2026__ISSUER__b9225d578924.pdf",
+        "sha256": "b9225d5789248cbc8ce8186ba3fd79241396efa59e0c3f8ab31f299aa50398f7"
+      },
+      "qualification": "VERIFIED retained document bytes; use only reviewed locators or qualify new mappings",
+      "scope": "ISSUER",
+      "ticker": "TCB",
+      "unit": "shares"
+    },
+    "valuation-review": {
+      "availableBy": "2026-11-22",
+      "cutoff": "2026-11-30",
+      "locator": "/sources, /historical, /reverseValuation and /rubrics",
+      "periodEnd": "2026-10-30",
+      "pin": {
+        "path": "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_VALUATION_ECONOMIC_INPUT_REVIEW.json",
+        "sha256": "98a7e08bc2cb5f20db771de89f94a616075f002e802f7c1d17b38e460cddaef6"
+      },
+      "qualification": "CONSERVATIVE context only; prior bands and evidence availability must be reassessed",
+      "scope": "TCB historical research",
+      "ticker": "TCB",
+      "unit": "Mixed; use each observation’s declared unit"
+    }
+  },
+  "utilization": "Use verified facts at their scope and conservative routes when their bands are supported. October analyses are context only. Keep genuine N/R when a material dependency can change the band. Separate price receipt, current share qualification and historical status. No adopted points."
+}

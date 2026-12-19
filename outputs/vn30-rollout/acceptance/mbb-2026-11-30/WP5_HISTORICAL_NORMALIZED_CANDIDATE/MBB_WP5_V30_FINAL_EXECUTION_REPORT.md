@@ -1,0 +1,75 @@
+# MBB WP5 v3.0 isolated execution
+
+Owner-authorized BANK candidate · MBB / HOSE · 2026-11-30. Native final proposals are **VAL-PRIMARY 5/8, VAL-RET 2/8, VAL-MOS 0/4**. The audited FY2025 baseline was **2/8, 0/8, 0/4**. Every score was returned by the existing Node native runner against the revised selectors in the isolated candidate.
+
+[Full native inputs and receipts](MBB_WP5_V30_EXECUTION.json), SHA-256 **ac116df5f6af69806100fdd343cb85c894b4206fdeaa807d036ef095f1b137e8**. [Exact candidate registration and review manifest](MBB_WP5_V30_CANDIDATE_REGISTRATION.json), SHA-256 **051360d1fd0966df146867bb9fd882a724151f1ba894e38827ac2cbd33a6bdda**.
+
+## A. Methodology and implementation
+
+The [reusable BANK v3.0 policy](../../../../../docs/03%20SCORING/WP5_ANALYST_FORECAST_METHODOLOGY_v3.0.md) integrates the historical parameter and forecast rules. Candidate selectors validate affirmative documented estimates and finite structured alternatives with date-eligible anchors. Confidence does not enter score arithmetic. Native BANK relative routes recompute a median or conservative observation from at least three distinct eligible snapshots/peers and bind it to the input multiple and common book. Qualified Method B still prevails, including zero. The selected Method A is independently peer-, historical- or absolute-model anchored as applicable. MBB used the existing residual-income route at the early cutoffs and HNV relative P/B when a mature own-history comparison supported it. Comparable BANK and normalized P/E remained available routes, with controlled peer validation. MBB did not require either fallback.
+
+The isolated sources in tools/scoring/isolated/wp5-v30 revise the existing v1.1, v1.2 and v2.0 campaign selectors in place within that candidate namespace. They preserve their historical branches, score ceilings and existing runtime entry points. forecast-policy.ts owns the additional forecast and relative-multiple qualification. run_mbb.py supplies dated MBB evidence to the existing Node runner and FR coordinator. check-policy.mjs covers boundaries and alternatives. The equity S1–S5 and rollout orchestrator skill guides now reference the isolated policy. No active registry or historical executable was edited.
+
+## B. Blocker resolution matrix
+
+| Original native issue | Exact input and availability | Action, replacement and native result |
+| --- | --- | --- |
+| Method B NO_INDEPENDENT_MODEL | Separate detailed specialist model was unavailable in retained MBB material. | Retained method precedence. Method A executed when B had no qualified numeric result. |
+| VA22 MODEL_CROSS_CHECK_UNRESOLVED | Exact terminal sustainable capital distributions cannot be verified prospectively. RI, reverse profitability and HNV own-history are available as different measures. | FORECAST_UNCERTAINTY / UNNECESSARY_REQUIREMENT. v1.1 BANK candidate accepts a documented selected relative measure as such, with economic comparability and independently calculated anchor. Disagreement can lower confidence. Material unresolved contradictions still reject. November PRIMARY 5. |
+| SECTOR_OR_MODEL_SCOPE_UNQUALIFIED on historical P/B | A distinct BANK binding was missing. Qualified FY22, FY24 and FY25 raw P/B anchors and dated ordinary entitlements were retained. | IMPLEMENTATION_DEFECT for the newly authorized route, unsupported scope under prior versions. Added two scoped relative methods and exact native observation, chronology, multiple and source checks. Own history qualifies. Fewer than three, a tampered multiple and ineligible scope fail. |
+| Ordinary RET ASSUMPTION_UNQUALIFIED for normalized EPS, growth, dilution and exit P/E | Metrics specific to ordinary earnings-exit form are not necessary to price a book-value exit. Current earnings can be estimated; precise five-year balances cannot. | DERIVABLE_CALCULATION / REASONABLE_ESTIMATE. Kept ordinary-route gates and used the existing v1.2 book-relative five-year arithmetic. Date-bound normalized earnings, equivalent growth, cash outflow, capitalization and PIT distinctions are present in inputs. |
+| BOUNDED_DEPENDENCY_UNQUALIFIED for growth, dilution and funding downside | Exact future loan/RWA, retained-capital recognition and issuance outcomes cannot be factual at the cutoff. Historical earnings, payout, credit drag and known issuance terms are available. | FORECAST_UNCERTAINTY / CONDITIONAL_ASSUMPTION. v1.2 accepts explicitly bounded forecast inputs with auditable sources and a coherent book roll. Keep the retained credit-adjusted path, lower earnings and matched issue proceeds/shares. No favorable rerating. November RET 2; absent funding rationale remains blocked. |
+| SELECTED_CONSERVATIVE_RETURN_UNQUALIFIED, NO_DEFENSIBLE_RETURN_CONCLUSION, QUALIFIED_RETURN_SCENARIOS_REQUIRED | A single range-wide band is disproportionate. Coherent representative and contraction paths are obtainable. | UNNECESSARY_REQUIREMENT for a selected forecast. v1.2 preserves alternative scenarios, with a selected defensible forecast before ranking. Direct ordinary-route checks still apply to ordinary forms. The selected, anchored case drives canonical mapping. |
+| CONSERVATIVE_VALUE_AND_IMPAIRMENT_REVIEW_REQUIRED, MATERIAL_IMPAIRMENT_ASSESSMENT_REQUIRED | Exact incremental credit loss is unobtainable. Dated operating contraction, normalized earnings and historical lower P/B are available. | REASONABLE_ESTIMATE / CONDITIONAL_ASSUMPTION. v1.1 qualifies a supported absolute downside or relative adverse-reference path. Lower recurring earnings and financing are handled once. Relative only supports an affirmative zero at or above the adverse reference. November MOS 0. |
+| NO_ANALYST_BAND_PROPOSED | The former packet did not contain an economically supportable proposal under its old policy. | Native v1.1/v1.2 maps supported post-selection forecasts. No predetermined model points passed into March or November proposal. Top-level PROPOSED_ONLY includes zero and FR effective points remain null. |
+| PRICE_OR_SHARE_BASIS_UNQUALIFIED at 12 Aug and 8 Sep | Ex-right and stock-dividend ordinary share basis needs comparable raw quote, detached right and aggregate participating claim. The 8 Sep stock registration alone omits the still-separate rights basis. | ESSENTIAL_UNRESOLVED_DEFECT at those dates. Kept market/share validation; recorded actual null receipts. Kept both completion events, and resumed numeric analysis using the 20 Oct rights registration with matched net proceeds. |
+| Independent review and effective scoring | An executable cannot create a valid independent signed review. | Retained. Actual native no-review control returns null. FR coordinator records no effective coverage. Upcoming authority is scoped separately. |
+
+## C. FY2025 baseline · 10 March 2026
+
+The audited financial report disclosure opens FY2025 retrospectively on 10 March. Close **VND 26,550**, ordinary shares **8,054,999,909**, common book **VND 136,136.030bn**, BVPS **VND 16,900.81**. Audited parent PAT VND 26,778.939bn. Retained approved-source workpaper estimates VND 24,912.720–26,778.939bn on prior welfare-appropriation treatment. The selected normalization midpoint is VND 25,845.8295bn, about 20.82% on average opening/closing common equity of VND 124,142.366bn. This is an estimate. Observed reported owner ROE is 21.57%. Historical cash payout median at the baseline is 12.785%. Later 2026 records did not establish the March forecast.
+
+- PRIMARY **2/8 Expensive**. Selected original residual income VND 22,564.90, 0.8499× entry. The retained funded downside was VND 17,987.50 and the upside VND 27,832.89. Selected Ke 13.2%, terminal growth 4.5%, terminal ROE 14.7%.
+- RET **0/8 Below 8%**. Flat normalized earnings and matched cash payout with zero future investor dividend credit, selected 1.20× exit from retained March modeling. Native return **6.9043%**; unchanged **12.8211%**; contraction **3.2337%**. These paths quantify varying exit realization without changing the selected point arbitrarily.
+- MOS **0/4 Poor asymmetry**. Conservative-funded absolute residual-income VND **17,987.50**, **−47.60%** cushion. The downside lowers early earnings and terminal rent without treating already recognized impairment as a fresh opening loss.
+
+## D. FR incremental execution
+
+The actual existing coordinator selected the audited baseline and visited each disclosure or material event in chronological order. Every affected WP5 rubric reran natively. Other rubrics stayed outside the new workstream. No independent or inherited effective points were injected.
+
+| Date | Change | Raw close VND | PRIMARY / RET / MOS | WP5 proposal points |
+| --- | --- | ---: | --- | ---: |
+| 2026-03-10 | Audited FY2025 | 26,550 | 2 / 0 / 0 | 2/20 |
+| 2026-04-20 | AGM capital plan | 26,350 | 2 / 0 / 0 | 2/20 |
+| 2026-04-28 | Q1 disclosure | 26,000 | 3 / 2 / 0 | 5/20 |
+| 2026-07-17 | FY25 cash distribution | 23,750 | 4 / 2 / 0 | 6/20 |
+| 2026-08-06 | H1 reviewed disclosure | 23,900 | 3 / 2 / 0 | 5/20 |
+| 2026-08-12 | Stock dividend and rights go ex | 20,450 | OPEN / OPEN / OPEN | — |
+| 2026-09-08 | Stock dividend registration | 20,150 | OPEN / OPEN / OPEN | — |
+| 2026-10-20 | Rights registration, net proceeds bridge | 19,650 | 4 / 4 / 0 | 8/20 |
+| 2026-10-30 | Q3 disclosure with current common book | 19,300 | 5 / 2 / 0 | 7/20 |
+| 2026-11-12 | Placement notice, conditional only | 19,200 | 5 / 2 / 0 | 7/20 |
+| 2026-11-25 | SCIC contracted subscription | 18,100 | 5 / 2 / 0 | 7/20 |
+| 2026-11-30 | Final market and entitlement refresh | 18,300 | 5 / 2 / 0 | 7/20 |
+
+H1 parent profit VND 15,744.575bn vs VND 12,445.345bn refreshed the normalized flat input. The July distribution was matched to the earlier closing book. September pro-rata stock dividends were noncash. October recognized 805,499,990 actual rights shares and VND 8,054.408400bn net proceeds pending the subsequent consolidated Q3 book refresh. December private-placement completion was excluded by the FR cutoff. Dates are daily retrospective boundaries. The assessment makes no intraday/PIT claim.
+
+## E. Final economic selections
+
+**PRIMARY 5/8, Moderately attractive.** Common equity VND 157,016.763bn divided by 10,068,749,885 ordinary shares gives BVPS **VND 15,594.46**. Own-history median **1.311337×** generates **VND 20,449.60**, ratio 1.11746× quote, inside the candidate 1.03–1.15 band. Historical equivalent range VND 16,245–24,498. Retained justified P/B central VND 19,928 and adverse VND 12,168 distinguish near-entry profitability from a downside where risk erodes the historical comparison. Median relative attraction has moderate confidence, with credit-cost, funding and capital structure triggers.
+
+**RET 2/8, 8% to below 12%.** Selected normalized earnings VND **24,227.4725bn**, midpoint of credit-adjusted FY25 central/adverse cases. Flat earnings avoid assuming an expansion-funded profit increase. **12.8761%** historical corporate cash payout is deducted from book; investor cash credit is zero. Five-year book VND **262,556.412bn** at unchanged entry P/B **1.173493×** gives **10.8295%**. No financing proceeds credited in this flat-profit case. The adverse alternative models VND 2,106.006bn recurring drag, exit contraction **1.041725×** and 200m conditional shares at VND 15,090 with matched proceeds. Native IRR is **7.2854%**. The plan was contingent and excluded from observed cutoff shares. Scores do not require neighboring sensitivities to occupy the selected band. Confidence is moderate for base economics and lower for capital/funding realization; review on sustained deposit repricing, asset-quality shift, payout or placement eligibility.
+
+**MOS 0/4, Poor asymmetry.** Qualified historical contraction on current common book yields **VND 16,245.14**, or a price-to-reference cushion of **−12.65%** on the value denominator. This is the conservative relative benchmark. Separately, the retained adverse justified-P/B equivalent is VND 12,168 and conservative RI diagnostics VND 11,198–11,686 with conditional impairment treatment. Affirmative adverse profitability and conditional financing corroborate limited protection. The numeric zero does not depend on an exact unrecognized future impairment amount. The highest existing allowance is not deducted again and issue proceeds are matched to incremental shares. Upside depends on retained capital realization and a more durable surplus return. Confidence is moderate in lack of relative protection and low in precise downside magnitude.
+
+## F–J. Coverage, validation and release
+
+The 20 existing proposals remain intact at 34 points across 80 rated weight. The separate final candidate adds three native proposals totaling 7/20. Together that is **23/23 proposals, 41 proposed points across 100 weight** for comparison only. The original scorecard has no new writes and this execution contributes **zero accepted or effective points**.
+
+- Ran existing WP5 methodology blocker capture before implementation through assess_band_sufficiency.py. Ran actual candidate with python3 -B tools/scoring/isolated/wp5-v30/run_mbb.py. The runner produced 36 scoped native rubric receipts over 12 checkpoints, plus negative and review controls.
+- node tools/scoring/isolated/wp5-v30/check-policy.mjs with execution receipt passed **129/129 assertions**. Covered every candidate threshold, canonical intermediate and max endpoints, Method A ceilings, numeric zero, negative return and MOS, chronology, bad relative anchors, conflicting inputs, low-confidence estimates, independent review and proposal-only coverage. Retained ACB/TCB mapping comparisons reproduced 2/2/0 and 4/0/0 as calibration comparators.
+- Targeted TypeScript no-emit check passed for the isolated candidate. Five retained WP5/VNM Vitest suites passed **95/95**. FPT actual retained validator, TCB retained replay, ACB targeted replay and ACB exact historical execution with the four verified historical source versions passed. No historical publication was changed.
+- The catalog audit remains separate. Existing exact mismatches for research-effective-score.ts and historical valuation v1.1, v1.2 and v2.0 are retained in the score-band sufficiency receipt. The original ACB replay binds its historical source versions rather than changing their hashes. Protected SHA-256 verification and git diff --check passed.
+- The exact review manifest binds final native output hashes, candidate modules, methodology and engine. CIO independent challenge and signature remain required. Before prospective release, approve the exact methodology mapping and executable bytes after independent review and broader BANK validation, register the trusted FR issuer and dispatcher where required, then apply the separate effective-score, Company Assessment and publication authority gates. The isolated trace and Owner direction supply none of these release grants.
+
+No production authority, activation or publication was used. Production SQLite, original proposals and publications, active registry, FR01–FR12, formal June consolidated CAR/CET1 deferral and historical PIT restrictions were preserved.

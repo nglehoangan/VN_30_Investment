@@ -1,0 +1,1071 @@
+{
+  "contract": "acb-wp3-approved-research-baseline-v1",
+  "version": "1.0",
+  "status": "APPROVED_RESEARCH_BASELINE",
+  "identity": {
+    "ticker": "ACB",
+    "sector": "BANK",
+    "category": "WP3",
+    "economicCutoff": "2026-11-30"
+  },
+  "economicResearchLifecycle": "CLOSED",
+  "ownerAcceptance": {
+    "date": "2026-12-01",
+    "source": "Current project-owner conversation",
+    "statement": "Approve ACB WP3 Growth Quality Research Baseline v1.0.",
+    "acceptedValidation": {
+      "typescript": {
+        "passed": 64,
+        "total": 64
+      },
+      "python": {
+        "passed": 3,
+        "total": 3
+      },
+      "deterministicReplay": true,
+      "sqliteIntegrity": "ok",
+      "fptFrozenHashes": {
+        "verified": 25,
+        "total": 25
+      }
+    }
+  },
+  "acceptanceVerification": {
+    "pythonAssertion": {
+      "path": "tests/unit/test_vn30_gq_successor.py",
+      "sha256": "46d80c0c2f19be033f436e2f8cb6bfcff160158525bfe2f15850fd8d4bc259e3"
+    },
+    "scope": "Exact shared WP3 heading through next section. All six skill links, amendment existence, and issuer-neutral guidance still checked. Predecessor and route-binding mismatch checks, byte-identical FPT workflow receipt, and publication rejection unchanged.",
+    "pythonRerunPassed": 3,
+    "resultReplayByteIdentical": true
+  },
+  "evidence": {
+    "path": "docs/fundamental-data-engine/acb-wp3-growth-quality/2026-11-30/ACB_WP3_GROWTH_QUALITY_EVIDENCE_REGISTER.json",
+    "sha256": "aff067e19ef498bd06990a082055d438db7d8128fb69f95fe6fba53c14a0b9b4"
+  },
+  "input": {
+    "path": "docs/fundamental-data-engine/acb-wp3-growth-quality/2026-11-30/ACB_WP3_GROWTH_QUALITY_INPUT.json",
+    "sha256": "65c3ea7ad164c14214b8ad86f978d0a234007e655f9bd5412905df82ea75ff93"
+  },
+  "approvedResult": {
+    "path": "docs/fundamental-data-engine/acb-wp3-growth-quality/2026-11-30/ACB_WP3_GROWTH_QUALITY_RESULT.json",
+    "sha256": "3af49b6899c147068179b275c3fecd3dfb1c8449c1a442da38fa04ac02c0485d"
+  },
+  "replay": {
+    "path": "docs/fundamental-data-engine/acb-wp3-growth-quality/2026-11-30/ACB_WP3_GROWTH_QUALITY_REPLAY.mjs",
+    "sha256": "e85b32bb76d62e8cf18db56396c00c5614cf40291a06f1bb84d27e60b7046ef0"
+  },
+  "report": {
+    "path": "docs/fundamental-data-engine/acb-wp3-growth-quality/2026-11-30/ACB_WP3_GROWTH_QUALITY_RESOLUTION_REPORT.md",
+    "sha256": "587161672c098d1a38cc4d154fea24f23aa00cbc0b22d1dcb8d23bf5521f40d5"
+  },
+  "executables": [
+    {
+      "path": "src/domain/current-scoring/gq-research.ts",
+      "sha256": "b8cb7dcd615cfb4aee9e0648dd1db1225efc93a2e8890574e8407e3cadaad612"
+    },
+    {
+      "path": "src/domain/current-scoring/public-proxy-review.ts",
+      "sha256": "84fc3bd779238188b260b167329b032f26712aec8b879ff19e392573ecbf254f"
+    },
+    {
+      "path": "src/domain/current-scoring/research-incremental.ts",
+      "sha256": "eeadfe22fe95035007a4ab490d62ba6b3da6b8e7bcb2014154ffb298aec9bc69"
+    },
+    {
+      "path": "src/domain/current-scoring/bq-eq-retention.ts",
+      "sha256": "13f33836ce297476a6a1bc24e38f09482ab1f73643fb07abaf6ab56d5b00df5d"
+    },
+    {
+      "path": "src/domain/current-scoring/research-effective-score.ts",
+      "sha256": "f2a567e13ca1ee76f47db13ffe4979f7df15d994341630d7c48876c379b0cfa6"
+    }
+  ],
+  "approvedMethodology": {
+    "path": "docs/03 SCORING/WP3_GROWTH_QUALITY_AMENDMENT_v1.0.json",
+    "sha256": "715ee68d51ba9c3183d1c1fa7696f305d3ab8bd4bb730f373f9b4ef1d3029b96"
+  },
+  "rubrics": {
+    "GQ-HIST": {
+      "maximumPoints": 5,
+      "historicalFY2025": {
+        "rubricId": "GQ-HIST",
+        "maxPoints": 5,
+        "totalScore": null,
+        "productionEligible": false,
+        "publicationAuthorized": false,
+        "points": 2,
+        "band": "LIMITED_OR_LOW_QUALITY_GROWTH_PROFILE",
+        "route": "A_PROFILE",
+        "gaps": [],
+        "invalidated": false,
+        "analyst": {
+          "id": "GQ-HIST",
+          "normalization": "BANK",
+          "scopeAligned": true,
+          "direct": {
+            "proposal": null,
+            "evidence": {
+              "trend": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "FY loans, NII and earnings deployed versus observed credit cycle."
+              },
+              "base_effects": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "FY2022 lower normalized base; FY2023–25 normalized weakness, FY2025 provisions."
+              },
+              "per_share": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Within-report restated EPS pairs; fixed-share ratio diagnostic only."
+              },
+              "acquisitions": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Consolidated per-share evidence assessed with limits for subsidiary mix; organic bridge incomplete."
+              }
+            },
+            "detailGap": "NORMALIZED_ORGANIC_AND_PER_SHARE_BRIDGE_UNAVAILABLE",
+            "knownAdverse": false
+          },
+          "profile": {
+            "proposal": {
+              "band": "LIMITED_OR_LOW_QUALITY_GROWTH_PROFILE",
+              "points": 2,
+              "rationale": "Paired EPS and positive longer-run profits contrast with weaker FY2025 conversion and faster equity growth.",
+              "higher": "Full scope and normalized improvement with sustained per-share economic growth is not established.",
+              "lower": "Positive multiyear EPS and improving 9M operating income do not support persistent weakness."
+            },
+            "evidence": {
+              "trend": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "FY loans, NII and earnings deployed versus observed credit cycle."
+              },
+              "base_effects": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "FY2022 lower normalized base; FY2023–25 normalized weakness, FY2025 provisions."
+              },
+              "per_share": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Within-report restated EPS pairs; fixed-share ratio diagnostic only."
+              },
+              "acquisitions": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Consolidated per-share evidence assessed with limits for subsidiary mix; organic bridge incomplete."
+              },
+              "limited_quality": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Earnings and adjusted EPS trail equity, with recent modest positive counterevidence."
+              }
+            },
+            "reason": "Approved sector profile."
+          },
+          "counter": [
+            {
+              "refs": [
+                "fy2022",
+                "fy2023",
+                "fy2024",
+                "fy2025"
+              ],
+              "rationale": "Lower FY2022 base and uneven FY2023–25 productivity; stock dividend adjusts share basis without cash injection.",
+              "disposition": "BOUNDED_LIMITATION",
+              "effectOnBand": "Precludes stronger claim, does not establish invalidation or permanent destruction."
+            }
+          ],
+          "limitations": [
+            "No project-attributed return or implied certification of future financing."
+          ],
+          "assumptions": [
+            "Common equity proxy excludes any assertion of regulatory capital equivalence; normalized results depend on provision assumptions."
+          ]
+        },
+        "qualification": {
+          "methodologyVersion": "wp3-growth-quality-v1.0.0",
+          "assessmentMethod": "A_PROFILE",
+          "assessmentObjective": "GQ-HIST",
+          "bandSemantics": "APPROVED_PUBLIC_GROWTH_PROFILE_V1",
+          "selectedBand": "LIMITED_OR_LOW_QUALITY_GROWTH_PROFILE",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 4,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ]
+        },
+        "routes": {
+          "B": {
+            "points": null,
+            "gaps": [
+              "NORMALIZED_ORGANIC_AND_PER_SHARE_BRIDGE_UNAVAILABLE",
+              "normalization"
+            ]
+          },
+          "PX02": null,
+          "A": {
+            "evaluated": true,
+            "proposal": {
+              "band": "LIMITED_OR_LOW_QUALITY_GROWTH_PROFILE",
+              "points": 2,
+              "rationale": "Paired EPS and positive longer-run profits contrast with weaker FY2025 conversion and faster equity growth.",
+              "higher": "Full scope and normalized improvement with sustained per-share economic growth is not established.",
+              "lower": "Positive multiyear EPS and improving 9M operating income do not support persistent weakness."
+            },
+            "points": 2,
+            "gaps": []
+          }
+        }
+      },
+      "directCurrentPoints": 2,
+      "latestValidPoints": 2,
+      "effectiveScore": {
+        "id": "GQ-HIST",
+        "points": 2,
+        "validity": "CONFIRMED_CURRENT",
+        "basis": "REAFFIRMED",
+        "financialPeriod": "2026-09-30",
+        "latestValidPoints": 2,
+        "currentReassessmentPoints": 2,
+        "currentConfirmedPoints": 2,
+        "currentComparableRoic": null,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "REAFFIRMED",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            2,
+            1,
+            1
+          ],
+          "rationale": "Dated and comparable evidence anchors the profile; model and attribution limits remain.",
+          "total": 7
+        },
+        "materialDependencies": [],
+        "reassessmentTriggers": [
+          "FY2026 audited EPS and provision bridge",
+          "New funding or regulatory capital disclosure",
+          "New same-scope deployed-capital and incremental economics"
+        ],
+        "limitations": [
+          "Funding and deployed-capital attribution remain unqualified."
+        ],
+        "certificationGaps": [
+          "AFFIRMATIVE_SUPPORT_REQUIRED"
+        ],
+        "routeQualification": {
+          "methodologyVersion": "wp3-growth-quality-v1.0.0",
+          "assessmentMethod": "A_PROFILE",
+          "assessmentObjective": "GQ-HIST",
+          "bandSemantics": "APPROVED_PUBLIC_GROWTH_PROFILE_V1",
+          "selectedBand": "LIMITED_OR_LOW_QUALITY_GROWTH_PROFILE",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 4,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ],
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              2,
+              1,
+              1
+            ],
+            "rationale": "Dated and comparable evidence anchors the profile; model and attribution limits remain.",
+            "total": 7
+          },
+          "assessmentValidity": "CONFIRMED_CURRENT",
+          "freshness": {
+            "eligible": true,
+            "reason": "Qualified annual mixed profile; current adverse review establishes unresolved materiality without invalidating annual observation.",
+            "usableThrough": null
+          },
+          "currentReview": "2026-11-30"
+        }
+      },
+      "approvedCasePointer": "/cases/GQ-HIST"
+    },
+    "GQ-FWD": {
+      "maximumPoints": 5,
+      "historicalFY2025": {
+        "rubricId": "GQ-FWD",
+        "maxPoints": 5,
+        "totalScore": null,
+        "productionEligible": false,
+        "publicationAuthorized": false,
+        "points": 2,
+        "band": "LIMITED_OR_CYCLICAL_GROWTH_OUTLOOK",
+        "route": "A_PROFILE",
+        "gaps": [],
+        "invalidated": false,
+        "analyst": {
+          "id": "GQ-FWD",
+          "normalization": "BANK",
+          "scopeAligned": true,
+          "direct": {
+            "proposal": null,
+            "evidence": {
+              "runway": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025",
+                  "fyCapital",
+                  "annualIR"
+                ],
+                "rationale": "Observed credit demand and loan growth; 2026 SME/corporate origination and fee backdrop."
+              },
+              "reinvestment": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025",
+                  "fyCapital",
+                  "annualIR"
+                ],
+                "rationale": "Separate retained common earnings and hypothetical capital recognition linked to RWA."
+              },
+              "execution": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025",
+                  "fyCapital",
+                  "annualIR"
+                ],
+                "rationale": "Audited earnings and credit performance with actual interim deployment."
+              },
+              "downside": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025",
+                  "fyCapital",
+                  "annualIR"
+                ],
+                "rationale": "Partial inputs are retained but insufficient for a direct band."
+              }
+            },
+            "detailGap": "DETAILED_CONVERSION_AND_FUNDING_UNAVAILABLE",
+            "knownAdverse": false
+          },
+          "profile": {
+            "proposal": {
+              "band": "LIMITED_OR_CYCLICAL_GROWTH_OUTLOOK",
+              "points": 2,
+              "rationale": "Observed lending and execution support growth, but margin, credit cost, funding and regulatory sensitivities constrain the runway.",
+              "higher": "Base expansion requires financing and retained earnings recognition not demonstrated by disclosures.",
+              "lower": "The observed customer loan and interest-income activity support more than stagnation."
+            },
+            "evidence": {
+              "runway": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025",
+                  "fyCapital",
+                  "annualIR"
+                ],
+                "rationale": "Observed credit demand and loan growth; 2026 SME/corporate origination and fee backdrop."
+              },
+              "reinvestment": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025",
+                  "fyCapital",
+                  "annualIR"
+                ],
+                "rationale": "Separate retained common earnings and hypothetical capital recognition linked to RWA."
+              },
+              "funding": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025",
+                  "fyCapital",
+                  "annualIR"
+                ],
+                "rationale": "Deposit growth and marginal funding constraints; WP2 research context in current only."
+              },
+              "execution": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025",
+                  "fyCapital",
+                  "annualIR"
+                ],
+                "rationale": "Audited earnings and credit performance with actual interim deployment."
+              },
+              "limited_opportunity": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025",
+                  "fyCapital",
+                  "annualIR"
+                ],
+                "rationale": "Three coherent BANK scenarios expose margin/credit sensitivity and funding/capital constraints even with positive base execution."
+              }
+            },
+            "reason": "Approved sector profile."
+          },
+          "counter": [
+            {
+              "refs": [
+                "fy2022",
+                "fy2023",
+                "fy2024",
+                "fy2025",
+                "fyCapital",
+                "annualIR"
+              ],
+              "rationale": "Lower FY2022 base and uneven FY2023–25 productivity; stock dividend adjusts share basis without cash injection.",
+              "disposition": "BOUNDED_LIMITATION",
+              "effectOnBand": "Precludes stronger claim, does not establish invalidation or permanent destruction."
+            }
+          ],
+          "limitations": [
+            "No project-attributed return or implied certification of future financing."
+          ],
+          "assumptions": [
+            "Common equity proxy excludes any assertion of regulatory capital equivalence; normalized results depend on provision assumptions."
+          ],
+          "scenarios": [
+            {
+              "name": "Bear",
+              "revenue": 27132.164997194803,
+              "years": 3,
+              "growth": 0.06,
+              "margin": 0.63,
+              "reinvestment": 0,
+              "workingCapital": "Not used; BANK model uses deposits and funding requirement",
+              "funding": "Funding and RWA assumptions modeled separately; incremental commitments unverified",
+              "rationale": "Growth validator envelope; use BANK projections, not industrial cash output.",
+              "refs": [
+                "fy2022",
+                "fy2023",
+                "fy2024",
+                "fy2025",
+                "fyCapital",
+                "annualIR"
+              ]
+            },
+            {
+              "name": "Base",
+              "revenue": 32802.65510210526,
+              "years": 3,
+              "growth": 0.1,
+              "margin": 0.6599999999999999,
+              "reinvestment": 0,
+              "workingCapital": "Not used; BANK model uses deposits and funding requirement",
+              "funding": "Funding and RWA assumptions modeled separately; incremental commitments unverified",
+              "rationale": "Growth validator envelope; use BANK projections, not industrial cash output.",
+              "refs": [
+                "fy2022",
+                "fy2023",
+                "fy2024",
+                "fy2025",
+                "fyCapital",
+                "annualIR"
+              ]
+            },
+            {
+              "name": "Bull",
+              "revenue": 36335.100436479996,
+              "years": 3,
+              "growth": 0.13,
+              "margin": 0.6799999999999999,
+              "reinvestment": 0,
+              "workingCapital": "Not used; BANK model uses deposits and funding requirement",
+              "funding": "Funding and RWA assumptions modeled separately; incremental commitments unverified",
+              "rationale": "Growth validator envelope; use BANK projections, not industrial cash output.",
+              "refs": [
+                "fy2022",
+                "fy2023",
+                "fy2024",
+                "fy2025",
+                "fyCapital",
+                "annualIR"
+              ]
+            }
+          ]
+        },
+        "qualification": {
+          "methodologyVersion": "wp3-growth-quality-v1.0.0",
+          "assessmentMethod": "A_PROFILE",
+          "assessmentObjective": "GQ-FWD",
+          "bandSemantics": "APPROVED_PUBLIC_GROWTH_PROFILE_V1",
+          "selectedBand": "LIMITED_OR_CYCLICAL_GROWTH_OUTLOOK",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 4,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ]
+        },
+        "routes": {
+          "B": {
+            "points": null,
+            "gaps": [
+              "DETAILED_CONVERSION_AND_FUNDING_UNAVAILABLE",
+              "funding",
+              "conversion"
+            ]
+          },
+          "PX02": null,
+          "A": {
+            "evaluated": true,
+            "proposal": {
+              "band": "LIMITED_OR_CYCLICAL_GROWTH_OUTLOOK",
+              "points": 2,
+              "rationale": "Observed lending and execution support growth, but margin, credit cost, funding and regulatory sensitivities constrain the runway.",
+              "higher": "Base expansion requires financing and retained earnings recognition not demonstrated by disclosures.",
+              "lower": "The observed customer loan and interest-income activity support more than stagnation."
+            },
+            "points": 2,
+            "gaps": []
+          }
+        }
+      },
+      "directCurrentPoints": 2,
+      "latestValidPoints": 2,
+      "effectiveScore": {
+        "id": "GQ-FWD",
+        "points": 2,
+        "validity": "CONFIRMED_CURRENT",
+        "basis": "REAFFIRMED",
+        "financialPeriod": "2026-09-30",
+        "latestValidPoints": 2,
+        "currentReassessmentPoints": 2,
+        "currentConfirmedPoints": 2,
+        "currentComparableRoic": null,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "REAFFIRMED",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "rationale": "Dated and comparable evidence anchors the profile; model and attribution limits remain.",
+          "total": 6
+        },
+        "materialDependencies": [],
+        "reassessmentTriggers": [
+          "FY2026 audited EPS and provision bridge",
+          "New funding or regulatory capital disclosure",
+          "New same-scope deployed-capital and incremental economics"
+        ],
+        "limitations": [
+          "Funding and deployed-capital attribution remain unqualified."
+        ],
+        "certificationGaps": [
+          "AFFIRMATIVE_SUPPORT_REQUIRED"
+        ],
+        "routeQualification": {
+          "methodologyVersion": "wp3-growth-quality-v1.0.0",
+          "assessmentMethod": "A_PROFILE",
+          "assessmentObjective": "GQ-FWD",
+          "bandSemantics": "APPROVED_PUBLIC_GROWTH_PROFILE_V1",
+          "selectedBand": "LIMITED_OR_CYCLICAL_GROWTH_OUTLOOK",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 4,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ],
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "rationale": "Dated and comparable evidence anchors the profile; model and attribution limits remain.",
+            "total": 6
+          },
+          "assessmentValidity": "CONFIRMED_CURRENT",
+          "freshness": {
+            "eligible": true,
+            "reason": "Qualified annual mixed profile; current adverse review establishes unresolved materiality without invalidating annual observation.",
+            "usableThrough": null
+          },
+          "currentReview": "2026-11-30"
+        }
+      },
+      "approvedCasePointer": "/cases/GQ-FWD"
+    },
+    "GQ-INC": {
+      "maximumPoints": 5,
+      "historicalFY2025": {
+        "rubricId": "GQ-INC",
+        "maxPoints": 5,
+        "totalScore": null,
+        "productionEligible": false,
+        "publicationAuthorized": false,
+        "points": 2,
+        "band": "MIXED_OR_DETERIORATING_CAPITAL_PRODUCTIVITY",
+        "route": "A_PROFILE",
+        "gaps": [],
+        "invalidated": false,
+        "analyst": {
+          "id": "GQ-INC",
+          "normalization": "BANK",
+          "scopeAligned": true,
+          "direct": {
+            "proposal": null,
+            "evidence": {
+              "incremental_return": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Partial inputs are retained but insufficient for a direct band."
+              },
+              "denominator": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Partial inputs are retained but insufficient for a direct band."
+              },
+              "classification": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Partial inputs are retained but insufficient for a direct band."
+              }
+            },
+            "detailGap": "NORMALIZED_ALIGNED_INCREMENTAL_CAPITAL_UNAVAILABLE",
+            "knownAdverse": false
+          },
+          "profile": {
+            "proposal": {
+              "band": "MIXED_OR_DETERIORATING_CAPITAL_PRODUCTIVITY",
+              "points": 2,
+              "rationale": "Early windows produced positive incremental earnings; FY2023–25 and FY2024–25 materially weakened across normalized and reported comparisons.",
+              "higher": "Deployment attribution and consistent risk-adjusted return above cost of equity not established.",
+              "lower": "Positive early windows counter persistent weakness or structural value destruction."
+            },
+            "evidence": {
+              "earnings": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "EPS numerator and provision-normalized earnings over multi-year windows."
+              },
+              "deployment": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Loan book growth and common equity proxy; deployment timing remains incomplete."
+              },
+              "windows": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Four annual windows and a separately labeled current-period screen."
+              },
+              "asset_movements": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Loan and common equity expansion; dividend rights and risk exposure separated."
+              },
+              "attribution": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Issuer-level windows indicate direction only; capital deployment causation not established."
+              },
+              "corroboration": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "ROE trend and credit provisions corroborate weaker later windows."
+              },
+              "mixed_productivity": {
+                "refs": [
+                  "fy2022",
+                  "fy2023",
+                  "fy2024",
+                  "fy2025"
+                ],
+                "rationale": "Early gains followed by deterioration; consistent with mixed productivity."
+              }
+            },
+            "reason": "Approved sector profile."
+          },
+          "counter": [
+            {
+              "refs": [
+                "fy2022",
+                "fy2023",
+                "fy2024",
+                "fy2025"
+              ],
+              "rationale": "Lower FY2022 base and uneven FY2023–25 productivity; stock dividend adjusts share basis without cash injection.",
+              "disposition": "BOUNDED_LIMITATION",
+              "effectOnBand": "Precludes stronger claim, does not establish invalidation or permanent destruction."
+            }
+          ],
+          "limitations": [
+            "No project-attributed return or implied certification of future financing."
+          ],
+          "assumptions": [
+            "Common equity proxy excludes any assertion of regulatory capital equivalence; normalized results depend on provision assumptions."
+          ],
+          "proxyGap": "PX02_CURRENT_SCOPE_BRIDGE_UNQUALIFIED",
+          "proxy": {
+            "assessment": {
+              "subcategory": "GQ-INC",
+              "sector": "BANK",
+              "selectedPoints": 2,
+              "assessment": "Mediocre incremental economics",
+              "disconfirmingEvidence": [
+                "fy2022"
+              ],
+              "evidence": [
+                {
+                  "topic": "incremental_return",
+                  "refs": [
+                    "px02_annual",
+                    "fy2022"
+                  ]
+                },
+                {
+                  "topic": "denominator",
+                  "refs": [
+                    "px02_annual",
+                    "fy2022"
+                  ]
+                },
+                {
+                  "topic": "unit_economics",
+                  "refs": [
+                    "px02_annual",
+                    "fy2022"
+                  ]
+                }
+              ]
+            },
+            "input": {
+              "metrics": [],
+              "evidence": [
+                {
+                  "id": "px02_annual",
+                  "observation": "PUBLIC_PROXY_REVIEW_V1",
+                  "classification": "ESTIMATE",
+                  "unit": "TEXT",
+                  "value": "{\"proxy\": \"PX02\", \"mode\": \"CONSERVATIVE\", \"economicScope\": \"CONSOLIDATED_OUTCOMES\", \"materialDependency\": \"UNRESOLVED\", \"checks\": [\"GRANULARITY_REVIEW\"], \"counterReview\": \"Deployment and independent corroboration not qualified.\", \"routeReview\": {\"rubricId\": \"GQ-INC\", \"route\": \"PROXY\", \"improvementRounds\": 0, \"originalSearchContinued\": false, \"originalSearchAfterSufficientEvidence\": false, \"reason\": \"Test exact eligibility without asserting missing checks.\"}}"
+                }
+              ]
+            }
+          }
+        },
+        "qualification": {
+          "methodologyVersion": "wp3-growth-quality-v1.0.0",
+          "assessmentMethod": "A_PROFILE",
+          "assessmentObjective": "GQ-INC",
+          "bandSemantics": "APPROVED_PUBLIC_GROWTH_PROFILE_V1",
+          "selectedBand": "MIXED_OR_DETERIORATING_CAPITAL_PRODUCTIVITY",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 3,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ]
+        },
+        "routes": {
+          "B": {
+            "points": null,
+            "gaps": [
+              "NORMALIZED_ALIGNED_INCREMENTAL_CAPITAL_UNAVAILABLE",
+              "unit_economics",
+              "cost",
+              "deployment"
+            ]
+          },
+          "PX02": {
+            "points": null,
+            "gaps": [
+              "PX02_EXISTING_CONTRACT_REJECTED"
+            ]
+          },
+          "A": {
+            "evaluated": true,
+            "proposal": {
+              "band": "MIXED_OR_DETERIORATING_CAPITAL_PRODUCTIVITY",
+              "points": 2,
+              "rationale": "Early windows produced positive incremental earnings; FY2023–25 and FY2024–25 materially weakened across normalized and reported comparisons.",
+              "higher": "Deployment attribution and consistent risk-adjusted return above cost of equity not established.",
+              "lower": "Positive early windows counter persistent weakness or structural value destruction."
+            },
+            "points": 2,
+            "gaps": []
+          }
+        }
+      },
+      "directCurrentPoints": null,
+      "latestValidPoints": 2,
+      "effectiveScore": {
+        "id": "GQ-INC",
+        "points": 2,
+        "validity": "PROVISIONAL",
+        "basis": "LATEST_VALID_HISTORICAL_ASSESSMENT",
+        "financialPeriod": "2025-12-31",
+        "latestValidPoints": 2,
+        "currentReassessmentPoints": null,
+        "currentConfirmedPoints": null,
+        "currentComparableRoic": null,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "MATERIAL_REVIEW_PENDING",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "rationale": "Unresolved current outcome translation; annual provenance retained.",
+          "total": 6
+        },
+        "materialDependencies": [
+          {
+            "topic": "returns",
+            "status": "MATERIAL_IMPACT_UNRESOLVED",
+            "refs": [
+              "q3",
+              "credit"
+            ],
+            "impact": "FY normalized return and credit migration remain material."
+          }
+        ],
+        "reassessmentTriggers": [
+          "FY2026 audited EPS and provision bridge",
+          "New funding or regulatory capital disclosure",
+          "New same-scope deployed-capital and incremental economics"
+        ],
+        "limitations": [
+          "Funding and deployed-capital attribution remain unqualified."
+        ],
+        "certificationGaps": [
+          "MATERIAL_IMPACT_BLOCKS_INHERITANCE"
+        ],
+        "routeQualification": {
+          "methodologyVersion": "wp3-growth-quality-v1.0.0",
+          "assessmentMethod": "A_PROFILE",
+          "assessmentObjective": "GQ-INC",
+          "bandSemantics": "APPROVED_PUBLIC_GROWTH_PROFILE_V1",
+          "selectedBand": "MIXED_OR_DETERIORATING_CAPITAL_PRODUCTIVITY",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 3,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ],
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "rationale": "Dated and comparable evidence anchors the profile; model and attribution limits remain.",
+            "total": 6
+          },
+          "assessmentValidity": "PROVISIONAL",
+          "freshness": {
+            "eligible": true,
+            "reason": "Qualified annual mixed profile; current adverse review establishes unresolved materiality without invalidating annual observation.",
+            "usableThrough": null
+          },
+          "currentReview": "2026-11-30"
+        }
+      },
+      "approvedCasePointer": "/cases/GQ-INC"
+    }
+  },
+  "categoryResearchSubtotal": {
+    "points": 6,
+    "weight": 15,
+    "validity": "PROVISIONAL"
+  },
+  "historicalFY2025Subtotal": {
+    "points": 6,
+    "weight": 15
+  },
+  "coverage": {
+    "confirmedCurrent": 2,
+    "provisional": 1,
+    "genuineNR": 0
+  },
+  "cumulativeValidatedResearch": {
+    "assessedRubrics": 7,
+    "totalRubrics": 23,
+    "points": 16,
+    "assessedWeight": 36
+  },
+  "bankReuse": {
+    "existingSkill": "skills/vn30-incremental-scoring/SKILL.md",
+    "inputPointers": [
+      "/annualEPSPairs",
+      "/forecastAnchors",
+      "/forecastAssumptions",
+      "/forecastConstants",
+      "/historicalSeries",
+      "/interimEPSPair"
+    ],
+    "resultPointers": [
+      "/calculations",
+      "/cases"
+    ],
+    "scope": "Reuse the BANK mapping and validation workflow with each issuer’s own evidence, scope alignment, counterevidence and confidence."
+  },
+  "futureReassessment": {
+    "status": "WATCH_FOR_ELIGIBLE_EVIDENCE",
+    "reopenSolelyToConfirmGqInc": false,
+    "triggers": [
+      "Comparable normalized common earnings and deployed capital",
+      "Material ROE deterioration or improvement",
+      "New eligible annual financial statements",
+      "Material changes in NIM, credit costs, funding structure or capital requirements",
+      "Material capital deployment or corporate actions"
+    ]
+  },
+  "downstream": {
+    "purpose": "COMPANY_ASSESSMENT_ONLY",
+    "status": "RETAINED_FOR_GOVERNED_INTEGRATION",
+    "preserveRouteQualificationsAndRestrictions": true,
+    "formalScoring": "PENDING_BANK_ADMISSION_EXACT_BINDING_AND_AUTHORITY",
+    "publication": "PENDING_BANK_ADMISSION_EXACT_BINDING_AND_AUTHORITY"
+  },
+  "protected": {
+    "acbBqMoat": "CLOSED",
+    "acbWp2": "CLOSED",
+    "acbV4": "PUBLISHED",
+    "fpt": "CLOSED",
+    "approvedPredecessors": [
+      {
+        "path": "docs/fundamental-data-engine/acb-wp2-financial-health/2026-11-30/ACB_WP2_FINANCIAL_HEALTH_APPROVED_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "ad184b0d44ef9a14207e3f756155768c63ec9093a8733d8e809c8bd68dc9cbd3"
+      },
+      {
+        "path": "docs/fundamental-data-engine/acb-bq-moat/2026-11-30/ACB_BQ_MOAT_APPROVED_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "427c9c2e46645ec59160c7746c1e3ae73712ff8f0689f22ff2ea217f1d8ce134"
+      }
+    ],
+    "acbV4PublicationReceipt": {
+      "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-22-v4/V4_PUBLICATION_RESULT.json",
+      "sha256": "e83301f05cedbdeb33f9cb7f78a521ffbd268d2e06d7b7fe6bfbc1d51035dca1"
+    },
+    "acbV4Readback": {
+      "path": "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-22-v4/V4_SCORE_READBACK.json",
+      "sha256": "e4d424975f9936142cc19a5fbef0e0042e8184bcdfc8d1955b28e2c903d1f2f3"
+    },
+    "fptApprovedBaseline": {
+      "path": "docs/fundamental-data-engine/fpt-consolidated-blocker-resolution/v1.0/lifecycle-closure/FPT_APPROVED_BASELINE_v1.0.json",
+      "sha256": "f783b14e45615013f52ec614e796836f9de0bf1b01f42eded2f7a991dc238ada"
+    }
+  },
+  "formalLiquidityAdequacy": "NOT_ASSESSED",
+  "formalStressSurvivability": "NOT_ASSESSED",
+  "M1": "PENDING",
+  "investmentActionability": "BLOCKED",
+  "wp4AutomaticallyInitiated": false
+}

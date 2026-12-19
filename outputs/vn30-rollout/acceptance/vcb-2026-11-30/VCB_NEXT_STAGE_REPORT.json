@@ -1,0 +1,117 @@
+{
+  "contract": "vn30-vcb-next-stage-report-v1",
+  "ticker": "VCB",
+  "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+  "sector": "BANK",
+  "cutoff": "2026-11-30",
+  "universeVersion": "vn30-20260803-lifecycle-20261130",
+  "status": "BLOCKED_WITH_EXACT_DEPENDENCIES",
+  "authorityEffect": "NONE",
+  "completedStages": [
+    "initialize",
+    "membership",
+    "security_sector",
+    "inventory",
+    "bank-readiness-preparation",
+    "source-disclosure-lineage-approved",
+    "provisional-publication-clock-preparation"
+  ],
+  "bankReadiness": {
+    "executionId": "exec-b99844d5164179b2ac75a8f7",
+    "operationKey": "b99844d5164179b2ac75a8f7d868a6facd10bba68a62e301d92bc6875b4ec0e8",
+    "checkpointHash": "0763b3431fee3bc27f05092fa887704e8aee7b809056db29d12baa44353ac80b",
+    "rubricsPrepared": 23,
+    "approvalSubjects": [],
+    "freezeReviewStatus": "CANDIDATE_ONLY",
+    "mappingReviewStatus": "UNREGISTERED_CANDIDATE"
+  },
+  "executableValidation": {
+    "status": "BLOCKED_BY_RETAINED_PIN_MISMATCH",
+    "command": "pnpm exec vitest run four VCB-adjacent retained executable replay suites",
+    "testFiles": 4,
+    "testsPassed": 90,
+    "testsFailed": 6,
+    "failureMode": "Retained module/replay scripts reject working hashes or freeze pins.",
+    "authorityEffect": "NONE",
+    "noPinMutation": true
+  },
+  "evidence": {
+    "annualBaseline": {
+      "periodEnd": "2025-12-31",
+      "scope": "CONSOLIDATED",
+      "status": "PDF_ACQUIRED_PENDING_FORMAL_ADMISSION",
+      "sha256": "295f397de287f84c26dafbfa06f668604aa696a013e236253149d8547d032d1f"
+    },
+    "interimH1": {
+      "periodEnd": "2026-06-30",
+      "scope": "CONSOLIDATED",
+      "status": "PDF_ACQUIRED_PENDING_FORMAL_ADMISSION",
+      "sha256": "8069fe2fd507c63b7307d0470cea3cfc1c05a28ea303610083c408a8152ef886"
+    },
+    "interimQ3": {
+      "periodEnd": "2026-09-30",
+      "scope": "CONSOLIDATED",
+      "status": "ACQUIRED_PENDING_QUALIFICATION",
+      "sha256": "9c69b62c629e7c4d586535c99277bbc6c4ba785d04ff765371fea07ece5daa08"
+    },
+    "rawMarketHistory": {
+      "path": "data/market-history/cafef/VCB.json",
+      "provider": "CAFEF",
+      "field": "GiaDongCua",
+      "cutoffRawClose": "49.7",
+      "conflicts": 0,
+      "status": "RAW_RESEARCH_ONLY"
+    }
+  },
+  "blockers": [
+    {
+      "stage": "normalize",
+      "code": "SG01_NATIVE_CATALOG_PIN_DRIFT",
+      "detail": "Four retained module pins do not match working byte hashes.",
+      "authorityEffect": "NONE"
+    },
+    {
+      "stage": "execution_authority",
+      "code": "EXACT_WR01_GRANT_REQUIRED",
+      "detail": "No exact VCB WR01 grant or independent reviewer binding exists.",
+      "authorityEffect": "NONE"
+    },
+    {
+      "stage": "annual-reassessment",
+      "code": "NO_VCB_SEGM_PACKET",
+      "detail": "No VCB segm-annual-reassessment-v1 packet exists and no admitted current dataset is bound.",
+      "authorityEffect": "NONE"
+    }
+  ],
+  "waitingStages": [
+    "normalize",
+    "annual-reassessment",
+    "assess",
+    "effective_scores",
+    "research_adoption",
+    "dataset_admission",
+    "formal_prepare",
+    "CA01",
+    "CA02",
+    "official_score",
+    "publish",
+    "deploy",
+    "api_verify",
+    "close"
+  ],
+  "nextEligibleStage": "normalize-requalification-preparation",
+  "requiredInputs": [
+    "exact signed or cryptographically verified VCB requalification subject",
+    "independent reviewer assignment",
+    "exact VCB WR01 grant bound to cutoff/security/sector/universe",
+    "native FR disclosure index with verified publication dates",
+    "exact admitted current dataset and native bundle"
+  ],
+  "forbidden": [
+    "formalAdmissionGranted",
+    "scoringAuthorized",
+    "publicationAuthorized",
+    "tradingAuthorized",
+    "productionActivation"
+  ]
+}

@@ -16,12 +16,13 @@ export function prepareDatabaseFile(config: DatabaseConfig): void {
         if (relative === "" || (!relative.startsWith(`..${path.sep}`) && relative !== ".." && !path.isAbsolute(relative))) throw databaseConfigurationError();
       }
     }
-    if ((lstatSync(physicalDirectory).mode & 0o077) !== 0) throw databaseConfigurationError();
+    if (process.platform !== "win32" && (lstatSync(physicalDirectory).mode & 0o077) !== 0) throw databaseConfigurationError();
     if (!existsSync(config.filePath)) {
       const fd = openSync(config.filePath, "wx", 0o600); closeSync(fd);
     }
     const stat = lstatSync(config.filePath);
-    if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink !== 1 || (stat.mode & 0o077) !== 0) throw databaseConfigurationError();
+    if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink !== 1 ||
+      (process.platform !== "win32" && (stat.mode & 0o077) !== 0)) throw databaseConfigurationError();
   } catch {
     throw databaseConfigurationError();
   }

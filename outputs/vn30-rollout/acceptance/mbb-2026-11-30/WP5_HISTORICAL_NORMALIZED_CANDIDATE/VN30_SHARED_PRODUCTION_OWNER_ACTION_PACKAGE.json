@@ -1,0 +1,107 @@
+{
+  "contract": "vn30-shared-production-owner-action-package-v1",
+  "priorApproval": {
+    "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/WP5_V30_CONSOLIDATED_APPROVAL_PACKAGE.json",
+    "sha256": "2da4579957b59d938978aed3e2757ac7ff3077387622fb06c04d205555a90cce"
+  },
+  "recordedOwnerApproval": {
+    "path": "docs/fundamental-data-engine/wp5-bank-v30-release/OWNER_APPROVAL_RECORD.json",
+    "sha256": "02859310a6eb58ac103be365f790ed496423b4f5caaa5089eef7dba6a6ea4bf8"
+  },
+  "chronologyHostSubject": {
+    "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/WP5_V30_CHRONOLOGY_HOST_SUPERSEDING_SUBJECT.json",
+    "sha256": "0c402dd94ee67a93c3b97ebd1e3f64ccbaf45356fd20d33e76748f9ddb0bd58f"
+  },
+  "reviewSigningPayload": {
+    "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/WP5_V30_INDEPENDENT_REVIEW_SIGNING_PAYLOAD.json",
+    "sha256": "9da2984575d758ba67434e6e74aa32b119e8ffb691d5b53cfa54fe7bc27c65b8"
+  },
+  "newSharedReleaseSubject": {
+    "scope": "shared reviewer signature intake, accepted FR receipt signing preparation and read-only Company Prepare dispatcher; no effective-score or production write authority",
+    "executables": [
+      {
+        "path": "tools/scoring/vn30_shared_production.py",
+        "sha256": "4d1c26ab5687df2c8eb5a89dc1a23e405a08b992838ea373b3d33dc492af928a"
+      },
+      {
+        "path": "tools/scoring/check_vn30_shared_production.py",
+        "sha256": "f59f7f282bb232c2e24d9d5cc5dc7d174839d5668b99fdb73fbb213880382a29"
+      }
+    ],
+    "existingVerificationServices": [
+      {
+        "path": "tools/scoring/annual_reassessment.py",
+        "sha256": "01fb29cd8b9962abf976b07aef87cb154dd9d78c2c80f8bb6edfc3fad6163542"
+      },
+      {
+        "path": "tools/scoring/vn30_company_assessment_prepare.py",
+        "sha256": "81ff7f38d03e435c5af87a40a75ea800e5ce248fef54c3b8e42c2571dda925c5"
+      },
+      {
+        "path": "tools/scoring/delegated_approval.py",
+        "sha256": "580671bd466613ebb71d66ad0583ee46659d8f015f87840f7cd674a65ea0ad96"
+      },
+      {
+        "path": "tools/scoring/vn30_rubric_registry.py",
+        "sha256": "5555de8b9fa4f5413e8e5a4eb1a8825d4592651f98ad4940a83adaccc3a3842d"
+      }
+    ],
+    "status": "EXACT_APPROVAL_PENDING"
+  },
+  "workflow": {
+    "path": "docs/fundamental-data-engine/wp5-bank-v30-release/SHARED_PRODUCTION_OPERATOR_WORKFLOW.md",
+    "sha256": "1c3d25677922833ef26e93b0f89a4c2c47f576d408247295ac55d383199ebd5a"
+  },
+  "validation": {
+    "controlled": {
+      "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/SHARED_INFRA_CONTROLLED_HOST_VALIDATION.json",
+      "sha256": "b53799f72d23c26a51fdfbaf133c93c3fb5282596b0e2c44e4e0c7f1825a25c1"
+    },
+    "liveResume": {
+      "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/SHARED_INFRA_MBB_RESUME.json",
+      "sha256": "6a06c599d7152f683517f5432926794cd77850bdb3d7bf01b3d1b5d62ed3d0c0"
+    },
+    "liveCompany": {
+      "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/SHARED_INFRA_MBB_COMPANY_PREPARE.json",
+      "sha256": "de9c5e5c10eb6597fd8b71a6520d8fe696f724a3b92050883f41b5c21bb9dfa7"
+    },
+    "liveSharedDispatcher": {
+      "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/SHARED_INFRA_MBB_SHARED_DISPATCH.json",
+      "sha256": "4b3898250e62c5aaead98d3ada6453618ebe87722db2c674ee4f6e50d1b6984c"
+    }
+  },
+  "external": [
+    {
+      "scope": "ONE_TIME_OPERATOR_AND_TRUST_ENROLLMENT",
+      "requiredEnv": [
+        "VN30_OPERATOR_STORE",
+        "VN30_DELEGATION_EXECUTOR",
+        "VN30_SHARED_TRUST_REGISTRY",
+        "VN30_SHARED_TRUST_SHA256",
+        "VN30_OWNER_PUBLIC_KEY",
+        "VN30_OWNER_PUBLIC_KEY_SHA256"
+      ],
+      "requiredIdentities": [
+        "Registered Owner trust pin",
+        "Real independent CIO public key and ID",
+        "Trusted FR issuer key and ID",
+        "Authorized mutation host caller and immutable approved release pins"
+      ]
+    },
+    {
+      "scope": "MBB_ACCEPTANCE",
+      "required": [
+        "Exact CIO signature for existing canonical payload",
+        "Registered successor acceptance converter for retained Campaign V2 and v3 native lineages"
+      ]
+    },
+    {
+      "scope": "MBB_FORMAL_RELEASE",
+      "required": [
+        "Valid signed FR receipt on complete effective lineage",
+        "Reviewed generalized production mutation qualifier",
+        "Exact authorized production target, formal review and publication grant"
+      ]
+    }
+  ]
+}

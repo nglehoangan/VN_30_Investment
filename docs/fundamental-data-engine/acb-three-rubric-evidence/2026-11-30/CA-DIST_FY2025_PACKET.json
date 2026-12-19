@@ -1,0 +1,142 @@
+{
+  "successor": {
+    "baseFreeze": "54f47b4ef659bb0cd38af697b2bd7c7337b116f86d67aa2870234bef68572bee",
+    "evidence": [],
+    "derived": null
+  },
+  "initial": {
+    "rubric": "CA-DIST",
+    "ticker": "ACB",
+    "cutoff": "2026-10-19",
+    "sector": "BANK",
+    "freeze": "3f7c98bfed44ee4c3c8fa79129a137e63a67f734ca0c20c61c237c0b3cb4326b",
+    "revision": 0,
+    "points": null,
+    "band": null,
+    "support": [
+      {
+        "kind": "FACT",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital"
+        ],
+        "statement": "Cash and stock distributions reconcile to the parent share base."
+      }
+    ],
+    "counterevidence": [
+      {
+        "kind": "FACT",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital"
+        ],
+        "statement": "Actual cash payment and positive standalone CAR counter an automatic poor-discipline band."
+      }
+    ],
+    "uncertainties": [
+      {
+        "evidence": {
+          "kind": "UNKNOWN",
+          "refs": [
+            "parentCapital"
+          ],
+          "statement": "Capital trajectory and treasury coverage remain incomplete for the new period."
+        },
+        "materiality": "COULD_REVERSE",
+        "reasoning": "Actual paid cash and positive observed capital allow both a disciplined payout path and a challenged retention/expansion path; current turnover and buffers could reverse the band."
+      }
+    ],
+    "rationale": "Parent cash reconciliation is observed. Reported prudential capital and modeled post-distribution sensitivities bracket different economic outcomes without confirming an independently supported current discipline band.",
+    "higher": "Qualified current retention economics and treasury coverage required.",
+    "lower": "Affirmative weak distribution/retention decision economics required.",
+    "confidence": [
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "actualDistribution": {
+      "kind": "FACT",
+      "refs": [
+        "parentCash",
+        "parentShares",
+        "parentCapital"
+      ],
+      "statement": "Parent cash actually paid and treasury/share movement reconciled through the dated statement population."
+    },
+    "estimatedCapital": {
+      "kind": "ANALYST_ESTIMATE",
+      "refs": [
+        "parentCapital"
+      ],
+      "statement": "Stand-alone recognized-retention and RWA sensitivities; reported CAR is separate."
+    }
+  },
+  "review": {
+    "proposal": "2200b12ea8fd5de26a9a8b6978a349a0a6449405d143b0cbb322eb907afeb269",
+    "freeze": "3f7c98bfed44ee4c3c8fa79129a137e63a67f734ca0c20c61c237c0b3cb4326b",
+    "revision": 0,
+    "disposition": "RETAIN_NR",
+    "checks": [
+      {
+        "id": "RV01",
+        "finding": "Dated foundation verified",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital"
+        ]
+      },
+      {
+        "id": "RV02",
+        "finding": "No qualifying additional source",
+        "refs": []
+      },
+      {
+        "id": "RV03",
+        "finding": "Observed versus estimated risks and cash separated",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital"
+        ]
+      },
+      {
+        "id": "RV04",
+        "finding": "No duplicate WP2 consequences",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital"
+        ]
+      },
+      {
+        "id": "RV05",
+        "finding": "Potential band reversal reviewed",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital"
+        ]
+      },
+      {
+        "id": "RV06",
+        "finding": "Adjacent bands rejected without affirmative evidence",
+        "refs": [
+          "parentCash",
+          "parentShares",
+          "parentCapital"
+        ]
+      }
+    ],
+    "blockers": [
+      {
+        "code": "RB03",
+        "reason": "Actual paid cash and positive observed capital allow both a disciplined payout path and a challenged retention/expansion path; current turnover and buffers could reverse the band."
+      }
+    ]
+  }
+}

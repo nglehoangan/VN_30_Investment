@@ -6,7 +6,10 @@ export interface DatabaseConfig {
   readonly filePath: string;
   readonly projectDirectory: string;
 }
-const urlSchema = z.string().min(1).refine(value => value.startsWith("file:/") && !value.startsWith("file://") && !/[?%#\0]/.test(value));
+const urlSchema = z.string().min(1).refine(value =>
+  /^file:(?:[A-Za-z]:[\\/]|\/)/.test(value) &&
+  !value.startsWith("file://") &&
+  !/[?%#\0]/.test(value));
 export function databaseConfigurationError(): ConfigurationError {
   return new ConfigurationError([{ field: "DATABASE_URL", reason: "Invalid or unsafe local database location", expected: "file:/absolute/path/to/local.sqlite in a private directory outside public/build output, or unset for local data directory" }]);
 }
@@ -25,5 +28,8 @@ export function loadDatabaseConfig(environment: Readonly<Record<string, string |
   const filePath = path.resolve(value.slice(5));
   if (!path.isAbsolute(value.slice(5)) || !/\.(?:sqlite3?|db)$/.test(filePath)) throw databaseConfigurationError();
   assertPrivateLocation(filePath, root);
-  return Object.freeze({ url: `file:${filePath}`, filePath, projectDirectory: root });
+  const canonicalPath = process.platform === "win32"
+    ? `file:/${filePath.replace(/\\/g, "/")}`
+    : `file:${filePath}`;
+  return Object.freeze({ url: canonicalPath, filePath, projectDirectory: root });
 }

@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "startingHead": "8502faa06bed266a375188fc45fb1f8d7476286e",
+  "finalHead": "PENDING_COMMIT",
+  "clientDate": "2026-10-16",
+  "checks": [
+    {
+      "name": "VIC original, accounting qualification and conglomerate semantic regressions",
+      "command": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "tests/unit/vic-ticker-closure.test.ts",
+        "tests/unit/vic-accounting-qualification.test.ts",
+        "tests/unit/real-estate-ticker-closure.test.ts",
+        "tests/unit/consumer-retail-ticker-closure.test.ts"
+      ],
+      "node": "22.23.2",
+      "exitCode": 0,
+      "status": "PASS",
+      "logSHA256": "5a2e170b8a147a44f28283b8c5facb2a08ff332712e8b4c052895df7fa1e09c5",
+      "summary": "RUN  v5.0.0 /Users/nglehoangan/Documents/Working/VN_30_Investment\n\n\n Test Files  4 passed (4)\n      Tests  152 passed (152)\n   Start at  15:17:53\n   Duration  4.76s (environment 41%, tests 35%, import 10%, setup 9%, transform 5%)\n\n    Isolate  4 workers spawned · ~525ms startup each (spawn + environment, per file)\n             at least ~1.58s faster with isolate: false — reuses workers across files instead of one per file"
+    },
+    {
+      "name": "Structured certification archival offline replay",
+      "command": [
+        "node",
+        "scripts/verify-structured-certification.mjs"
+      ],
+      "node": "22.23.2",
+      "exitCode": 0,
+      "status": "PASS",
+      "logSHA256": "f79cea7457f7990922fda18209a09c899d73b9b174846fedc33f0938ff79fdce",
+      "summary": "{\"status\":\"PASS\",\"checks\":40,\"direct\":844,\"sourceBindings\":845,\"artifacts\":38}"
+    },
+    {
+      "name": "Architecture boundaries",
+      "command": [
+        "pnpm",
+        "test:boundaries"
+      ],
+      "node": "22.23.2",
+      "exitCode": 0,
+      "status": "PASS",
+      "logSHA256": "9fb6adf6bf0a2f4545fa63208cfa37c7b9ea9941970a22bec1d064c11ebd08be",
+      "summary": "> vn30-value-investing-os@0.1.0 test:boundaries /Users/nglehoangan/Documents/Working/VN_30_Investment\n> pnpm db:generate && node scripts/check-boundaries.mjs && vitest run tests/architecture\n\n\n> vn30-value-investing-os@0.1.0 db:generate /Users/nglehoangan/Documents/Working/VN_30_Investment\n> node scripts/database.mjs generate\n\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma/schema.prisma.\n\n✔ Generated Prisma Client (7.10.0) to ./src/infrastructure/db/generated in 139ms\n\nPASS boundaries: 174 source modules\n\n RUN  v5.0.0 /Users/nglehoangan/Documents/Working/VN_30_Investment\n\n\n Test Files  8 passed (8)\n      Tests  98 passed (98)\n   Start at  15:18:00\n   Duration  3.95s (environment 47%, setup 18%, tests 17%, import 12%, transform 6%)\n\n    Isolate  8 workers spawned · ~261ms startup each (spawn + environment, per file)\n             at least ~1.82s faster with isolate: false — reuses workers across files instead of one per file"
+    },
+    {
+      "name": "Lint",
+      "command": [
+        "pnpm",
+        "lint"
+      ],
+      "node": "22.23.2",
+      "exitCode": 0,
+      "status": "PASS",
+      "logSHA256": "e4e0c5a0add719a685c224a2c2cdf0ce566550a21e807a08e94796b5b85cb0a5",
+      "summary": "> vn30-value-investing-os@0.1.0 lint /Users/nglehoangan/Documents/Working/VN_30_Investment\n> pnpm db:generate && eslint . --max-warnings=0 && node scripts/check-boundaries.mjs\n\n\n> vn30-value-investing-os@0.1.0 db:generate /Users/nglehoangan/Documents/Working/VN_30_Investment\n> node scripts/database.mjs generate\n\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma/schema.prisma.\n\n✔ Generated Prisma Client (7.10.0) to ./src/infrastructure/db/generated in 138ms\n\nPASS boundaries: 174 source modules"
+    },
+    {
+      "name": "Typecheck",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "node": "22.23.2",
+      "exitCode": 0,
+      "status": "PASS",
+      "logSHA256": "10dee924f0c47dd8a3f0f495e20b38e680ce9b3cb1e2288319409c7a5711976a",
+      "summary": "> vn30-value-investing-os@0.1.0 typecheck /Users/nglehoangan/Documents/Working/VN_30_Investment\n> pnpm db:generate && next typegen && tsc --noEmit\n\n\n> vn30-value-investing-os@0.1.0 db:generate /Users/nglehoangan/Documents/Working/VN_30_Investment\n> node scripts/database.mjs generate\n\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma/schema.prisma.\n\n✔ Generated Prisma Client (7.10.0) to ./src/infrastructure/db/generated in 154ms\n\nGenerating route types...\n✓ Types generated successfully"
+    },
+    {
+      "name": "DB validation",
+      "command": [
+        "pnpm",
+        "db:validate"
+      ],
+      "node": "22.23.2",
+      "exitCode": 0,
+      "status": "PASS",
+      "logSHA256": "91c370e07fa9b0b7a167f0558895a0aa893d6e5dade7970f9b77e180dd06e8d0",
+      "summary": "> vn30-value-investing-os@0.1.0 db:validate /Users/nglehoangan/Documents/Working/VN_30_Investment\n> node scripts/database.mjs validate\n\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma/schema.prisma.\nThe schema at prisma/schema.prisma is valid 🚀"
+    },
+    {
+      "name": "Full application suite including fundamental-data suite",
+      "command": [
+        "pnpm",
+        "test",
+        "--testTimeout=120000"
+      ],
+      "node": "22.23.2",
+      "exitCode": 0,
+      "status": "PASS",
+      "logSHA256": "2d89b678038bff5531cee848b7945a98f2d84944a0bf837425adebe425a12ed1",
+      "summary": "> vn30-value-investing-os@0.1.0 test /Users/nglehoangan/Documents/Working/VN_30_Investment\n> pnpm db:generate && vitest run --testTimeout=120000\n\n\n> vn30-value-investing-os@0.1.0 db:generate /Users/nglehoangan/Documents/Working/VN_30_Investment\n> node scripts/database.mjs generate\n\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma/schema.prisma.\n\n✔ Generated Prisma Client (7.10.0) to ./src/infrastructure/db/generated in 122ms\n\n\n RUN  v5.0.0 /Users/nglehoangan/Documents/Working/VN_30_Investment\n\n(node:16943) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n Test Files  118 passed (118)\n      Tests  1783 passed (1783)\n   Start at  15:20:25\n   Duration  337.08s (tests 88%, environment 6%, setup 3%, import 2%, transform 1%)\n\n    Isolate  118 workers spawned · ~242ms startup each (spawn + environment, per file)\n             at least ~28.26s faster with isolate: false — reuses workers across files instead of one per file"
+    }
+  ],
+  "passCount": 1783,
+  "failCount": 0,
+  "baselinePassCount": 1755,
+  "addedVitestTests": 28,
+  "protectedTickerCount": 25,
+  "fundamentalDataSuite": "Included in full unfiltered application run; issuer semantic regressions and structured certification also run separately.",
+  "initialAttempts": [],
+  "runtimeLimit": {
+    "fullSuiteTestTimeoutMs": 120000,
+    "repositoryDefaultMs": 20000,
+    "reason": "Same 120-second invocation as the prior baseline; prior round documented existing integration fixtures exceeding the 20-second default. No test assertions removed and no repository timeout configuration changed."
+  },
+  "readiness": "Software checks PASS; annual accounting qualified; VIC remains verdict C solely because reviewed 6M2026 original is unavailable after bounded search."
+}

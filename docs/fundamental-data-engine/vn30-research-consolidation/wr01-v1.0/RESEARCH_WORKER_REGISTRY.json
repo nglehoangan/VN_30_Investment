@@ -1,0 +1,21 @@
+{
+  "contract": "vn30-research-worker-registry-v1",
+  "workers": [
+    {
+      "id": "vn30-codex-research",
+      "version": "1.0",
+      "methodology": "vn30-unified-research-methodology-v1.0",
+      "modes": ["full-research-assessment", "incremental-research-assessment"],
+      "sectors": ["INDUSTRIAL", "RETAIL", "BANK"],
+      "rubrics": "All 23 in VN30_23_RUBRIC_ASSESSMENT_MATRIX.json, with exact alternate route bindings",
+      "input": ["vn30-wr01-grant-v1", "vn30-wr01-freeze-v1", "vn30-wr01-analyst-v1", "vn30-wr01-review-v1"],
+      "output": "vn30-wr01-scorecard-v1",
+      "validation": "VN30_ANALYST_REVIEWER_EXECUTABLE_CONTRACT.md and existing validateRej",
+      "authority": "Exact owner-approved grant pin from RESEARCH_EXECUTION_AUTHORIZATIONS.json",
+      "evidencePolicy": "RETAINED_ONLY",
+      "outputScope": "ISOLATED_RESEARCH_ONLY",
+      "failureHandling": "Wait for staged submissions or fail closed. No full fallback, publication, or ingestion.",
+      "analystRuntime": "INTERACTIVE_CODEX_OR_AUTHORIZED_ANALYST"
+    }
+  ]
+}

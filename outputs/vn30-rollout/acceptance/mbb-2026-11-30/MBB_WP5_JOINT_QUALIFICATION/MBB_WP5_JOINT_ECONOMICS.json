@@ -1,0 +1,668 @@
+{
+  "G01_G10": {
+    "G01": {
+      "after": "QUALIFIED_BLENDED_CHECK_SELECTED; WHOLESALE_SCENARIO_ONLY",
+      "approvedEstimationProcedure": "Reconcile modeled customer deposits and wholesale pools and invert blended COF holding each retained deposit rate fixed.",
+      "before": "OPEN_AT_JOINT_ECONOMIC_LEVEL",
+      "counterevidence": "Funding mix shifted toward bonds and the unmodeled liability perimeter may itself bear interest.",
+      "evidence": "Q3 funded balances and TCBS Q3 blended funding COF 5.1%; retained October sovereign anchors.",
+      "jointConsistency": "Scenario modeled interest expense reconciles by pool. Inversion uses matching illustrative mix and does not identify tenor-specific marginal price.",
+      "limitation": "Marginal repricing and timing for CDs, bonds and interbank funding relative to remaining liabilities are still band-relevant. No precise dealer quote is required, but retained evidence does not bound the funding downside.",
+      "selectedDiagnostic": {
+        "historicalImpliedWholesaleProxy": {
+          "central": 0.06411960975778633,
+          "conservative": 0.062370328456748135,
+          "downside": 0.05974640650519088,
+          "upside": 0.0649942504083054
+        },
+        "modeledWholesaleRange": [
+          0.062,
+          0.069
+        ],
+        "yearOneImpliedBlended": {
+          "central": 0.05007166450251329,
+          "conservative": 0.0514637858772294,
+          "downside": 0.05426070222523357,
+          "upside": 0.04907146086538716
+        }
+      }
+    },
+    "G02": {
+      "after": "SUPPORTED_P_AND_L_SCENARIOS; NO_JOINT_BAND",
+      "approvedEstimationProcedure": "Bottom-up bank earnings on earning assets with attributable common share, booked credit expense, tax and funding rates.",
+      "before": "OPEN_AT_JOINT_ECONOMIC_LEVEL",
+      "counterevidence": "Broker upside assumes materially faster asset growth. Retained recurring-cost scenarios do not establish sustainable net funding spread.",
+      "evidence": "FY23–25 ROE, FY25 normalized common earnings, Q3 published margins, credit and expenses, November forecasts.",
+      "jointConsistency": "P&L and average-book ROE reconcile across years.",
+      "limitation": "A durable common-owner earnings interval jointly consistent with marginal funding and through-cycle incremental credit cost is not yet established.",
+      "selectedDiagnostic": {
+        "central": 26.59372664416533,
+        "conservative": 17.226077123970907
+      }
+    },
+    "G03": {
+      "after": "CONSISTENT_FUNDED_PATHS; PRUDENTIAL_FEASIBILITY_CONDITIONAL",
+      "approvedEstimationProcedure": "Limit loan growth by funding and compute book growth from common profits after distributions.",
+      "before": "OPEN_AT_JOINT_ECONOMIC_LEVEL",
+      "counterevidence": "Maintaining accounting book to earning assets does not establish regulatory capital sufficient for the same RWA mix.",
+      "evidence": "Q3 deposits +7.88%, gross loans +18.83%, debt securities +61.51%, retained payout.",
+      "jointConsistency": "Loan expansion fits modeled pool growth and each book roll-forward closes.",
+      "limitation": "Matched marginal funding and regulatory capital consumption are not bounded for one sustainable valuation band.",
+      "selectedDiagnostic": {
+        "central": 0.11945575137178088,
+        "conservative": 0.08429258580937238
+      }
+    },
+    "G04": {
+      "after": "SUPPORTED_FADE_LOGIC; TERMINAL_SPREAD_SCENARIO_ONLY",
+      "approvedEstimationProcedure": "Cap terminal ROE on retained year-five operating path and compare with Ke parity and reverse residual income.",
+      "before": "OPEN_AT_JOINT_ECONOMIC_LEVEL",
+      "counterevidence": "Opposite price conclusions in the retained cross-check at central versus conservative funded operating trajectories.",
+      "evidence": "Audited normalized profitability, published peer ROE and existing explicit E04 path.",
+      "jointConsistency": "Terminal ROE, retained growth and implied fair P/B reconcile; no uplift to parity when explicit period earns less.",
+      "limitation": "Whether the bank retains a positive terminal economic spread under material funding and credit risk remains conclusion-changing.",
+      "selectedDiagnostic": [
+        0.091662251174608,
+        0.11126003695348541
+      ]
+    },
+    "G05": {
+      "after": "ZERO_DIVIDEND_CREDIT_QUALIFIED; POSITIVE_SURPLUS_UNQUALIFIED",
+      "approvedEstimationProcedure": "Link residual distributable earnings to retained capital; apply approved zero dividend credit in investor return.",
+      "before": "OPEN_AT_JOINT_ECONOMIC_LEVEL",
+      "counterevidence": "Central and conservative implied terminal payout near 59–62% is above observed payout, and group capital distributability does not follow from book retention.",
+      "evidence": "Actual FY25 parent payout proxy 29.47%, dated book/earnings and capital history.",
+      "jointConsistency": "Five-year cash and retained earnings reconcile, and terminal retention mechanically funds book growth.",
+      "limitation": "No supported amount of terminal capital available for shareholder distributions; zero credit does not itself settle terminal value.",
+      "selectedDiagnostic": {
+        "impliedTerminalPayout": [
+          0.585434576250876,
+          0.6225059675509637
+        ],
+        "returnDpsCredit": 0
+      }
+    },
+    "G06": {
+      "after": "ADVERSE_CONTRACTION_REVIEWED; NO_QUALIFIED_CONSERVATIVE_EXIT",
+      "approvedEstimationProcedure": "Cross-check exit via justified P/B, parity and supported adverse proxy rather than assuming expansion.",
+      "before": "OPEN_AT_JOINT_ECONOMIC_LEVEL",
+      "counterevidence": "1.10x and 1.00x outcomes cross the same 8% threshold as the retained conservative operating path. Peers do not bound MBB terminal contraction under specific funding stress.",
+      "evidence": "Retained T03 no-rerating, 1.10x and 1.00x checks, November peer P/B and reverse analysis.",
+      "jointConsistency": "Exit contraction diagnostics have the same investor entitlement and account for terminal book growth.",
+      "limitation": "No individually and jointly defensible exit contraction plus funded-growth case to support one existing band.",
+      "selectedDiagnostic": {
+        "centralBreakEvenExitPbFor8Pct": 1.0820800190040332,
+        "centralNoRerating": 0.09766042000893571,
+        "conservativeNoOpeningLossNoRerating": 0.07623815987012139
+      }
+    },
+    "G07": {
+      "after": "DISCLOSED_PLAN_BOUNDED_CONDITIONALLY; STRESS_DILUTION_UNQUALIFIED",
+      "approvedEstimationProcedure": "Apply proceeds and issued shares in the same investor basis and distinguish original entitlement from future financing.",
+      "before": "OPEN_AT_JOINT_ECONOMIC_LEVEL",
+      "counterevidence": "The planned placement cannot bound an external recapitalization after a credit shock. December completion details stay out.",
+      "evidence": "Cutoff-visible 200m planned issuance, existing share basis, retained conditional capital stress.",
+      "jointConsistency": "Near-neutral book effect for the disclosed conditional plan is separated from the recapitalization shock; all modeled shares reconcile once.",
+      "limitation": "Size, pricing and need for further external capital cannot be bounded using the planned transaction alone.",
+      "selectedDiagnostic": {
+        "central": {
+          "assumedShares": 200000000,
+          "conditionalBookPerShareFactor": 0.9993699535149795,
+          "grossProceedsTn": 3.018,
+          "issuePriceVnd": 15090,
+          "noReratingZeroCreditIrr": 0.09752206971982091,
+          "parityZeroCreditIrr": 0.06296052759423731,
+          "scope": "Cutoff-visible planned terms only, assume gross cash at entry and equal subsequent growth. No realized proceeds, registration or extra return on cash is assumed."
+        },
+        "conservative": {
+          "assumedShares": 200000000,
+          "conditionalBookPerShareFactor": 1.001054253589968,
+          "grossProceedsTn": 3.018,
+          "issuePriceVnd": 15090,
+          "noReratingZeroCreditIrr": 0.05819300071454725,
+          "parityZeroCreditIrr": 0.02486995147460802,
+          "scope": "Cutoff-visible planned terms only, assume gross cash at entry and equal subsequent growth. No realized proceeds, registration or extra return on cash is assumed."
+        }
+      }
+    },
+    "G08": {
+      "after": "QUALIFIED_RECOVERY_HISTORY; COLLATERAL_PROXY_SENSITIVITY",
+      "approvedEstimationProcedure": "Use cohort-sensitive proxies and test no recovery credit as stress; prevent matching cross-vintage cash recovery to current defaulted assets.",
+      "before": "OPEN_AT_JOINT_ECONOMIC_LEVEL",
+      "counterevidence": "Legal deductibility and time-to-realize policy do not establish realized net recovery by vintage or collateral pool.",
+      "evidence": "Retained annual cash recoveries, audited collateral policy, watchlist and gross NPL stock.",
+      "jointConsistency": "No historical recovery reduces the modeled time-zero loss a second time.",
+      "limitation": "No scoped recoverable value for the disjoint loans driving modeled incremental impairment.",
+      "selectedDiagnostic": {
+        "9M2026": {
+          "grossWriteoffAnnualizedPct": 0.8839246814675626,
+          "locator": "issuer Q3 notes 5–6 plus VISC p3 and Vietcap 9M recovery income",
+          "provisionChargeAnnualizedPct": null,
+          "provisionChargeCustomerLoansTn": null,
+          "recoveriesTn": 2.1,
+          "recoveryBasis": "Approximate recognized old-debt recovery income, separate from audited cash recoveries and no matching to write-offs",
+          "startEndAverageLoanProxyTn": 1186.0739065,
+          "writeoffLessRecoveryFlowAnnualizedPct": 0.6478517028230398,
+          "writeoffsUsingAllowanceTn": 7.863
+        },
+        "FY2023": {
+          "grossWriteoffAnnualizedPct": 1.2359639671593856,
+          "locator": "doc8 pp14/47/49",
+          "provisionChargeAnnualizedPct": 1.141241130446778,
+          "provisionChargeCustomerLoansTn": 6.114903,
+          "recoveriesTn": 1.711016,
+          "recoveryBasis": "Audited cash collected on previously written-off debt; dates and vintages differ from current write-offs",
+          "startEndAverageLoanProxyTn": 535.811656,
+          "writeoffLessRecoveryFlowAnnualizedPct": 0.9166323548586633,
+          "writeoffsUsingAllowanceTn": 6.622439
+        },
+        "FY2024": {
+          "grossWriteoffAnnualizedPct": 1.3543085383268707,
+          "locator": "doc9 pp14/50/52",
+          "provisionChargeAnnualizedPct": 1.3741762816164473,
+          "provisionChargeCustomerLoansTn": 9.534768,
+          "recoveriesTn": 2.45156,
+          "recoveryBasis": "Audited cash collected on previously written-off debt; dates and vintages differ from current write-offs",
+          "startEndAverageLoanProxyTn": 693.8533379999999,
+          "writeoffLessRecoveryFlowAnnualizedPct": 1.0009831501307846,
+          "writeoffsUsingAllowanceTn": 9.396915
+        },
+        "FY2025": {
+          "grossWriteoffAnnualizedPct": 1.3097529109530408,
+          "locator": "doc11 pp14/51/53",
+          "provisionChargeAnnualizedPct": 1.4715455085144653,
+          "provisionChargeCustomerLoansTn": 13.690356,
+          "recoveriesTn": 4.141692,
+          "recoveryBasis": "Audited cash collected on previously written-off debt; dates and vintages differ from current write-offs",
+          "startEndAverageLoanProxyTn": 930.338608,
+          "writeoffLessRecoveryFlowAnnualizedPct": 0.864571773205396,
+          "writeoffsUsingAllowanceTn": 12.185137
+        }
+      }
+    },
+    "G09": {
+      "after": "ACCOUNTING_AND_MODEL_LOSSES_RECONCILED; PERMANENT_LOSS_UNQUALIFIED",
+      "approvedEstimationProcedure": "Separate prior recognized loss, recurring provision on average loans and a distinct opening incremental loss.",
+      "before": "OPEN_AT_JOINT_ECONOMIC_LEVEL",
+      "counterevidence": "Coverage top-up is an accounting comparison; it does not establish incremental permanent loss. A 1% incremental shock cannot be combined with recurrent credit costs without a supported separate cohort.",
+      "evidence": "Historical write-offs/recoveries, Q3 allowances and stock/flow migration proxy.",
+      "jointConsistency": "Independent guards verify recurring provisions from average gross loans and one-time losses counted once at opening.",
+      "limitation": "A defensible additional loss net of booked allowances and recurring losses cannot be selected from the public data used.",
+      "selectedDiagnostic": {
+        "coverageTopUpVndTn": 3.2920000000000016,
+        "retainedImpairmentScenarios": {
+          "central": 0.0,
+          "conservative": 12.881284430000001,
+          "downside": 38.64385329,
+          "upside": 0.0
+        }
+      }
+    },
+    "G10": {
+      "after": "DATED_CAPITAL_STRESS_QUALIFIED_AS_DIAGNOSTIC_ONLY",
+      "approvedEstimationProcedure": "Use historical regulatory capital for conditional stress. Keep regulatory RWA and common book separate; compare funding/retention and outside recap paths.",
+      "before": "OPEN_AT_JOINT_ECONOMIC_LEVEL",
+      "counterevidence": "Historical capital remains in a different period and business mix. Current eligible capital composition and stressed RWA not verified.",
+      "evidence": "Dated FY25 11.02% consolidated CAR and reported RWA; retained E07 stress and recapitalization grade.",
+      "jointConsistency": "Recap proceeds increase capital and common book; issuance price determines new shares without deducting shortfall from value again.",
+      "limitation": "A matched current capital and RWA bridge to calibrate financing or distribution needs is unavailable. June formal CAR/CET1 deferral preserved.",
+      "selectedDiagnostic": [
+        {
+          "addedShares": 0.0,
+          "carAfterLoss": 0.09809296444665123,
+          "commonBookAfterLossAndGrossRecapVndPerShare": 15267.512328319197,
+          "incrementalLossTnConditional": 3.2920000000000016,
+          "issueAtVnd": 14640,
+          "regulatoryCapitalTnHistoricalStress": 154.5929394298,
+          "retentionYearsIfRwaFlatAndAllRetainedProfitEligible": 0.0,
+          "rwaReductionTnIfNoNewFunding": 0,
+          "screen": 0.08,
+          "shortfallTn": 0,
+          "stressedRwaTnHistorical": 1575.9839689,
+          "votingDilution": 0.0
+        },
+        {
+          "addedShares": 205290810.1229512,
+          "carAfterLoss": 0.09809296444665123,
+          "commonBookAfterLossAndGrossRecapVndPerShare": 15254.973686701402,
+          "incrementalLossTnConditional": 3.2920000000000016,
+          "issueAtVnd": 14640,
+          "regulatoryCapitalTnHistoricalStress": 154.5929394298,
+          "retentionYearsIfRwaFlatAndAllRetainedProfitEligible": 0.24737187114633785,
+          "rwaReductionTnIfNoNewFunding": 30.05457460200023,
+          "screen": 0.1,
+          "shortfallTn": 3.005457460200006,
+          "stressedRwaTnHistorical": 1575.9839689,
+          "votingDilution": 0.019981506421363697
+        },
+        {
+          "addedShares": 0.0,
+          "carAfterLoss": 0.09200833121482141,
+          "commonBookAfterLossAndGrossRecapVndPerShare": 14315.131492612303,
+          "incrementalLossTnConditional": 12.881284430000001,
+          "issueAtVnd": 14640,
+          "regulatoryCapitalTnHistoricalStress": 145.0036549998,
+          "retentionYearsIfRwaFlatAndAllRetainedProfitEligible": 0.0,
+          "rwaReductionTnIfNoNewFunding": 0,
+          "screen": 0.08,
+          "shortfallTn": 0,
+          "stressedRwaTnHistorical": 1575.9839689,
+          "votingDilution": 0.0
+        },
+        {
+          "addedShares": 860296577.1994535,
+          "carAfterLoss": 0.09200833121482141,
+          "commonBookAfterLossAndGrossRecapVndPerShare": 14340.704013134764,
+          "incrementalLossTnConditional": 12.881284430000001,
+          "issueAtVnd": 14640,
+          "regulatoryCapitalTnHistoricalStress": 145.0036549998,
+          "retentionYearsIfRwaFlatAndAllRetainedProfitEligible": 1.0366424776401937,
+          "rwaReductionTnIfNoNewFunding": 125.94741890199998,
+          "screen": 0.1,
+          "shortfallTn": 12.594741890199998,
+          "stressedRwaTnHistorical": 1575.9839689,
+          "votingDilution": 0.07871652665902568
+        },
+        {
+          "addedShares": 467051323.23770636,
+          "carAfterLoss": 0.07566135728082785,
+          "commonBookAfterLossAndGrossRecapVndPerShare": 11884.292291344744,
+          "incrementalLossTnConditional": 38.64385329,
+          "issueAtVnd": 14640,
+          "regulatoryCapitalTnHistoricalStress": 119.24108613979999,
+          "retentionYearsIfRwaFlatAndAllRetainedProfitEligible": 0.5627887565034643,
+          "rwaReductionTnIfNoNewFunding": 85.47039215250015,
+          "screen": 0.08,
+          "shortfallTn": 6.837631372200022,
+          "stressedRwaTnHistorical": 1575.9839689,
+          "votingDilution": 0.044329929352931355
+        },
+        {
+          "addedShares": 2620034887.3087444,
+          "carAfterLoss": 0.07566135728082785,
+          "commonBookAfterLossAndGrossRecapVndPerShare": 12351.870038984252,
+          "incrementalLossTnConditional": 38.64385329,
+          "issueAtVnd": 14640,
+          "regulatoryCapitalTnHistoricalStress": 119.24108613979999,
+          "retentionYearsIfRwaFlatAndAllRetainedProfitEligible": 3.1570966676690477,
+          "rwaReductionTnIfNoNewFunding": 383.5731075020003,
+          "screen": 0.1,
+          "shortfallTn": 38.357310750200014,
+          "stressedRwaTnHistorical": 1575.9839689,
+          "votingDilution": 0.2064843036053818
+        }
+      ]
+    }
+  },
+  "asOf": "2026-11-30",
+  "identity": {
+    "cutoff": "2026-11-30",
+    "methodology": "vn30-unified-research-methodology-v1.0",
+    "mode": "full-research-assessment",
+    "sector": "BANK",
+    "ticker": "MBB",
+    "universe": {
+      "profile": {
+        "path": "docs/fundamental-data-engine/vn30-membership-lifecycle/2026-12-01/MARKET_PROFILE.json",
+        "sha256": "b5fa339cbfb0facd91159726f3465851d61dcd84cf2acd5eb8554abaa29a5d48"
+      },
+      "registryEntryHash": "156a7a11913374b1d4c7e6c783f20babc73dcbb7bc8349b576f3de84b244bf1a",
+      "version": "vn30-20260803-lifecycle-20261130"
+    }
+  },
+  "jointScenarios": {
+    "central": {
+      "conditionalOpeningBookTn": 157.016763,
+      "grossRecapTn": 0,
+      "interpretation": "Arithmetic consistency verified on the retained modeled perimeter. The funding bridge omits unidentified funding liabilities, and accrual/book mechanics do not independently establish earnings or a qualified exit band.",
+      "oneTimeLossAndRecapEachCountedOnce": true,
+      "oneTimePermanentLossTn": 0.0,
+      "reconciledShares": 10068749885,
+      "residualIncomeCashFlowReconciliationPass": true,
+      "terminalRetentionIdentityPass": true,
+      "yearChecks": [
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.15982283205147912,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 20.242980071549553,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 122.80712353994022,
+          "grossLoanIncreaseTn": 122.80712353994022,
+          "impliedCostOnModeledPaidPools": 0.05007166450251329,
+          "incrementalFundingTn": 122.80712353994011,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 18.756555402129806,
+          "year": 1
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.14403728335054708,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 22.0380501457301,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 116.5355530174661,
+          "grossLoanIncreaseTn": 116.5355530174661,
+          "impliedCostOnModeledPaidPools": 0.04980415661928527,
+          "incrementalFundingTn": 116.53555301746621,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 18.812288258315984,
+          "year": 2
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.13259252028827664,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 22.92352282675778,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 107.98937496011695,
+          "grossLoanIncreaseTn": 106.92297836901844,
+          "impliedCostOnModeledPaidPools": 0.04960043229739913,
+          "incrementalFundingTn": 107.98937496011683,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 19.089774389814536,
+          "year": 3
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.11655811930653988,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 24.371809646381802,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 92.84072088946778,
+          "grossLoanIncreaseTn": 92.84072088946778,
+          "impliedCostOnModeledPaidPools": 0.04944618505178803,
+          "incrementalFundingTn": 92.84072088946778,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 18.318904362318964,
+          "year": 4
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.10705946752700882,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 24.748470763375483,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 81.02618570756931,
+          "grossLoanIncreaseTn": 81.02618570756931,
+          "impliedCostOnModeledPaidPools": 0.04932107167059503,
+          "incrementalFundingTn": 81.02618570756943,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 18.204986909271117,
+          "year": 5
+        }
+      ]
+    },
+    "conservative": {
+      "conditionalOpeningBookTn": 144.13547857,
+      "grossRecapTn": 0,
+      "interpretation": "Arithmetic consistency verified on the retained modeled perimeter. The funding bridge omits unidentified funding liabilities, and accrual/book mechanics do not independently establish earnings or a qualified exit band.",
+      "oneTimeLossAndRecapEachCountedOnce": true,
+      "oneTimePermanentLossTn": 12.881284430000001,
+      "reconciledShares": 10068749885,
+      "residualIncomeCashFlowReconciliationPass": true,
+      "terminalRetentionIdentityPass": true,
+      "yearChecks": [
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.11467976778330585,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 23.939867113155,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 89.69078829036016,
+          "grossLoanIncreaseTn": 83.72834879499987,
+          "impliedCostOnModeledPaidPools": 0.0514637858772294,
+          "incrementalFundingTn": 89.69078829036005,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 12.14955219553668,
+          "year": 1
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.1113532705498041,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 24.02121242433045,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 86.65382217204728,
+          "grossLoanIncreaseTn": 82.3114075077001,
+          "impliedCostOnModeledPaidPools": 0.051233617639546924,
+          "incrementalFundingTn": 86.65382217204728,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 12.775923939631603,
+          "year": 2
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.10785114118738379,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 23.906525196536386,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 80.66623565757914,
+          "grossLoanIncreaseTn": 79.9792509616484,
+          "impliedCostOnModeledPaidPools": 0.05104527924032608,
+          "incrementalFundingTn": 80.66623565757902,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 13.368481829569143,
+          "year": 3
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.0979385975331505,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 25.129327801870204,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 72.87107470507863,
+          "grossLoanIncreaseTn": 72.87107470507863,
+          "impliedCostOnModeledPaidPools": 0.05089999119745419,
+          "incrementalFundingTn": 72.87107470507863,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 13.052314126020072,
+          "year": 4
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.08879207463223374,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 26.270437802742354,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 69.76767540393985,
+          "grossLoanIncreaseTn": 69.76767540394007,
+          "impliedCostOnModeledPaidPools": 0.050786383863891185,
+          "incrementalFundingTn": 69.76767540394007,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 12.637775106227236,
+          "year": 5
+        }
+      ]
+    },
+    "downside": {
+      "conditionalOpeningBookTn": 156.7302204602,
+      "grossRecapTn": 38.357310750200014,
+      "interpretation": "Arithmetic consistency verified on the retained modeled perimeter. The funding bridge omits unidentified funding liabilities, and accrual/book mechanics do not independently establish earnings or a qualified exit band.",
+      "oneTimeLossAndRecapEachCountedOnce": true,
+      "oneTimePermanentLossTn": 38.64385329,
+      "reconciledShares": 12688784772.308744,
+      "residualIncomeCashFlowReconciliationPass": true,
+      "terminalRetentionIdentityPass": true,
+      "yearChecks": [
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.05345456480065478,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 27.3888310192875,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 39.759521680000034,
+          "grossLoanIncreaseTn": 32.2032110749999,
+          "impliedCostOnModeledPaidPools": 0.05426070222523357,
+          "incrementalFundingTn": 39.759521680000034,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 6.022493656420966,
+          "year": 1
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.05372015947851311,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 26.8027325777225,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 41.349902547200145,
+          "grossLoanIncreaseTn": 39.60994962225004,
+          "impliedCostOnModeledPaidPools": 0.05405424328585847,
+          "incrementalFundingTn": 41.349902547200145,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 6.285586422786103,
+          "year": 2
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.05368019343507489,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 26.247427507414088,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 43.003898649088114,
+          "grossLoanIncreaseTn": 43.003898649088114,
+          "impliedCostOnModeledPaidPools": 0.053850196118306284,
+          "incrementalFundingTn": 43.003898649088114,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 6.523388141993799,
+          "year": 3
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.05365577902946887,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 25.655535533589546,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 44.724054595051484,
+          "grossLoanIncreaseTn": 44.724054595051484,
+          "impliedCostOnModeledPaidPools": 0.05364867282567291,
+          "incrementalFundingTn": 44.724054595051484,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 6.771992570121525,
+          "year": 4
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.04765272380737528,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 26.476669175954697,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 46.513016778853626,
+          "grossLoanIncreaseTn": 46.513016778853626,
+          "impliedCostOnModeledPaidPools": 0.05344977892370051,
+          "incrementalFundingTn": 46.513016778853626,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 6.232879556235418,
+          "year": 5
+        }
+      ]
+    },
+    "upside": {
+      "conditionalOpeningBookTn": 157.016763,
+      "grossRecapTn": 0,
+      "interpretation": "Arithmetic consistency verified on the retained modeled perimeter. The funding bridge omits unidentified funding liabilities, and accrual/book mechanics do not independently establish earnings or a qualified exit band.",
+      "oneTimeLossAndRecapEachCountedOnce": true,
+      "oneTimePermanentLossTn": 0.0,
+      "reconciledShares": 10068749885,
+      "residualIncomeCashFlowReconciliationPass": true,
+      "terminalRetentionIdentityPass": true,
+      "yearChecks": [
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.2004650450995689,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 17.834138293335,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 168.99430249265993,
+          "grossLoanIncreaseTn": 167.45669758999998,
+          "impliedCostOnModeledPaidPools": 0.04907146086538716,
+          "incrementalFundingTn": 168.99430249265993,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 23.889101612775,
+          "year": 1
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.18427658010666367,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 19.99932460761391,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 165.64888922213981,
+          "grossLoanIncreaseTn": 165.64888922213981,
+          "impliedCostOnModeledPaidPools": 0.04886875757662654,
+          "incrementalFundingTn": 165.6488892221397,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 25.146535446194342,
+          "year": 2
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.1643030291637639,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 22.05884091625646,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 151.19977364594524,
+          "grossLoanIncreaseTn": 151.19977364594547,
+          "impliedCostOnModeledPaidPools": 0.048693459666590784,
+          "incrementalFundingTn": 151.19977364594547,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 25.346572631062116,
+          "year": 3
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.14597492355261452,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 23.88611672977851,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 129.91958228052317,
+          "grossLoanIncreaseTn": 129.9195822805234,
+          "impliedCostOnModeledPaidPools": 0.048553240504395814,
+          "incrementalFundingTn": 129.9195822805233,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 25.116908560227557,
+          "year": 4
+        },
+        {
+          "commonEarningsAndBookBridgePass": true,
+          "commonEarningsPctAvgBook": 0.12911785441899623,
+          "creditChargeUsesRecurringRateOnly": true,
+          "creditProvisionTn": 25.442768981111545,
+          "distributionPerShareBridgePass": true,
+          "grossEarningAssetIncreaseTn": 109.56537946302069,
+          "grossLoanIncreaseTn": 109.56537946302069,
+          "impliedCostOnModeledPaidPools": 0.04843884578720134,
+          "incrementalFundingTn": 109.5653794630208,
+          "loanAndFundingPass": true,
+          "retainedProfitTn": 24.474493461765853,
+          "year": 5
+        }
+      ]
+    }
+  },
+  "procedure": {
+    "path": "skills/equity-s1-s5-assessment/SKILL.md",
+    "sha256": "8e340bab9ac35976228b54347785ab613f8cc5eed52066031522486e5736f7dc"
+  },
+  "qualificationOrigins": {
+    "A_APPROVED": "VA03, VA09–VA10, VA14–VA16 and VA18–VA23; BR03–BR09; RR01–RR19. Permit a qualified joint range or conservative interior, require sector economics, impairment review and counterevidence, preserve exact market and entitlement and precedence.",
+    "B_NATIVE": "v1.1 binds model-specific qualified facts or estimates, scope, range or conservative value, verified market and adverse evidence. v1.2 binds core/selected material dependencies and an internally coherent material uncertainty set; cross-band can use supported INTERIOR. v2 binds as-of and retained operands; signed review independently checks coherence. No executable test can infer collateral recovery or certify economic coherence from free text. No extra restriction proven in this round.",
+    "C_OPERATING": "Existing WP5 skill now consolidates JQ01–JQ08 into the same procedure and uses existing proof fields. No new gate.",
+    "D_INTERPRETATION": "Completed arithmetic or a corroborated operand can qualify without an exact forecast; do not assume independence when models share funding, terminal economics or book. Unit tests exercise existing joint-contradiction and materiality gates.",
+    "E_ECONOMICS": "Material unknowns are whether the attainable, risk-adjusted funded spread preserves common book profitability and excess distributable capital; whether contraction and dilution jointly support a particular conservative return band; and which new credit loss remains after booked allowances and recurring provisions."
+  },
+  "sources": [
+    {
+      "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/MBB_WP5_ESTIMATION_PILOT/MBB_E01_E07_VALUATION_WORKPAPERS.json",
+      "sha256": "0530d60c71f6d0b6a207f42abe0ae96e4de74a21ca3a4272abb99362b5b7aa5d"
+    },
+    {
+      "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/MBB_WP5_TARGETED_RESOLUTION/MBB_WP5_TARGETED_ECONOMICS.json",
+      "sha256": "75606b7d2c115a9d0db13cb91ea3dcef060d309bb0f5a3d0b3ed5bad53dcceb5"
+    },
+    {
+      "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/MBB_WP5_UNIVERSAL_POLICY_VALIDATION/MBB_WP5_FORECAST_LIFECYCLE.json",
+      "sha256": "1c95f73b748b9d88416d4c18ff8bda1ca0aeb65b2b49f9a914d9ca6f8df848ed"
+    }
+  ]
+}

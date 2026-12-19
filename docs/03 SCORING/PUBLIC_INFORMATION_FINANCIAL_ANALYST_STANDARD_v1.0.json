@@ -1,0 +1,35 @@
+{
+  "id": "public-information-financial-analyst-v1.0",
+  "version": "1.0",
+  "status": "ISOLATED_RESEARCH_SUCCESSOR_PENDING_EXACT_CIO_ACCEPTANCE",
+  "rules": {
+    "PA01": "Use eligible public evidence and economically supported estimates. Research does not require internal audit assurance.",
+    "PA02": "Use latest eligible reporting with dated subsequent events and material sensitivities. Separate measured and modeled capital.",
+    "PA03": "Qualified coverage of mandatory disclosures plus reconciliation can support a research no-event inference. Empty, inaccessible or unverified archives cannot establish coverage.",
+    "PA04": "Identify the economic loss or cash-transfer mechanism and affirmative evidence of band reversal. Missing information alone does not force or disqualify a band.",
+    "PA05": "Monitor emerging risks separately. Preserve historical eligibility, verify continued applicability and keep confidence separate from points."
+  },
+  "order": [
+    "DETAILED",
+    "EXISTING_METHOD_A",
+    "EXISTING_REASONED",
+    "PUBLIC_INFORMATION_FALLBACK"
+  ],
+  "rubrics": {
+    "RG-RISK": {
+      "weight": 4,
+      "fallbackCeiling": 3
+    },
+    "CA-DIST": {
+      "weight": 1,
+      "fallbackCeiling": 1
+    }
+  },
+  "validatedSector": "BANK / ACB / 2026-11-30",
+  "futureNonBankMapping": "Use sector-equivalent latest liquidity, leverage, cash flow and deployment evidence before enabling another sector.",
+  "prospective": true,
+  "formalRiskPolicyChanged": false,
+  "publicationAuthority": false,
+  "preserveApprovedPredecessors": true,
+  "implementation": "src/domain/current-scoring/public-information-assessment.ts"
+}

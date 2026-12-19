@@ -1,0 +1,74 @@
+{
+  "contract": "vn30-vcb-native-research-bundle-candidate-v1",
+  "status": "RESEARCH_BUNDLE_READY_FORMAL_ADMISSION_PENDING",
+  "authorityEffect": "NONE",
+  "formalAdmissionGranted": false,
+  "scoringAuthorized": false,
+  "identity": {
+    "ticker": "VCB",
+    "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+    "exchange": "HOSE",
+    "sector": "BANK",
+    "cutoff": "2026-11-30",
+    "universeVersion": "vn30-20260803-lifecycle-20261130"
+  },
+  "financialReporting": {
+    "path": "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_FR_PLAN_RECEIPT.json",
+    "sha256": "5a94e68611198fbaf7843e81e72c383babc32c7a8c8ac1781274fdf7bb902ca",
+    "baseline": "FY2025",
+    "baselinePeriodEnd": "2025-12-31",
+    "checkpoints": [
+      "2026-03-27",
+      "2026-08-14",
+      "2026-11-02",
+      "2026-11-30"
+    ],
+    "status": "MIRROR_RECEIPT_QUALIFIED_RESEARCH_PLAN"
+  },
+  "retainedNativeInput": {
+    "path": "docs/fundamental-data-engine/scoring-dataset-acceptance/2026-10-30/b6-close-inputs-r1/native-inputs/VCB.json",
+    "sha256": "86334b070394d07d380f5b413a6ee74de46c37a3eac3784dfac1de4bdc135d51",
+    "artifactScope": "REVIEW_CANDIDATE",
+    "readyForScoring": false
+  },
+  "publicationReceipt": {
+    "path": "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_MIRROR_PUBLICATION_RECEIPT_AUTOMATED.json",
+    "sha256": "3cc80862072cb11c3971a9fd02826fd5ab3dd578ce97cb8ba9003af625cf83b0"
+  },
+  "bankResearch": {
+    "dfrPath": "docs/fundamental-data-engine/dfr-05/p2-3-b1-bank-07b94a51/issuers/VCB.json",
+    "gapsPath": "docs/fundamental-data-engine/dfr-05/p2-3-b1-bank-07b94a51/gaps/VCB.json",
+    "rubricsDeferred": 23,
+    "newScores": 0
+  },
+  "market": {
+    "provider": "CAFEF",
+    "field": "GiaDongCua",
+    "cutoff": "2026-11-30",
+    "rawClose": "49.7",
+    "adjustedPriceExcluded": true,
+    "path": "data/market-history/cafef/VCB.json",
+    "status": "RAW_RESEARCH_ONLY"
+  },
+  "executableReview": {
+    "textApproval": "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_REQUALIFICATION_TEXT_APPROVAL.json",
+    "replayTest": "tests/unit/vcb-requalification-replay.test.ts",
+    "replayPassed": 5,
+    "workingModules": [
+      "src/domain/current-scoring/research-effective-score.ts",
+      "src/domain/current-scoring/valuation-research-v20.ts",
+      "src/domain/current-scoring/valuation-research-v11.ts",
+      "src/domain/current-scoring/valuation-research-v12.ts"
+    ],
+    "ownerSignature": null,
+    "reviewerSignature": null,
+    "nativeRegistration": null
+  },
+  "limitations": [
+    "No retained native bundle is promoted to formal financial admission",
+    "No 23-rubric numeric score is present",
+    "No WR01 grant or operational executor is active",
+    "No cryptographic owner/reviewer authority is present",
+    "No formal admission, publication or production authority exists"
+  ]
+}

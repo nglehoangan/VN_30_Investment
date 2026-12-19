@@ -1,0 +1,76 @@
+
+ RUN  v5.0.0 /Users/nglehoangan/Documents/Working/VN_30_Investment
+
+ ❯ tests/integration/registry.test.ts (10 tests | 1 failed) 8665ms
+   ❯ actual SQLite methodology registry (10)
+     × migrates an empty DB with expected foundation/ledger tables and private permissions 836ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/registry.test.ts > actual SQLite methodology registry > migrates an empty DB with expected foundation/ledger tables and private permissions
+AssertionError: expected [ '_prisma_migrations', …(60) ] to deeply equal [ '_prisma_migrations', …(41) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,22 @@
+  [
+    "_prisma_migrations",
++   "acb_future_evidence",
++   "acb_future_evidence_event",
++   "acb_future_evidence_source",
++   "acb_reassessment_candidate",
++   "acb_research_closure",
+    "analytical_artifact",
+    "broker_observation",
+    "corporate_action_reference",
++   "current_financial_admission",
++   "current_financial_dataset",
++   "current_financial_enrichment",
++   "current_financial_fact",
++   "current_financial_raw",
++   "current_score_artifact",
++   "current_scoring_data_acceptance",
+    "data_initialization_acceptance",
+    "decision_artifact",
+    "dependency_object_identity",
+    "dependency_release",
+    "dividend_receipt_owner",
+@@ -27,18 +39,25 @@
+    "ledger_leg",
+    "ledger_transaction",
+    "marginal_allocation",
+    "market_boundary_decision_seal",
+    "market_boundary_dependency_head",
++   "market_boundary_ingest_link",
++   "market_boundary_ingest_quarantine",
++   "market_boundary_ingest_raw",
++   "market_boundary_ingest_receipt",
++   "market_boundary_ingest_revocation",
+    "market_boundary_ranking_publication",
+    "market_boundary_record",
+    "methodology_record",
+    "portfolio",
+    "portfolio_projection",
+    "production_dependency_publication",
+    "scoring_dataset_binding",
+    "security",
++   "source_admission_event",
++   "sqlite_sequence",
+    "workflow_audit",
+    "workflow_execution",
+    "workflow_proposal",
+    "workflow_review",
+  ]
+
+ ❯ tests/integration/registry.test.ts:17:37
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 18 passed (19)
+   Start at  08:15:31
+   Duration  17.18s (tests 93%, transform 4%, import 2%, setup 2%)
+

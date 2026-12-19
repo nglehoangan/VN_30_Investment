@@ -1,0 +1,964 @@
+{
+  "ticker": "ACB",
+  "sector": "BANK",
+  "date": "2026-12-01",
+  "economicCutoff": "2026-11-30",
+  "purpose": "COMPANY_ASSESSMENT_ONLY",
+  "fptFrozenStatus": "CLOSED",
+  "baseline": {
+    "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+    "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2"
+  },
+  "rubrics": [
+    {
+      "rubricId": "BQ-EQ",
+      "fptRubricId": "BQ-EQ",
+      "classification": "SAME_PROBLEM_BANK_ADAPTATION",
+      "analogousProblem": true,
+      "originalAndResolution": "Thiếu cầu nối vốn hoạt động/NOPAT do FTEL; FPT giữ 5 provisional theo review hiệu lực có ngày.",
+      "method": "BQ-EQ v1.2 + D19–D23",
+      "fptHistorical": 5,
+      "fptCurrent": null,
+      "fptEffective": 5,
+      "fptState": "PROVISIONAL",
+      "fptLimitations": [
+        "FY and 9M have different business scopes. Six-month selected capital cannot establish normalized annual economic returns.",
+        "No expiry date is supplied by the standing methodology for this annual evidence. Review is tied to authoritative annual information and material events."
+      ],
+      "fptPendingEvidence": "Comparable economic capital and recurring NOPAT across the FTEL perimeter.",
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/0"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-business-quality/v1.0/FPT_BUSINESS_QUALITY_RESULT.json",
+          "sha256": "345114091a8d6a282fa4ef078f0223d8bbc4cc3a428e2bb1274cf224803e4060"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-bq-eq/v1.2/FPT_BQ_EQ_V1_2_EFFECTIVE_RESULT.json",
+          "sha256": "7a82587d02a487e25282bbcb0d3acba0e3463c2dd68acd5ef72ab0e8fa9ec738"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_bq_successor.py",
+        "function": "prepare_assessment",
+        "line": 77,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "Thay ROIC/NOPAT bằng spread ROE–Ke đúng phạm vi BANK; không lấy điểm FTEL.",
+      "minimumResolution": "Tái tính spread, đối chiếu average equity và kiểm sự kiện trước khi xét carry."
+    },
+    {
+      "rubricId": "BQ-MOAT",
+      "fptRubricId": "BQ-MOAT",
+      "classification": "SOLUTION_EXISTS_NOT_EXECUTED",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT dùng hợp đồng lặp lại, dự án phức tạp và bằng chứng khách hàng tiếp tục chọn để xác nhận khác biệt dù chưa đo được retention toàn danh mục.",
+      "method": "BQ-MOAT v1.0",
+      "fptHistorical": 3,
+      "fptCurrent": 3,
+      "fptEffective": 3,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": [
+        "A single named long relationship does not establish portfolio-wide durability.",
+        "Award counts are cumulative and are not recognized revenue.",
+        "No verified relative cost leadership, widespread pricing power or telecom moat is claimed."
+      ],
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/1"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-business-quality/v1.0/FPT_BUSINESS_QUALITY_RESULT.json",
+          "sha256": "345114091a8d6a282fa4ef078f0223d8bbc4cc3a428e2bb1274cf224803e4060"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "src/domain/current-scoring/bq-moat-research.ts",
+        "function": "scoreCompetitiveAdvantage",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "Research BQ-MOAT cho phép proxy gắn với hành vi; BANK dùng usage, CASA bền hoặc khách hàng hoạt động cùng cohort.",
+      "minimumResolution": "Thử mức khác biệt quan sát được theo rubric hiện hành; kiểm phản chứng chi phí huy động và đối thủ."
+    },
+    {
+      "rubricId": "BQ-CASH",
+      "fptRubricId": "BQ-CASH",
+      "classification": "SAME_PROBLEM_BANK_ADAPTATION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT giữ 3 provisional khi thiếu cầu nối CFO và working capital sau FTEL.",
+      "method": "BQ-CASH v1.0",
+      "fptHistorical": 3,
+      "fptCurrent": null,
+      "fptEffective": 3,
+      "fptState": "PROVISIONAL",
+      "fptLimitations": [
+        "9M CFO weakness and six-month recovery do not establish persistent deterioration; comparable post-FTEL annual realizations and full NPAT normalization remain open."
+      ],
+      "fptPendingEvidence": "Matched-scope cash generation, conversion and opening working-capital bridge.",
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/2"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-business-quality/v1.0/FPT_BUSINESS_QUALITY_RESULT.json",
+          "sha256": "345114091a8d6a282fa4ef078f0223d8bbc4cc3a428e2bb1274cf224803e4060"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_bq_successor.py",
+        "function": "prepare_assessment",
+        "line": 77,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "Thay CFO conversion bằng thực thu lãi, chất lượng phí và dự phòng.",
+      "minimumResolution": "Ghép dòng lưu chuyển tiền và thuyết minh lãi theo phạm vi; kiểm suy giảm có làm mất hiệu lực trước khi carry."
+    },
+    {
+      "rubricId": "BQ-RES",
+      "fptRubricId": "BQ-RES",
+      "classification": "SAME_PROBLEM_BANK_ADAPTATION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT giữ 3 provisional do chưa chứng minh độ nhạy khách hàng và pricing sau FTEL.",
+      "method": "BQ-RES v1.0",
+      "fptHistorical": 3,
+      "fptCurrent": null,
+      "fptEffective": 3,
+      "fptState": "PROVISIONAL",
+      "fptLimitations": [
+        "Geographic and segment context cannot establish customer diversification or the post-transition pricing and simultaneous stress response."
+      ],
+      "fptPendingEvidence": "Post-FTEL exposure and stress mitigants, including AI and customer sensitivity.",
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/3"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-business-quality/v1.0/FPT_BUSINESS_QUALITY_RESULT.json",
+          "sha256": "345114091a8d6a282fa4ef078f0223d8bbc4cc3a428e2bb1274cf224803e4060"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_bq_successor.py",
+        "function": "prepare_assessment",
+        "line": 77,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK đo sức chịu sốc funding và credit; FH giữ riêng khả năng thanh khoản và vốn.",
+      "minimumResolution": "Dùng các cửa sổ funding/credit ngược chiều để challenge V4; review hiệu lực trước khi carry."
+    },
+    {
+      "rubricId": "FH-BS",
+      "fptRubricId": "FH-BS",
+      "classification": "SAME_PROBLEM_BANK_ADAPTATION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT giữ band trực tiếp nhờ tài sản, nợ và năng lực tài chính quan sát được; giới hạn nguồn bị hạn chế.",
+      "method": "WP2 v1.0",
+      "fptHistorical": 3,
+      "fptCurrent": 3,
+      "fptEffective": 3,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": [
+        "Book balances do not establish unrestricted resources, funding commitments or covenant clearance."
+      ],
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/4"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-financial-health/v1.0/FPT_FH_RESULT.json",
+          "sha256": "ac40b9159440b8fb14356330c8eb6883813f64e851b01fd3ccd1206617e70040"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_fh_analyst_risk.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK dùng vốn pháp định, RWA và chất lượng tín dụng.",
+      "minimumResolution": "Ánh xạ vốn H1 và asset quality Q3 theo từng ngày; ghi rõ độ trễ CAR, tránh nội suy CAR Q3."
+    },
+    {
+      "rubricId": "FH-LIQ",
+      "fptRubricId": "FH-LIQ",
+      "classification": "SOLUTION_EXISTS_NOT_EXECUTED",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT WP2 v1.2 chọn band 2 theo Method A với rủi ro tái cấp vốn và năng lực tài chính dù thiếu chi tiết nguồn cam kết.",
+      "method": "WP2 v1.2",
+      "fptHistorical": 2,
+      "fptCurrent": 2,
+      "fptEffective": 2,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": [
+        "Book balances do not establish unrestricted resources, funding commitments or covenant clearance."
+      ],
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/5"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-financial-health/analyst-risk-v1.2/FPT_FH_ANALYST_RISK_RESULT.json",
+          "sha256": "2f89613a4ed9cd0211a1308ace0c0a2dc5eaa484cc125fdab57de358f8d7bfea"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_fh_analyst_risk.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "Áp dụng thiết kế A/B cho BANK research; không áp công thức corporate cash/debt. PX01 không coi hạn mức là tiền sẵn có.",
+      "minimumResolution": "Thử Method A từ cấu trúc kỳ hạn và funding mix, kiểm thận trọng giá trị nguồn buộc phải loại."
+    },
+    {
+      "rubricId": "FH-STRESS",
+      "fptRubricId": "FH-STRESS",
+      "classification": "SOLUTION_EXISTS_NOT_EXECUTED",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT WP2 v1.2 dùng stress tính được và bằng chứng kinh tế để xác nhận band 2 theo Method A.",
+      "method": "WP2 v1.2",
+      "fptHistorical": 2,
+      "fptCurrent": 2,
+      "fptEffective": 2,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": [
+        "Book balances do not establish unrestricted resources, funding commitments or covenant clearance."
+      ],
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/6"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-financial-health/analyst-risk-v1.2/FPT_FH_ANALYST_RISK_RESULT.json",
+          "sha256": "2f89613a4ed9cd0211a1308ace0c0a2dc5eaa484cc125fdab57de358f8d7bfea"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_fh_analyst_risk.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK căng thẳng vốn pháp định, tín dụng, runoff và funding cost; không dùng industrial leverage.",
+      "minimumResolution": "Kết hợp D02/D03 trong khoảng stress cùng scope; kiểm có band nào đứng vững khi dịch floor và runoff."
+    },
+    {
+      "rubricId": "GQ-HIST",
+      "fptRubricId": "GQ-HIST",
+      "classification": "SAME_PROBLEM_BANK_ADAPTATION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT dùng lịch sử và tín hiệu hiện tại tách kỳ, không chain EPS qua FTEL.",
+      "method": "WP3 v1.0",
+      "fptHistorical": 3,
+      "fptCurrent": 3,
+      "fptEffective": 3,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": [
+        "9M FCF negative; cash conversion weak. Cannot chain EPS across FTEL. Restated net income includes associates."
+      ],
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/7"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-growth-quality/v1.0/FPT_GROWTH_RESULT.json",
+          "sha256": "0e8368ca4efffe66279d3665cda32a4f777501196b27230fdd6cfdda59d60248"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_gq_successor.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK chuẩn hóa credit cost và quyền cổ phần; giữ CAGR FY riêng với 9T.",
+      "minimumResolution": "Tính chuỗi 9T so sánh cùng cơ sở, rồi review hiệu lực lịch sử 2/5."
+    },
+    {
+      "rubricId": "GQ-FWD",
+      "fptRubricId": "GQ-FWD",
+      "classification": "SOLUTION_REQUIRES_APPROVAL",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT WP3 dùng các động lực triển khai/cầu và phản chứng về CFO, cạnh tranh và chi phí để chọn triển vọng có giới hạn.",
+      "method": "WP3 v1.0",
+      "fptHistorical": 3,
+      "fptCurrent": 3,
+      "fptEffective": 3,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": [
+        "Weak CFO, deterioration in collections, AI, competition, labor costs and incomplete downside funding evidence. Annual and interim project counts have different durations."
+      ],
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/8"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-growth-quality/v1.0/FPT_GROWTH_RESULT.json",
+          "sha256": "0e8368ca4efffe66279d3665cda32a4f777501196b27230fdd6cfdda59d60248"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_gq_successor.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK dùng cầu nối lợi nhuận-vốn. Route nghiên cứu hiện hành thử được; diễn giải BANK đang chờ duyệt nếu cần dùng.",
+      "minimumResolution": "Lập hai kịch bản đồng nhất, thử band hiện hành trước; trình đúng diễn giải nếu cần."
+    },
+    {
+      "rubricId": "GQ-INC",
+      "fptRubricId": "GQ-INC",
+      "classification": "SAME_PROBLEM_BANK_ADAPTATION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT không qualify incremental current do FTEL, giữ 2 provisional trên baseline hợp lệ.",
+      "method": "WP3 v1.0",
+      "fptHistorical": 2,
+      "fptCurrent": null,
+      "fptEffective": 2,
+      "fptState": "PROVISIONAL",
+      "fptLimitations": [
+        "Unresolved FTEL opening capital and normalized earnings. No invalidation of original FY observations."
+      ],
+      "fptPendingEvidence": "Comparable incremental capital and earnings across the changed scope.",
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/9"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-growth-quality/v1.0/FPT_GROWTH_RESULT.json",
+          "sha256": "0e8368ca4efffe66279d3665cda32a4f777501196b27230fdd6cfdda59d60248"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_gq_successor.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK dùng lợi nhuận trên vốn/RWA tăng thêm; không chuyển EBIT/invested capital.",
+      "minimumResolution": "Thử direct rồi PX02 hoặc BANK profile; kiểm mốc thay thế trước khi carry."
+    },
+    {
+      "rubricId": "IC-IND",
+      "fptRubricId": "IC-IND",
+      "classification": "SAME_PROBLEM_SAME_SOLUTION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT đối chiếu rào cản, sức ép từ khách hàng/nhân lực và nguồn cạnh tranh độc lập.",
+      "method": "WP4 v1.0",
+      "fptHistorical": 2,
+      "fptCurrent": 2,
+      "fptEffective": 2,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": [
+        "Supplier wage and client bargaining pressure matter, with no complete bargaining, cost, regulation or industry profitability series.",
+        "CMC verifies independent activity and competitive supply. One comparator does not establish industry-normal margins.",
+        "Gartner is contextual to the current window only."
+      ],
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/10"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-industry-competitive-position/v1.0/FPT_INDUSTRY_RESULT.json",
+          "sha256": "abe2d4db05e85cd7f496492cd8bc0dc6a8b0bb10d416977709bbcac90fcb8f91"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_ic_successor.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": false,
+      "bankApplicability": "Cùng cấu trúc đánh giá; operands là quy định, vốn và biên BANK.",
+      "minimumResolution": "Tái xác nhận phạm vi ngành, điều kiện cạnh tranh và không đếm lại với BQ."
+    },
+    {
+      "rubricId": "IC-POS",
+      "fptRubricId": "IC-POS",
+      "classification": "SOLUTION_EXISTS_NOT_EXECUTED",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT dùng evidence vị thế và tiếp cận khách hàng có giới hạn; comparator CMC không tự xác định market share.",
+      "method": "WP4 v1.0",
+      "fptHistorical": 2,
+      "fptCurrent": 2,
+      "fptEffective": 2,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": [
+        "CMC period, segment, and group elimination conventions differ. One selected comparator gives scale only. Independent cost and distribution efficiency unavailable.",
+        "Airbus is shared with BQ-MOAT/GQ-FWD for distinct claims. Customer access is not proof of retention. FY PBT and 9M operating results are separate signals."
+      ],
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/11"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-industry-competitive-position/v1.0/FPT_INDUSTRY_RESULT.json",
+          "sha256": "abe2d4db05e85cd7f496492cd8bc0dc6a8b0bb10d416977709bbcac90fcb8f91"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_ic_successor.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "Áp Direct → PX03 → capability có giới hạn; kiểm riêng từ moat.",
+      "minimumResolution": "Ghép một nhóm peer/segment đồng nhất; nếu PX03 không đạt, thử capability theo WP4."
+    },
+    {
+      "rubricId": "IC-CYCLE",
+      "fptRubricId": "IC-CYCLE",
+      "classification": "SAME_PROBLEM_SAME_SOLUTION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT đánh giá mixed cycle có phản chứng và giữ bất định về chu kỳ rộng.",
+      "method": "WP4 v1.0",
+      "fptHistorical": 1,
+      "fptCurrent": 1,
+      "fptEffective": 1,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": [
+        "No global IT cycle phase, normalized forward asymmetry or formal survivability established.",
+        "Current weak group conversion and negative FCF cannot all be attributed to international IT or FTEL."
+      ],
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/12"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-industry-competitive-position/v1.0/FPT_INDUSTRY_RESULT.json",
+          "sha256": "abe2d4db05e85cd7f496492cd8bc0dc6a8b0bb10d416977709bbcac90fcb8f91"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_ic_successor.py",
+        "function": "prepare_assessment",
+        "line": 30,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": false,
+      "bankApplicability": "Cùng nguyên tắc; ACB dùng NIM, credit migration và funding.",
+      "minimumResolution": "Rà diễn biến sau Q3, challenge tác động quý tới; tránh carry profile chu kỳ đã cũ."
+    },
+    {
+      "rubricId": "VAL-PRIMARY",
+      "fptRubricId": "VAL-PRIMARY",
+      "classification": "SOLUTION_REQUIRES_APPROVAL",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT WP5 v2.0 đóng băng dữ liệu và challenge mô hình do analyst lập, chọn 4 sau review.",
+      "method": "WP5 v2.0",
+      "fptHistorical": 2,
+      "fptCurrent": 4,
+      "fptEffective": 4,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": null,
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/13"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-valuation-forward-return/v2.0/FPT_VALUATION_RESULT.json",
+          "sha256": "630413964902d6fcc04dbcface85b14f5c29d505ad7a4d2916d1a3c3bafc6471"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_analyst_valuation_successor.py",
+        "function": "execute",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK thay DCF công nghiệp bằng residual income/justified P/B. Diễn giải BANK về chọn representative band chưa duyệt nếu cần.",
+      "minimumResolution": "Hoàn tất D05 và thử dải ROE/Ke tránh chọn điểm tùy ý; trình diễn giải nếu kết luận phụ thuộc nó."
+    },
+    {
+      "rubricId": "VAL-RET",
+      "fptRubricId": "VAL-RET",
+      "classification": "SAME_PROBLEM_BANK_ADAPTATION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT xác nhận zero dưới ngưỡng bằng shareholder-return route và challenge, không suy từ N/R.",
+      "method": "WP5 v2.0",
+      "fptHistorical": 0,
+      "fptCurrent": 0,
+      "fptEffective": 0,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": null,
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/14"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-valuation-forward-return/v2.0/FPT_VALUATION_RESULT.json",
+          "sha256": "630413964902d6fcc04dbcface85b14f5c29d505ad7a4d2916d1a3c3bafc6471"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_analyst_valuation_successor.py",
+        "function": "execute",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK dùng khả năng chia và terminal P/B; kiểm contraction và no-rerating.",
+      "minimumResolution": "Qualify giá và cả tập kịch bản; chỉ chọn zero nếu conclusion đứng vững."
+    },
+    {
+      "rubricId": "VAL-MOS",
+      "fptRubricId": "VAL-MOS",
+      "classification": "SAME_PROBLEM_BANK_ADAPTATION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT WP5 dùng valuation bảo thủ và impairment độc lập; giữ tách khỏi IRR.",
+      "method": "WP5 v2.0",
+      "fptHistorical": 0,
+      "fptCurrent": 1,
+      "fptEffective": 1,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": null,
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/15"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-valuation-forward-return/v2.0/FPT_VALUATION_RESULT.json",
+          "sha256": "630413964902d6fcc04dbcface85b14f5c29d505ad7a4d2916d1a3c3bafc6471"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_analyst_valuation_successor.py",
+        "function": "execute",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK thử shocks tài sản, vốn và tăng vốn pha loãng.",
+      "minimumResolution": "Xác nhận D05 rồi lập conservative value độc lập; nếu robust xét lại band zero."
+    },
+    {
+      "rubricId": "RG-GOV",
+      "fptRubricId": "RG-GOV",
+      "classification": "GENUINE_UNRESOLVED_EVIDENCE_GAP",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT WP6 Method A chấm bằng chứng quản trị công khai có giới hạn và tránh khẳng định fair terms.",
+      "method": "WP6 v1.0",
+      "fptHistorical": 3,
+      "fptCurrent": 3,
+      "fptEffective": 3,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": null,
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/16"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-risk-governance/v1.0/FPT_RISK_GOVERNANCE_RESULT.json",
+          "sha256": "96365e5e0df21e070d9bc809dd8e6b55f93cc9d0011764365c76736f61cc4c3f"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_risk_governance_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK có cùng route nghiên cứu; nút thắt ACBI cụ thể vẫn có thể đổi band.",
+      "minimumResolution": "Thử kết luận thủ tục có giới hạn trước; giữ N/R nếu chưa phân biệt band sau challenge."
+    },
+    {
+      "rubricId": "RG-RISK",
+      "fptRubricId": "RG-RISK",
+      "classification": "GENUINE_UNRESOLVED_EVIDENCE_GAP",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT WP6 loại credit kiểm soát cũ và hạ current residual từ 2 xuống 1 sau challenge.",
+      "method": "WP6 v1.0",
+      "fptHistorical": 2,
+      "fptCurrent": 1,
+      "fptEffective": 1,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": null,
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/17"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-risk-governance/v1.0/FPT_RISK_GOVERNANCE_RESULT.json",
+          "sha256": "96365e5e0df21e070d9bc809dd8e6b55f93cc9d0011764365c76736f61cc4c3f"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_risk_governance_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "Giống nguyên tắc residual; không suy exposure hoặc formal Risk Policy từ band nghiên cứu.",
+      "minimumResolution": "Dùng D06 xác định biên rủi ro độc lập; giữ N/R khi quy mô đủ đổi band."
+    },
+    {
+      "rubricId": "RG-UNC",
+      "fptRubricId": "RG-UNC",
+      "classification": "SAME_PROBLEM_BANK_ADAPTATION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT xác nhận zero qua độ phân tán giá trị và cash conversion với lineage WP5.",
+      "method": "WP6 v1.0",
+      "fptHistorical": 0,
+      "fptCurrent": 0,
+      "fptEffective": 0,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": null,
+      "fptPendingEvidence": null,
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/18"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-risk-governance/v1.0/FPT_RISK_GOVERNANCE_RESULT.json",
+          "sha256": "96365e5e0df21e070d9bc809dd8e6b55f93cc9d0011764365c76736f61cc4c3f"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_risk_governance_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK dùng phân tán ROE/Ke, credit cost và payout.",
+      "minimumResolution": "Reconcile một lần sau WP5; zero phải dựa trên độ phân tán có căn cứ."
+    },
+    {
+      "rubricId": "CA-REINV",
+      "fptRubricId": "CA-REINV",
+      "classification": "SOLUTION_EXISTS_NOT_EXECUTED",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT REJ chấp nhận portfolio outcome có giới hạn, giữ 1 provisional theo FY2025 khi current trực tiếp N/R.",
+      "method": "REJ v1.0",
+      "fptHistorical": 1,
+      "fptCurrent": null,
+      "fptEffective": 1,
+      "fptState": "PROVISIONAL",
+      "fptLimitations": "No project IRR required. Missing matched-scope realised capital and operating trend is consequential at portfolio level.",
+      "fptPendingEvidence": "Post-FTEL comparable portfolio deployment and operating or cash response.",
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/19"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-capital-allocation/rej-v1.0/ANALYST_ASSESSMENT.json",
+          "sha256": "9abe9fdc1e5643bba7371674fc5d56b8bd301455502e74ba80c8f6ea79102561"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-capital-allocation/rej-v1.0/REASONABLENESS_REVIEW.json",
+          "sha256": "f9d8cb65c2fb748ae4898f071a7193cbdaaff0d916d5f9ab3213dffcc8626ba1"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-capital-allocation/rej-v1.0/APPLICABILITY_REVIEW.json",
+          "sha256": "450ba278d8f13fa54724544ae81021464bbb84430071feb7321091a31b3fa43f"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_capital_allocation_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "REJ nghiên cứu áp dụng theo scope; exact subsidiary IRR hoặc LNST đủ mọi đơn vị không phải điều kiện cứng của band 1.",
+      "minimumResolution": "Tách FY2025 và 2026; challenge liên kết vốn–triển khai–outcome trước khi xét band 1 hoặc provisional."
+    },
+    {
+      "rubricId": "CA-DIST",
+      "fptRubricId": "CA-DIST",
+      "classification": "SAME_PROBLEM_BANK_ADAPTATION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT giữ 1 provisional từ H1 parent cash với dated subsequent-event review.",
+      "method": "WP7 v1.1",
+      "fptHistorical": 1,
+      "fptCurrent": null,
+      "fptEffective": 1,
+      "fptState": "PROVISIONAL",
+      "fptLimitations": "H1 incorporates the FTEL transition and remains a valid bounded parent assessment. Current applicability is unresolved rather than invalidated. Retain as provisional research.",
+      "fptPendingEvidence": "Subsequent parent distributions, funding bridge and material event effects.",
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/20"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-capital-allocation/v1.1/FPT_CAPITAL_ALLOCATION_RESULT.json",
+          "sha256": "3df1ede308a8106f120076e61910ebf1a50a45dca9e85b7475c87d0091138037"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_capital_allocation_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK cần đệm phân phối và vốn pháp định, tách chi tiền khỏi cổ tức cổ phiếu.",
+      "minimumResolution": "Rà sự kiện sau H1 và ghép cash/capital scope, chỉ carry khi đủ điều kiện."
+    },
+    {
+      "rubricId": "CA-DIL",
+      "fptRubricId": "CA-DIL",
+      "classification": "SAME_PROBLEM_BANK_ADAPTATION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT REJ dùng economics, safeguards, recurrence và scale; 1 REJ có nghĩa riêng.",
+      "method": "REJ v1.0",
+      "fptHistorical": null,
+      "fptCurrent": 1,
+      "fptEffective": 1,
+      "fptState": "CONFIRMED_CURRENT",
+      "fptLimitations": "No intrinsic-value or net-cost finding. Historical gross screens and recent FCF weakness keep confidence conservative; group workforce outcomes give no quantified ESOP benefit or peer benchmark.",
+      "fptPendingEvidence": "Approximately 5,332-share KPI reconciliation remains unexplained; event value, fees/net cash and incremental benefits remain unverified.",
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/21"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-capital-allocation/rej-v1.0/ANALYST_ASSESSMENT.json",
+          "sha256": "9abe9fdc1e5643bba7371674fc5d56b8bd301455502e74ba80c8f6ea79102561"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-capital-allocation/rej-v1.0/REASONABLENESS_REVIEW.json",
+          "sha256": "f9d8cb65c2fb748ae4898f071a7193cbdaaff0d916d5f9ab3213dffcc8626ba1"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-capital-allocation/rej-v1.0/APPLICABILITY_REVIEW.json",
+          "sha256": "450ba278d8f13fa54724544ae81021464bbb84430071feb7321091a31b3fa43f"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_capital_allocation_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "Ưu tiên detailed/PX05; REJ nghiên cứu không tương đương V4 maximum.",
+      "minimumResolution": "Rà cửa sổ tháng 11 và chỉ dựng transfer nếu có non-pro-rata, giữ riêng semantics."
+    },
+    {
+      "rubricId": "CA-PSV",
+      "fptRubricId": "CA-PSV",
+      "classification": "SAME_PROBLEM_BANK_ADAPTATION",
+      "analogousProblem": true,
+      "originalAndResolution": "FPT giữ 1 provisional FY2025 với phân tích trên cơ sở quyền và giới hạn cập nhật.",
+      "method": "WP7 v1.1",
+      "fptHistorical": 1,
+      "fptCurrent": null,
+      "fptEffective": 1,
+      "fptState": "PROVISIONAL",
+      "fptLimitations": "FY compounding remains a qualified historical result. Current scope is pending, no evidence confirms invalidation. Retain FY as provisional research.",
+      "fptPendingEvidence": "Matched-scope recurring per-share owner earnings and cash post-FTEL.",
+      "acceptedEvidence": {
+        "path": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/FPT_REJ_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "3ebf908b44107a9b38fe01642f56eb7e3305f7ace5f2083348ffabf8fecb40a2",
+        "pointer": "/rubrics/22"
+      },
+      "categoryEvidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-capital-allocation/v1.1/FPT_CAPITAL_ALLOCATION_RESULT.json",
+          "sha256": "3df1ede308a8106f120076e61910ebf1a50a45dca9e85b7475c87d0091138037"
+        }
+      ],
+      "reusableSkill": "skills/vn30-incremental-scoring/SKILL.md",
+      "implementation": {
+        "path": "tools/scoring/vn30_capital_allocation_successor.py",
+        "function": "prepare_assessment",
+        "line": 32,
+        "execution": "FPT_REFERENCE_ONLY_ACB_RUBRIC_NOT_RUN"
+      },
+      "equivalentResearchRouteAvailable": true,
+      "equivalentSuccessorExecution": "NOT_EXECUTED",
+      "approvedForBank": "RESEARCH_PRINCIPLES_SUBJECT_TO_BANK_ROUTE_QUALIFICATION",
+      "approvedForBankFormalRelease": false,
+      "bankSpecificAdaptationRequired": true,
+      "bankApplicability": "BANK đánh giá per-share value qua EPS, BVPS, ROE, phí tín dụng và phân phối.",
+      "minimumResolution": "Challenge mốc FY2022 và credit cycle trước khi xét giữ zero lịch sử."
+    }
+  ]
+}

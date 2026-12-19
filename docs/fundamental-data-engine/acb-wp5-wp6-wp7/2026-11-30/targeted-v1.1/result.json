@@ -1,0 +1,2067 @@
+{
+  "bounded": {
+    "id": "VAL-RET",
+    "points": 2,
+    "validity": "CONFIRMED_CURRENT",
+    "basis": "RECALCULATED_AT_CUTOFF",
+    "reviewCutoff": "2026-11-30",
+    "financialPeriod": "2026-09-30",
+    "confidence": {
+      "dimensions": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rationale": "Retained financial anchors with analyst market-multiple and prudential assumptions",
+      "total": 6
+    },
+    "routeQualification": {
+      "route": "A",
+      "methodology": "wp5-bounded-irr-v1.2.0",
+      "model": "VAL-RET",
+      "researchOnly": true,
+      "synthetic": false,
+      "marketDate": "2026-11-30",
+      "shareBasis": "Ordinary shares, existing holder entitlement",
+      "boundedReturnStatus": "SENSITIVITY_ONLY_RANGE"
+    },
+    "routes": {
+      "B": {
+        "model": "UNAVAILABLE_DETAILED_RETURN",
+        "method": "UNAVAILABLE",
+        "points": null,
+        "band": null,
+        "valueRange": null,
+        "conservativeValue": null,
+        "proposal": null,
+        "gaps": [
+          "ASSUMPTION_UNQUALIFIED:normalized_eps",
+          "ASSUMPTION_UNQUALIFIED:growth",
+          "ASSUMPTION_UNQUALIFIED:dilution",
+          "ASSUMPTION_UNQUALIFIED:exit_pe",
+          "ASSUMPTION_UNQUALIFIED:payout",
+          "SECTOR_OR_MODEL_SCOPE_UNQUALIFIED",
+          "COUNTEREVIDENCE_BLOCKS",
+          "QUALIFIED_RETURN_SCENARIOS_REQUIRED",
+          "NO_ANALYST_BAND_PROPOSED"
+        ],
+        "irr": null,
+        "downside": null,
+        "noRerating": null,
+        "mos": null,
+        "unconstrainedReturnBand": null,
+        "ceiling": 8,
+        "adverseVeto": null
+      },
+      "A": {
+        "model": "VAL-RET",
+        "method": "RESIDUAL_INCOME",
+        "points": 2,
+        "band": "8% to below 12%",
+        "valueRange": [
+          6596.14685123456,
+          16101.534918788326,
+          27517.45508391802
+        ],
+        "conservativeValue": 6596.14685123456,
+        "proposal": {
+          "points": 2,
+          "rationale": "Five-year terminal equity proceeds with zero credited distributions using normalized earnings growth.",
+          "band": "8% to below 12%",
+          "basisPrice": 19600,
+          "basisShares": 5804421957,
+          "higher": "The conservative case and capital sensitivity preclude credit for favorable outcomes.",
+          "lower": "Recognize the independently modeled representative cash economics where supported.",
+          "strongerEvidence": false
+        },
+        "gaps": [],
+        "irr": 0.08287904152500325,
+        "downside": -0.08000894062603664,
+        "noRerating": 0.06446624302886728,
+        "mos": -1.971431722495928,
+        "unconstrainedReturnBand": "8% to below 12%",
+        "ceiling": 6,
+        "adverseVeto": null
+      }
+    },
+    "boundedReturn": {
+      "qualification": "SENSITIVITY_ONLY_RANGE",
+      "paths": [
+        {
+          "id": "Bear",
+          "role": "LOWER",
+          "years": [
+            {
+              "growth": 0.03186953619389077,
+              "dilution": 0
+            },
+            {
+              "growth": 0.03186953619389077,
+              "dilution": 0
+            },
+            {
+              "growth": 0.03186953619389077,
+              "dilution": 0
+            },
+            {
+              "growth": 0.03186953619389077,
+              "dilution": 0
+            },
+            {
+              "growth": 0.03186953619389077,
+              "dilution": 0
+            }
+          ],
+          "multipleFactor": 0.5633704701595448,
+          "equivalentDps": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "terminalFactor": 1,
+          "irr": -0.08000894062603658
+        },
+        {
+          "id": "Base",
+          "role": "INTERIOR",
+          "years": [
+            {
+              "growth": 0.06446624302886739,
+              "dilution": 0
+            },
+            {
+              "growth": 0.06446624302886739,
+              "dilution": 0
+            },
+            {
+              "growth": 0.06446624302886739,
+              "dilution": 0
+            },
+            {
+              "growth": 0.06446624302886739,
+              "dilution": 0
+            },
+            {
+              "growth": 0.06446624302886739,
+              "dilution": 0
+            }
+          ],
+          "multipleFactor": 1.0895327131871428,
+          "equivalentDps": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "terminalFactor": 1,
+          "irr": 0.08287904152500314
+        },
+        {
+          "id": "Bull",
+          "role": "UPPER",
+          "years": [
+            {
+              "growth": 0.09778863024728146,
+              "dilution": 0
+            },
+            {
+              "growth": 0.09778863024728146,
+              "dilution": 0
+            },
+            {
+              "growth": 0.09778863024728146,
+              "dilution": 0
+            },
+            {
+              "growth": 0.09778863024728146,
+              "dilution": 0
+            },
+            {
+              "growth": 0.09778863024728146,
+              "dilution": 0
+            }
+          ],
+          "multipleFactor": 1.5772850888610188,
+          "equivalentDps": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "terminalFactor": 1,
+          "irr": 0.20254342474989762
+        },
+        {
+          "id": "No rerating",
+          "role": "INTERIOR",
+          "years": [
+            {
+              "growth": 0.06446624302886739,
+              "dilution": 0
+            },
+            {
+              "growth": 0.06446624302886739,
+              "dilution": 0
+            },
+            {
+              "growth": 0.06446624302886739,
+              "dilution": 0
+            },
+            {
+              "growth": 0.06446624302886739,
+              "dilution": 0
+            },
+            {
+              "growth": 0.06446624302886739,
+              "dilution": 0
+            }
+          ],
+          "multipleFactor": 1,
+          "equivalentDps": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "terminalFactor": 1,
+          "irr": 0.06446624302886739
+        }
+      ],
+      "sensitivityRange": [
+        -0.08000894062603658,
+        0.20254342474989762
+      ],
+      "coveredBands": [
+        "Below 8%",
+        "8% to below 12%",
+        "12% to below 15%",
+        "15% to below 18%",
+        "18% to below 22%"
+      ],
+      "qualifiedRange": null,
+      "qualifiedBase": null,
+      "proposal": null,
+      "gaps": [
+        "BOUNDED_DEPENDENCY_UNQUALIFIED:funding_downside",
+        "ECONOMIC_UNCERTAINTY_SET_UNQUALIFIED",
+        "NO_DEFENSIBLE_RETURN_CONCLUSION",
+        "NO_ANALYST_BAND_PROPOSED"
+      ],
+      "adverseVeto": null
+    }
+  },
+  "negativeControl": [
+    "MATERIAL_COMMON_DEPENDENCY_ADVERSE_VETO",
+    "BOUNDED_DEPENDENCY_UNQUALIFIED:funding_downside",
+    "MATERIAL_COMMON_DEPENDENCY_ADVERSE_VETO",
+    "ECONOMIC_UNCERTAINTY_SET_UNQUALIFIED",
+    "NO_DEFENSIBLE_RETURN_CONCLUSION",
+    "NO_ANALYST_BAND_PROPOSED"
+  ],
+  "historical": {
+    "risk": {
+      "id": "RG-RISK",
+      "points": null,
+      "policyEscalationRequired": false,
+      "reviewCutoff": "2026-10-19",
+      "validity": "N/R",
+      "basis": null,
+      "confidence": null,
+      "findings": [],
+      "routeQualification": {
+        "route": null,
+        "researchOnly": true,
+        "synthetic": false,
+        "freeze": "54f47b4ef659bb0cd38af697b2bd7c7337b116f86d67aa2870234bef68572bee",
+        "proposal": "423aecadcebca83ed28d5d4cac4b4b4c8efaba3df2a187c0767a1ce584056f78",
+        "disposition": "ACCEPTED_WITH_LIMITATIONS",
+        "researchResidualRisk": null,
+        "formalResidualRisk": "NOT_RATED",
+        "limits": "Test a controlled-risk candidate; neither material loss nor effective mitigation inferred."
+      },
+      "routes": {
+        "A": {
+          "gaps": [
+            "RESIDUAL_CONTROL_EFFECTIVENESS_UNQUALIFIED"
+          ],
+          "model": {
+            "route": "A",
+            "points": 2,
+            "band": "ELEVATED_CONTROLLED",
+            "topics": {
+              "residual_risks": [
+                "parentRPT",
+                "annualControls",
+                "operations"
+              ],
+              "mitigation": [
+                "parentRPT",
+                "annualControls",
+                "operations"
+              ],
+              "distinct_channels": [
+                "parentRPT",
+                "annualControls",
+                "operations"
+              ]
+            },
+            "rationale": "Test the controlled-risk class using reported aggregate exposures and the documented control mechanism.",
+            "counterevidence": "Related balances and board approval do not bound contract-level pricing or actual safeguard operation.",
+            "limits": "Separate FH credit and liquidity consequences.",
+            "higher": "Transaction-specific control results or tighter independently supported uncertainty would be needed.",
+            "lower": "Retained affirmative reporting and performance evidence does not establish a severe failure.",
+            "confidence": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "confidenceRationale": "Dated public sources and explicit limits on implementation or forecast evidence",
+            "materialContradiction": false,
+            "researchStatus": "ELEVATED_CONTROLLED",
+            "channels": [
+              {
+                "id": "CONFLICT_PRICING",
+                "exposure": "ACB common shareholders",
+                "trigger": "Non-arm’s-length related-party terms",
+                "transmission": "Pricing or fee transfer to counterparty",
+                "loss": "Direct conflict-linked transfer distinct from credit and funding modeled in FH",
+                "owner": "RG-RISK",
+                "priorTreatment": "FH models credit and funding only; governance disclosure credited under RG-GOV",
+                "consequenceType": "RELATED_PARTY_VALUE_TRANSFER",
+                "control": {
+                  "stage": "IMPLEMENTED",
+                  "refs": [
+                    "annualControls"
+                  ],
+                  "through": "2026-10-19",
+                  "detail": "Parent note documents the three-lines framework and periodic processes",
+                  "effectiveness": "Transaction-specific testing, overrides and outcomes unverified"
+                },
+                "remaining": "Gross and net exposure, terms and realized control results unverified",
+                "severity": "Unbounded by retained terms",
+                "plausibility": "Plausible channel; no loss event asserted",
+                "horizon": "During transaction and renewal",
+                "materiality": "Could change residual classification",
+                "counterevidence": "Approval and disclosure exist",
+                "distinct": true,
+                "refs": [
+                  "parentRPT",
+                  "annualControls",
+                  "operations"
+                ],
+                "conclusion": "Do not infer effectiveness",
+                "reviewerDisposition": "Track exact exposure and safeguards"
+              },
+              {
+                "id": "SERVICE_DISRUPTION",
+                "exposure": "Digital banking operations and customer relationships",
+                "trigger": "Material interruption or compromise of a critical service",
+                "transmission": "Outage, unauthorized access or recovery failure interrupts service and raises remediation cost",
+                "loss": "Operational disruption and recovery expense",
+                "owner": "RG-RISK",
+                "priorTreatment": "BQ channel activity covers franchise behavior; no duplicate credit or funding loss",
+                "consequenceType": "OPERATIONAL_SERVICE_LOSS",
+                "control": {
+                  "stage": "IMPLEMENTED",
+                  "refs": [
+                    "operations"
+                  ],
+                  "through": "2025-12-31",
+                  "detail": "Security monitoring, testing and recovery exercises reported in the FY2025 annual report",
+                  "effectiveness": "Loss history, exercise results and cutoff effectiveness unquantified"
+                },
+                "remaining": "Residual outage and recovery exposure not quantified",
+                "severity": "Potentially material",
+                "plausibility": "Active digital dependency; no material event inferred",
+                "horizon": "Operating and recovery window",
+                "materiality": "Could affect customer continuity and produce direct costs",
+                "counterevidence": "Issuer disclosed implemented testing and monitoring",
+                "distinct": true,
+                "refs": [
+                  "operations"
+                ],
+                "conclusion": "Keep in residual risk register without assigning a separate score",
+                "reviewerDisposition": "Implemented controls support monitoring; insufficient evidence for outcome credit"
+              }
+            ]
+          },
+          "points": null
+        },
+        "B": {
+          "gaps": [
+            "DETAILED_ROUTE_REQUIRES_DIRECT_EVIDENCE",
+            "RESIDUAL_CONTROL_EFFECTIVENESS_UNQUALIFIED"
+          ],
+          "model": {
+            "route": "B",
+            "points": 2,
+            "band": "ELEVATED_CONTROLLED",
+            "topics": {
+              "residual_risks": [
+                "parentRPT",
+                "annualControls",
+                "operations"
+              ],
+              "mitigation": [
+                "parentRPT",
+                "annualControls",
+                "operations"
+              ],
+              "distinct_channels": [
+                "parentRPT",
+                "annualControls",
+                "operations"
+              ]
+            },
+            "rationale": "Test the controlled-risk class using reported aggregate exposures and the documented control mechanism.",
+            "counterevidence": "Related balances and board approval do not bound contract-level pricing or actual safeguard operation.",
+            "limits": "Separate FH credit and liquidity consequences.",
+            "higher": "Transaction-specific control results or tighter independently supported uncertainty would be needed.",
+            "lower": "Retained affirmative reporting and performance evidence does not establish a severe failure.",
+            "confidence": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "confidenceRationale": "Dated public sources and explicit limits on implementation or forecast evidence",
+            "materialContradiction": false,
+            "researchStatus": "ELEVATED_CONTROLLED",
+            "channels": [
+              {
+                "id": "CONFLICT_PRICING",
+                "exposure": "ACB common shareholders",
+                "trigger": "Non-arm’s-length related-party terms",
+                "transmission": "Pricing or fee transfer to counterparty",
+                "loss": "Direct conflict-linked transfer distinct from credit and funding modeled in FH",
+                "owner": "RG-RISK",
+                "priorTreatment": "FH models credit and funding only; governance disclosure credited under RG-GOV",
+                "consequenceType": "RELATED_PARTY_VALUE_TRANSFER",
+                "control": {
+                  "stage": "IMPLEMENTED",
+                  "refs": [
+                    "annualControls"
+                  ],
+                  "through": "2026-10-19",
+                  "detail": "Parent note documents the three-lines framework and periodic processes",
+                  "effectiveness": "Transaction-specific testing, overrides and outcomes unverified"
+                },
+                "remaining": "Gross and net exposure, terms and realized control results unverified",
+                "severity": "Unbounded by retained terms",
+                "plausibility": "Plausible channel; no loss event asserted",
+                "horizon": "During transaction and renewal",
+                "materiality": "Could change residual classification",
+                "counterevidence": "Approval and disclosure exist",
+                "distinct": true,
+                "refs": [
+                  "parentRPT",
+                  "annualControls",
+                  "operations"
+                ],
+                "conclusion": "Do not infer effectiveness",
+                "reviewerDisposition": "Track exact exposure and safeguards"
+              },
+              {
+                "id": "SERVICE_DISRUPTION",
+                "exposure": "Digital banking operations and customer relationships",
+                "trigger": "Material interruption or compromise of a critical service",
+                "transmission": "Outage, unauthorized access or recovery failure interrupts service and raises remediation cost",
+                "loss": "Operational disruption and recovery expense",
+                "owner": "RG-RISK",
+                "priorTreatment": "BQ channel activity covers franchise behavior; no duplicate credit or funding loss",
+                "consequenceType": "OPERATIONAL_SERVICE_LOSS",
+                "control": {
+                  "stage": "IMPLEMENTED",
+                  "refs": [
+                    "operations"
+                  ],
+                  "through": "2025-12-31",
+                  "detail": "Security monitoring, testing and recovery exercises reported in the FY2025 annual report",
+                  "effectiveness": "Loss history, exercise results and cutoff effectiveness unquantified"
+                },
+                "remaining": "Residual outage and recovery exposure not quantified",
+                "severity": "Potentially material",
+                "plausibility": "Active digital dependency; no material event inferred",
+                "horizon": "Operating and recovery window",
+                "materiality": "Could affect customer continuity and produce direct costs",
+                "counterevidence": "Issuer disclosed implemented testing and monitoring",
+                "distinct": true,
+                "refs": [
+                  "operations"
+                ],
+                "conclusion": "Keep in residual risk register without assigning a separate score",
+                "reviewerDisposition": "Implemented controls support monitoring; insufficient evidence for outcome credit"
+              }
+            ],
+            "detailedRefs": []
+          },
+          "points": null
+        }
+      }
+    },
+    "dist": {
+      "id": "CA-DIST",
+      "points": 0,
+      "reviewCutoff": "2026-10-19",
+      "validity": "CONFIRMED_CURRENT",
+      "basis": "CURRENT_DIRECT_RESEARCH",
+      "confidence": {
+        "dimensions": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "total": 6
+      },
+      "routeQualification": {
+        "route": "A",
+        "researchOnly": true,
+        "synthetic": false,
+        "freeze": "54f47b4ef659bb0cd38af697b2bd7c7337b116f86d67aa2870234bef68572bee",
+        "proposal": "9148a612e35480989b481cfa58bd19008363b16959790536e825a03047c1e78f",
+        "disposition": "ACCEPTED_WITH_LIMITATIONS",
+        "limitation": "FY2025 distribution discipline only; no inference of future dividend capacity."
+      },
+      "routes": {
+        "B": {
+          "model": {
+            "route": "B",
+            "points": null,
+            "band": null,
+            "topics": {
+              "retention": [
+                "parentCash",
+                "parentCapital"
+              ],
+              "distribution": [
+                "parentCash",
+                "parentShares"
+              ],
+              "buyback_valuation": [
+                "parentShares",
+                "parentCash"
+              ],
+              "resilience": [
+                "parentCapital",
+                "parentCash"
+              ]
+            },
+            "rationale": "No direct matched-date parent prudential distribution decision and after-distribution capacity record",
+            "counterevidence": "Cash dividends actually paid and standalone regulatory capital remained above the historical 8% reference at FY end.",
+            "limitation": "FY2025 distribution discipline only; no inference of future dividend capacity.",
+            "reopening": "Direct payment reconciliation, dated prudential distribution bridge or material treasury activity",
+            "confidence": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "overlapResolved": true,
+            "criteria": {
+              "parentCash": true,
+              "paidVsAnnounced": true,
+              "retentionEconomics": true,
+              "buybackDisposition": true,
+              "resilience": false
+            }
+          },
+          "points": null,
+          "gaps": [
+            "NO_DEFENSIBLE_BAND",
+            "resilience"
+          ]
+        },
+        "PROXY": {
+          "points": null,
+          "gaps": [
+            "NO_EVIDENCED_CANDIDATE"
+          ],
+          "model": null
+        },
+        "A": {
+          "model": {
+            "route": "A",
+            "points": 0,
+            "band": "Evidence does not demonstrate disciplined distribution",
+            "topics": {
+              "retention": [
+                "parentCash",
+                "parentCapital"
+              ],
+              "distribution": [
+                "parentCash",
+                "parentShares"
+              ],
+              "buyback_valuation": [
+                "parentShares",
+                "parentCash"
+              ],
+              "resilience": [
+                "parentCapital",
+                "parentCash"
+              ]
+            },
+            "rationale": "Observed cash payout, capital deployment and audited no-buyback rollforward support assessment, while weakening incremental productivity and lack of demonstrated return advantage for retained capital support the lower band.",
+            "counterevidence": "Cash dividends actually paid and standalone regulatory capital remained above the historical 8% reference at FY end.",
+            "limitation": "FY2025 distribution discipline only; no inference of future dividend capacity.",
+            "reopening": "Direct payment reconciliation, dated prudential distribution bridge or material treasury activity",
+            "confidence": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "overlapResolved": true,
+            "criteria": {
+              "parentCash": true,
+              "paidVsAnnounced": true,
+              "retentionEconomics": true,
+              "buybackDisposition": true,
+              "resilience": true
+            }
+          },
+          "points": 0,
+          "gaps": []
+        }
+      }
+    }
+  },
+  "current": {
+    "risk": {
+      "id": "RG-RISK",
+      "points": null,
+      "policyEscalationRequired": false,
+      "reviewCutoff": "2026-11-30",
+      "validity": "N/R",
+      "basis": null,
+      "confidence": null,
+      "findings": [],
+      "routeQualification": {
+        "route": null,
+        "researchOnly": true,
+        "synthetic": false,
+        "freeze": "06a385329c1e5ebca5618c69562d5c1dfda4f9c4fab150e53219eeada4965a78",
+        "proposal": "0161356b149da2e716f6648e40e18bd7b5322c0ca9978024499c1f5ae636d6c5",
+        "disposition": "ACCEPTED_WITH_LIMITATIONS",
+        "researchResidualRisk": null,
+        "formalResidualRisk": "NOT_RATED",
+        "limits": "Test a controlled-risk candidate; neither material loss nor effective mitigation inferred."
+      },
+      "routes": {
+        "A": {
+          "gaps": [
+            "RESIDUAL_CONTROL_EFFECTIVENESS_UNQUALIFIED"
+          ],
+          "model": {
+            "route": "A",
+            "points": 2,
+            "band": "ELEVATED_CONTROLLED",
+            "topics": {
+              "residual_risks": [
+                "parentRPT",
+                "approval",
+                "supervision",
+                "annualControls",
+                "operations",
+                "q3Parent"
+              ],
+              "mitigation": [
+                "parentRPT",
+                "approval",
+                "supervision",
+                "annualControls",
+                "operations",
+                "q3Parent"
+              ],
+              "distinct_channels": [
+                "parentRPT",
+                "approval",
+                "supervision",
+                "annualControls",
+                "operations",
+                "q3Parent"
+              ]
+            },
+            "rationale": "Test the controlled-risk class using reported aggregate exposures and the documented control mechanism.",
+            "counterevidence": "Related balances and board approval do not bound contract-level pricing or actual safeguard operation.",
+            "limits": "Separate FH credit and liquidity consequences.",
+            "higher": "Transaction-specific control results or tighter independently supported uncertainty would be needed.",
+            "lower": "Retained affirmative reporting and performance evidence does not establish a severe failure.",
+            "confidence": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "confidenceRationale": "Dated public sources and explicit limits on implementation or forecast evidence",
+            "materialContradiction": false,
+            "researchStatus": "ELEVATED_CONTROLLED",
+            "channels": [
+              {
+                "id": "CONFLICT_PRICING",
+                "exposure": "ACB common shareholders",
+                "trigger": "Non-arm’s-length related-party terms",
+                "transmission": "Pricing or fee transfer to counterparty",
+                "loss": "Direct conflict-linked transfer distinct from credit and funding modeled in FH",
+                "owner": "RG-RISK",
+                "priorTreatment": "FH models credit and funding only; governance disclosure credited under RG-GOV",
+                "consequenceType": "RELATED_PARTY_VALUE_TRANSFER",
+                "control": {
+                  "stage": "IMPLEMENTED",
+                  "refs": [
+                    "approval",
+                    "supervision"
+                  ],
+                  "through": "2026-11-30",
+                  "detail": "Board authorization and general supervisory activity documented",
+                  "effectiveness": "Transaction-specific testing, overrides and outcomes unverified"
+                },
+                "remaining": "Gross and net exposure, terms and realized control results unverified",
+                "severity": "Unbounded by retained terms",
+                "plausibility": "Plausible channel; no loss event asserted",
+                "horizon": "During transaction and renewal",
+                "materiality": "Could change residual classification",
+                "counterevidence": "Approval and disclosure exist",
+                "distinct": true,
+                "refs": [
+                  "parentRPT",
+                  "approval",
+                  "supervision",
+                  "annualControls",
+                  "operations",
+                  "q3Parent"
+                ],
+                "conclusion": "Do not infer effectiveness",
+                "reviewerDisposition": "Track exact exposure and safeguards"
+              },
+              {
+                "id": "SERVICE_DISRUPTION",
+                "exposure": "Digital banking operations and customer relationships",
+                "trigger": "Material interruption or compromise of a critical service",
+                "transmission": "Outage, unauthorized access or recovery failure interrupts service and raises remediation cost",
+                "loss": "Operational disruption and recovery expense",
+                "owner": "RG-RISK",
+                "priorTreatment": "BQ channel activity covers franchise behavior; no duplicate credit or funding loss",
+                "consequenceType": "OPERATIONAL_SERVICE_LOSS",
+                "control": {
+                  "stage": "IMPLEMENTED",
+                  "refs": [
+                    "operations"
+                  ],
+                  "through": "2025-12-31",
+                  "detail": "Security monitoring, testing and recovery exercises reported in the FY2025 annual report",
+                  "effectiveness": "Loss history, exercise results and cutoff effectiveness unquantified"
+                },
+                "remaining": "Residual outage and recovery exposure not quantified",
+                "severity": "Potentially material",
+                "plausibility": "Active digital dependency; no material event inferred",
+                "horizon": "Operating and recovery window",
+                "materiality": "Could affect customer continuity and produce direct costs",
+                "counterevidence": "Issuer disclosed implemented testing and monitoring",
+                "distinct": true,
+                "refs": [
+                  "operations"
+                ],
+                "conclusion": "Keep in residual risk register without assigning a separate score",
+                "reviewerDisposition": "Implemented controls support monitoring; insufficient evidence for outcome credit"
+              }
+            ]
+          },
+          "points": null
+        },
+        "B": {
+          "gaps": [
+            "DETAILED_ROUTE_REQUIRES_DIRECT_EVIDENCE",
+            "RESIDUAL_CONTROL_EFFECTIVENESS_UNQUALIFIED"
+          ],
+          "model": {
+            "route": "B",
+            "points": 2,
+            "band": "ELEVATED_CONTROLLED",
+            "topics": {
+              "residual_risks": [
+                "parentRPT",
+                "approval",
+                "supervision",
+                "annualControls",
+                "operations",
+                "q3Parent"
+              ],
+              "mitigation": [
+                "parentRPT",
+                "approval",
+                "supervision",
+                "annualControls",
+                "operations",
+                "q3Parent"
+              ],
+              "distinct_channels": [
+                "parentRPT",
+                "approval",
+                "supervision",
+                "annualControls",
+                "operations",
+                "q3Parent"
+              ]
+            },
+            "rationale": "Test the controlled-risk class using reported aggregate exposures and the documented control mechanism.",
+            "counterevidence": "Related balances and board approval do not bound contract-level pricing or actual safeguard operation.",
+            "limits": "Separate FH credit and liquidity consequences.",
+            "higher": "Transaction-specific control results or tighter independently supported uncertainty would be needed.",
+            "lower": "Retained affirmative reporting and performance evidence does not establish a severe failure.",
+            "confidence": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "confidenceRationale": "Dated public sources and explicit limits on implementation or forecast evidence",
+            "materialContradiction": false,
+            "researchStatus": "ELEVATED_CONTROLLED",
+            "channels": [
+              {
+                "id": "CONFLICT_PRICING",
+                "exposure": "ACB common shareholders",
+                "trigger": "Non-arm’s-length related-party terms",
+                "transmission": "Pricing or fee transfer to counterparty",
+                "loss": "Direct conflict-linked transfer distinct from credit and funding modeled in FH",
+                "owner": "RG-RISK",
+                "priorTreatment": "FH models credit and funding only; governance disclosure credited under RG-GOV",
+                "consequenceType": "RELATED_PARTY_VALUE_TRANSFER",
+                "control": {
+                  "stage": "IMPLEMENTED",
+                  "refs": [
+                    "approval",
+                    "supervision"
+                  ],
+                  "through": "2026-11-30",
+                  "detail": "Board authorization and general supervisory activity documented",
+                  "effectiveness": "Transaction-specific testing, overrides and outcomes unverified"
+                },
+                "remaining": "Gross and net exposure, terms and realized control results unverified",
+                "severity": "Unbounded by retained terms",
+                "plausibility": "Plausible channel; no loss event asserted",
+                "horizon": "During transaction and renewal",
+                "materiality": "Could change residual classification",
+                "counterevidence": "Approval and disclosure exist",
+                "distinct": true,
+                "refs": [
+                  "parentRPT",
+                  "approval",
+                  "supervision",
+                  "annualControls",
+                  "operations",
+                  "q3Parent"
+                ],
+                "conclusion": "Do not infer effectiveness",
+                "reviewerDisposition": "Track exact exposure and safeguards"
+              },
+              {
+                "id": "SERVICE_DISRUPTION",
+                "exposure": "Digital banking operations and customer relationships",
+                "trigger": "Material interruption or compromise of a critical service",
+                "transmission": "Outage, unauthorized access or recovery failure interrupts service and raises remediation cost",
+                "loss": "Operational disruption and recovery expense",
+                "owner": "RG-RISK",
+                "priorTreatment": "BQ channel activity covers franchise behavior; no duplicate credit or funding loss",
+                "consequenceType": "OPERATIONAL_SERVICE_LOSS",
+                "control": {
+                  "stage": "IMPLEMENTED",
+                  "refs": [
+                    "operations"
+                  ],
+                  "through": "2025-12-31",
+                  "detail": "Security monitoring, testing and recovery exercises reported in the FY2025 annual report",
+                  "effectiveness": "Loss history, exercise results and cutoff effectiveness unquantified"
+                },
+                "remaining": "Residual outage and recovery exposure not quantified",
+                "severity": "Potentially material",
+                "plausibility": "Active digital dependency; no material event inferred",
+                "horizon": "Operating and recovery window",
+                "materiality": "Could affect customer continuity and produce direct costs",
+                "counterevidence": "Issuer disclosed implemented testing and monitoring",
+                "distinct": true,
+                "refs": [
+                  "operations"
+                ],
+                "conclusion": "Keep in residual risk register without assigning a separate score",
+                "reviewerDisposition": "Implemented controls support monitoring; insufficient evidence for outcome credit"
+              }
+            ],
+            "detailedRefs": []
+          },
+          "points": null
+        }
+      }
+    },
+    "dist": {
+      "id": "CA-DIST",
+      "points": null,
+      "reviewCutoff": "2026-11-30",
+      "validity": "N/R",
+      "basis": null,
+      "confidence": {
+        "dimensions": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "total": 6
+      },
+      "routeQualification": {
+        "route": null,
+        "researchOnly": true,
+        "synthetic": false,
+        "freeze": "06a385329c1e5ebca5618c69562d5c1dfda4f9c4fab150e53219eeada4965a78",
+        "proposal": "48f4b4d9eb91c1b2bcc3c318e1d76bb71ee34fb2dad37288fbb487e5e248c384",
+        "disposition": "REJECTED",
+        "limitation": "October–November treasury movements and the cutoff parent prudential operating and distribution evidence remain incomplete. Material 2026 payout, lower capital headroom and changed allocation prevent automatic FY2025 carry."
+      },
+      "routes": {
+        "B": {
+          "model": {
+            "route": "B",
+            "points": null,
+            "band": null,
+            "topics": {
+              "retention": [
+                "parentCash",
+                "parentCapital"
+              ],
+              "distribution": [
+                "parentCash",
+                "parentShares"
+              ],
+              "buyback_valuation": [
+                "parentShares",
+                "reviewedActions"
+              ],
+              "resilience": [
+                "parentCapital",
+                "parentCash"
+              ]
+            },
+            "rationale": "No direct matched-date parent prudential distribution decision and after-distribution capacity record",
+            "counterevidence": "Observed payout and preserved H1 regulatory capital support a bounded historical comparison; current capital sensitivities can cross a planning buffer.",
+            "limitation": "October–November treasury movements and the cutoff parent prudential operating and distribution evidence remain incomplete. Material 2026 payout, lower capital headroom and changed allocation prevent automatic FY2025 carry.",
+            "reopening": "Direct payment reconciliation, dated prudential distribution bridge or material treasury activity",
+            "confidence": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "overlapResolved": true,
+            "criteria": {
+              "parentCash": true,
+              "paidVsAnnounced": true,
+              "retentionEconomics": true,
+              "buybackDisposition": false,
+              "resilience": false
+            }
+          },
+          "points": null,
+          "gaps": [
+            "NO_DEFENSIBLE_BAND",
+            "buybackDisposition",
+            "resilience"
+          ]
+        },
+        "PROXY": {
+          "points": null,
+          "gaps": [
+            "NO_EVIDENCED_CANDIDATE"
+          ],
+          "model": null
+        },
+        "A": {
+          "model": {
+            "route": "A",
+            "points": null,
+            "band": null,
+            "topics": {
+              "retention": [
+                "parentCash",
+                "parentCapital"
+              ],
+              "distribution": [
+                "parentCash",
+                "parentShares"
+              ],
+              "buyback_valuation": [
+                "parentShares",
+                "reviewedActions"
+              ],
+              "resilience": [
+                "parentCapital",
+                "parentCash"
+              ]
+            },
+            "rationale": "Cash and entitlement are mapped through Q3. H1 and Q3 statements bound treasury activity within their populations. October–November treasury coverage and the dated prudential decision bridge remain open.",
+            "counterevidence": "Observed payout and preserved H1 regulatory capital support a bounded historical comparison; current capital sensitivities can cross a planning buffer.",
+            "limitation": "October–November treasury movements and the cutoff parent prudential operating and distribution evidence remain incomplete. Material 2026 payout, lower capital headroom and changed allocation prevent automatic FY2025 carry.",
+            "reopening": "Direct payment reconciliation, dated prudential distribution bridge or material treasury activity",
+            "confidence": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "overlapResolved": true,
+            "criteria": {
+              "parentCash": true,
+              "paidVsAnnounced": true,
+              "retentionEconomics": true,
+              "buybackDisposition": false,
+              "resilience": false
+            }
+          },
+          "points": null,
+          "gaps": [
+            "NO_DEFENSIBLE_BAND",
+            "buybackDisposition",
+            "resilience"
+          ]
+        }
+      }
+    }
+  },
+  "effective": {
+    "risk": {
+      "id": "RG-RISK",
+      "points": null,
+      "policyEscalationRequired": false,
+      "reviewCutoff": "2026-11-30",
+      "validity": "N/R",
+      "basis": null,
+      "confidence": null,
+      "findings": [],
+      "routeQualification": {
+        "route": null,
+        "researchOnly": true,
+        "synthetic": false,
+        "freeze": "06a385329c1e5ebca5618c69562d5c1dfda4f9c4fab150e53219eeada4965a78",
+        "proposal": "0161356b149da2e716f6648e40e18bd7b5322c0ca9978024499c1f5ae636d6c5",
+        "disposition": "ACCEPTED_WITH_LIMITATIONS",
+        "researchResidualRisk": null,
+        "formalResidualRisk": "NOT_RATED",
+        "limits": "Test a controlled-risk candidate; neither material loss nor effective mitigation inferred."
+      },
+      "routes": {
+        "A": {
+          "gaps": [
+            "RESIDUAL_CONTROL_EFFECTIVENESS_UNQUALIFIED"
+          ],
+          "model": {
+            "route": "A",
+            "points": 2,
+            "band": "ELEVATED_CONTROLLED",
+            "topics": {
+              "residual_risks": [
+                "parentRPT",
+                "approval",
+                "supervision",
+                "annualControls",
+                "operations",
+                "q3Parent"
+              ],
+              "mitigation": [
+                "parentRPT",
+                "approval",
+                "supervision",
+                "annualControls",
+                "operations",
+                "q3Parent"
+              ],
+              "distinct_channels": [
+                "parentRPT",
+                "approval",
+                "supervision",
+                "annualControls",
+                "operations",
+                "q3Parent"
+              ]
+            },
+            "rationale": "Test the controlled-risk class using reported aggregate exposures and the documented control mechanism.",
+            "counterevidence": "Related balances and board approval do not bound contract-level pricing or actual safeguard operation.",
+            "limits": "Separate FH credit and liquidity consequences.",
+            "higher": "Transaction-specific control results or tighter independently supported uncertainty would be needed.",
+            "lower": "Retained affirmative reporting and performance evidence does not establish a severe failure.",
+            "confidence": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "confidenceRationale": "Dated public sources and explicit limits on implementation or forecast evidence",
+            "materialContradiction": false,
+            "researchStatus": "ELEVATED_CONTROLLED",
+            "channels": [
+              {
+                "id": "CONFLICT_PRICING",
+                "exposure": "ACB common shareholders",
+                "trigger": "Non-arm’s-length related-party terms",
+                "transmission": "Pricing or fee transfer to counterparty",
+                "loss": "Direct conflict-linked transfer distinct from credit and funding modeled in FH",
+                "owner": "RG-RISK",
+                "priorTreatment": "FH models credit and funding only; governance disclosure credited under RG-GOV",
+                "consequenceType": "RELATED_PARTY_VALUE_TRANSFER",
+                "control": {
+                  "stage": "IMPLEMENTED",
+                  "refs": [
+                    "approval",
+                    "supervision"
+                  ],
+                  "through": "2026-11-30",
+                  "detail": "Board authorization and general supervisory activity documented",
+                  "effectiveness": "Transaction-specific testing, overrides and outcomes unverified"
+                },
+                "remaining": "Gross and net exposure, terms and realized control results unverified",
+                "severity": "Unbounded by retained terms",
+                "plausibility": "Plausible channel; no loss event asserted",
+                "horizon": "During transaction and renewal",
+                "materiality": "Could change residual classification",
+                "counterevidence": "Approval and disclosure exist",
+                "distinct": true,
+                "refs": [
+                  "parentRPT",
+                  "approval",
+                  "supervision",
+                  "annualControls",
+                  "operations",
+                  "q3Parent"
+                ],
+                "conclusion": "Do not infer effectiveness",
+                "reviewerDisposition": "Track exact exposure and safeguards"
+              },
+              {
+                "id": "SERVICE_DISRUPTION",
+                "exposure": "Digital banking operations and customer relationships",
+                "trigger": "Material interruption or compromise of a critical service",
+                "transmission": "Outage, unauthorized access or recovery failure interrupts service and raises remediation cost",
+                "loss": "Operational disruption and recovery expense",
+                "owner": "RG-RISK",
+                "priorTreatment": "BQ channel activity covers franchise behavior; no duplicate credit or funding loss",
+                "consequenceType": "OPERATIONAL_SERVICE_LOSS",
+                "control": {
+                  "stage": "IMPLEMENTED",
+                  "refs": [
+                    "operations"
+                  ],
+                  "through": "2025-12-31",
+                  "detail": "Security monitoring, testing and recovery exercises reported in the FY2025 annual report",
+                  "effectiveness": "Loss history, exercise results and cutoff effectiveness unquantified"
+                },
+                "remaining": "Residual outage and recovery exposure not quantified",
+                "severity": "Potentially material",
+                "plausibility": "Active digital dependency; no material event inferred",
+                "horizon": "Operating and recovery window",
+                "materiality": "Could affect customer continuity and produce direct costs",
+                "counterevidence": "Issuer disclosed implemented testing and monitoring",
+                "distinct": true,
+                "refs": [
+                  "operations"
+                ],
+                "conclusion": "Keep in residual risk register without assigning a separate score",
+                "reviewerDisposition": "Implemented controls support monitoring; insufficient evidence for outcome credit"
+              }
+            ]
+          },
+          "points": null
+        },
+        "B": {
+          "gaps": [
+            "DETAILED_ROUTE_REQUIRES_DIRECT_EVIDENCE",
+            "RESIDUAL_CONTROL_EFFECTIVENESS_UNQUALIFIED"
+          ],
+          "model": {
+            "route": "B",
+            "points": 2,
+            "band": "ELEVATED_CONTROLLED",
+            "topics": {
+              "residual_risks": [
+                "parentRPT",
+                "approval",
+                "supervision",
+                "annualControls",
+                "operations",
+                "q3Parent"
+              ],
+              "mitigation": [
+                "parentRPT",
+                "approval",
+                "supervision",
+                "annualControls",
+                "operations",
+                "q3Parent"
+              ],
+              "distinct_channels": [
+                "parentRPT",
+                "approval",
+                "supervision",
+                "annualControls",
+                "operations",
+                "q3Parent"
+              ]
+            },
+            "rationale": "Test the controlled-risk class using reported aggregate exposures and the documented control mechanism.",
+            "counterevidence": "Related balances and board approval do not bound contract-level pricing or actual safeguard operation.",
+            "limits": "Separate FH credit and liquidity consequences.",
+            "higher": "Transaction-specific control results or tighter independently supported uncertainty would be needed.",
+            "lower": "Retained affirmative reporting and performance evidence does not establish a severe failure.",
+            "confidence": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "confidenceRationale": "Dated public sources and explicit limits on implementation or forecast evidence",
+            "materialContradiction": false,
+            "researchStatus": "ELEVATED_CONTROLLED",
+            "channels": [
+              {
+                "id": "CONFLICT_PRICING",
+                "exposure": "ACB common shareholders",
+                "trigger": "Non-arm’s-length related-party terms",
+                "transmission": "Pricing or fee transfer to counterparty",
+                "loss": "Direct conflict-linked transfer distinct from credit and funding modeled in FH",
+                "owner": "RG-RISK",
+                "priorTreatment": "FH models credit and funding only; governance disclosure credited under RG-GOV",
+                "consequenceType": "RELATED_PARTY_VALUE_TRANSFER",
+                "control": {
+                  "stage": "IMPLEMENTED",
+                  "refs": [
+                    "approval",
+                    "supervision"
+                  ],
+                  "through": "2026-11-30",
+                  "detail": "Board authorization and general supervisory activity documented",
+                  "effectiveness": "Transaction-specific testing, overrides and outcomes unverified"
+                },
+                "remaining": "Gross and net exposure, terms and realized control results unverified",
+                "severity": "Unbounded by retained terms",
+                "plausibility": "Plausible channel; no loss event asserted",
+                "horizon": "During transaction and renewal",
+                "materiality": "Could change residual classification",
+                "counterevidence": "Approval and disclosure exist",
+                "distinct": true,
+                "refs": [
+                  "parentRPT",
+                  "approval",
+                  "supervision",
+                  "annualControls",
+                  "operations",
+                  "q3Parent"
+                ],
+                "conclusion": "Do not infer effectiveness",
+                "reviewerDisposition": "Track exact exposure and safeguards"
+              },
+              {
+                "id": "SERVICE_DISRUPTION",
+                "exposure": "Digital banking operations and customer relationships",
+                "trigger": "Material interruption or compromise of a critical service",
+                "transmission": "Outage, unauthorized access or recovery failure interrupts service and raises remediation cost",
+                "loss": "Operational disruption and recovery expense",
+                "owner": "RG-RISK",
+                "priorTreatment": "BQ channel activity covers franchise behavior; no duplicate credit or funding loss",
+                "consequenceType": "OPERATIONAL_SERVICE_LOSS",
+                "control": {
+                  "stage": "IMPLEMENTED",
+                  "refs": [
+                    "operations"
+                  ],
+                  "through": "2025-12-31",
+                  "detail": "Security monitoring, testing and recovery exercises reported in the FY2025 annual report",
+                  "effectiveness": "Loss history, exercise results and cutoff effectiveness unquantified"
+                },
+                "remaining": "Residual outage and recovery exposure not quantified",
+                "severity": "Potentially material",
+                "plausibility": "Active digital dependency; no material event inferred",
+                "horizon": "Operating and recovery window",
+                "materiality": "Could affect customer continuity and produce direct costs",
+                "counterevidence": "Issuer disclosed implemented testing and monitoring",
+                "distinct": true,
+                "refs": [
+                  "operations"
+                ],
+                "conclusion": "Keep in residual risk register without assigning a separate score",
+                "reviewerDisposition": "Implemented controls support monitoring; insufficient evidence for outcome credit"
+              }
+            ],
+            "detailedRefs": []
+          },
+          "points": null
+        }
+      },
+      "currentReassessmentPoints": null,
+      "historicalAssessmentPoints": null,
+      "underlyingAssessmentCutoff": null,
+      "lifecycle": "CURRENT_N/R",
+      "carry": null
+    },
+    "dist": {
+      "id": "CA-DIST",
+      "points": null,
+      "reviewCutoff": "2026-11-30",
+      "validity": "N/R",
+      "basis": null,
+      "confidence": {
+        "dimensions": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "total": 6
+      },
+      "routeQualification": {
+        "route": null,
+        "researchOnly": true,
+        "synthetic": false,
+        "freeze": "06a385329c1e5ebca5618c69562d5c1dfda4f9c4fab150e53219eeada4965a78",
+        "proposal": "48f4b4d9eb91c1b2bcc3c318e1d76bb71ee34fb2dad37288fbb487e5e248c384",
+        "disposition": "REJECTED",
+        "limitation": "October–November treasury movements and the cutoff parent prudential operating and distribution evidence remain incomplete. Material 2026 payout, lower capital headroom and changed allocation prevent automatic FY2025 carry."
+      },
+      "routes": {
+        "B": {
+          "model": {
+            "route": "B",
+            "points": null,
+            "band": null,
+            "topics": {
+              "retention": [
+                "parentCash",
+                "parentCapital"
+              ],
+              "distribution": [
+                "parentCash",
+                "parentShares"
+              ],
+              "buyback_valuation": [
+                "parentShares",
+                "reviewedActions"
+              ],
+              "resilience": [
+                "parentCapital",
+                "parentCash"
+              ]
+            },
+            "rationale": "No direct matched-date parent prudential distribution decision and after-distribution capacity record",
+            "counterevidence": "Observed payout and preserved H1 regulatory capital support a bounded historical comparison; current capital sensitivities can cross a planning buffer.",
+            "limitation": "October–November treasury movements and the cutoff parent prudential operating and distribution evidence remain incomplete. Material 2026 payout, lower capital headroom and changed allocation prevent automatic FY2025 carry.",
+            "reopening": "Direct payment reconciliation, dated prudential distribution bridge or material treasury activity",
+            "confidence": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "overlapResolved": true,
+            "criteria": {
+              "parentCash": true,
+              "paidVsAnnounced": true,
+              "retentionEconomics": true,
+              "buybackDisposition": false,
+              "resilience": false
+            }
+          },
+          "points": null,
+          "gaps": [
+            "NO_DEFENSIBLE_BAND",
+            "buybackDisposition",
+            "resilience"
+          ]
+        },
+        "PROXY": {
+          "points": null,
+          "gaps": [
+            "NO_EVIDENCED_CANDIDATE"
+          ],
+          "model": null
+        },
+        "A": {
+          "model": {
+            "route": "A",
+            "points": null,
+            "band": null,
+            "topics": {
+              "retention": [
+                "parentCash",
+                "parentCapital"
+              ],
+              "distribution": [
+                "parentCash",
+                "parentShares"
+              ],
+              "buyback_valuation": [
+                "parentShares",
+                "reviewedActions"
+              ],
+              "resilience": [
+                "parentCapital",
+                "parentCash"
+              ]
+            },
+            "rationale": "Cash and entitlement are mapped through Q3. H1 and Q3 statements bound treasury activity within their populations. October–November treasury coverage and the dated prudential decision bridge remain open.",
+            "counterevidence": "Observed payout and preserved H1 regulatory capital support a bounded historical comparison; current capital sensitivities can cross a planning buffer.",
+            "limitation": "October–November treasury movements and the cutoff parent prudential operating and distribution evidence remain incomplete. Material 2026 payout, lower capital headroom and changed allocation prevent automatic FY2025 carry.",
+            "reopening": "Direct payment reconciliation, dated prudential distribution bridge or material treasury activity",
+            "confidence": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "overlapResolved": true,
+            "criteria": {
+              "parentCash": true,
+              "paidVsAnnounced": true,
+              "retentionEconomics": true,
+              "buybackDisposition": false,
+              "resilience": false
+            }
+          },
+          "points": null,
+          "gaps": [
+            "NO_DEFENSIBLE_BAND",
+            "buybackDisposition",
+            "resilience"
+          ]
+        }
+      },
+      "underlyingAssessmentCutoff": null,
+      "historicalAssessmentPoints": 0,
+      "currentReassessmentPoints": null,
+      "inheritance": null
+    }
+  },
+  "retainedEight": [
+    {
+      "id": "VAL-PRIMARY",
+      "historical": null,
+      "current": 2,
+      "effective": 2,
+      "validity": "CONFIRMED_CURRENT",
+      "confidence": 6,
+      "route": "A",
+      "methodology": "wp5-value-investing-analysis-v2.0.0"
+    },
+    {
+      "id": "VAL-RET",
+      "historical": null,
+      "current": 2,
+      "effective": 2,
+      "validity": "CONFIRMED_CURRENT",
+      "confidence": 6,
+      "route": "A",
+      "methodology": "wp5-value-investing-analysis-v2.0.0"
+    },
+    {
+      "id": "VAL-MOS",
+      "historical": null,
+      "current": 0,
+      "effective": 0,
+      "validity": "CONFIRMED_CURRENT",
+      "confidence": 6,
+      "route": "A",
+      "methodology": "wp5-value-investing-analysis-v2.0.0"
+    },
+    {
+      "id": "RG-GOV",
+      "historical": 2,
+      "current": 2,
+      "effective": 2,
+      "validity": "CONFIRMED_CURRENT",
+      "confidence": 6,
+      "route": "A",
+      "methodology": null
+    },
+    {
+      "id": "RG-UNC",
+      "historical": null,
+      "current": 0,
+      "effective": 0,
+      "validity": "CONFIRMED_CURRENT",
+      "confidence": 6,
+      "route": "A",
+      "methodology": null
+    },
+    {
+      "id": "CA-REINV",
+      "historical": 1,
+      "current": null,
+      "effective": 1,
+      "validity": "PROVISIONAL",
+      "confidence": 6,
+      "route": "A",
+      "methodology": "reasoned-economic-judgment-v1.0"
+    },
+    {
+      "id": "CA-DIL",
+      "historical": 1,
+      "current": 1,
+      "effective": 1,
+      "validity": "CONFIRMED_CURRENT",
+      "confidence": 6,
+      "route": "A",
+      "methodology": "reasoned-economic-judgment-v1.0"
+    },
+    {
+      "id": "CA-PSV",
+      "historical": 0,
+      "current": 0,
+      "effective": 0,
+      "validity": "CONFIRMED_CURRENT",
+      "confidence": 6,
+      "route": "A",
+      "methodology": null
+    }
+  ],
+  "retainedPredecessors": [
+    {
+      "score": {
+        "id": "BQ-MOAT",
+        "points": 3,
+        "validity": "PROVISIONAL",
+        "basis": "LATEST_VALID_HISTORICAL_ASSESSMENT",
+        "financialPeriod": "2025-12-31",
+        "latestValidPoints": 3,
+        "currentReassessmentPoints": null,
+        "currentConfirmedPoints": null,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "MATERIAL_REVIEW_PENDING",
+        "confidence": {
+          "dimensions": [
+            2,
+            0,
+            2,
+            1,
+            1
+          ],
+          "rationale": "Dated FY and current public inputs are traceable; current channel behavior is not established and counterevidence is bounded to its observed channel.",
+          "total": 6
+        },
+        "materialDependencies": [
+          {
+            "topic": "activities",
+            "status": "MATERIAL_IMPACT_UNRESOLVED",
+            "refs": [
+              "q3",
+              "recap"
+            ],
+            "impact": "No comparable 2026 evidence of repeated transacting or product uptake attributable to ACB ONE; continuation of initiatives does not settle current band."
+          }
+        ],
+        "reassessmentTriggers": [
+          "FY2026 annual or earlier issuer 9M/Q4 digital disclosure using FY2025 definitions",
+          "Evidence of material channel erosion, switching, or loss of product capability",
+          "Peer-normalized multi-period usage or fund-cost evidence"
+        ],
+        "limitations": [
+          "No independent bank-wide retention, cohort churn, switching cost or unit-cost evidence.",
+          "Q3 consolidated funding and credit outcomes are corroboration or counterevidence only."
+        ],
+        "certificationGaps": [
+          "MATERIAL_IMPACT_BLOCKS_INHERITANCE",
+          "AFFIRMATIVE_SUPPORT_REQUIRED"
+        ],
+        "foundationFinancialPeriod": "2025-12-31"
+      },
+      "source": {
+        "path": "docs/fundamental-data-engine/acb-bq-moat/2026-11-30/ACB_BQ_MOAT_APPROVED_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "427c9c2e46645ec59160c7746c1e3ae73712ff8f0689f22ff2ea217f1d8ce134"
+      }
+    },
+    {
+      "score": {
+        "points": 3,
+        "validity": "CONFIRMED_CURRENT",
+        "basis": "REAFFIRMED",
+        "financialPeriod": "2026-09-30",
+        "latestValidPoints": 3,
+        "currentReassessmentPoints": 3,
+        "currentConfirmedPoints": 3,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "REAFFIRMED",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            2,
+            1,
+            1
+          ],
+          "rationale": "Capital, maturity and credit observations are dated. Exact current funding resources and stressed outcomes are uncertain.",
+          "total": 7
+        },
+        "materialDependencies": [],
+        "reassessmentTriggers": [
+          "New regulatory capital or maturity disclosures",
+          "Verified funding or put/call events",
+          "Material deterioration in NPL, Group 2 loans or deposits"
+        ],
+        "limitations": [
+          "Q3 formal capital and net drawable liquidity are unverified."
+        ],
+        "certificationGaps": [
+          "AFFIRMATIVE_SUPPORT_REQUIRED"
+        ],
+        "id": "FH-BS",
+        "foundationFinancialPeriod": "2025-12-31"
+      },
+      "selectedRoute": "BANK",
+      "source": {
+        "path": "docs/fundamental-data-engine/acb-wp2-financial-health/2026-11-30/ACB_WP2_FINANCIAL_HEALTH_APPROVED_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "ad184b0d44ef9a14207e3f756155768c63ec9093a8733d8e809c8bd68dc9cbd3"
+      }
+    },
+    {
+      "score": {
+        "points": 2,
+        "validity": "CONFIRMED_CURRENT",
+        "basis": "REAFFIRMED",
+        "financialPeriod": "2026-09-30",
+        "latestValidPoints": 2,
+        "currentReassessmentPoints": 2,
+        "currentConfirmedPoints": 2,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "REAFFIRMED",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "rationale": "Capital, maturity and credit observations are dated. Exact current funding resources and stressed outcomes are uncertain.",
+          "total": 6
+        },
+        "materialDependencies": [],
+        "reassessmentTriggers": [
+          "New regulatory capital or maturity disclosures",
+          "Verified funding or put/call events",
+          "Material deterioration in NPL, Group 2 loans or deposits"
+        ],
+        "limitations": [
+          "Q3 formal capital and net drawable liquidity are unverified."
+        ],
+        "certificationGaps": [
+          "AFFIRMATIVE_SUPPORT_REQUIRED"
+        ],
+        "id": "FH-LIQ",
+        "foundationFinancialPeriod": "2025-12-31",
+        "routeQualification": {
+          "assessmentMethod": "A_ANALYST_RISK",
+          "assessmentObjective": "PUBLIC_FINANCIAL_RISK_PROFILE",
+          "bandSemantics": "ANALYST_RISK_PROFILE_V1_2",
+          "methodologyVersion": "wp2-financial-health-analyst-risk-v1.2.0",
+          "selectedBand": "MATERIAL_REFINANCING_RISK_WITH_FINANCIAL_CAPACITY",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 3,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_DIRECT_ADEQUACY_OR_SURVIVAL_CERTIFICATION",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ],
+          "assessmentValidity": "CONFIRMED_CURRENT",
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "rationale": "Capital, maturity and credit observations are dated. Exact current funding resources and stressed outcomes are uncertain.",
+            "total": 6
+          },
+          "freshness": {
+            "historicalUsableThrough": null,
+            "nearTermFundingUnrepresentative": true,
+            "reason": "FY2025 rollover profile cannot carry over the Q3 change; direct current research uses Q3 ladder and separately dated H1 capital.",
+            "expired": false,
+            "fundingRisk": true,
+            "invalidated": false
+          }
+        }
+      },
+      "selectedRoute": "A_ANALYST_RISK",
+      "source": {
+        "path": "docs/fundamental-data-engine/acb-wp2-financial-health/2026-11-30/ACB_WP2_FINANCIAL_HEALTH_APPROVED_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "ad184b0d44ef9a14207e3f756155768c63ec9093a8733d8e809c8bd68dc9cbd3"
+      }
+    },
+    {
+      "score": {
+        "points": 2,
+        "validity": "CONFIRMED_CURRENT",
+        "basis": "REAFFIRMED",
+        "financialPeriod": "2026-09-30",
+        "latestValidPoints": 2,
+        "currentReassessmentPoints": 2,
+        "currentConfirmedPoints": 2,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "REAFFIRMED",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "rationale": "Capital, maturity and credit observations are dated. Exact current funding resources and stressed outcomes are uncertain.",
+          "total": 6
+        },
+        "materialDependencies": [],
+        "reassessmentTriggers": [
+          "New regulatory capital or maturity disclosures",
+          "Verified funding or put/call events",
+          "Material deterioration in NPL, Group 2 loans or deposits"
+        ],
+        "limitations": [
+          "Q3 formal capital and net drawable liquidity are unverified."
+        ],
+        "certificationGaps": [
+          "AFFIRMATIVE_SUPPORT_REQUIRED"
+        ],
+        "id": "FH-STRESS",
+        "foundationFinancialPeriod": "2025-12-31",
+        "routeQualification": {
+          "assessmentMethod": "A_ANALYST_RISK",
+          "assessmentObjective": "PUBLIC_FINANCIAL_RISK_PROFILE",
+          "bandSemantics": "ANALYST_RISK_PROFILE_V1_2",
+          "methodologyVersion": "wp2-financial-health-analyst-risk-v1.2.0",
+          "selectedBand": "MATERIAL_STRESS_VULNERABILITY",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 4,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_DIRECT_ADEQUACY_OR_SURVIVAL_CERTIFICATION",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ],
+          "assessmentValidity": "CONFIRMED_CURRENT",
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "rationale": "Capital, maturity and credit observations are dated. Exact current funding resources and stressed outcomes are uncertain.",
+            "total": 6
+          },
+          "freshness": {
+            "historicalUsableThrough": null,
+            "nearTermFundingUnrepresentative": true,
+            "reason": "FY2025 rollover profile cannot carry over the Q3 change; direct current research uses Q3 ladder and separately dated H1 capital.",
+            "expired": false,
+            "fundingRisk": true,
+            "invalidated": false
+          }
+        }
+      },
+      "selectedRoute": "A_ANALYST_RISK",
+      "source": {
+        "path": "docs/fundamental-data-engine/acb-wp2-financial-health/2026-11-30/ACB_WP2_FINANCIAL_HEALTH_APPROVED_RESEARCH_BASELINE_v1.0.json",
+        "sha256": "ad184b0d44ef9a14207e3f756155768c63ec9093a8733d8e809c8bd68dc9cbd3"
+      }
+    },
+    {
+      "score": {
+        "id": "GQ-HIST",
+        "points": 2,
+        "validity": "CONFIRMED_CURRENT",
+        "basis": "REAFFIRMED",
+        "financialPeriod": "2026-09-30",
+        "latestValidPoints": 2,
+        "currentReassessmentPoints": 2,
+        "currentConfirmedPoints": 2,
+        "currentComparableRoic": null,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "REAFFIRMED",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            2,
+            1,
+            1
+          ],
+          "rationale": "Dated and comparable evidence anchors the profile; model and attribution limits remain.",
+          "total": 7
+        },
+        "materialDependencies": [],
+        "reassessmentTriggers": [
+          "FY2026 audited EPS and provision bridge",
+          "New funding or regulatory capital disclosure",
+          "New same-scope deployed-capital and incremental economics"
+        ],
+        "limitations": [
+          "Funding and deployed-capital attribution remain unqualified."
+        ],
+        "certificationGaps": [
+          "AFFIRMATIVE_SUPPORT_REQUIRED"
+        ],
+        "routeQualification": {
+          "methodologyVersion": "wp3-growth-quality-v1.0.0",
+          "assessmentMethod": "A_PROFILE",
+          "assessmentObjective": "GQ-HIST",
+          "bandSemantics": "APPROVED_PUBLIC_GROWTH_PROFILE_V1",
+          "selectedBand": "LIMITED_OR_LOW_QUALITY_GROWTH_PROFILE",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 4,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ],
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              2,
+              1,
+              1
+            ],
+            "rationale": "Dated and comparable evidence anchors the profile; model and attribution limits remain.",
+            "total": 7
+          },
+          "assessmentValidity": "CONFIRMED_CURRENT",
+          "freshness": {
+            "eligible": true,
+            "reason": "Qualified annual mixed profile; current adverse review establishes unresolved materiality without invalidating annual observation.",
+            "usableThrough": null
+          },
+          "currentReview": "2026-11-30"
+        }
+      },
+      "source": {
+        "path": "docs/fundamental-data-engine/acb-wp3-growth-quality/2026-11-30/ACB_WP3_GROWTH_QUALITY_INPUT.json",
+        "sha256": "65c3ea7ad164c14214b8ad86f978d0a234007e655f9bd5412905df82ea75ff93"
+      }
+    },
+    {
+      "score": {
+        "id": "GQ-FWD",
+        "points": 2,
+        "validity": "CONFIRMED_CURRENT",
+        "basis": "REAFFIRMED",
+        "financialPeriod": "2026-09-30",
+        "latestValidPoints": 2,
+        "currentReassessmentPoints": 2,
+        "currentConfirmedPoints": 2,
+        "currentComparableRoic": null,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "REAFFIRMED",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "rationale": "Dated and comparable evidence anchors the profile; model and attribution limits remain.",
+          "total": 6
+        },
+        "materialDependencies": [],
+        "reassessmentTriggers": [
+          "FY2026 audited EPS and provision bridge",
+          "New funding or regulatory capital disclosure",
+          "New same-scope deployed-capital and incremental economics"
+        ],
+        "limitations": [
+          "Funding and deployed-capital attribution remain unqualified."
+        ],
+        "certificationGaps": [
+          "AFFIRMATIVE_SUPPORT_REQUIRED"
+        ],
+        "routeQualification": {
+          "methodologyVersion": "wp3-growth-quality-v1.0.0",
+          "assessmentMethod": "A_PROFILE",
+          "assessmentObjective": "GQ-FWD",
+          "bandSemantics": "APPROVED_PUBLIC_GROWTH_PROFILE_V1",
+          "selectedBand": "LIMITED_OR_CYCLICAL_GROWTH_OUTLOOK",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 4,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ],
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "rationale": "Dated and comparable evidence anchors the profile; model and attribution limits remain.",
+            "total": 6
+          },
+          "assessmentValidity": "CONFIRMED_CURRENT",
+          "freshness": {
+            "eligible": true,
+            "reason": "Qualified annual mixed profile; current adverse review establishes unresolved materiality without invalidating annual observation.",
+            "usableThrough": null
+          },
+          "currentReview": "2026-11-30"
+        }
+      },
+      "source": {
+        "path": "docs/fundamental-data-engine/acb-wp3-growth-quality/2026-11-30/ACB_WP3_GROWTH_QUALITY_INPUT.json",
+        "sha256": "65c3ea7ad164c14214b8ad86f978d0a234007e655f9bd5412905df82ea75ff93"
+      }
+    },
+    {
+      "score": {
+        "id": "GQ-INC",
+        "points": 2,
+        "validity": "PROVISIONAL",
+        "basis": "LATEST_VALID_HISTORICAL_ASSESSMENT",
+        "financialPeriod": "2025-12-31",
+        "latestValidPoints": 2,
+        "currentReassessmentPoints": null,
+        "currentConfirmedPoints": null,
+        "currentComparableRoic": null,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "MATERIAL_REVIEW_PENDING",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "rationale": "Unresolved current outcome translation; annual provenance retained.",
+          "total": 6
+        },
+        "materialDependencies": [
+          {
+            "topic": "returns",
+            "status": "MATERIAL_IMPACT_UNRESOLVED",
+            "refs": [
+              "q3",
+              "credit"
+            ],
+            "impact": "FY normalized return and credit migration remain material."
+          }
+        ],
+        "reassessmentTriggers": [
+          "FY2026 audited EPS and provision bridge",
+          "New funding or regulatory capital disclosure",
+          "New same-scope deployed-capital and incremental economics"
+        ],
+        "limitations": [
+          "Funding and deployed-capital attribution remain unqualified."
+        ],
+        "certificationGaps": [
+          "MATERIAL_IMPACT_BLOCKS_INHERITANCE"
+        ],
+        "routeQualification": {
+          "methodologyVersion": "wp3-growth-quality-v1.0.0",
+          "assessmentMethod": "A_PROFILE",
+          "assessmentObjective": "GQ-INC",
+          "bandSemantics": "APPROVED_PUBLIC_GROWTH_PROFILE_V1",
+          "selectedBand": "MIXED_OR_DETERIORATING_CAPITAL_PRODUCTIVITY",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 3,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ],
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "rationale": "Dated and comparable evidence anchors the profile; model and attribution limits remain.",
+            "total": 6
+          },
+          "assessmentValidity": "PROVISIONAL",
+          "freshness": {
+            "eligible": true,
+            "reason": "Qualified annual mixed profile; current adverse review establishes unresolved materiality without invalidating annual observation.",
+            "usableThrough": null
+          },
+          "currentReview": "2026-11-30"
+        }
+      },
+      "source": {
+        "path": "docs/fundamental-data-engine/acb-wp3-growth-quality/2026-11-30/ACB_WP3_GROWTH_QUALITY_INPUT.json",
+        "sha256": "65c3ea7ad164c14214b8ad86f978d0a234007e655f9bd5412905df82ea75ff93"
+      }
+    }
+  ],
+  "originalPins": {
+    "CONSOLIDATED_RESEARCH_RESULT": "621faa0a6d4b5c21aafa49c647af08d83d64de1337460591f3cd235cd3779ff6",
+    "WP5_VALUATION_RESULT": "ac958749c95731281c107839069094ca45214f565dc53351c67fef76e0925ae5",
+    "WP6_RISK_GOVERNANCE_RESULT": "6dbcd27aa25a21d73ed12be7445c8b2f35726bb44e784b1ef471f1764d07b7bb",
+    "WP7_CAPITAL_ALLOCATION_RESULT": "37bd5935a5c0d4890c07cdb054f9c11164b57f49cd441f2673b06e60ee4817ad"
+  },
+  "coverage": {
+    "CONFIRMED_CURRENT": {
+      "count": 12,
+      "points": 18,
+      "weight": 53
+    },
+    "PROVISIONAL": {
+      "count": 3,
+      "points": 6,
+      "weight": 13
+    },
+    "N/R": {
+      "count": 2,
+      "points": 0,
+      "weight": 0
+    }
+  },
+  "officialTotal": null,
+  "formalResidualRisk": "NOT_RATED",
+  "m1": "PENDING",
+  "investmentActionability": "BLOCKED"
+}

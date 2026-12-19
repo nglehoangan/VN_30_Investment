@@ -1,0 +1,29 @@
+# Historical Normalized Valuation — consolidated Owner approval subject
+
+**Draft.** Keep this subject pending issuer qualification and the trusted FR-to-Company handoff. This subject contains no registry activation, issuer authority, independent acceptance, PIT, ranking or publication grant.
+
+## Exact prospective text
+
+**VA03, RR17.** Add Historical Normalized Valuation as BANK Method A operand preparation using the existing native, approval and review contracts. Use eligible Method B first, including zero, then eligible Method A. Apply existing confirmed-first and provisional precedence, scope and adverse vetoes. Do not import complete Method B forecasts as a prerequisite to bounded EPV or impairment assessment.
+
+**VA10, VA14, VA20, VA22.** Bind eligible consolidated parent common earnings and book in VND billion, exact ordinary shares, entry price in VND per share and rates as fractions. Prefer an approved issuer normalization and preserve its limits. Otherwise explicitly reconcile reported parent earnings to supported central and adverse adjustments. EPS = earnings × 10⁹ / shares. ROE = parent earnings / average matched common book. Historical credit cost = customer-loan provision / aligned average gross loans. Use approved Ke estimates with dated sector/market anchors. Use observed distributions and funding as anchors. When current prudential detail is unavailable, use an eligible supported bounded proxy with explicit caps, limitations and materiality. Do not apply standalone payout mechanically to consolidated earnings.
+
+**VAL-PRIMARY.** Select sustainable common earnings and required capital maintenance on economic grounds before mapping the band. EPV = (common earnings − required maintenance) × 10⁹ / (shares × Ke). Zero maintenance requires support. Price-implied distributable earnings = price × shares × Ke / 10⁹. If distributability cannot be bounded adequately, try eligible justified P/B or residual income with coherent return, growth and capital retention. Cross-check using approved methods and independently anchored economic evidence. Preserve the existing evidence veto. A second full model is optional for A where the retained cross-check is sufficient.
+
+**VAL-RET, BR05.** Starting earnings default to flat sustainable earnings unless an eligible supported alternative improves the reference. Closing book = opening common book + normalized earnings − distributions − incremental loss + issue proceeds; closing shares include matched new shares. Deduct each incremental loss once. Zero investor dividend credit does not remove distributions from book. Exit = ending BVPS × supported exit P/B. Zero-credit IRR = (exit/entry)^(1/5) − 1. Check unchanged entry P/B, defensible contraction, material funding/capital shortfalls, lower growth and distributions, or conditional financing with matched dilution. Exact future CAR, RWA and issuance outcomes are not prerequisites. Keep existing entitlement, adverse-mechanism and selected-case disclosure checks.
+
+**VAL-MOS, VA20.** Select an independently challenged conservative value supported by normalized earnings, Ke, book and historical loss observations. Reconcile already booked, recurring, additional recurring and residual permanent loss. Distinct incremental loss estimates are required only for material exposure not embedded. Retained allowance is not a second shock and gross NPL less allowance is not an incremental loss estimate. Track recovery, funded capital, gross receipts and resulting dilution consistently. If the economically supported no-additional-loss upper value is at or below market and the remaining scoped uncertainty is provably adverse on the same valuation basis, the lack of loss precision does not block poor asymmetry. Endogenous terminal, payout or funding effects must be included before asserting dominance.
+
+**SS/Decision Sufficiency.** Select the reference by eligible economics before band mapping. Explicitly disclose credible alternatives, bounds, tested cases and any band changes. A bounded missing detail may be moved to sensitivity only where it does not undermine the proposed band. No probability is inferred from case count. An invalidating or essential unresolved dependency remains OPEN. Independent review must name the precise evidence, calculation, omission, inconsistency or contract defect. Confidence and authority remain separate from valuation eligibility.
+
+## Proposed quantitative selections
+
+PRIMARY intrinsic/entry thresholds, ascending. Below 0.70 gives Clearly overvalued (0); [0.70,0.80) Very expensive (1); [0.80,0.90) Expensive (2); [0.90,0.97) Slightly expensive (3); [0.97,1.03) Fair (4); [1.03,1.15) Moderately attractive (5); 1.15 or above Attractive (6).
+
+RET uses the existing unrounded IRR bands and lower eligible point in a multi-point band: below 8% (0), 8% to below 12% (2), 12% to below 15% (4), and 15% or above eligible for 6 only with existing no-rerating and downside support and the native ceiling-band treatment.
+
+MOS margin = 1 − entry/intrinsic. Nonpositive margin is Poor asymmetry (0). Positive below 10% is Thin/meaningful downside (1). 10% to below 25% is Balanced/fair (2). At least 25% with demonstrated containment is Attractive asymmetry (3), otherwise at most Balanced/fair where sufficient evidence still exists. An unresolved material contradiction prevents a band. These thresholds are proposed for this route only; canonical labels, weights and ceilings are unchanged.
+
+## Registration conditions
+
+Before activating this exact route bind the approved methodology, parameter adapter, executable and review hashes. Preserve prior hashes and run the eligible native proposal into signed acceptance, trusted FR receipt, Company Assessment, isolated materialization, official aggregation, publication and SQLite/application readback. Test authority stays isolated. No MBB successor or production approval is implied.

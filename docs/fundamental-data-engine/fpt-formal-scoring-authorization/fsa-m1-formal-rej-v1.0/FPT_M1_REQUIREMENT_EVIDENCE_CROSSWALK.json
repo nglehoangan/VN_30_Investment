@@ -1,0 +1,437 @@
+{
+  "status": "M1_BLOCKED",
+  "ticker": "FPT",
+  "economicCutoff": "2026-11-13",
+  "analystScope": "Read-only retained evidence assessment",
+  "requirements": [
+    {
+      "id": "S0.1",
+      "policy": {
+        "path": "docs/01 SYSTEM/DECISION_FRAMEWORK_v1.0.md",
+        "sha256": "e1929fd8d8fe337c3d80fe2c76dfbd48e1f41d2d4b4a0618b42269b2635f8b1d"
+      },
+      "rule": "§4.1 VN30 eligibility",
+      "mandatoryInput": "Dated membership and security identity",
+      "evidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_DATED_ANALYST_DISPOSITION.json",
+          "sha256": "23306ae7e702e743a54daefb12aa0ba0f5d9c31d25bbcf6d3cd23e4756a011e7"
+        }
+      ],
+      "availability": "Use pinned source clocks only; date of analyst review is a separate clock.",
+      "dataUtilization": "AVAILABLE_EXTRACTED",
+      "proposedDisposition": "PASS_ELIGIBILITY",
+      "missingDataTreatment": "Unverified membership stays pending",
+      "formalConsequence": "Ineligible takes precedence",
+      "threshold": "Qualitative policy test unless explicitly stated in the rule",
+      "applicableSector": "Issuer-level, FPT; preserve INDUSTRIAL research and exact TECHNOLOGY V8 route",
+      "observationDate": "2026-11-13",
+      "lookback": "Cutoff and latest eligible observation",
+      "sourceAuthority": "Pinned issuer or governed observation; research inference retains its own authority"
+    },
+    {
+      "id": "S0.2",
+      "policy": {
+        "path": "docs/01 SYSTEM/DECISION_FRAMEWORK_v1.0.md",
+        "sha256": "e1929fd8d8fe337c3d80fe2c76dfbd48e1f41d2d4b4a0618b42269b2635f8b1d"
+      },
+      "rule": "§4.2 Understandable and economically viable business",
+      "mandatoryInput": "Operating activity, earnings and cash drivers",
+      "evidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_DATED_ANALYST_DISPOSITION.json",
+          "sha256": "23306ae7e702e743a54daefb12aa0ba0f5d9c31d25bbcf6d3cd23e4756a011e7"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-financial-health/analyst-risk-v1.2/FPT_FH_ANALYST_RISK_RESULT.json",
+          "sha256": "2f89613a4ed9cd0211a1308ace0c0a2dc5eaa484cc125fdab57de358f8d7bfea"
+        }
+      ],
+      "availability": "Use pinned source clocks only; date of analyst review is a separate clock.",
+      "dataUtilization": "AVAILABLE_EXTRACTED",
+      "proposedDisposition": "PASS_ISSUER_SCREEN",
+      "missingDataTreatment": "Post-FTEL cash comparability stays bounded",
+      "formalConsequence": "Fail or escalate uninvestable company",
+      "threshold": "Qualitative policy test unless explicitly stated in the rule",
+      "applicableSector": "Issuer-level, FPT; preserve INDUSTRIAL research and exact TECHNOLOGY V8 route",
+      "observationDate": "2026-11-13",
+      "lookback": "FY2022–FY2025 and eligible interim",
+      "sourceAuthority": "Pinned issuer or governed observation; research inference retains its own authority"
+    },
+    {
+      "id": "S0.3",
+      "policy": {
+        "path": "docs/01 SYSTEM/DECISION_FRAMEWORK_v1.0.md",
+        "sha256": "e1929fd8d8fe337c3d80fe2c76dfbd48e1f41d2d4b4a0618b42269b2635f8b1d"
+      },
+      "rule": "§4.3 Minimum financial health and funding resilience",
+      "mandatoryInput": "Liquidity and obligation timing; earnings and balance sheet",
+      "evidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-financial-health/analyst-risk-v1.2/FPT_FH_ANALYST_RISK_RESULT.json",
+          "sha256": "2f89613a4ed9cd0211a1308ace0c0a2dc5eaa484cc125fdab57de358f8d7bfea"
+        },
+        {
+          "path": "data/manual-download/FPT/2026-11-02-remediation/564974-Q3_2026.pdf",
+          "sha256": "e32a7edba4e40fd08af58587abaf8b95c9c7b70cd120c14e5f33b6153b1c9e14"
+        }
+      ],
+      "availability": "Use pinned source clocks only; date of analyst review is a separate clock.",
+      "dataUtilization": "GENUINELY_MISSING",
+      "proposedDisposition": "PENDING",
+      "missingDataTreatment": "Book cash and deposits do not substantiate same-bucket usable liquidity",
+      "formalConsequence": "Blocks complete Stage 0",
+      "threshold": "Qualitative policy test unless explicitly stated in the rule",
+      "applicableSector": "Issuer-level, FPT; preserve INDUSTRIAL research and exact TECHNOLOGY V8 route",
+      "observationDate": "2026-11-13",
+      "lookback": "Cutoff and latest eligible observation",
+      "sourceAuthority": "Pinned issuer or governed observation; research inference retains its own authority"
+    },
+    {
+      "id": "S0.4",
+      "policy": {
+        "path": "docs/01 SYSTEM/DECISION_FRAMEWORK_v1.0.md",
+        "sha256": "e1929fd8d8fe337c3d80fe2c76dfbd48e1f41d2d4b4a0618b42269b2635f8b1d"
+      },
+      "rule": "§4.4 Disclosures sufficiently trustworthy",
+      "mandatoryInput": "Reviewed statements, FTEL disclosures, governance and related parties",
+      "evidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-risk-governance/v1.0/FPT_RISK_GOVERNANCE_RESULT.json",
+          "sha256": "96365e5e0df21e070d9bc809dd8e6b55f93cc9d0011764365c76736f61cc4c3f"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_DATED_ANALYST_DISPOSITION.json",
+          "sha256": "23306ae7e702e743a54daefb12aa0ba0f5d9c31d25bbcf6d3cd23e4756a011e7"
+        }
+      ],
+      "availability": "Use pinned source clocks only; date of analyst review is a separate clock.",
+      "dataUtilization": "AVAILABLE_EXTRACTED",
+      "proposedDisposition": "CONDITIONAL_SCOPE",
+      "missingDataTreatment": "Monitor tax lapse, related-party and reporting limits",
+      "formalConsequence": "Escalate material unresolved integrity issue",
+      "threshold": "Qualitative policy test unless explicitly stated in the rule",
+      "applicableSector": "Issuer-level, FPT; preserve INDUSTRIAL research and exact TECHNOLOGY V8 route",
+      "observationDate": "2026-11-13",
+      "lookback": "Cutoff and latest eligible observation",
+      "sourceAuthority": "Pinned issuer or governed observation; research inference retains its own authority"
+    },
+    {
+      "id": "S0.5",
+      "policy": {
+        "path": "docs/01 SYSTEM/DECISION_FRAMEWORK_v1.0.md",
+        "sha256": "e1929fd8d8fe337c3d80fe2c76dfbd48e1f41d2d4b4a0618b42269b2635f8b1d"
+      },
+      "rule": "§4.5 Sufficient reliable evidence for falsifiable thesis",
+      "mandatoryInput": "Holdings-independent financial and valuation foundations",
+      "evidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-financial-health/analyst-risk-v1.2/FPT_FH_ANALYST_RISK_RESULT.json",
+          "sha256": "2f89613a4ed9cd0211a1308ace0c0a2dc5eaa484cc125fdab57de358f8d7bfea"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-risk-governance/v1.0/FPT_RISK_GOVERNANCE_RESULT.json",
+          "sha256": "96365e5e0df21e070d9bc809dd8e6b55f93cc9d0011764365c76736f61cc4c3f"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_DATED_ANALYST_DISPOSITION.json",
+          "sha256": "23306ae7e702e743a54daefb12aa0ba0f5d9c31d25bbcf6d3cd23e4756a011e7"
+        }
+      ],
+      "availability": "Use pinned source clocks only; date of analyst review is a separate clock.",
+      "dataUtilization": "AVAILABLE_EXTRACTED",
+      "proposedDisposition": "PENDING_MANDATORY_LIQUIDITY",
+      "missingDataTreatment": "Do not use precise valuation to substitute for disputed liquidity",
+      "formalConsequence": "Reduce confidence and keep unresolved dependency",
+      "threshold": "Qualitative policy test unless explicitly stated in the rule",
+      "applicableSector": "Issuer-level, FPT; preserve INDUSTRIAL research and exact TECHNOLOGY V8 route",
+      "observationDate": "2026-11-13",
+      "lookback": "Cutoff and latest eligible observation",
+      "sourceAuthority": "Pinned issuer or governed observation; research inference retains its own authority"
+    },
+    {
+      "id": "S0.6",
+      "policy": {
+        "path": "docs/01 SYSTEM/DECISION_FRAMEWORK_v1.0.md",
+        "sha256": "e1929fd8d8fe337c3d80fe2c76dfbd48e1f41d2d4b4a0618b42269b2635f8b1d"
+      },
+      "rule": "§§4.6–4.7 Veto screen and composite precedence",
+      "mandatoryInput": "Each applicable Risk Policy veto disposition",
+      "evidence": [
+        {
+          "path": "docs/01 SYSTEM/RISK_POLICY_v1.0.md",
+          "sha256": "3785c1bb39b80435655a1621b2afbda992c38beaff82edebc0c67b0bc54ee744"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_DATED_ANALYST_DISPOSITION.json",
+          "sha256": "23306ae7e702e743a54daefb12aa0ba0f5d9c31d25bbcf6d3cd23e4756a011e7"
+        }
+      ],
+      "availability": "Use pinned source clocks only; date of analyst review is a separate clock.",
+      "dataUtilization": "DERIVABLE",
+      "proposedDisposition": "PENDING_RISK_POLICY_REVIEW",
+      "missingDataTreatment": "Veto pending precedes evidence pending",
+      "formalConsequence": "Formal input remains UNKNOWN",
+      "threshold": "Qualitative policy test unless explicitly stated in the rule",
+      "applicableSector": "Issuer-level, FPT; preserve INDUSTRIAL research and exact TECHNOLOGY V8 route",
+      "observationDate": "2026-11-13",
+      "lookback": "Cutoff and latest eligible observation",
+      "sourceAuthority": "Pinned issuer or governed observation; research inference retains its own authority"
+    },
+    {
+      "id": "HV.11.1",
+      "policy": {
+        "path": "docs/01 SYSTEM/RISK_POLICY_v1.0.md",
+        "sha256": "3785c1bb39b80435655a1621b2afbda992c38beaff82edebc0c67b0bc54ee744"
+      },
+      "rule": "§11.1 Membership and transaction mandate constraints",
+      "mandatoryInput": "Membership, margin and concentration if a transaction is under review",
+      "evidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_DATED_ANALYST_DISPOSITION.json",
+          "sha256": "23306ae7e702e743a54daefb12aa0ba0f5d9c31d25bbcf6d3cd23e4756a011e7"
+        }
+      ],
+      "availability": "Use pinned source clocks only; date of analyst review is a separate clock.",
+      "dataUtilization": "NOT_REQUIRED",
+      "proposedDisposition": "MEMBERSHIP_PASS_TRANSACTION_SCOPE_INAPPLICABLE",
+      "missingDataTreatment": "No trade, sizing or margin assertion",
+      "formalConsequence": "No transaction or allocation permission",
+      "threshold": "Qualitative policy test unless explicitly stated in the rule",
+      "applicableSector": "Issuer-level, FPT; preserve INDUSTRIAL research and exact TECHNOLOGY V8 route",
+      "observationDate": "2026-11-13",
+      "lookback": "Cutoff and latest eligible observation",
+      "sourceAuthority": "Pinned issuer or governed observation; research inference retains its own authority"
+    },
+    {
+      "id": "HV.11.2",
+      "policy": {
+        "path": "docs/01 SYSTEM/RISK_POLICY_v1.0.md",
+        "sha256": "3785c1bb39b80435655a1621b2afbda992c38beaff82edebc0c67b0bc54ee744"
+      },
+      "rule": "§11.2 Credible material governance or reporting unreliability",
+      "mandatoryInput": "Audited/reviewed disclosures, tax and related-party findings",
+      "evidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-risk-governance/v1.0/FPT_RISK_GOVERNANCE_RESULT.json",
+          "sha256": "96365e5e0df21e070d9bc809dd8e6b55f93cc9d0011764365c76736f61cc4c3f"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_DATED_ANALYST_DISPOSITION.json",
+          "sha256": "23306ae7e702e743a54daefb12aa0ba0f5d9c31d25bbcf6d3cd23e4756a011e7"
+        }
+      ],
+      "availability": "Use pinned source clocks only; date of analyst review is a separate clock.",
+      "dataUtilization": "AVAILABLE_EXTRACTED",
+      "proposedDisposition": "NO_ACTIVE_TRIGGER_ESTABLISHED",
+      "missingDataTreatment": "Tax notice monitored; no assumption of affirmative clearance outside reviewed scope",
+      "formalConsequence": "Escalate credible serious unresolved concerns",
+      "threshold": "Qualitative policy test unless explicitly stated in the rule",
+      "applicableSector": "Issuer-level, FPT; preserve INDUSTRIAL research and exact TECHNOLOGY V8 route",
+      "observationDate": "2026-11-13",
+      "lookback": "Cutoff and latest eligible observation",
+      "sourceAuthority": "Pinned issuer or governed observation; research inference retains its own authority"
+    },
+    {
+      "id": "HV.11.3",
+      "policy": {
+        "path": "docs/01 SYSTEM/RISK_POLICY_v1.0.md",
+        "sha256": "3785c1bb39b80435655a1621b2afbda992c38beaff82edebc0c67b0bc54ee744"
+      },
+      "rule": "§11.3 Material non-speculative inability to meet obligations absent severe measures",
+      "mandatoryInput": "Cutoff-eligible cumulative usable cash/deposits against parent or matched-scope obligations, or confirmed timely committed funding",
+      "evidence": [
+        {
+          "path": "data/manual-download/FPT/2026-11-02-remediation/564974-Q3_2026.pdf",
+          "sha256": "e32a7edba4e40fd08af58587abaf8b95c9c7b70cd120c14e5f33b6153b1c9e14"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-financial-health/analyst-risk-v1.2/FPT_FH_ANALYST_RISK_RESULT.json",
+          "sha256": "2f89613a4ed9cd0211a1308ace0c0a2dc5eaa484cc125fdab57de358f8d7bfea"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_DATED_ANALYST_DISPOSITION.json",
+          "sha256": "23306ae7e702e743a54daefb12aa0ba0f5d9c31d25bbcf6d3cd23e4756a011e7"
+        }
+      ],
+      "availability": "Use pinned source clocks only; date of analyst review is a separate clock.",
+      "dataUtilization": "GENUINELY_MISSING",
+      "proposedDisposition": "PENDING_NOT_CLEAR_OR_ACTIVE",
+      "missingDataTreatment": "Cumulative <1 month, 1–3 months and 3–12 months not resolved; bridge September to cutoff",
+      "formalConsequence": "Blocks M1 and formal preflight",
+      "threshold": "Qualitative policy test unless explicitly stated in the rule",
+      "applicableSector": "Issuer-level, FPT; preserve INDUSTRIAL research and exact TECHNOLOGY V8 route",
+      "observationDate": "2026-11-13",
+      "lookback": "Q3 30 September starting balances and October–13 November bridge",
+      "sourceAuthority": "Pinned issuer or governed observation; research inference retains its own authority"
+    },
+    {
+      "id": "HV.11.4",
+      "policy": {
+        "path": "docs/01 SYSTEM/RISK_POLICY_v1.0.md",
+        "sha256": "3785c1bb39b80435655a1621b2afbda992c38beaff82edebc0c67b0bc54ee744"
+      },
+      "rule": "§11.4 Structural inability to understand or defensibly value thesis",
+      "mandatoryInput": "Defensible business economics and valuation range",
+      "evidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-risk-governance/v1.0/FPT_RISK_GOVERNANCE_RESULT.json",
+          "sha256": "96365e5e0df21e070d9bc809dd8e6b55f93cc9d0011764365c76736f61cc4c3f"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_DATED_ANALYST_DISPOSITION.json",
+          "sha256": "23306ae7e702e743a54daefb12aa0ba0f5d9c31d25bbcf6d3cd23e4756a011e7"
+        }
+      ],
+      "availability": "Use pinned source clocks only; date of analyst review is a separate clock.",
+      "dataUtilization": "AVAILABLE_EXTRACTED",
+      "proposedDisposition": "NO_STRUCTURAL_ACTIVE_TRIGGER_ESTABLISHED",
+      "missingDataTreatment": "Wide WP5 range and scope uncertainty remain material",
+      "formalConsequence": "Escalate structural weakness; no allocation permission",
+      "threshold": "Qualitative policy test unless explicitly stated in the rule",
+      "applicableSector": "Issuer-level, FPT; preserve INDUSTRIAL research and exact TECHNOLOGY V8 route",
+      "observationDate": "2026-11-13",
+      "lookback": "Cutoff and latest eligible observation",
+      "sourceAuthority": "Pinned issuer or governed observation; research inference retains its own authority"
+    },
+    {
+      "id": "HV.11.5",
+      "policy": {
+        "path": "docs/01 SYSTEM/RISK_POLICY_v1.0.md",
+        "sha256": "3785c1bb39b80435655a1621b2afbda992c38beaff82edebc0c67b0bc54ee744"
+      },
+      "rule": "§11.5 Veto classification and response",
+      "mandatoryInput": "Admitted veto or serious unresolved status",
+      "evidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_DATED_ANALYST_DISPOSITION.json",
+          "sha256": "23306ae7e702e743a54daefb12aa0ba0f5d9c31d25bbcf6d3cd23e4756a011e7"
+        }
+      ],
+      "availability": "Use pinned source clocks only; date of analyst review is a separate clock.",
+      "dataUtilization": "DERIVABLE",
+      "proposedDisposition": "ESCALATED_UNRESOLVED",
+      "missingDataTreatment": "Neither allocation nor ownership veto confirmed; no new capital while unresolved",
+      "formalConsequence": "No decisions, trades or materialization",
+      "threshold": "Qualitative policy test unless explicitly stated in the rule",
+      "applicableSector": "Issuer-level, FPT; preserve INDUSTRIAL research and exact TECHNOLOGY V8 route",
+      "observationDate": "2026-11-13",
+      "lookback": "Cutoff and latest eligible observation",
+      "sourceAuthority": "Pinned issuer or governed observation; research inference retains its own authority"
+    },
+    {
+      "id": "RR.10.2",
+      "policy": {
+        "path": "docs/01 SYSTEM/SCORING_MODEL_v1.0.md",
+        "sha256": "2afc75a20e13d08b88459f57b39a6ebb13f91452fc8b3313a0e817ea0dd44aff"
+      },
+      "rule": "§10.2 Formal residual risk after Stage 0, including weak mitigants versus controlled/compensated risk",
+      "mandatoryInput": "Approved policy assessment tied to admitted evidence and independent formal review",
+      "evidence": [
+        {
+          "path": "docs/fundamental-data-engine/fpt-risk-governance/v1.0/FPT_RISK_GOVERNANCE_RESULT.json",
+          "sha256": "96365e5e0df21e070d9bc809dd8e6b55f93cc9d0011764365c76736f61cc4c3f"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-financial-health/analyst-risk-v1.2/FPT_FH_ANALYST_RISK_RESULT.json",
+          "sha256": "2f89613a4ed9cd0211a1308ace0c0a2dc5eaa484cc125fdab57de358f8d7bfea"
+        },
+        {
+          "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_DATED_ANALYST_DISPOSITION.json",
+          "sha256": "23306ae7e702e743a54daefb12aa0ba0f5d9c31d25bbcf6d3cd23e4756a011e7"
+        }
+      ],
+      "availability": "Use pinned source clocks only; date of analyst review is a separate clock.",
+      "dataUtilization": "AVAILABLE_EXTRACTED",
+      "proposedDisposition": "NOT_RATED",
+      "missingDataTreatment": "Research ELEVATED_WEAK is retained as a research finding only",
+      "formalConsequence": "RG-RISK formal alignment unmet",
+      "threshold": "Qualitative policy test unless explicitly stated in the rule",
+      "applicableSector": "Issuer-level, FPT; preserve INDUSTRIAL research and exact TECHNOLOGY V8 route",
+      "observationDate": "2026-11-13",
+      "lookback": "Cutoff and latest eligible observation",
+      "sourceAuthority": "Pinned issuer or governed observation; research inference retains its own authority"
+    }
+  ],
+  "retainedObs": {
+    "q3Scope": "FTEL_EQUITY_METHOD",
+    "annualScope": "FULL_FTEL_CONSOLIDATION",
+    "q3BookVnd": {
+      "reportedCash": 7377342139505,
+      "verifiedUnrestrictedCash": null,
+      "restrictedCash": null,
+      "reportedDeposits": 20878556627776,
+      "qualifiedDeposits": null,
+      "shortDebtAndFinanceLeases": 14316470885927,
+      "longDebtAndFinanceLeases": 2279969178159,
+      "grossInterest": 612395846030,
+      "operatingLeases": 869391259757,
+      "committedUndrawnFunding": null,
+      "unscheduledCommittedCapex": null,
+      "reportedCashCapex": 2028801162827,
+      "historicalCfo": 951977889614,
+      "historicalRefinancing": null
+    },
+    "q3RawSource": {
+      "path": "data/manual-download/FPT/2026-11-02-remediation/564974-Q3_2026.pdf",
+      "sha256": "e32a7edba4e40fd08af58587abaf8b95c9c7b70cd120c14e5f33b6153b1c9e14"
+    },
+    "sourceLocators": "Q3 physical pp. 3, 10, 32, 40–41 and 48 per retained liquidity review",
+    "q3FirstRetainedReceiptDate": "2026-11-02",
+    "calculations": {
+      "estimateInterestVnd": "756000000000",
+      "estimatedDividendVnd": "1885727648000",
+      "staticObligationsVnd": "17827589793684",
+      "depositBreakEvenFraction": "0.5005253878650024507279249337",
+      "surplusVndBillionsByAvailableDepositFraction": {
+        "0": "-10450.247654179",
+        "0.25": "-5230.608497235",
+        "0.5": "-10.969340291",
+        "1": "10428.308973597"
+      }
+    },
+    "limitations": "Rounded interest proxy; all book cash assumed usable in sensitivity, unavailable cash would raise threshold. History does not establish drawable funding. No recertification as PIT or cutoff-known cash."
+  },
+  "supportPins": [
+    {
+      "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_CONSERVATIVE_CLOSURE_TEST.md",
+      "sha256": "6f95d4d5575231545f662c55aeab4a2aae3f5c0e23b969f2f8ff3dd29da3011d"
+    },
+    {
+      "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_M1_STRUCTURAL_GAP_DISPOSITION.md",
+      "sha256": "1202c81d1d5bbdc26d52fdfee12c982d652b5c27429eea47df5d9eeae0eeb10a"
+    },
+    {
+      "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_CUTOFF_EVENTS.json",
+      "sha256": "5705d5c0a4ebcf90a774bf9a6e8021900570636c5c345416da8e5511e7f6f887"
+    },
+    {
+      "path": "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_CUTOFF_SHARE_REVIEW.json",
+      "sha256": "10bd505761f074680e0ff1ad2830ea3494f2e8cf3f98bbc4f073224f49b32980"
+    },
+    {
+      "path": "docs/fundamental-data-engine/fpt-financial-health/analyst-risk-v1.2/FPT_FH_ANALYST_RISK_ASSESSMENT.json",
+      "sha256": "695e03e2d8fbdec11fb1ee17cac227f2bc9d63c06674595ba24f769cea919fc9"
+    },
+    {
+      "path": "docs/fundamental-data-engine/fpt-financial-health/analyst-risk-v1.2/FPT_FH_ANALYST_RISK_WORKFLOW_RESULT.json",
+      "sha256": "4103adf625a1705f7cef601869c9f1b670ed9da0a2fd1ca5b733364ec227b7f7"
+    },
+    {
+      "path": "docs/fundamental-data-engine/fpt-risk-governance/v1.0/DATA_FREEZE_CURRENT.json",
+      "sha256": "128e1a424bcd75bf7a19f2779a619e21ca021a14bd03973a2c98d02ebadae26b"
+    },
+    {
+      "path": "docs/fundamental-data-engine/fpt-risk-governance/v1.0/ANALYST_ASSESSMENT_CURRENT.json",
+      "sha256": "32384958c723ee451b43424183fa61c48b739f8a47fb0f5f9214c348613f48aa"
+    },
+    {
+      "path": "docs/fundamental-data-engine/fpt-risk-governance/v1.0/FINAL_REVIEW_CURRENT.json",
+      "sha256": "fe3f9a6ace2e8299dc6f8101ac833021ed2e785e54ed7a35bc3394a2ffc941ac"
+    },
+    {
+      "path": "docs/fundamental-data-engine/fpt-risk-governance/v1.0/FPT_RISK_GOVERNANCE_WORKFLOW.json",
+      "sha256": "06b8762a99f4bbbe255e9027fb80fcb4995eb3f9f56f8bcf61f2be6cf2b5e7d9"
+    }
+  ]
+}

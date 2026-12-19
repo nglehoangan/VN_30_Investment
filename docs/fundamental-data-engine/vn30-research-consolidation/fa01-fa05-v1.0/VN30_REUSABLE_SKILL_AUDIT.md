@@ -1,0 +1,7 @@
+# Seven reusable skills
+
+The [responsibility matrix](VN30_SKILL_RESPONSIBILITY_MATRIX.json) identifies the primary owner of each workflow stage and the retained-data sequence. The [dependency map](VN30_SKILL_DEPENDENCY_MAP.json) describes handoffs. All seven existing skills point to consolidated methodology while preserving historical version and test anchors. VNM and ACB invocations were labeled as examples. No issuer price, historic date, financing assumption or bound authority becomes a default for another ticker.
+
+The sector enum is resolved by the existing guard and sector-specific mechanisms by the exact approved policy. BANK and SECURITIES require financial-industry capital, liquidity and valuation treatments. REAL_ESTATE has its own cash and maturity framing. INDUSTRIAL, TECHNOLOGY, RETAIL, MATERIALS, UTILITIES, ENERGY and CONGLOMERATE retain separate registry identities and use sector-eligible financial and operating drivers. INSURANCE has an enum but this audit establishes no reusable insurance worker. Do not substitute a generic industrial calculation when a sector-specific approved implementation is absent.
+
+Each new execution states mode and purpose. Evidence refresh is restricted to impacted rubric dependencies. External acquisition follows the retained source and extraction audit and requires separate scope. N/R remediation is bounded. Research confidence and provisional status are separate. Existing issuer-specific archived adapters are replay entry points, not generic live workers.

@@ -1,0 +1,374 @@
+{
+  "contract": "vn30-m1-risk-analyst-v1",
+  "methodology": "vn30-m1-reasoned-risk-v1.0",
+  "analyst": "Codex (pilot analyst)",
+  "revision": 0,
+  "identity": {
+    "ticker": "FPT",
+    "cutoff": "2026-11-13",
+    "sector": "INDUSTRIAL",
+    "securityId": "ec91b3cb-8eab-45ae-95e7-738bb3c7de52",
+    "scopes": [
+      "ISSUER",
+      "FPT_GROUP_POST_FTEL",
+      "FPT_GROUP_WITH_FTEL"
+    ]
+  },
+  "policy": {
+    "docs/01 SYSTEM/RISK_POLICY_v1.0.md": "3785c1bb39b80435655a1621b2afbda992c38beaff82edebc0c67b0bc54ee744",
+    "docs/01 SYSTEM/DECISION_FRAMEWORK_v1.0.md": "e1929fd8d8fe337c3d80fe2c76dfbd48e1f41d2d4b4a0618b42269b2635f8b1d"
+  },
+  "evaluatedAt": "2026-11-30T12:39:39.327+00:00",
+  "freeze": {
+    "path": "docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/FPT_M1_RETAINED_DATA_FREEZE.json",
+    "sha256": "4e8cb7c08b2d9cbc23efcba5e17adfbba2504f25acb38ba743ed0d00f511dc3e"
+  },
+  "checks": {
+    "eligibility": {
+      "policy": "DF §4.1",
+      "status": "PASS",
+      "support": [
+        "membership"
+      ],
+      "counterevidence": [
+        "membership"
+      ],
+      "judgment": "judgment-eligibility",
+      "rationale": "FPT is an eligible constituent at the cutoff; portfolio mandate is a separate axis.",
+      "trigger": "Membership or eligibility correction",
+      "issue": {
+        "classification": "MATERIAL_BUT_BOUNDED",
+        "missing": "No additional decisive gap within this component",
+        "channel": "Record scope and timing",
+        "severity": "Bounded within assessed scope",
+        "plausibility": "Supported adverse and favorable retained cases",
+        "mitigants": "Only scoped evidence; discretionary responses separately documented",
+        "canChangeConclusion": false
+      }
+    },
+    "viability": {
+      "policy": "DF §4.2",
+      "status": "PASS",
+      "support": [
+        "execution",
+        "ebit"
+      ],
+      "counterevidence": [
+        "fcf",
+        "shift"
+      ],
+      "judgment": "judgment-viability",
+      "rationale": "Operating earnings and an understandable IT delivery model substantiate business viability. Poor cash conversion and changed FTEL scope matter to funding, but do not make the business unintelligible.",
+      "trigger": "Material change in eligible evidence",
+      "issue": {
+        "classification": "MATERIAL_BUT_BOUNDED",
+        "missing": "No additional decisive gap within this component",
+        "channel": "Record scope and timing",
+        "severity": "Bounded within assessed scope",
+        "plausibility": "Supported adverse and favorable retained cases",
+        "mitigants": "Only scoped evidence; discretionary responses separately documented",
+        "canChangeConclusion": false
+      }
+    },
+    "financialHealth": {
+      "policy": "DF §4.3",
+      "status": "PENDING",
+      "support": [
+        "coverage",
+        "cash",
+        "deposits"
+      ],
+      "counterevidence": [
+        "fcf",
+        "static0.25",
+        "severe0"
+      ],
+      "judgment": "judgment-financialHealth",
+      "rationale": "Interest service and book liquidity support meaningful capacity. Selected sources and obligations can cross from surplus to deficit under unbounded timely access.",
+      "trigger": "Dated liquidity bridge or equivalent usable funding",
+      "issue": {
+        "classification": "MATERIAL_OUTCOME_UNRESOLVED",
+        "missing": "Drawability, restrictions and timing relative to short principal",
+        "channel": "Record scope and timing",
+        "severity": "Potentially severe under failed funding",
+        "plausibility": "Supported adverse and favorable retained cases",
+        "mitigants": "Only scoped evidence; discretionary responses separately documented",
+        "canChangeConclusion": true
+      }
+    },
+    "governance": {
+      "policy": "DF §4.4",
+      "status": "CONDITIONAL",
+      "support": [
+        "audit",
+        "h1audit",
+        "rpt"
+      ],
+      "counterevidence": [
+        "terms",
+        "tax",
+        "esop"
+      ],
+      "judgment": "judgment-governance",
+      "rationale": "FY2025 unmodified opinion with FTEL emphasis and the H1 limited review support use of the disclosed basis. Preserve remaining fairness and control limitations.",
+      "trigger": "Material change in eligible evidence",
+      "issue": {
+        "classification": "MATERIAL_BUT_BOUNDED",
+        "missing": "No additional decisive gap within this component",
+        "channel": "Record scope and timing",
+        "severity": "Bounded within assessed scope",
+        "plausibility": "Supported adverse and favorable retained cases",
+        "mitigants": "Only scoped evidence; discretionary responses separately documented",
+        "canChangeConclusion": false
+      }
+    },
+    "evidenceSufficiency": {
+      "policy": "DF §4.5",
+      "status": "PENDING",
+      "support": [
+        "audit",
+        "valueRange"
+      ],
+      "counterevidence": [
+        "qualifiedCash",
+        "qualifiedDeposits",
+        "undrawnFunding"
+      ],
+      "judgment": "judgment-evidenceSufficiency",
+      "rationale": "Sufficient to reason about the company and value range. Insufficient to resolve the scenario-sensitive survivability conclusion.",
+      "trigger": "Eligible timing and scope evidence",
+      "issue": {
+        "classification": "MATERIAL_OUTCOME_UNRESOLVED",
+        "missing": "Support economically defensible timely usable liquidity",
+        "channel": "Record scope and timing",
+        "severity": "Potentially severe under failed funding",
+        "plausibility": "Supported adverse and favorable retained cases",
+        "mitigants": "Only scoped evidence; discretionary responses separately documented",
+        "canChangeConclusion": true
+      }
+    },
+    "mandate": {
+      "policy": "RP §11.1",
+      "status": "CLEAR",
+      "support": [
+        "membership"
+      ],
+      "counterevidence": [
+        "membership"
+      ],
+      "judgment": "judgment-mandate",
+      "rationale": "Issuer membership passes. No proposed order, so margin, sizing and settlement tests are inapplicable in this issuer-only assessment.",
+      "trigger": "Membership correction or separately authorized transaction",
+      "issue": {
+        "classification": "MATERIAL_BUT_BOUNDED",
+        "missing": "No additional decisive gap within this component",
+        "channel": "Record scope and timing",
+        "severity": "Bounded within assessed scope",
+        "plausibility": "Supported adverse and favorable retained cases",
+        "mitigants": "Only scoped evidence; discretionary responses separately documented",
+        "canChangeConclusion": false
+      }
+    },
+    "integrity": {
+      "policy": "RP §11.2",
+      "status": "CLEAR",
+      "support": [
+        "audit",
+        "h1audit",
+        "rpt"
+      ],
+      "counterevidence": [
+        "tax",
+        "terms",
+        "esop"
+      ],
+      "judgment": "judgment-integrity",
+      "rationale": "Disclosed related-party scope, unmodified FY opinion and H1 review affirmatively support use of statements. Tax VND243,977,316 is a bounded compliance event in the retained record. The roughly 5,332-share formula difference merits follow-up, with no retained evidence that it undermines financial reporting or makes ownership thesis unreliable.",
+      "trigger": "Material misstatement, repeated compliance event, unexplained broader award discrepancy or new integrity evidence",
+      "issue": {
+        "classification": "MATERIAL_BUT_BOUNDED",
+        "missing": "No additional decisive gap within this component",
+        "channel": "Record scope and timing",
+        "severity": "Bounded within assessed scope",
+        "plausibility": "Supported adverse and favorable retained cases",
+        "mitigants": "Only scoped evidence; discretionary responses separately documented",
+        "canChangeConclusion": false
+      }
+    },
+    "survivability": {
+      "policy": "RP §11.3",
+      "status": "PENDING",
+      "support": [
+        "coverage",
+        "cash",
+        "severe1"
+      ],
+      "counterevidence": [
+        "fcf",
+        "static0.25",
+        "severe0",
+        "qualifiedDeposits",
+        "undrawnFunding"
+      ],
+      "judgment": "judgment-survivability",
+      "rationale": "Earnings and interest service argue against observed distress. Plausible stress with lower timely deposit access creates a funding gap, while feasible higher access can cover it. Neither mandatory emergency financing nor timely ordinary funding is established.",
+      "trigger": "Matched liquidity floor or verified timely ordinary funding",
+      "issue": {
+        "classification": "MATERIAL_OUTCOME_UNRESOLVED",
+        "missing": "Enough eligible matched-scope evidence to bound timely accessible cash/deposits or drawable ordinary funding at material maturity dates",
+        "channel": "Short funding, working capital and limited CAPEX flexibility",
+        "severity": "Potentially severe under failed funding",
+        "plausibility": "Supported adverse and favorable retained cases",
+        "mitigants": "Only scoped evidence; discretionary responses separately documented",
+        "canChangeConclusion": true
+      }
+    },
+    "quantifiability": {
+      "policy": "RP §11.4",
+      "status": "CLEAR",
+      "support": [
+        "execution",
+        "valueRange"
+      ],
+      "counterevidence": [
+        "shift",
+        "fcf"
+      ],
+      "judgment": "judgment-quantifiability",
+      "rationale": "A normalized range and explicit business drivers support quantifiability despite wide downside and FTEL scope sensitivity. Low returns or unattractive price would not make the thesis structurally unquantifiable.",
+      "trigger": "Material change in eligible evidence",
+      "issue": {
+        "classification": "MATERIAL_BUT_BOUNDED",
+        "missing": "No additional decisive gap within this component",
+        "channel": "Record scope and timing",
+        "severity": "Bounded within assessed scope",
+        "plausibility": "Supported adverse and favorable retained cases",
+        "mitigants": "Only scoped evidence; discretionary responses separately documented",
+        "canChangeConclusion": false
+      }
+    },
+    "residualRisk": {
+      "policy": "Scoring Model §10.2",
+      "status": "ELEVATED_WEAK",
+      "support": [
+        "hedgeScope",
+        "execution",
+        "audit"
+      ],
+      "counterevidence": [
+        "q3fx",
+        "terms",
+        "shift"
+      ],
+      "judgment": "judgment-residualRisk",
+      "rationale": "FX debt and contract delivery have meaningful downside. Historical disclosed hedges and governance checks are partial mitigants; current JPY hedge and contract-level protection are unverified. Analyst candidate is consistent with research 1/4, excluding the funding and valuation channels already assessed.",
+      "trigger": "Material change in eligible evidence",
+      "issue": {
+        "classification": "MATERIAL_BUT_BOUNDED",
+        "missing": "No additional decisive gap within this component",
+        "channel": "Record scope and timing",
+        "severity": "Bounded within assessed scope",
+        "plausibility": "Supported adverse and favorable retained cases",
+        "mitigants": "Only scoped evidence; discretionary responses separately documented",
+        "canChangeConclusion": false
+      }
+    }
+  },
+  "managementResponses": [
+    {
+      "response": "Defer uncommitted CAPEX",
+      "refs": [
+        "capex",
+        "severe0"
+      ],
+      "timing": "Only before relevant maturity if independently evidenced",
+      "feasibility": "Plausible option, fiscal impact unverified",
+      "amount": "Bound to verified discretionary slice; total CAPEX is not avoidable",
+      "dependency": "Commitments, commissioning and cancellation costs",
+      "constraints": "Exclude from certain funding; do not count the same resource twice",
+      "confidence": "LOW",
+      "remainingRisk": "Cannot yet establish adequate timely liquidity",
+      "committed": false
+    },
+    {
+      "response": "Reduce uncommitted new investment",
+      "refs": [
+        "execution",
+        "shift"
+      ],
+      "timing": "Only before relevant maturity if independently evidenced",
+      "feasibility": "Plausible option, fiscal impact unverified",
+      "amount": "No committed credit modeled",
+      "dependency": "Separate approved projects and existing obligations",
+      "constraints": "Exclude from certain funding; do not count the same resource twice",
+      "confidence": "LOW",
+      "remainingRisk": "Cannot yet establish adequate timely liquidity",
+      "committed": false
+    },
+    {
+      "response": "Working-capital improvement",
+      "refs": [
+        "cfo",
+        "fcf"
+      ],
+      "timing": "Only before relevant maturity if independently evidenced",
+      "feasibility": "Plausible option, fiscal impact unverified",
+      "amount": "No certain inflow; stress includes an outflow",
+      "dependency": "Contract terms, collection timing and billing",
+      "constraints": "Exclude from certain funding; do not count the same resource twice",
+      "confidence": "LOW",
+      "remainingRisk": "Cannot yet establish adequate timely liquidity",
+      "committed": false
+    },
+    {
+      "response": "Ordinary refinancing",
+      "refs": [
+        "principal",
+        "undrawnFunding"
+      ],
+      "timing": "Only before relevant maturity if independently evidenced",
+      "feasibility": "Plausible option, fiscal impact unverified",
+      "amount": "No quantified drawable amount",
+      "dependency": "Commitment, covenants, collateral and maturity timing",
+      "constraints": "Exclude from certain funding; do not count the same resource twice",
+      "confidence": "LOW",
+      "remainingRisk": "Cannot yet establish adequate timely liquidity",
+      "committed": false
+    },
+    {
+      "response": "Use eligible deposits",
+      "refs": [
+        "deposits",
+        "qualifiedDeposits"
+      ],
+      "timing": "Only before relevant maturity if independently evidenced",
+      "feasibility": "Plausible option, fiscal impact unverified",
+      "amount": "0–100% sensitivity only",
+      "dependency": "Restrictions, entity access and value dates",
+      "constraints": "Exclude from certain funding; do not count the same resource twice",
+      "confidence": "LOW",
+      "remainingRisk": "Cannot yet establish adequate timely liquidity",
+      "committed": false
+    },
+    {
+      "response": "Reduce discretionary distributions",
+      "refs": [
+        "cash",
+        "obligations"
+      ],
+      "timing": "Only before relevant maturity if independently evidenced",
+      "feasibility": "Plausible option, fiscal impact unverified",
+      "amount": "No committed reduction",
+      "dependency": "Declared versus discretionary status and parent scope",
+      "constraints": "Exclude from certain funding; do not count the same resource twice",
+      "confidence": "LOW",
+      "remainingRisk": "Cannot yet establish adequate timely liquidity",
+      "committed": false
+    }
+  ],
+  "proposed": {
+    "stage0": "PENDING — RISK POLICY REVIEW",
+    "hardVeto": "PENDING",
+    "residualRisk": "ELEVATED_WEAK"
+  }
+}

@@ -1,5 +1,9 @@
 # Project progress
 
+## 2026-11-30 — FPT Company Assessment lifecycle closed
+
+The Owner approved FPT Company Assessment Scoring & Publication v1.0 for 2026-11-13. The [VN30 scoring rollout tracker](fundamental-data-engine/vn30-research-consolidation/VN30_SCORING_ROLLOUT_TRACKER.md) records the approved baseline and lifecycle closure. M1 remains PENDING and investment actionability remains BLOCKED.
+
 ## 2026-09-17 — M6.3 independent review remediation
 
 - M63-R2-C01/M01/M02/m01/m02/m03 closed in implementation: future transition replay, explicit post-commit trust failures, non-return NAV bridge semantics, small application/replay helpers and persisted-corruption regressions.

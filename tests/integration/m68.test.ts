@@ -1,9 +1,10 @@
 // @vitest-environment node
-import { describe,it,expect,vi } from "vitest";
+import { describe,it,expect,vi,beforeAll,afterAll } from "vitest";
 vi.mock("server-only",()=>({}));
 const runtimeClock=vi.hoisted(()=>({value:"2026-10-04T09:00:00.000Z"}));
 vi.mock("../../app/server/runtime",()=>({runtime:{clock:{now:()=>runtimeClock.value}}}));
 import { currentServices } from "../../app/server/current";
+import { historicalCurrentServices } from "../fixtures/historical-current-services";
 import { m68System,NOW } from "../fixtures/m68";
 import { projectAllocation } from "@/domain/portfolio/allocation-projection";
 import { buy,P,reversal } from "../fixtures/portfolio/history";
@@ -12,6 +13,8 @@ import { instant,dateOnly } from "@/shared/time";
 import { currentSourceSchema,reviewIntentSchema } from "@/shared/validation/current-source";
 import { LocalCurrentSource } from "@/infrastructure/current-source";
 import { ScoringEngine } from "@/application/scoring/engine";
+import { calculateScorecard } from "@/domain/scoring/scorecard";
+import { seedHistoricalScorecard } from "../fixtures/historical-scorecard";
 import { writeFileSync,mkdirSync } from "node:fs";
 import path from "node:path";
 const intent={type:"MONTHLY_DCA" as const,requestedDate:"2026-10-04",contributionReference:"m68-contribution",eventReference:null};
@@ -20,7 +23,7 @@ function plan(x:Awaited<ReturnType<typeof m68System>>){
  const lot={securityId:d.securityId,sector:d.input.scorecard.reference.sector!,quantity:s.boardLot,price:s.price,fees:s.fees};
  return {id:"m68-marginal-A",baseDecisionIds:[d.id],evidenceCutoff:NOW,frames:[[],[lot],[lot,lot]].map(lots=>({projection:projectAllocation(x.context,lots),candidates:[{decisionId:d.id,assessment:d.input.assessment,evidence:d.input.evidence}]}))};
 }
-describe("M6.8 formal end-to-end authority chain (disposable test evidence)",()=>{
+describe("M6.8 downstream formal authority chain with historical upstream scores (disposable test evidence)",()=>{
  it("A: contribution, cash-only current state, excluded formal universe and HOLD CASH never buy",async()=>{
   const x=await m68System(false);try{
    const before=await x.current.capture(P);expect(before.model.nav).toBe("100000000");expect(before.snapshot?.state.positions).toEqual([]);
@@ -53,37 +56,54 @@ describe("M6.8 formal end-to-end authority chain (disposable test evidence)",()=
    await expect(x.initiation.create(P,intent)).rejects.toThrow();expect(await x.db.client.workflowReview.count()).toBe(0);expect(await x.db.client.ledgerTransaction.count()).toBe(1);
   }finally{await x.db.close();}
  });
- it("later calculations use issuance cutoff; retry preserves time and revised proposal supersedes history",async()=>{
-  const x=await m68System(true,60000);try{
+ describe("issuance cutoff and immutable revision lifecycle",()=>{
+  let x:Awaited<ReturnType<typeof m68System>>,service:ReturnType<typeof historicalCurrentServices>["reviews"];
+  let first:Awaited<ReturnType<typeof service.create>>,revised:Awaited<ReturnType<typeof service.create>>,original:Awaited<ReturnType<typeof x.reviews.find>>;
+  beforeAll(async()=>{
+   x=await m68System(true,60000);
    const file=path.join(x.db.directory,"delayed-current.json");writeFileSync(file,JSON.stringify(x.source));vi.stubEnv("VN30_CURRENT_SOURCE_FILE",file);
-   runtimeClock.value="2026-10-04T09:01:00.000Z";x.setNow(runtimeClock.value);
-   const service=currentServices(x.db.client).reviews;
-   const first=await service.create(P,intent);expect(first.status).toBe("READY");const original=await x.reviews.find(first.artifactId!);expect(original?.command.evidenceCutoff).toBe(runtimeClock.value);
+   runtimeClock.value="2026-10-04T09:01:00.000Z";x.setNow(runtimeClock.value);service=historicalCurrentServices(x.db.client).reviews;
+  });
+  afterAll(async()=>{runtimeClock.value=NOW;vi.unstubAllEnvs();await x?.db.close();});
+  it("later calculations use issuance cutoff and retry preserves original time",async()=>{
+   first=await service.create(P,intent);expect(first.status).toBe("READY");original=await x.reviews.find(first.artifactId!);expect(original?.command.evidenceCutoff).toBe(runtimeClock.value);
    runtimeClock.value="2026-10-04T09:02:00.000Z";x.setNow(runtimeClock.value);
    expect((await service.create(P,intent)).artifactId).toBe(first.artifactId);
+  });
+  it("revised proposal supersedes immutable review and proposal history",async()=>{
    const m=await x.marginalEngine.create({...plan(x),evidenceCutoff:runtimeClock.value});
-   const revised=await service.create(P,intent);expect(revised.status).toBe("READY");const r=await x.reviews.find(revised.artifactId!);
+   revised=await service.create(P,intent);expect(revised.status).toBe("READY");const r=await x.reviews.find(revised.artifactId!);
    expect(r?.proposal?.items).toHaveLength(2);expect(r?.command.supersedesReviewId).toBe(first.artifactId);expect(r?.proposal?.supersedesProposalId).toBe(original?.proposal?.id);expect(r?.command.marginalAllocationId).toBe(m.id);
    expect(await x.reviews.isSuperseded(first.artifactId!)).toBe(true);expect(await x.reviews.find(first.artifactId!)).toEqual(original);
+  });
+  it("later retry remains idempotent without changing accounting",async()=>{
    runtimeClock.value="2026-10-04T09:03:00.000Z";x.setNow(runtimeClock.value);expect((await service.create(P,intent)).artifactId).toBe(revised.artifactId);
    expect(await x.db.client.workflowReview.count()).toBe(2);expect(await x.db.client.ledgerTransaction.count()).toBe(1);
-  }finally{runtimeClock.value=NOW;vi.unstubAllEnvs();await x.db.close();}
+  });
  });
- it("production catalog cannot hide a corrupt marginal body by changing its scope before selection",async()=>{
+ it("legacy catalog cannot hide a corrupt marginal body by changing its scope before selection",async()=>{
   const x=await m68System();try{
    const m=await x.marginalEngine.create(plan(x));const file=path.join(x.db.directory,"corrupt-catalog.json");writeFileSync(file,JSON.stringify(x.source));vi.stubEnv("VN30_CURRENT_SOURCE_FILE",file);
    await x.db.client.$executeRawUnsafe("DROP TRIGGER marginal_no_update");
    await x.db.client.marginalAllocation.update({where:{id:m.id},data:{body:JSON.stringify({...m,scope:"SYNTHETIC_TEST"})}});
-   await expect(currentServices(x.db.client).reviews.create(P,intent)).rejects.toThrow();
+   await expect(historicalCurrentServices(x.db.client).reviews.create(P,intent)).rejects.toThrow();
    expect(await x.db.client.workflowReview.count()).toBe(0);expect(await x.db.client.ledgerTransaction.count()).toBe(1);
   }finally{vi.unstubAllEnvs();await x.db.close();}
  });
- it("production server composition resolves persisted marginal authority without browser input",async()=>{
+ it("frozen legacy composition resolves persisted marginal authority without browser input",async()=>{
   const x=await m68System();try{
    const m=await x.marginalEngine.create(plan(x));const file=x.db.directory+"/source.json";writeFileSync(file,JSON.stringify(x.source));vi.stubEnv("VN30_CURRENT_SOURCE_FILE",file);
-   const service=currentServices(x.db.client).reviews;expect((await service.preview(P,intent)).status).toBe("READY");
+   const service=historicalCurrentServices(x.db.client).reviews;expect((await service.preview(P,intent)).status).toBe("READY");
    const response=await service.create(P,intent),review=await x.reviews.find(response.artifactId!);expect(review?.command.marginalAllocationId).toBe(m.id);expect(review?.proposal?.items).toHaveLength(2);expect(await x.db.client.ledgerTransaction.count()).toBe(1);
    await x.marginalEngine.create({...plan(x),id:"second-authority"});expect((await service.create(P,intent)).reasons).toEqual(["AMBIGUOUS_MARGINAL_AUTHORITY"]);expect(await x.db.client.workflowReview.count()).toBe(1);
+  }finally{vi.unstubAllEnvs();await x.db.close();}
+ });
+ it("production composition blocks normalized manual source without accepted market-boundary evidence",async()=>{
+  const x=await m68System();try{
+   const file=x.db.directory+"/unqualified-source.json";writeFileSync(file,JSON.stringify(x.source));vi.stubEnv("VN30_CURRENT_SOURCE_FILE",file);
+   expect((await currentServices(x.db.client).reviews.preview(P,intent)).status).toBe("UNAVAILABLE");
+   expect((await currentServices(x.db.client).reviews.create(P,intent)).status).toBe("UNAVAILABLE");
+   expect(await x.db.client.workflowReview.count()).toBe(0);expect(await x.db.client.ledgerTransaction.count()).toBe(1);
   }finally{vi.unstubAllEnvs();await x.db.close();}
  });
  it("security: all injected authority and lineage fields fail before a review write",async()=>{
@@ -123,7 +143,10 @@ describe("M6.8 formal end-to-end authority chain (disposable test evidence)",()=
   const x=await m68System();try{
    const original=x.bases[0],saved=JSON.stringify(await x.decisions.find(original.id));
    const input=structuredClone(original.input.scorecard.input);
-   const revised=await new ScoringEngine(x.db.registry,x.analytical).score({...input,id:"m68-corrected-score-B",priorScorecardId:original.lineage.scorecardId,revisionReason:"TEST ONLY dataset B correction",evidence:input.evidence.map(e=>({...e,version:"corrected-dataset-B"}))});
+   const corrected={...input,id:"m68-corrected-score-B",priorScorecardId:original.lineage.scorecardId,revisionReason:"TEST ONLY dataset B correction",evidence:input.evidence.map(e=>({...e,version:"corrected-dataset-B"}))};
+   await expect(new ScoringEngine(x.db.registry,x.analytical).score(corrected)).rejects.toThrow();
+   // Historical upstream import for the downstream context regression; no retrospective DI link.
+   const revised=calculateScorecard(corrected);await seedHistoricalScorecard(x.db.client,revised);
    x.source.version="m68-prices-B";x.source.prices[0].revision="B";x.source.prices[0].price="21000";
    const current=await x.current.context(P);expect(current.model.sourceVersion).toBe("m68-prices-B");expect(current.context?.integrity.snapshotId).not.toBe(original.lineage.snapshotId);
    expect(revised.input.evidence[0].version).toBe("corrected-dataset-B");expect(JSON.stringify(await x.decisions.find(original.id))).toBe(saved);expect(await x.analytical.find(original.lineage.scorecardId)).toEqual(original.input.scorecard);

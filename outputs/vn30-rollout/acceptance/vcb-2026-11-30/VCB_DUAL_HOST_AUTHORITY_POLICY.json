@@ -1,0 +1,47 @@
+{
+  "contract": "vn30-dual-host-authority-policy-v1",
+  "status": "SAVED_HOST_SPECIFIC_PENDING_ACTIVATION",
+  "subject": {
+    "ticker": "VCB",
+    "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+    "cutoff": "2026-11-30",
+    "sector": "BANK",
+    "universeVersion": "vn30-20260803-lifecycle-20261130"
+  },
+  "hostSelection": {
+    "windows": {
+      "platform": "win32",
+      "operatorStore": "C:\\secure\\vn30-operator",
+      "ownerPrivateKey": "C:\\secure\\vn30-owner-private.pem",
+      "reviewerPrivateKey": "C:\\secure\\vn30-reviewer-private.pem",
+      "ownerPublicKey": "C:\\secure\\vn30-owner-public.pem",
+      "reviewerPublicKey": "C:\\secure\\vn30-reviewer-public.pem"
+    },
+    "macos": {
+      "platform": "darwin",
+      "operatorStore": "Host-local macOS approved operator directory",
+      "ownerPrivateKey": "Host-local macOS key",
+      "reviewerPrivateKey": "Host-local macOS key",
+      "ownerPublicKey": "Exact pinned macOS public key",
+      "reviewerPublicKey": "Exact pinned macOS public key"
+    }
+  },
+  "crossHostRules": [
+    "Private keys stay on the host that created or enrolled them",
+    "No Windows private key is copied to macOS",
+    "No macOS private key is copied to Windows",
+    "Transfer public payload and detached signatures only",
+    "Verify exact ticker, cutoff, security, sector, universe and executable hashes",
+    "One host executes one exact subject/operation",
+    "No cross-host formal authority inference"
+  ],
+  "formalActivation": {
+    "nativeRegistry": false,
+    "admittedDataset": false,
+    "CA01": false,
+    "CA02": false,
+    "formalScore": false,
+    "publication": false,
+    "production": false
+  }
+}

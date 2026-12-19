@@ -1,0 +1,88 @@
+{
+  "contract": "wp5-hnv-rev2-prospective-registration-subject-v1",
+  "amendment": {
+    "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/OWNER_AMENDMENT_CANDIDATE.md",
+    "sha256": "23d75d3e61300a221f61faa80e3a4e30a2175342c3e0efa14a0d15685f831fba"
+  },
+  "calibrationReceipt": {
+    "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/REV2_QUALIFICATION_RECEIPT.json",
+    "sha256": "3b08eacfa9b06da03d07da642b40202b86ad2f9dd753ff2a75fd4fb079f986ac"
+  },
+  "methodologyGrant": {
+    "scope": "BANK prospective research only",
+    "status": "POLICY_DESIGN_ACCEPTED_BY_CIO_OWNER_EXACT_DECISION_PENDING",
+    "selector": {
+      "rubric": "VAL-PRIMARY",
+      "method": "HISTORICAL_RELATIVE_PB",
+      "route": "A",
+      "precedence": "after qualified existing BANK valuation methods; first eligible numeric including zero wins",
+      "implementation": {
+        "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/historical_parameter_policy.py",
+        "sha256": "92eaf25933cb3ec3499f69e9b29e1d52780bafa1883a29324bbc4aabf60ba8fb"
+      },
+      "status": "STAGED_NOT_NATIVE_REGISTERED"
+    },
+    "serializer": {
+      "schema": "hnv-bank-historical-pb-candidate-v1",
+      "source": {
+        "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/stage_revision2_registration.py",
+        "sha256": "e138eb85eb55ce000314971714507832be130542abdfa765c6b0a1460d3853e3"
+      },
+      "sample": {
+        "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/REV2_HISTORICAL_PB_SERIALIZED.json",
+        "sha256": "754cf01f2d47e6b89fe3bafcec46716c41642b6102a00d3b0ca8efbacc6414e4"
+      },
+      "nativeEvaluator": {
+        "path": "tools/scoring/vn30_wr01_native.mjs",
+        "sha256": "6a1c42c34e4c80f05de6810e1f75b698385f44012939c08488484c14a9d6b9f4"
+      },
+      "requiredGate": "Bind frozen evidence, aligned market and share scope plus qualified economic cross-check into an approved BANK model slot.",
+      "status": "SERIALIZER_TESTED_NATIVE_SLOT_AND_SIGNED_RELEASE_PIN_PENDING"
+    },
+    "mapping": {
+      "source": {
+        "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/qualify_revision2.py",
+        "sha256": "0df89f11a7782efd065e1ed098f4ecb6da81caf2725c46ef5ac07b0ec70eb45e"
+      },
+      "canonicalBands": {
+        "path": "src/domain/scoring/methodology.ts",
+        "sha256": "e7031bf6b00e38670016888928ceb941e5c3a524016a1f8ce84123aca6c7da41"
+      },
+      "ceiling": {
+        "VAL-PRIMARY": 6,
+        "VAL-RET": 6,
+        "VAL-MOS": 3
+      },
+      "status": "CONDITIONAL_EMPIRICAL_CALIBRATION",
+      "requiredGate": "Approve exact mapping after labelled qualified BANK HNV cases cover intermediate and favorable bands; exact-decimal MOS boundary required."
+    }
+  },
+  "liveAuthorityGrant": {
+    "status": "WITHHELD_INCOMPLETE_NOT_ELIGIBLE_FOR_APPROVAL",
+    "issuer": {
+      "profile": "FR_COMPANY_ASSESSMENT",
+      "receiptContract": "vn30-fr-native-execution-v1",
+      "verification": {
+        "path": "tools/scoring/annual_reassessment.py",
+        "sha256": "01fb29cd8b9962abf976b07aef87cb154dd9d78c2c80f8bb6edfc3fad6163542"
+      },
+      "validatedDesign": {
+        "path": "outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/WS2_CONTINUOUS_RECEIPT.json",
+        "sha256": "06caba6481eea7342980c8d83755892e7eeee4fcbfd95a81e0bc9a69058acc78"
+      },
+      "requiredGate": "Pin actual trusted operator identity and issuer registration, reviewed disclosure index, native bundle, accepted 23-row trace and exact scope."
+    },
+    "dispatcher": {
+      "prepare": {
+        "path": "tools/scoring/vn30_company_assessment_prepare.py",
+        "sha256": "81ff7f38d03e435c5af87a40a75ea800e5ce248fef54c3b8e42c2571dda925c5"
+      },
+      "release": {
+        "path": "tools/scoring/vn30_company_assessment_release.py",
+        "sha256": "10a7c8c4f44454cab7257687ab25e831910907d8fe3e6b22b647ef28adfcd4e7"
+      },
+      "requiredGate": "Pin prospective generalized qualifier and dispatch release, independently signed research and formal payloads, and approved exact database target."
+    },
+    "publication": "SEPARATE_EXACT_PUBLICATION_APPROVAL_REQUIRED"
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "ticker": "TCB",
+  "financialPeriod": "FY2025",
+  "purpose": "RETROSPECTIVE_RESEARCH",
+  "sources": [
+    {
+      "path": "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+      "sha256": "cf9e41175bc35b11d778a54280873ecef25d75890d32ce3646d0f21d2aa12d0b"
+    },
+    {
+      "path": "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+      "sha256": "3670cb8e916d51177b3df8c32800d2c4024eb9160a30be1e4204c0d03983a414"
+    },
+    {
+      "path": "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+      "sha256": "c6e409da51cd1cc5539053e71a3132c537c93b0adca6322afa5ea84719bcb24e"
+    },
+    {
+      "path": "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json",
+      "sha256": "e6449f12c24109ec4997b5413b2998a2dd67052df423614a794c266cc093d79a"
+    }
+  ],
+  "observed": {
+    "capital": 181870,
+    "rwa": 1244531,
+    "tier1": 170177,
+    "reportedCAR": 0.1461,
+    "floor": 0.08,
+    "firstGap": 33439.423,
+    "nextGap": 32600.658,
+    "coreLoans": 723757.397,
+    "realEstate": 207026.817,
+    "pbt": 32538.066,
+    "realEstateShare": 0.2860444920606456,
+    "coreCreditCharge": 4475.37,
+    "coreCreditCost": 0.006732050583,
+    "npl": 0.01132751808,
+    "coverage": 1.278987604251,
+    "customerDeposits": 618911.535,
+    "demandShare": 0.344823238753,
+    "depositInterest": 18124.418
+  },
+  "observedLedgerIds": [
+    "TCB:P26:REGULATORY_CAPITAL:2025",
+    "TCB:P26:TOTAL_RWA:2025",
+    "TCB:P26:TIER1:2025",
+    "TCB:P26:REPORTED_CAR:2025",
+    "TCB:P26:REPORTED_MIN_CAR:2025",
+    "TCB:P26:LIQ_GAP_LT1M:2025",
+    "TCB:P26:LIQ_GAP_1_3M:2025",
+    "TCB:P26:BANK_CORE_LOANS:2025",
+    "TCB:P26:REAL_ESTATE_BUSINESS_LOANS:2025",
+    "TCB:P26:CUSTOMER_PROVISION_FLOW:2025",
+    "TCB:P26:CUSTOMER_CREDIT_COST_REPORTED:2025",
+    "TCB:P26:NPL_BANK_CORE_RATIO:2025",
+    "TCB:P26:NPL_COVERAGE_BANK_CORE:2025",
+    "TCB:P26:CUSTOMER_DEPOSITS:2025",
+    "TCB:P26:DEMAND_DEPOSIT_SHARE:2025",
+    "TCB:P26:DEPOSIT_INTEREST_EXPENSE:2025"
+  ],
+  "scenarios": {
+    "historicalCreditSensitivity": {
+      "credit": 1652.376,
+      "annualPremium": 0.0046,
+      "rwaGrowth": 0.042,
+      "netGap": 66040.081,
+      "days": 90,
+      "fundingCost": 74.90573570958905,
+      "shock": 1727.281735709589,
+      "stressedRwa": 1296801.3020000001,
+      "stressedCAR": 0.13891312260904132,
+      "stressedTier1": 0.12989632105126495,
+      "headroomAtFYReportedFloor": 76398.6141042904,
+      "unverifiedMitigationCredit": 0
+    },
+    "severeConcentrationSensitivity": {
+      "credit": 10351.34085,
+      "annualPremium": 0.04,
+      "rwaGrowth": 0.153,
+      "netGap": 66040.081,
+      "days": 90,
+      "fundingCost": 651.354223561644,
+      "shock": 11002.695073561645,
+      "stressedRwa": 1434944.243,
+      "stressedCAR": 0.11907591933273351,
+      "stressedTier1": 0.11092717065692868,
+      "headroomAtFYReportedFloor": 56071.76548643834,
+      "unverifiedMitigationCredit": 0
+    },
+    "currentThreeMonthSensitivity": {
+      "credit": 1652.376,
+      "annualPremium": 0.04,
+      "rwaGrowth": 0.153,
+      "netGap": 13763.569,
+      "days": 90,
+      "fundingCost": 135.7502695890411,
+      "shock": 1788.1262695890412,
+      "stressedRwa": 1530245.458,
+      "stressedCAR": 0.12892688078176995,
+      "stressedTier1": null,
+      "headroomAtFYReportedFloor": 74870.13709041095,
+      "unverifiedMitigationCredit": 0
+    }
+  },
+  "assessment": {
+    "full": {
+      "id": "FH-STRESS",
+      "method": "BANK",
+      "topics": {
+        "scenario": {
+          "rationale": "Bounded annual credit concentration and liquidity cases.",
+          "refs": [
+            "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+            "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+          ]
+        },
+        "capital_response": {
+          "rationale": "Reported consolidated capital and RWA permit a static sensitivity.",
+          "refs": [
+            "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+            "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+          ]
+        }
+      },
+      "materialFunding": true,
+      "covenant": "UNRESOLVED",
+      "timedCoverageEstablished": false,
+      "capitalConclusionEstablished": false,
+      "maximumSupported": false,
+      "exceptionalJustification": "",
+      "counter": {
+        "rationale": "The behavioral maturity gap is not a cash run forecast. Regulatory buffers and earnings are meaningful; available funding, standalone capital and CET1 are unqualified.",
+        "refs": [
+          "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+          "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+          "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+          "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+        ],
+        "resolved": true
+      },
+      "proposed": null
+    },
+    "fullDisposition": "INSUFFICIENT_DETAIL",
+    "basic": {
+      "topics": {
+        "severeScenario": {
+          "rationale": "Large documented real-estate concentration and 90-day net gap motivate bounded joint sensitivity.",
+          "refs": [
+            "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+            "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+          ]
+        },
+        "earningsAndInterest": {
+          "rationale": "FY2025 PBT scale and conditional time-matched repricing cost.",
+          "refs": [
+            "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+            "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+          ]
+        },
+        "cashAndCapex": {
+          "rationale": "Gross behavioral bank maturity notes; use reported net gap without extra cash credit.",
+          "refs": [
+            "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+            "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+          ]
+        },
+        "bufferAndMaturity": {
+          "rationale": "Separate one-month and three-month gaps with reported regulatory capital.",
+          "refs": [
+            "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+            "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+          ]
+        },
+        "fundingAndCapital": {
+          "rationale": "Stressed regulatory capital after losses and conditional premium. No unverified rescue.",
+          "refs": [
+            "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+            "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+          ]
+        }
+      },
+      "cashBasis": "BOOK_PROXY_REVIEWED",
+      "restrictedCashExcluded": true,
+      "unsupportedFundingExcluded": true,
+      "obligationsPreserved": true,
+      "materialAdverseEvidenceUnresolved": false,
+      "conclusion": "UNRESOLVED",
+      "demonstratedIndependentOfUnsupportedAssumptions": false,
+      "counter": {
+        "rationale": "The behavioral maturity gap is not a cash run forecast. Regulatory buffers and earnings are meaningful; available funding, standalone capital and CET1 are unqualified.",
+        "refs": [
+          "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+          "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+          "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+          "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+        ],
+        "resolved": true
+      },
+      "proposed": null
+    },
+    "analyst": {
+      "proposed": {
+        "band": "MATERIAL_STRESS_VULNERABILITY",
+        "points": 2
+      },
+      "conclusion": "MATERIAL_STRESS_VULNERABILITY",
+      "economicRationale": "Observed multi-bucket funding need and concentrated credit leave meaningful vulnerability in a documented simultaneous sensitivity, even with material group capital remaining.",
+      "higherBand": "No independently supported source covers the material modeled funding needs under stress. Group CAR alone cannot demonstrate manageable pressure.",
+      "lowerBand": "Meaningful reported group regulatory capital, provision reserves and earnings, and modeled CAR above the FY reported floor, do not support severe fragility or failure.",
+      "findings": {
+        "materialPressure": {
+          "rationale": "FY2025 reported cumulative three-month behavioral gap is 66,040.081 billion VND. No incremental liquidity credited.",
+          "refs": [
+            "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+            "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+          ],
+          "basis": "QUALIFIED_EVIDENCE"
+        },
+        "economicVulnerability": {
+          "rationale": "28.60% core loan concentration combines with the audited funding gap and sensitivity to losses and funding pressure.",
+          "refs": [
+            "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+            "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+          ],
+          "basis": "QUALIFIED_EVIDENCE"
+        }
+      },
+      "counterevidence": [
+        {
+          "rationale": "The behavioral maturity gap is not a cash run forecast. Regulatory buffers and earnings are meaningful; available funding, standalone capital and CET1 are unqualified.",
+          "refs": [
+            "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+            "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+            "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+          ],
+          "disposition": "BOUNDED_LIMITATION",
+          "effectOnBand": "Supports material vulnerability while limiting upper bands and avoiding formal distress or survivability claims."
+        }
+      ],
+      "assumptions": [
+        "Historic provision uplift and separate 5% loss on real estate exposure are alternative sensitivities.",
+        "Funding premium is conditional on replacement funding. RWA shocks of 4.2% and 15.3% reuse TCB sensitivity scales, not FY2025 facts."
+      ],
+      "limitations": [
+        "Maturity ladder contains behavioral assumptions and reported resources include restricted balances; no separate restricted balances are credited.",
+        "No tax benefit, newly retained earnings, fresh funding or reserve reuse credited."
+      ]
+    }
+  },
+  "result": {
+    "rubricId": "FH-STRESS",
+    "points": 2,
+    "band": "MATERIAL_STRESS_VULNERABILITY",
+    "maxPoints": 5,
+    "route": "A_ANALYST_RISK",
+    "gaps": [],
+    "totalScore": null,
+    "productionEligible": false,
+    "publicationAuthorized": false,
+    "assessmentMethod": "A_ANALYST_RISK",
+    "maximumEligiblePoints": 4,
+    "routeSelectionReason": "FULL_DETAIL_INSUFFICIENT_RISK_PROFILE_QUALIFIED",
+    "routes": {
+      "B": {
+        "maximumEligiblePoints": 5,
+        "points": null,
+        "band": null,
+        "gaps": [
+          "FUNDING_RESPONSE",
+          "CAPITAL_CONCLUSION_UNRESOLVED"
+        ],
+        "disposition": "INSUFFICIENT_DETAIL"
+      },
+      "A": {
+        "evaluated": true,
+        "maximumEligiblePoints": 4,
+        "points": 2,
+        "band": "MATERIAL_STRESS_VULNERABILITY",
+        "gaps": [],
+        "analyst": {
+          "proposed": {
+            "band": "MATERIAL_STRESS_VULNERABILITY",
+            "points": 2
+          },
+          "conclusion": "MATERIAL_STRESS_VULNERABILITY",
+          "economicRationale": "Observed multi-bucket funding need and concentrated credit leave meaningful vulnerability in a documented simultaneous sensitivity, even with material group capital remaining.",
+          "higherBand": "No independently supported source covers the material modeled funding needs under stress. Group CAR alone cannot demonstrate manageable pressure.",
+          "lowerBand": "Meaningful reported group regulatory capital, provision reserves and earnings, and modeled CAR above the FY reported floor, do not support severe fragility or failure.",
+          "findings": {
+            "materialPressure": {
+              "rationale": "FY2025 reported cumulative three-month behavioral gap is 66,040.081 billion VND. No incremental liquidity credited.",
+              "refs": [
+                "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+                "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+                "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+                "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+              ],
+              "basis": "QUALIFIED_EVIDENCE"
+            },
+            "economicVulnerability": {
+              "rationale": "28.60% core loan concentration combines with the audited funding gap and sensitivity to losses and funding pressure.",
+              "refs": [
+                "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+                "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+                "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+                "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+              ],
+              "basis": "QUALIFIED_EVIDENCE"
+            }
+          },
+          "counterevidence": [
+            {
+              "rationale": "The behavioral maturity gap is not a cash run forecast. Regulatory buffers and earnings are meaningful; available funding, standalone capital and CET1 are unqualified.",
+              "refs": [
+                "docs/fundamental-data-engine/dfr-05/p2-6-tcb-78d7069d/evidence-ledger.json",
+                "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_FY2025_BQ_EQ_ANNUAL_BASELINE.md",
+                "outputs/vn30-rollout/acceptance/tcb-2026-11-30/TCB_PRIORITY_FIVE_ACB_METHOD_REUSE_REPORT.md",
+                "docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json"
+              ],
+              "disposition": "BOUNDED_LIMITATION",
+              "effectOnBand": "Supports material vulnerability while limiting upper bands and avoiding formal distress or survivability claims."
+            }
+          ],
+          "assumptions": [
+            "Historic provision uplift and separate 5% loss on real estate exposure are alternative sensitivities.",
+            "Funding premium is conditional on replacement funding. RWA shocks of 4.2% and 15.3% reuse TCB sensitivity scales, not FY2025 facts."
+          ],
+          "limitations": [
+            "Maturity ladder contains behavioral assumptions and reported resources include restricted balances; no separate restricted balances are credited.",
+            "No tax benefit, newly retained earnings, fresh funding or reserve reuse credited."
+          ]
+        },
+        "invalidated": false
+      }
+    },
+    "assessmentObjective": "PUBLIC_FINANCIAL_RISK_PROFILE",
+    "bandSemantics": "ANALYST_RISK_PROFILE_V1_2",
+    "methodologyVersion": "wp2-financial-health-analyst-risk-v1.2.0",
+    "selectedBand": "MATERIAL_STRESS_VULNERABILITY",
+    "selectedPoints": 2,
+    "actionabilityRestrictions": [
+      "RESEARCH_ONLY",
+      "NO_DIRECT_ADEQUACY_OR_SURVIVAL_CERTIFICATION",
+      "NO_FORMAL_GATE_CREDIT",
+      "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+    ],
+    "qualification": {
+      "assessmentMethod": "A_ANALYST_RISK",
+      "assessmentObjective": "PUBLIC_FINANCIAL_RISK_PROFILE",
+      "bandSemantics": "ANALYST_RISK_PROFILE_V1_2",
+      "methodologyVersion": "wp2-financial-health-analyst-risk-v1.2.0",
+      "selectedBand": "MATERIAL_STRESS_VULNERABILITY",
+      "selectedPoints": 2,
+      "maximumEligiblePoints": 4,
+      "actionabilityRestrictions": [
+        "RESEARCH_ONLY",
+        "NO_DIRECT_ADEQUACY_OR_SURVIVAL_CERTIFICATION",
+        "NO_FORMAL_GATE_CREDIT",
+        "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+      ]
+    }
+  },
+  "incremental": {
+    "scope": "2026 Q3 material-change review only",
+    "directPoints": null,
+    "automaticCarry": false,
+    "reason": "Three-month positive base flips negative under the retained 10% haircut; verify adverse funding response and representative current exposure before direct assessment."
+  },
+  "formalStressSurvivability": "NOT_ASSESSED",
+  "publicationAuthorized": false
+}

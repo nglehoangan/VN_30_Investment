@@ -14,6 +14,7 @@ export class PrismaAnalyticalArtifacts implements AnalyticalArtifacts {
   async append(artifact:Scorecard|Ranking){
     check(Object.isFrozen(artifact)&&Object.isFrozen(artifact.input),"IMMUTABLE_DOMAIN_ARTIFACT_REQUIRED");
     const result=snapshot(artifact),score="totalScore" in result;
+    if(score)check(result.input.artifactScope!=='FORMAL','FORMAL_SCORECARD_REQUIRES_DATASET_REPOSITORY');
     id(result.id);instant(result.asOf);instant(result.calculatedAt);
     const method=score?result.methodology.methodologyId:result.input.cards[0]?.methodology.methodologyId;
     check(method,"RANKING_METHODOLOGY_REQUIRED");const body=JSON.stringify(result);
@@ -24,6 +25,7 @@ export class PrismaAnalyticalArtifacts implements AnalyticalArtifacts {
     id(key);const row=await this.client.analyticalArtifact.findUnique({where:{id:key}});if(!row)return null;
     try {
       check(hash(row.body)===row.bodyHash,"ARTIFACT_CHECKSUM_MISMATCH");
+      if(row.methodologyId.startsWith("current-company-assessment-"))return null;
       const result=snapshot(JSON.parse(row.body)) as Scorecard|Ranking;
       const score="totalScore" in result;
       check(result.id===row.id&&result.asOf===row.asOf&&result.calculatedAt===row.calculatedAt&&row.kind===(score?"SCORECARD":"RANKING"),"ARTIFACT_METADATA_MISMATCH");

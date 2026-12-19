@@ -1,0 +1,11 @@
+# ACB successor publication and preservation
+
+The successor release is **NO_GO**. The rehearsal has no registered ACB production subject. Use the established Company Assessment materialize, publish and read flow after the ordered dataset, review, executable and publication gates in the CIO package.
+
+1. Pin the admitted BANK dataset, approved research baseline, executable and methodology, trusted review, SQLite target and approval records. Materialize in isolation first. Verify deterministic scorecard ID and hash, complete rubric lineage, 40/100 across 23/23 and all four provisional scores. Require an exact production materialization authorization before the live write.
+2. Generate the publication subject from the actual persisted scorecard. Verify catalog and scorecard hashes, restrictions, revocation state, prior artifact readability, exact deployment target and build. Obtain the release-specific READ/PUBLISH approval.
+3. Rehearse active-catalog selection on a disposable copy with a registered BANK successor before proceeding live. Verify repeat publication is idempotent, hash and scope mismatches fail closed and the approved selection exposes the successor while preserving the ACB V4 history and FPT readback. The current isolation run reached the registration gate and therefore exercised rejection only.
+4. After authorized activation, verify the API, page and dashboard show the same scorecard identity and cutoff. Verify coverage and direct versus carried values, particularly CA-DIST 0/1 provisional with Direct N/R. Include the ACBI monitor and incomplete treasury coverage in reviewable lineage. Check formal residual risk NOT_RATED, liquidity and stress NOT_ASSESSED, M1 PENDING, blocked investment actionability and ranking ineligibility. Verify ACB V4 and FPT independently.
+5. Stop before activation on any digest, permission, catalog, build or readback mismatch. After activation, use separately authorized revocation or catalog supersession to restore the prior approved selection. Preserve immutable rows and evidence for audit, then recheck both published tickers and SQLite integrity.
+
+[Governance sequence and exact candidate hashes](ACB_FORMAL_PUBLICATION_READINESS_CIO_PACKAGE.md)

@@ -1,0 +1,95 @@
+
+ RUN  v5.0.0 /Users/nglehoangan/Documents/Working/VN_30_Investment
+
+ ❯ tests/integration/scoring-artifacts.test.ts (4 tests | 3 failed) 1075ms
+   ❯ immutable scoring artifacts, actual SQLite (4)
+     × fresh migration, immutable roundtrip, correction and registered methodology only 58ms
+     × populated M6.3 upgrade and repeat deploy preserve existing data 948ms
+     × ranking persists only from formal scorecards and replays after method/evidence revisions 53ms
+ ❯ tests/integration/registry.test.ts (10 tests | 10 failed) 564ms
+   ❯ actual SQLite methodology registry (10)
+     × migrates an empty DB with expected foundation/ledger tables and private permissions 81ms
+     × round-trips full metadata and date/instant semantics and freezes the mapped record 75ms
+     × maps duplicates to ConflictError without replacing the original 52ms
+     × preserves find missing/null and maps required missing to NotFoundError 50ms
+     × rejects malformed metadata before writing 51ms
+     × rolls back the entire transaction on a duplicate append 52ms
+     × blocks update, delete and REPLACE through supported connections 51ms
+     × preserves records on reconnect and repeated migration deploy 50ms
+     × detects invalid persisted metadata instead of returning trusted domain state 51ms
+     × supports canonical effective-date filtering without implicit timezone shifts 50ms
+(node:37619) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/registry.test.ts > actual SQLite methodology registry > migrates an empty DB with expected foundation/ledger tables and private permissions
+ FAIL  tests/integration/registry.test.ts > actual SQLite methodology registry > round-trips full metadata and date/instant semantics and freezes the mapped record
+ FAIL  tests/integration/registry.test.ts > actual SQLite methodology registry > maps duplicates to ConflictError without replacing the original
+ FAIL  tests/integration/registry.test.ts > actual SQLite methodology registry > preserves find missing/null and maps required missing to NotFoundError
+ FAIL  tests/integration/registry.test.ts > actual SQLite methodology registry > rejects malformed metadata before writing
+ FAIL  tests/integration/registry.test.ts > actual SQLite methodology registry > rolls back the entire transaction on a duplicate append
+ FAIL  tests/integration/registry.test.ts > actual SQLite methodology registry > blocks update, delete and REPLACE through supported connections
+ FAIL  tests/integration/registry.test.ts > actual SQLite methodology registry > preserves records on reconnect and repeated migration deploy
+ FAIL  tests/integration/registry.test.ts > actual SQLite methodology registry > detects invalid persisted metadata instead of returning trusted domain state
+ FAIL  tests/integration/registry.test.ts > actual SQLite methodology registry > supports canonical effective-date filtering without implicit timezone shifts
+Error: Test migration migrate failed (exit 1); test DB only
+ ❯ migration tests/fixtures/database.ts:17:36
+     15|       cwd: process.cwd(), env: { ...process.env, DATABASE_URL: config.…
+     16|     });
+     17|     if (result.status !== 0) throw new Error(`Test migration ${command…
+       |                                    ^
+     18|     return result.status;
+     19|   }
+ ❯ testDatabase tests/fixtures/database.ts:76:12
+ ❯ tests/integration/registry.test.ts:13:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  tests/integration/scoring-artifacts.test.ts > immutable scoring artifacts, actual SQLite > fresh migration, immutable roundtrip, correction and registered methodology only
+Error: Test migration migrate failed (exit 1); test DB only
+ ❯ migration tests/fixtures/database.ts:17:36
+     15|       cwd: process.cwd(), env: { ...process.env, DATABASE_URL: config.…
+     16|     });
+     17|     if (result.status !== 0) throw new Error(`Test migration ${command…
+       |                                    ^
+     18|     return result.status;
+     19|   }
+ ❯ testDatabase tests/fixtures/database.ts:76:12
+ ❯ tests/integration/scoring-artifacts.test.ts:27:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  tests/integration/scoring-artifacts.test.ts > immutable scoring artifacts, actual SQLite > populated M6.3 upgrade and repeat deploy preserve existing data
+Error: Test migration migrate failed (exit 1); test DB only
+ ❯ Object.migration tests/fixtures/database.ts:17:36
+     15|       cwd: process.cwd(), env: { ...process.env, DATABASE_URL: config.…
+     16|     });
+     17|     if (result.status !== 0) throw new Error(`Test migration ${command…
+       |                                    ^
+     18|     return result.status;
+     19|   }
+ ❯ tests/integration/scoring-artifacts.test.ts:47:67
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  tests/integration/scoring-artifacts.test.ts > immutable scoring artifacts, actual SQLite > ranking persists only from formal scorecards and replays after method/evidence revisions
+Error: Test migration migrate failed (exit 1); test DB only
+ ❯ migration tests/fixtures/database.ts:17:36
+     15|       cwd: process.cwd(), env: { ...process.env, DATABASE_URL: config.…
+     16|     });
+     17|     if (result.status !== 0) throw new Error(`Test migration ${command…
+       |                                    ^
+     18|     return result.status;
+     19|   }
+ ❯ testDatabase tests/fixtures/database.ts:76:12
+ ❯ tests/integration/scoring-artifacts.test.ts:53:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  13 failed | 6 passed (19)
+   Start at  08:13:57
+   Duration  4.42s (tests 72%, transform 15%, setup 7%, import 7%)
+

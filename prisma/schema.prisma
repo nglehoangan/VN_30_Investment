@@ -48,9 +48,14 @@ model Portfolio {
   revision String @default("0")
   transactions LedgerTransaction[]
   projection PortfolioProjection?
+  dividendReceipts DividendReceiptOwner[]
+  forwardEvents ForwardIntakeEvent[]
   @@map("portfolio")
 }
 model Security {
+  fundamentalDerivations FundamentalDerivation[]
+  fundamentalNormalizations FundamentalNormalization[]
+  fundamentalObservations FundamentalObservation[]
   id String @id
   name String
   transactions LedgerTransaction[]
@@ -90,6 +95,9 @@ model LedgerTransaction {
   settled LedgerTransaction? @relation("settlement", fields: [settlesId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   settlements LedgerTransaction[] @relation("settlement")
   legs LedgerLeg[]
+  forwardIntake ForwardIntakeEvent?
+  dividendAudit DividendSettlementAudit?
+  dividendReceipt DividendReceiptOwner?
   @@unique([portfolioId, idempotencyKey])
   @@unique([portfolioId, source, sourceReference])
   @@index([portfolioId, eventAt])
@@ -124,6 +132,7 @@ model PortfolioProjection {
 }
 
 model AnalyticalArtifact {
+  scoringDatasetBinding ScoringDatasetBinding?
   id String @id
   kind String
   methodologyId String @map("methodology_id")
@@ -198,4 +207,396 @@ model MarginalAllocation {
   body String
   bodyHash String @map("body_hash")
   @@map("marginal_allocation")
+}
+
+// Slice 1 analytical evidence only. No provider, selector, derivation or scoring state.
+model FundamentalSourceVersion {
+  normalizations FundamentalNormalization[]
+  id String @id
+  recordedAt String @map("recorded_at")
+  body String
+  bodyHash String @map("body_hash")
+  batches FundamentalImportBatch[]
+  captures FundamentalRawCapture[]
+  observations FundamentalObservation[]
+  @@map("fundamental_source_version")
+}
+model FundamentalImportBatch {
+  normalizations FundamentalNormalization[]
+  id String @id
+  sourceVersionId String @map("source_version_id")
+  source FundamentalSourceVersion @relation(fields: [sourceVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  completedAt String @map("completed_at")
+  body String
+  bodyHash String @map("body_hash")
+  captures FundamentalRawCapture[]
+  @@unique([id, sourceVersionId])
+  @@index([sourceVersionId, completedAt])
+  @@map("fundamental_import_batch")
+}
+model FundamentalRawCapture {
+  normalizations FundamentalNormalization[]
+  id String @id
+  sourceVersionId String @map("source_version_id")
+  source FundamentalSourceVersion @relation(fields: [sourceVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  importExecutionId String @map("import_execution_id")
+  batch FundamentalImportBatch @relation(fields: [importExecutionId, sourceVersionId], references: [id, sourceVersionId], onDelete: Restrict, onUpdate: Restrict)
+  retrievedAt String @map("retrieved_at")
+  payloadHash String @map("payload_hash")
+  body String
+  bodyHash String @map("body_hash")
+  observations FundamentalObservation[]
+  @@unique([id, sourceVersionId])
+  @@index([sourceVersionId, retrievedAt])
+  @@map("fundamental_raw_capture")
+}
+
+model FundamentalNormalization {
+  id String @id
+  securityId String @map("security_id")
+  security Security @relation(fields: [securityId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  sourceVersionId String @map("source_version_id")
+  source FundamentalSourceVersion @relation(fields: [sourceVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  importExecutionId String @map("import_execution_id")
+  batch FundamentalImportBatch @relation(fields: [importExecutionId, sourceVersionId], references: [id, sourceVersionId], onDelete: Restrict, onUpdate: Restrict)
+  rawCaptureId String @map("raw_capture_id")
+  capture FundamentalRawCapture @relation(fields: [rawCaptureId, sourceVersionId], references: [id, sourceVersionId], onDelete: Restrict, onUpdate: Restrict)
+  recordedAt String @map("recorded_at")
+  status String
+  body String
+  bodyHash String @map("body_hash")
+  @@index([securityId, recordedAt])
+  @@map("fundamental_normalization")
+}
+model FundamentalObservation {
+  availabilityAssessments FundamentalAvailabilityAssessment[]
+  snapshotMembers FundamentalSnapshotMember[]
+  derivationInputs FundamentalDerivationInput[]
+  id String @id
+  securityId String @map("security_id")
+  security Security @relation(fields: [securityId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  sourceVersionId String @map("source_version_id")
+  source FundamentalSourceVersion @relation(fields: [sourceVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  rawCaptureId String @map("raw_capture_id")
+  capture FundamentalRawCapture @relation(fields: [rawCaptureId, sourceVersionId], references: [id, sourceVersionId], onDelete: Restrict, onUpdate: Restrict)
+  itemId String @map("item_id")
+  registryHash String @map("registry_hash")
+  reportingScope String @map("reporting_scope")
+  periodStart String @map("period_start")
+  periodEnd String @map("period_end")
+  fieldLocator String @map("field_locator")
+  mappingVersion String @map("mapping_version")
+  ingestedAt String @map("ingested_at")
+  normalizedValue String? @map("normalized_value")
+  availableAt String? @map("available_at")
+  availabilityStatus String @map("availability_status")
+  supersedesObservationId String? @map("supersedes_observation_id")
+  predecessor FundamentalObservation? @relation("fundamental_revision", fields: [supersedesObservationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  successors FundamentalObservation[] @relation("fundamental_revision")
+  body String
+  bodyHash String @map("body_hash")
+  @@unique([rawCaptureId, itemId, registryHash, reportingScope, periodStart, periodEnd, fieldLocator, mappingVersion])
+  @@index([securityId, itemId, reportingScope, periodEnd])
+  @@index([sourceVersionId, ingestedAt])
+  @@index([supersedesObservationId])
+  @@map("fundamental_observation")
+}
+
+model FundamentalDerivation {
+  snapshotMembers FundamentalSnapshotDerivedMember[]
+  id String @id
+  securityId String @map("security_id")
+  security Security @relation(fields: [securityId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  recordedAt String @map("recorded_at")
+  status String
+  body String
+  bodyHash String @map("body_hash")
+  inputs FundamentalDerivationInput[]
+  @@index([securityId, recordedAt])
+  @@map("fundamental_derivation")
+}
+model FundamentalDerivationInput {
+  derivationId String @map("derivation_id")
+  derivation FundamentalDerivation @relation(fields: [derivationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  operand Int
+  position Int
+  observationId String @map("observation_id")
+  observation FundamentalObservation @relation(fields: [observationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  @@id([derivationId, operand, position])
+  @@map("fundamental_derivation_input")
+}
+
+model FundamentalAvailabilityAssessment {
+  id String @id
+  observationId String @map("observation_id")
+  observation FundamentalObservation @relation(fields: [observationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  policyVersion String @map("policy_version")
+  availableAt String? @map("available_at")
+  assessedAt String @map("assessed_at")
+  body String
+  bodyHash String @map("body_hash")
+  members FundamentalSnapshotMember[]
+  @@index([observationId, policyVersion])
+  @@index([availableAt])
+  @@map("fundamental_availability_assessment")
+}
+model FundamentalSnapshotContent {
+  contentHash String @id @map("content_hash")
+  manifest String
+  manifestDigest String @map("manifest_digest")
+  runs FundamentalSnapshotRun[]
+  @@map("fundamental_snapshot_content")
+}
+model FundamentalSnapshotRun {
+  diAcceptances DataInitializationAcceptance[]
+  scoringBindings ScoringDatasetBinding[]
+  runId String @id @map("run_id")
+  contentHash String @map("content_hash")
+  content FundamentalSnapshotContent @relation(fields: [contentHash], references: [contentHash], onDelete: Restrict, onUpdate: Restrict)
+  builtAt String @map("built_at")
+  body String
+  bodyHash String @map("body_hash")
+  members FundamentalSnapshotMember[]
+  derivedMembers FundamentalSnapshotDerivedMember[]
+  @@index([contentHash, builtAt])
+  @@map("fundamental_snapshot_run")
+}
+model FundamentalSnapshotMember {
+  runId String @map("run_id")
+  run FundamentalSnapshotRun @relation(fields: [runId], references: [runId], onDelete: Restrict, onUpdate: Restrict)
+  observationId String @map("observation_id")
+  observation FundamentalObservation @relation(fields: [observationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  assessmentId String @map("assessment_id")
+  assessment FundamentalAvailabilityAssessment @relation(fields: [assessmentId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  selected Boolean
+  @@id([runId, observationId])
+  @@map("fundamental_snapshot_member")
+}
+
+model FundamentalSnapshotDerivedMember {
+  runId String @map("run_id")
+  run FundamentalSnapshotRun @relation(fields: [runId], references: [runId], onDelete: Restrict, onUpdate: Restrict)
+  derivationId String @map("derivation_id")
+  derivation FundamentalDerivation @relation(fields: [derivationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  selected Boolean
+  @@id([runId, derivationId])
+  @@map("fundamental_snapshot_derived_member")
+}
+
+model DataInitializationAcceptance {
+  id String @id
+  snapshotRunId String @map("snapshot_run_id")
+  snapshotRun FundamentalSnapshotRun @relation(fields: [snapshotRunId], references: [runId], onDelete: Restrict, onUpdate: Restrict)
+  acceptedAt String @map("accepted_at")
+  body String
+  bodyHash String @map("body_hash")
+  scoringBindings ScoringDatasetBinding[]
+  @@index([snapshotRunId, acceptedAt])
+  @@map("data_initialization_acceptance")
+}
+model ScoringDatasetBinding {
+  scorecardId String @id @map("scorecard_id")
+  scorecard AnalyticalArtifact @relation(fields: [scorecardId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  snapshotRunId String @map("snapshot_run_id")
+  snapshotRun FundamentalSnapshotRun @relation(fields: [snapshotRunId], references: [runId], onDelete: Restrict, onUpdate: Restrict)
+  acceptanceId String @map("acceptance_id")
+  acceptance DataInitializationAcceptance @relation(fields: [acceptanceId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  inputHash String @map("input_hash")
+  createdAt String @map("created_at")
+  body String
+  bodyHash String @map("body_hash")
+  @@map("scoring_dataset_binding")
+}
+
+// Prospective structured-first admission manifest; retains prior issuer/manual evidence.
+model FundamentalAdmissionRun {
+  id String @id
+  contentHash String @unique @map("content_hash")
+  policyVersion String @map("policy_version")
+  analysisAt String @map("analysis_at")
+  body String
+  bodyHash String @map("body_hash")
+  previousManualSnapshotId String @map("previous_manual_snapshot_id")
+  createdAt String @map("created_at")
+  @@map("fundamental_admission_run")
+}
+
+// Governance-only releases: accounting admission runs remain immutable and separate.
+model FundamentalDispositionRelease {
+  id String @id
+  previousRelease String @map("previous_release")
+  approvedAt String @map("approved_at")
+  approvalHash String @map("approval_hash")
+  body String
+  bodyHash String @map("body_hash")
+  @@map("fundamental_disposition_release")
+}
+
+// Prospective boundary records. Legacy snapshots remain in their original tables.
+model MarketBoundaryRecord {
+  ingestReceipts MarketBoundaryIngestReceipt[]
+  ingestCapabilities MarketBoundaryIngestLink[] @relation("IngestCapability")
+  ingestMarkets MarketBoundaryIngestLink[] @relation("IngestMarket")
+  id String @id
+  kind String
+  contractVersion String @map("contract_version")
+  createdAt String @map("created_at")
+  body String
+  bodyHash String @map("body_hash")
+  seals MarketBoundaryDecisionSeal[]
+  rankings MarketBoundaryRankingPublication[]
+  @@unique([id, bodyHash])
+  @@map("market_boundary_record")
+}
+model MarketBoundaryDependencyHead {
+  id String @id
+  bodyHash String @map("body_hash")
+  updatedAt String @map("updated_at")
+  seals MarketBoundaryDecisionSeal[]
+  @@map("market_boundary_dependency_head")
+}
+model MarketBoundaryDecisionSeal {
+  decisionId String @id @map("decision_id")
+  recordId String @unique @map("record_id")
+  record MarketBoundaryRecord @relation(fields: [recordId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  dependencyId String @map("dependency_id")
+  dependency MarketBoundaryDependencyHead @relation(fields: [dependencyId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  dependencyHash String @map("dependency_hash")
+  @@map("market_boundary_decision_seal")
+}
+
+model MarketBoundaryRankingPublication {
+  id String @id
+  analysisId String @map("analysis_id")
+  analysis MarketBoundaryRecord @relation(fields: [analysisId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  body String
+  bodyHash String @map("body_hash")
+  @@map("market_boundary_ranking_publication")
+}
+
+// Append-only release history; existing dependency-head table is the CAS projection.
+model DependencyRelease {
+  id String @id
+  body String
+  bodyHash String @unique @map("body_hash")
+  recordedAt String @map("recorded_at")
+  supersedesId String? @map("supersedes_id")
+  @@map("dependency_release")
+}
+model ProductionDependencyPublication {
+  id String @id
+  kind String
+  recordId String @unique @map("record_id")
+  releaseHash String @map("release_hash")
+  body String
+  bodyHash String @map("body_hash")
+  @@map("production_dependency_publication")
+}
+model DependencyObjectIdentity {
+  key String @id
+  type String
+  objectId String @map("object_id")
+  bodyHash String @map("body_hash")
+  @@unique([type,objectId])
+  @@map("dependency_object_identity")
+}
+
+// Phase 2.1 isolated-validation extension. No production acceptance artifacts.
+model DividendSettlementAudit {
+  transactionId String @id @map("transaction_id")
+  transaction LedgerTransaction @relation(fields: [transactionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  body String
+  bodyHash String @map("body_hash")
+  @@map("dividend_settlement_audit")
+}
+model DividendReceiptOwner {
+  portfolioId String @map("portfolio_id")
+  portfolio Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  namespace String
+  receiptId String @map("receipt_id")
+  transactionId String @unique @map("transaction_id")
+  transaction LedgerTransaction @relation(fields: [transactionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  @@id([portfolioId, namespace, receiptId])
+  @@map("dividend_receipt_owner")
+}
+
+model ForwardIntakeEvent {
+ portfolioId String @map("portfolio_id")
+ portfolio Portfolio @relation(fields:[portfolioId],references:[id],onDelete:Restrict,onUpdate:Restrict)
+ eventNamespace String @map("event_namespace")
+ eventId String @map("event_id")
+ component String
+ sourceRevision String @map("source_revision")
+ transactionId String @unique @map("transaction_id")
+ transaction LedgerTransaction @relation(fields:[transactionId],references:[id],onDelete:Restrict,onUpdate:Restrict)
+ body String
+ bodyHash String @map("body_hash")
+ @@id([portfolioId,eventNamespace,eventId,component,sourceRevision])
+ @@map("forward_intake_event")
+}
+
+// Immutable retained raw and linkage extend the existing Market Boundary database.
+model MarketBoundaryIngestRaw {
+  receipts MarketBoundaryIngestReceipt[]
+  rawHash String @id @map("raw_hash")
+  provider String
+  originalPath String @map("original_path")
+  rawText String @map("raw_text")
+  links MarketBoundaryIngestLink[]
+  quarantines MarketBoundaryIngestQuarantine[]
+  @@map("market_boundary_ingest_raw")
+}
+model MarketBoundaryIngestLink {
+  identityKey String @id @map("identity_key")
+  runId String @map("run_id")
+  semanticHash String @map("semantic_hash")
+  capabilityId String @map("capability_id")
+  marketId String @unique @map("market_id")
+  rawHash String @map("raw_hash")
+  requestHash String @map("request_hash")
+  provenance String
+  capability MarketBoundaryRecord @relation("IngestCapability", fields:[capabilityId], references:[id], onDelete:Restrict, onUpdate:Restrict)
+  market MarketBoundaryRecord @relation("IngestMarket", fields:[marketId], references:[id], onDelete:Restrict, onUpdate:Restrict)
+  raw MarketBoundaryIngestRaw @relation(fields:[rawHash], references:[rawHash], onDelete:Restrict, onUpdate:Restrict)
+  revocation MarketBoundaryIngestRevocation?
+  @@index([runId], map:"market_boundary_ingest_run_idx")
+  @@map("market_boundary_ingest_link")
+}
+model MarketBoundaryIngestQuarantine {
+  id String @id
+  rawHash String @map("raw_hash")
+  reason String
+  body String
+  raw MarketBoundaryIngestRaw @relation(fields:[rawHash], references:[rawHash], onDelete:Restrict, onUpdate:Restrict)
+  @@map("market_boundary_ingest_quarantine")
+}
+model MarketBoundaryIngestRevocation {
+  identityKey String @id @map("identity_key")
+  revokedAt String @map("revoked_at")
+  reason String
+  link MarketBoundaryIngestLink @relation(fields:[identityKey], references:[identityKey], onDelete:Restrict, onUpdate:Restrict)
+  @@map("market_boundary_ingest_revocation")
+}
+
+model MarketBoundaryIngestReceipt {
+  id String @id
+  marketId String @map("market_id")
+  rawHash String @map("raw_hash")
+  requestHash String @map("request_hash")
+  provenance String
+  market MarketBoundaryRecord @relation(fields:[marketId], references:[id], onDelete:Restrict, onUpdate:Restrict)
+  raw MarketBoundaryIngestRaw @relation(fields:[rawHash], references:[rawHash], onDelete:Restrict, onUpdate:Restrict)
+  @@map("market_boundary_ingest_receipt")
+}
+
+// Shared append-only audit events; normalized facts remain in fundamental_admission_run.
+model SourceAdmissionEvent {
+ id String @id
+ kind String
+ targetId String @map("target_id")
+ knownAt String @map("known_at")
+ body String
+ bodyHash String @map("body_hash")
+ @@index([targetId,kind],map:"source_admission_event_target")
+ @@map("source_admission_event")
 }

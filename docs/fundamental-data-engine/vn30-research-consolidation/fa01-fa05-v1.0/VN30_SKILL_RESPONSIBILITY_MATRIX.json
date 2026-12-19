@@ -1,0 +1,120 @@
+{
+  "retainedDataClassifications": [
+    "AVAILABLE_EXTRACTED",
+    "AVAILABLE_NOT_EXTRACTED",
+    "DERIVABLE",
+    "NOT_USED_IN_ANALYSIS",
+    "GENUINELY_MISSING",
+    "NOT_REQUIRED",
+    "NONPUBLIC_NOT_REQUIRED"
+  ],
+  "retainedDataOrder": [
+    "retained source inventory",
+    "qualified observations",
+    "existing extracts and mappings",
+    "derivable observations",
+    "eligible mapping repairs",
+    "reuse approved assumptions and methods",
+    "authorized necessary acquisition only"
+  ],
+  "skills": [
+    {
+      "skill": "equity-s1-s5-assessment",
+      "path": "skills/equity-s1-s5-assessment/SKILL.md",
+      "primary": "Assessment and sector normalization",
+      "activation": "Eligible frozen facts and issuer/cutoff scope",
+      "input": "Eligible frozen facts and issuer/cutoff scope",
+      "output": "Proposal, confidence and counterevidence",
+      "upstream": "vn30-evidence-coverage-closure",
+      "downstream": "vn30-rollout-orchestrator",
+      "methodology": "VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md and exact route sources",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "No supported band or reviewed proposal delivered",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores"
+    },
+    {
+      "skill": "vn30-evidence-coverage-closure",
+      "path": "skills/vn30-evidence-coverage-closure/SKILL.md",
+      "primary": "Retained data inventory, mapping and qualification",
+      "activation": "Ticker-scoped inventory, period and source references",
+      "input": "Ticker-scoped inventory, period and source references",
+      "output": "Utilization audit and admissible observations",
+      "upstream": "vn30-external-research-evidence",
+      "downstream": "equity-s1-s5-assessment",
+      "methodology": "VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md and exact route sources",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "Retained coverage exhausted or documented mapping/source blocker",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores"
+    },
+    {
+      "skill": "vn30-incremental-scoring",
+      "path": "skills/vn30-incremental-scoring/SKILL.md",
+      "primary": "Affected-rubric refresh and historical applicability",
+      "activation": "Baseline, eligible changes and dated applicability",
+      "input": "Baseline, eligible changes and dated applicability",
+      "output": "Direct/historical/Effective disposition",
+      "upstream": "equity-s1-s5-assessment",
+      "downstream": "vn30-rollout-orchestrator",
+      "methodology": "VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md and exact route sources",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "Affected scope resolved or needs new approval",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores"
+    },
+    {
+      "skill": "vn30-rollout-orchestrator",
+      "path": "skills/vn30-rollout-orchestrator/SKILL.md",
+      "primary": "Identity, queue and governed handoffs",
+      "activation": "Ticker, cutoff, approved sector/method and purpose",
+      "input": "Ticker, cutoff, approved sector/method and purpose",
+      "output": "Bound plan and isolated receipts",
+      "upstream": "vn30-incremental-scoring",
+      "downstream": "vn30-scoring-publication-hygiene",
+      "methodology": "VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md and exact route sources",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "Owner review at scoped finish or explicit gate denial",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores"
+    },
+    {
+      "skill": "vn30-structural-nr-remediation",
+      "path": "skills/vn30-structural-nr-remediation/SKILL.md",
+      "primary": "Bounded N/R diagnosis",
+      "activation": "Persisted gap and route trace",
+      "input": "Persisted gap and route trace",
+      "output": "Root cause, supported correction or escalation",
+      "upstream": "vn30-evidence-coverage-closure",
+      "downstream": "equity-s1-s5-assessment",
+      "methodology": "VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md and exact route sources",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "Bounded pass exhausted, genuine N/R or reviewed fix",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores"
+    },
+    {
+      "skill": "vn30-scoring-publication-hygiene",
+      "path": "skills/vn30-scoring-publication-hygiene/SKILL.md",
+      "primary": "Result acceptance, retention and read-model hygiene",
+      "activation": "Pinned result, lineage and exact authority",
+      "input": "Pinned result, lineage and exact authority",
+      "output": "Index, integrity and publication disposition",
+      "upstream": "vn30-rollout-orchestrator",
+      "downstream": null,
+      "methodology": "VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md and exact route sources",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "Read-only acceptance or stop on absent publication authority",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores"
+    },
+    {
+      "skill": "vn30-external-research-evidence",
+      "path": "skills/vn30-external-research-evidence/SKILL.md",
+      "primary": "Qualification of separately authorized external research",
+      "activation": "Directed research scope and retained evidence inventory",
+      "input": "Directed research scope and retained evidence inventory",
+      "output": "Scoped source provenance, limitations and pointers",
+      "upstream": "vn30-evidence-coverage-closure",
+      "downstream": "equity-s1-s5-assessment",
+      "methodology": "VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md and exact route sources",
+      "authority": "One ticker, explicit stage and purpose only; no automatic formal, acquisition or publication authority",
+      "stop": "Reuse sufficient, intake unauthorized or bounded source action complete",
+      "errorHandling": "Report exact failing predicate, preserve history and no default scores"
+    }
+  ]
+}

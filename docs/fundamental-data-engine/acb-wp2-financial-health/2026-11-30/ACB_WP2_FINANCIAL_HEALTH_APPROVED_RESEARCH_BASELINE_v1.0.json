@@ -1,0 +1,629 @@
+{
+  "contract": "acb-wp2-approved-research-baseline-v1",
+  "version": "1.0",
+  "status": "APPROVED_RESEARCH_BASELINE",
+  "identity": {
+    "ticker": "ACB",
+    "sector": "BANK",
+    "category": "WP2",
+    "economicCutoff": "2026-11-30"
+  },
+  "economicResearchLifecycle": "CLOSED",
+  "ownerAcceptance": {
+    "date": "2026-12-01",
+    "source": "Current project-owner conversation",
+    "statement": "Approve ACB WP2 Financial Health Research Baseline v1.0.",
+    "acceptedValidation": {
+      "passed": 50,
+      "total": 50,
+      "deterministicReplay": true
+    },
+    "methodologyScope": "BANK Method A v1.2 validated research scope"
+  },
+  "evidence": {
+    "path": "docs/fundamental-data-engine/acb-wp2-financial-health/2026-11-30/ACB_WP2_FINANCIAL_HEALTH_EVIDENCE_REGISTER.json",
+    "sha256": "f92290024dc708534d7d651763a35564b066bd6d55f82ff712634da56217ad07"
+  },
+  "input": {
+    "path": "docs/fundamental-data-engine/acb-wp2-financial-health/2026-11-30/ACB_WP2_FINANCIAL_HEALTH_INPUT.json",
+    "sha256": "f5e18eebb319c1fbf38e740c8d7cf287506c3a70c086e9f1c69a931132c60e40"
+  },
+  "approvedResult": {
+    "path": "docs/fundamental-data-engine/acb-wp2-financial-health/2026-11-30/ACB_WP2_FINANCIAL_HEALTH_RESULT.json",
+    "sha256": "8af77fa16274d5c0ca8efc062e3bf7921a5de8bf6d1d43ab67a478ec854df041"
+  },
+  "replay": {
+    "path": "docs/fundamental-data-engine/acb-wp2-financial-health/2026-11-30/ACB_WP2_FINANCIAL_HEALTH_REPLAY.mjs",
+    "sha256": "b47bbcad6c7358bdc27d52d92159d97fa41d792d1610c7a00dad90c002c1ca53"
+  },
+  "executables": [
+    {
+      "path": "src/domain/current-scoring/fh-research.ts",
+      "sha256": "e49c66b665dbe80794b18c6d04e3eb6788c0706483cc87079c1c672da7c9fcdb"
+    },
+    {
+      "path": "src/domain/current-scoring/fh-incremental.ts",
+      "sha256": "da60def95786b4cc47b4ee62a049289d4d0d7f7b50f334c927c6a29868c52592"
+    },
+    {
+      "path": "src/domain/current-scoring/fh-dual-route.ts",
+      "sha256": "b4b56dd9192e0c6555b0e8d9d4284c999d2ed813f613c2eb4117030b6647298e"
+    },
+    {
+      "path": "src/domain/current-scoring/fh-analyst-risk.ts",
+      "sha256": "f53c75a0357954fa0920ce949fa1ccc070c3c851c361bb13bdb609f9eb2eb253"
+    },
+    {
+      "path": "src/domain/current-scoring/research-incremental.ts",
+      "sha256": "eeadfe22fe95035007a4ab490d62ba6b3da6b8e7bcb2014154ffb298aec9bc69"
+    },
+    {
+      "path": "src/domain/current-scoring/bq-eq-retention.ts",
+      "sha256": "13f33836ce297476a6a1bc24e38f09482ab1f73643fb07abaf6ab56d5b00df5d"
+    },
+    {
+      "path": "src/domain/current-scoring/research-effective-score.ts",
+      "sha256": "f2a567e13ca1ee76f47db13ffe4979f7df15d994341630d7c48876c379b0cfa6"
+    },
+    {
+      "path": "src/domain/current-scoring/public-proxy-review.ts",
+      "sha256": "84fc3bd779238188b260b167329b032f26712aec8b879ff19e392573ecbf254f"
+    },
+    {
+      "path": "src/domain/scoring/methodology.ts",
+      "sha256": "e7031bf6b00e38670016888928ceb941e5c3a524016a1f8ce84123aca6c7da41"
+    }
+  ],
+  "coverage": {
+    "confirmedCurrent": 3,
+    "provisional": 0,
+    "genuineNR": 0
+  },
+  "categoryResearchSubtotal": {
+    "points": 7,
+    "weight": 15,
+    "comparability": "MIXED_DIRECT_AND_ANALYST_RISK"
+  },
+  "rubrics": {
+    "FH-BS": {
+      "maximumPoints": 6,
+      "historicalFY2025": {
+        "rubricId": "FH-BS",
+        "points": 3,
+        "band": "Adequate",
+        "maxPoints": 6,
+        "route": "BANK",
+        "gaps": [],
+        "totalScore": null,
+        "productionEligible": false,
+        "publicationAuthorized": false,
+        "assessmentId": "ACB-FH-BS-FY2025",
+        "updateStatus": "BASELINE",
+        "quality": "CONSERVATIVE",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            2,
+            1,
+            1
+          ],
+          "rationale": "FY2025 evidence includes audited financials and regulatory disclosure, with limited timing details and modeled behavior.",
+          "total": 7
+        }
+      },
+      "effectiveScore": {
+        "points": 3,
+        "validity": "CONFIRMED_CURRENT",
+        "basis": "REAFFIRMED",
+        "financialPeriod": "2026-09-30",
+        "latestValidPoints": 3,
+        "currentReassessmentPoints": 3,
+        "currentConfirmedPoints": 3,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "REAFFIRMED",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            2,
+            1,
+            1
+          ],
+          "rationale": "Capital, maturity and credit observations are dated. Exact current funding resources and stressed outcomes are uncertain.",
+          "total": 7
+        },
+        "materialDependencies": [],
+        "reassessmentTriggers": [
+          "New regulatory capital or maturity disclosures",
+          "Verified funding or put/call events",
+          "Material deterioration in NPL, Group 2 loans or deposits"
+        ],
+        "limitations": [
+          "Q3 formal capital and net drawable liquidity are unverified."
+        ],
+        "certificationGaps": [
+          "AFFIRMATIVE_SUPPORT_REQUIRED"
+        ],
+        "id": "FH-BS",
+        "foundationFinancialPeriod": "2025-12-31"
+      },
+      "selectedRoute": "BANK",
+      "methodB": null
+    },
+    "FH-LIQ": {
+      "maximumPoints": 4,
+      "historicalFY2025": {
+        "rubricId": "FH-LIQ",
+        "points": 2,
+        "band": "MATERIAL_REFINANCING_RISK_WITH_FINANCIAL_CAPACITY",
+        "maxPoints": 4,
+        "route": "A_ANALYST_RISK",
+        "gaps": [],
+        "totalScore": null,
+        "productionEligible": false,
+        "publicationAuthorized": false,
+        "assessmentMethod": "A_ANALYST_RISK",
+        "maximumEligiblePoints": 3,
+        "routeSelectionReason": "FULL_DETAIL_INSUFFICIENT_RISK_PROFILE_QUALIFIED",
+        "routes": {
+          "B": {
+            "maximumEligiblePoints": 4,
+            "points": null,
+            "band": null,
+            "gaps": [
+              "LIQUIDITY",
+              "MATCHED_TIMING_UNRESOLVED",
+              "COVENANT_DISPOSITION_UNRESOLVED"
+            ],
+            "disposition": "INSUFFICIENT_DETAIL"
+          },
+          "A": {
+            "evaluated": true,
+            "maximumEligiblePoints": 3,
+            "points": 2,
+            "band": "MATERIAL_REFINANCING_RISK_WITH_FINANCIAL_CAPACITY",
+            "gaps": [],
+            "analyst": {
+              "proposed": {
+                "band": "MATERIAL_REFINANCING_RISK_WITH_FINANCIAL_CAPACITY",
+                "points": 2
+              },
+              "conclusion": "MATERIAL_REFINANCING_RISK_WITH_FINANCIAL_CAPACITY",
+              "economicRationale": "Resources and access capacity coexist with material refinancing and timing exposure.",
+              "higherBand": "No robust cross-scenario buffer after the contractual funding gap and conservative scope checks.",
+              "lowerBand": "Positive earnings and observed capital and funding resources do not support a demonstrated very weak or distressed profile.",
+              "findings": {
+                "financialCapacity": {
+                  "refs": [
+                    "annual",
+                    "fyCapital"
+                  ],
+                  "rationale": "Positive earnings, customer franchise and scheduled asset maturities support a meaningful resource base.",
+                  "basis": "QUALIFIED_EVIDENCE"
+                },
+                "refinancingRisk": {
+                  "refs": [
+                    "annual",
+                    "fyCapital"
+                  ],
+                  "rationale": "Contractual deficit and wholesale maturity expose material rollover risk even with a large deposit franchise.",
+                  "basis": "QUALIFIED_EVIDENCE"
+                }
+              },
+              "counterevidence": [
+                {
+                  "refs": [
+                    "annual",
+                    "fyCapital"
+                  ],
+                  "rationale": "Group 2 VND 2,493bn, NPL 0.97%, coverage 114.29%; provisions almost doubled despite lower NPL and no funding surplus proved.",
+                  "disposition": "BOUNDED_LIMITATION",
+                  "effectOnBand": "Limits higher band. No evidence of present distress; additional funding credited at zero."
+                }
+              ],
+              "assumptions": [
+                "Rollover and runoff rates are sensitivities, not observed behavior.",
+                "Additional resources and management remedies excluded; conditional funding costs do not establish refinancing."
+              ],
+              "limitations": [
+                "No certification of dated net drawable liquidity or joint post-stress survivability. Historical balances do not verify current regulatory capital."
+              ]
+            },
+            "invalidated": false
+          }
+        },
+        "assessmentObjective": "PUBLIC_FINANCIAL_RISK_PROFILE",
+        "bandSemantics": "ANALYST_RISK_PROFILE_V1_2",
+        "methodologyVersion": "wp2-financial-health-analyst-risk-v1.2.0",
+        "selectedBand": "MATERIAL_REFINANCING_RISK_WITH_FINANCIAL_CAPACITY",
+        "selectedPoints": 2,
+        "actionabilityRestrictions": [
+          "RESEARCH_ONLY",
+          "NO_DIRECT_ADEQUACY_OR_SURVIVAL_CERTIFICATION",
+          "NO_FORMAL_GATE_CREDIT",
+          "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+        ],
+        "qualification": {
+          "assessmentMethod": "A_ANALYST_RISK",
+          "assessmentObjective": "PUBLIC_FINANCIAL_RISK_PROFILE",
+          "bandSemantics": "ANALYST_RISK_PROFILE_V1_2",
+          "methodologyVersion": "wp2-financial-health-analyst-risk-v1.2.0",
+          "selectedBand": "MATERIAL_REFINANCING_RISK_WITH_FINANCIAL_CAPACITY",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 3,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_DIRECT_ADEQUACY_OR_SURVIVAL_CERTIFICATION",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ]
+        },
+        "assessmentId": "ACB-FH-LIQ-FY2025",
+        "updateStatus": "BASELINE",
+        "quality": "CONSERVATIVE",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "rationale": "FY2025 evidence includes audited financials and regulatory disclosure, with limited timing details and modeled behavior.",
+          "total": 6
+        }
+      },
+      "effectiveScore": {
+        "points": 2,
+        "validity": "CONFIRMED_CURRENT",
+        "basis": "REAFFIRMED",
+        "financialPeriod": "2026-09-30",
+        "latestValidPoints": 2,
+        "currentReassessmentPoints": 2,
+        "currentConfirmedPoints": 2,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "REAFFIRMED",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "rationale": "Capital, maturity and credit observations are dated. Exact current funding resources and stressed outcomes are uncertain.",
+          "total": 6
+        },
+        "materialDependencies": [],
+        "reassessmentTriggers": [
+          "New regulatory capital or maturity disclosures",
+          "Verified funding or put/call events",
+          "Material deterioration in NPL, Group 2 loans or deposits"
+        ],
+        "limitations": [
+          "Q3 formal capital and net drawable liquidity are unverified."
+        ],
+        "certificationGaps": [
+          "AFFIRMATIVE_SUPPORT_REQUIRED"
+        ],
+        "id": "FH-LIQ",
+        "foundationFinancialPeriod": "2025-12-31",
+        "routeQualification": {
+          "assessmentMethod": "A_ANALYST_RISK",
+          "assessmentObjective": "PUBLIC_FINANCIAL_RISK_PROFILE",
+          "bandSemantics": "ANALYST_RISK_PROFILE_V1_2",
+          "methodologyVersion": "wp2-financial-health-analyst-risk-v1.2.0",
+          "selectedBand": "MATERIAL_REFINANCING_RISK_WITH_FINANCIAL_CAPACITY",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 3,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_DIRECT_ADEQUACY_OR_SURVIVAL_CERTIFICATION",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ],
+          "assessmentValidity": "CONFIRMED_CURRENT",
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "rationale": "Capital, maturity and credit observations are dated. Exact current funding resources and stressed outcomes are uncertain.",
+            "total": 6
+          },
+          "freshness": {
+            "historicalUsableThrough": null,
+            "nearTermFundingUnrepresentative": true,
+            "reason": "FY2025 rollover profile cannot carry over the Q3 change; direct current research uses Q3 ladder and separately dated H1 capital.",
+            "expired": false,
+            "fundingRisk": true,
+            "invalidated": false
+          }
+        }
+      },
+      "selectedRoute": "A_ANALYST_RISK",
+      "methodB": {
+        "historical": {
+          "maximumEligiblePoints": 4,
+          "points": null,
+          "band": null,
+          "gaps": [
+            "LIQUIDITY",
+            "MATCHED_TIMING_UNRESOLVED",
+            "COVENANT_DISPOSITION_UNRESOLVED"
+          ],
+          "disposition": "INSUFFICIENT_DETAIL"
+        },
+        "current": {
+          "maximumEligiblePoints": 4,
+          "points": null,
+          "band": null,
+          "gaps": [
+            "LIQUIDITY",
+            "MATCHED_TIMING_UNRESOLVED",
+            "COVENANT_DISPOSITION_UNRESOLVED"
+          ],
+          "disposition": "INSUFFICIENT_DETAIL"
+        }
+      }
+    },
+    "FH-STRESS": {
+      "maximumPoints": 5,
+      "historicalFY2025": {
+        "rubricId": "FH-STRESS",
+        "points": 2,
+        "band": "MATERIAL_STRESS_VULNERABILITY",
+        "maxPoints": 5,
+        "route": "A_ANALYST_RISK",
+        "gaps": [],
+        "totalScore": null,
+        "productionEligible": false,
+        "publicationAuthorized": false,
+        "assessmentMethod": "A_ANALYST_RISK",
+        "maximumEligiblePoints": 4,
+        "routeSelectionReason": "FULL_DETAIL_INSUFFICIENT_RISK_PROFILE_QUALIFIED",
+        "routes": {
+          "B": {
+            "maximumEligiblePoints": 5,
+            "points": null,
+            "band": null,
+            "gaps": [
+              "FUNDING_RESPONSE",
+              "CAPITAL_CONCLUSION_UNRESOLVED"
+            ],
+            "disposition": "INSUFFICIENT_DETAIL"
+          },
+          "A": {
+            "evaluated": true,
+            "maximumEligiblePoints": 4,
+            "points": 2,
+            "band": "MATERIAL_STRESS_VULNERABILITY",
+            "gaps": [],
+            "analyst": {
+              "proposed": {
+                "band": "MATERIAL_STRESS_VULNERABILITY",
+                "points": 2
+              },
+              "conclusion": "MATERIAL_STRESS_VULNERABILITY",
+              "economicRationale": "Severe sensitivity shows a material adverse channel and narrower parent buffers. Reported pre-shock capitalization and earnings support some resilience.",
+              "higherBand": "No robust cross-scenario buffer after the contractual funding gap and conservative scope checks.",
+              "lowerBand": "Positive earnings and observed capital and funding resources do not support a demonstrated very weak or distressed profile.",
+              "findings": {
+                "materialPressure": {
+                  "refs": [
+                    "annual",
+                    "fyCapital"
+                  ],
+                  "rationale": "Credit and earnings shocks coupled to rollover pressure and conditional replacement funding cost.",
+                  "basis": "QUALIFIED_EVIDENCE"
+                },
+                "economicVulnerability": {
+                  "refs": [
+                    "annual",
+                    "fyCapital"
+                  ],
+                  "rationale": "Reverse stress reduces headroom, especially parent. Result sensitive to runoff and RWA; actual funding capacity unresolved.",
+                  "basis": "QUALIFIED_EVIDENCE"
+                }
+              },
+              "counterevidence": [
+                {
+                  "refs": [
+                    "annual",
+                    "fyCapital"
+                  ],
+                  "rationale": "Group 2 VND 2,493bn, NPL 0.97%, coverage 114.29%; provisions almost doubled despite lower NPL and no funding surplus proved.",
+                  "disposition": "BOUNDED_LIMITATION",
+                  "effectOnBand": "Limits higher band. No evidence of present distress; additional funding credited at zero."
+                }
+              ],
+              "assumptions": [
+                "Rollover and runoff rates are sensitivities, not observed behavior.",
+                "Additional resources and management remedies excluded; conditional funding costs do not establish refinancing."
+              ],
+              "limitations": [
+                "No certification of dated net drawable liquidity or joint post-stress survivability. Historical balances do not verify current regulatory capital."
+              ]
+            },
+            "invalidated": false
+          }
+        },
+        "assessmentObjective": "PUBLIC_FINANCIAL_RISK_PROFILE",
+        "bandSemantics": "ANALYST_RISK_PROFILE_V1_2",
+        "methodologyVersion": "wp2-financial-health-analyst-risk-v1.2.0",
+        "selectedBand": "MATERIAL_STRESS_VULNERABILITY",
+        "selectedPoints": 2,
+        "actionabilityRestrictions": [
+          "RESEARCH_ONLY",
+          "NO_DIRECT_ADEQUACY_OR_SURVIVAL_CERTIFICATION",
+          "NO_FORMAL_GATE_CREDIT",
+          "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+        ],
+        "qualification": {
+          "assessmentMethod": "A_ANALYST_RISK",
+          "assessmentObjective": "PUBLIC_FINANCIAL_RISK_PROFILE",
+          "bandSemantics": "ANALYST_RISK_PROFILE_V1_2",
+          "methodologyVersion": "wp2-financial-health-analyst-risk-v1.2.0",
+          "selectedBand": "MATERIAL_STRESS_VULNERABILITY",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 4,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_DIRECT_ADEQUACY_OR_SURVIVAL_CERTIFICATION",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ]
+        },
+        "assessmentId": "ACB-FH-STRESS-FY2025",
+        "updateStatus": "BASELINE",
+        "quality": "CONSERVATIVE",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "rationale": "FY2025 evidence includes audited financials and regulatory disclosure, with limited timing details and modeled behavior.",
+          "total": 6
+        }
+      },
+      "effectiveScore": {
+        "points": 2,
+        "validity": "CONFIRMED_CURRENT",
+        "basis": "REAFFIRMED",
+        "financialPeriod": "2026-09-30",
+        "latestValidPoints": 2,
+        "currentReassessmentPoints": 2,
+        "currentConfirmedPoints": 2,
+        "reviewedFinancialPeriod": "2026-09-30",
+        "reviewCutoff": "2026-11-30",
+        "updateStatus": "REAFFIRMED",
+        "confidence": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "rationale": "Capital, maturity and credit observations are dated. Exact current funding resources and stressed outcomes are uncertain.",
+          "total": 6
+        },
+        "materialDependencies": [],
+        "reassessmentTriggers": [
+          "New regulatory capital or maturity disclosures",
+          "Verified funding or put/call events",
+          "Material deterioration in NPL, Group 2 loans or deposits"
+        ],
+        "limitations": [
+          "Q3 formal capital and net drawable liquidity are unverified."
+        ],
+        "certificationGaps": [
+          "AFFIRMATIVE_SUPPORT_REQUIRED"
+        ],
+        "id": "FH-STRESS",
+        "foundationFinancialPeriod": "2025-12-31",
+        "routeQualification": {
+          "assessmentMethod": "A_ANALYST_RISK",
+          "assessmentObjective": "PUBLIC_FINANCIAL_RISK_PROFILE",
+          "bandSemantics": "ANALYST_RISK_PROFILE_V1_2",
+          "methodologyVersion": "wp2-financial-health-analyst-risk-v1.2.0",
+          "selectedBand": "MATERIAL_STRESS_VULNERABILITY",
+          "selectedPoints": 2,
+          "maximumEligiblePoints": 4,
+          "actionabilityRestrictions": [
+            "RESEARCH_ONLY",
+            "NO_DIRECT_ADEQUACY_OR_SURVIVAL_CERTIFICATION",
+            "NO_FORMAL_GATE_CREDIT",
+            "NO_CROSS_ROUTE_CARDINAL_EQUIVALENCE"
+          ],
+          "assessmentValidity": "CONFIRMED_CURRENT",
+          "confidence": {
+            "dimensions": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "rationale": "Capital, maturity and credit observations are dated. Exact current funding resources and stressed outcomes are uncertain.",
+            "total": 6
+          },
+          "freshness": {
+            "historicalUsableThrough": null,
+            "nearTermFundingUnrepresentative": true,
+            "reason": "FY2025 rollover profile cannot carry over the Q3 change; direct current research uses Q3 ladder and separately dated H1 capital.",
+            "expired": false,
+            "fundingRisk": true,
+            "invalidated": false
+          }
+        }
+      },
+      "selectedRoute": "A_ANALYST_RISK",
+      "methodB": {
+        "historical": {
+          "maximumEligiblePoints": 5,
+          "points": null,
+          "band": null,
+          "gaps": [
+            "FUNDING_RESPONSE",
+            "CAPITAL_CONCLUSION_UNRESOLVED"
+          ],
+          "disposition": "INSUFFICIENT_DETAIL"
+        },
+        "current": {
+          "maximumEligiblePoints": 5,
+          "points": null,
+          "band": null,
+          "gaps": [
+            "FUNDING_RESPONSE",
+            "CAPITAL_CONCLUSION_UNRESOLVED"
+          ],
+          "disposition": "INSUFFICIENT_DETAIL"
+        }
+      }
+    }
+  },
+  "stressScenarioRetention": {
+    "assumptionsPointer": "/scenarioAssumptions",
+    "observedOperandsPointer": "/observed",
+    "resultPointer": "/scenarios",
+    "parentScope": "Conservative sensitivity applying the consolidated modeled shock to standalone capital; not a standalone forecast",
+    "formalCertification": false
+  },
+  "futureReassessment": {
+    "status": "WATCH_FOR_ELIGIBLE_EVIDENCE",
+    "methodBDiscoverySolelyForQualification": false,
+    "triggers": [
+      "Updated regulatory capital, CAR or RWA disclosures",
+      "Material deterioration in credit quality",
+      "Material changes in funding structure or liquidity",
+      "Verified availability and terms of committed funding",
+      "New evidence supporting qualified combined liquidity and capital stress assessment"
+    ]
+  },
+  "downstream": {
+    "purpose": "COMPANY_ASSESSMENT_ONLY",
+    "status": "RETAINED_FOR_GOVERNED_INTEGRATION",
+    "preserveMethodSemantics": true,
+    "formalScoring": "PENDING_BANK_ADMISSION_EXACT_BINDING_AND_AUTHORITY",
+    "publication": "PENDING_REQUIRED_AUTHORITY"
+  },
+  "formalLiquidityAdequacy": "NOT_ASSESSED",
+  "formalStressSurvivability": "NOT_ASSESSED",
+  "M1": "PENDING",
+  "investmentActionability": "BLOCKED",
+  "protected": {
+    "acbV4": "PUBLISHED",
+    "acbBqMoat": "CLOSED",
+    "fpt": "CLOSED"
+  }
+}
