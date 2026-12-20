@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {classifyMappingOperand,adjustmentDependency,existingQualificationForContext} from '../../scripts/lib/08b-mapping-closure-classification.mjs';
+import {classifyMappingOperand,adjustmentDependency,existingQualificationForContext} from '../fixtures/08b-mapping-closure-classification.mjs';
 describe('closure diagnostics cannot substitute evidence authority',()=>{
  it('does not map cash payments, demand-deposit caption or regulatory categories as complete frozen operands',()=>{
   for(const itemId of ['CAPEX','BANK_CURRENT_AND_SAVINGS_DEPOSITS','BANK_NONPERFORMING_LOANS'])expect(classifyMappingOperand({itemId,operation:'REPORTED',captionCandidates:[{page:1}]}).disposition).toBe('GOVERNANCE_MAPPING_GAP');

@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {mappingBoundary,unknownPathCategory,engineReadiness,mandatoryPath,blocksRequiredAvailability,sourceContractApprovalRecordedAt} from '../../scripts/lib/08b-governance-boundary.mjs';
+import {mappingBoundary,unknownPathCategory,engineReadiness,mandatoryPath,blocksRequiredAvailability,sourceContractApprovalRecordedAt} from '../fixtures/08b-governance-boundary.mjs';
 describe('Slice08B governed ingestion versus downstream readiness',()=>{
  it('does not apply a later owner approval retroactively to the frozen snapshot',()=>{for(const metric of ['CASA','NPL'])expect(mappingBoundary({metric},{cutoff:'2026-10-12T04:01:37.810Z'}).defectKey).not.toBeNull();});
  it('recognizes prospective contract approval while blocking execution without bank mappings',()=>{for(const metric of ['CASA','NPL']){const result=mappingBoundary({metric},{cutoff:sourceContractApprovalRecordedAt});expect(result.defectKey).toBeNull();expect(result.classification).toBe('APPROVED_CONTRACT_REQUIRES_BANK_SPECIFIC_MAPPING');expect(result.executionAllowed).toBe(false);}});

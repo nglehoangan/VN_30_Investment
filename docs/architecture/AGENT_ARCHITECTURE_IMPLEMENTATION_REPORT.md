@@ -201,3 +201,72 @@ records PRODUCTION_CLOSED with ACCEPT_WITH_LIMITATIONS and 41/100 across 23 rubr
 C-01 now runs from `tools/maintenance/check-boundaries.mjs` with the original SHA-256 `59af31e46b7107006a106e2cb1a07f41504d283de9ee61be6f596493aa9317f3`. The graph still reports 49 diagnostics, including eight local parameter references named window. The CafeF policy test flags two direct raw field reads on line 44 of cafef-standing-v2.ts. Five legacy architecture suites cannot import transcription-draft, reference-candidates, 08b-governance-boundary, 08b-mapping-closure-classification and fundamental-initialization-preflight from the removed scripts tree. The full architecture gate remains red. Preserve historical source pins during remediation.
 
 No scoring, publication, approval or database writes were performed. SQLite SHA-256 remained `f21dc38e9db7424ec39db51bb463de3d11cc60cd64fe4729321fbde323c40883`.
+
+## Final technical maintenance, 20 December 2026
+
+Base `913708c7b8f54073242207e406fd6f1a10d68c79` on main.
+**TECHNICAL_MAINTENANCE_BLOCKED_WITH_EXACT_DEPENDENCIES**. The strict source graph test remains red. No runtime authority was changed.
+
+### Findings and disposition
+
+- CafeF had two reported accesses in one transport guard. Both are numeric checks in the registered V2 adapter, whose SHA-256 is `9f7bd30c8927ddd5bd1815dec22c78c9e3bcabe2d0a4ddbcaf77d0e1b3d866bf`. The policy test verifies the decision, payload, owner statement, file hash and both AST expressions. It still rejects adjusted-price reads and any other raw-price reads outside the normalizer. The original row already flows through `normalizeCafefRawClose` and `selectCafefRawCloseValue`. Moving the checks would invalidate the approved V2 payload `24df33f6b064d92b5b350a6b53279f9a33b0df2866ed5f9d27921603a376112f`. A literal source relocation requires separate version qualification and registration. No such authority was inferred.
+- The historical ACB profile requires two older skill files. The integration test takes only those files from Git commit `f8224bb28f19ea058d5b72f9f9872e565deaf66b`, verifies every profile pin in a temporary directory and executes the current admission candidate builder. The test verifies 19,600 VND, the row pointer, source and response hashes, unchanged predecessor observations, no adjusted fallback and duplicate rejection. This does not qualify current skill bytes for historical authority.
+- All five legacy entrypoints were intentionally retired with the root scripts tree in `91267322`. The outstanding defect was the dangling imports. No equivalent current exports were found. The suites now import test-only copies of the last implementations from `2351de92abdad75d930de7e3e81efac70639b091`. The four former lib files are byte-identical. Only the repository-relative root changes for initialization preflight. No production CLI was restored.
+
+| Suite | Retained implementation in tests/fixtures | Coverage |
+|---|---|---|
+| 08b-review | transcription-draft.mjs | Draft versus qualified statement and research readiness |
+| di123-candidates | reference-candidates.mjs | Membership, identities, sector and candidate gates |
+| fundamentals-governance-boundary | 08b-governance-boundary.mjs | Approval chronology and downstream admission |
+| fundamentals-mapping-closure | 08b-mapping-closure-classification.mjs | Mapping diagnostics and qualification limits |
+| initialization-preflight | fundamental-initialization-preflight.mjs | Read-only planning, redaction and source validation |
+
+### Boundary classification
+
+The checker resolves local arrow parameters through TypeScript. All 8 FALSE_POSITIVE diagnostics were confined to gq-research.ts lines 105–106. Global access remains forbidden. The 41 remaining diagnostics exactly match the other baseline findings. All 13 affected files are unchanged from `9e147aaa57ecfa111012b498d0a44c4fca505260`. There are 0 MIGRATION_REGRESSION and 0 ACTIVE_RUNTIME_BLOCKER findings in that graph. All 41 are EXISTING_TECHNICAL_DEBT. They block a clean architecture gate.
+
+| Count | Rule |
+|---:|---|
+| 27 | Disallowed external dependencies in server modules and the TCB page |
+| 6 | Server imports UI types or modules |
+| 4 | Missing server-only markers in acb-evidence, acb-published-score, scoring-market-data and vnm-scoring-history |
+| 2 | Infrastructure imports application lifecycle or external ACB adapter |
+| 2 | TCB page imports infrastructure and an external historical artifact |
+
+Run `node tools/maintenance/check-boundaries.mjs` for every file and line. No baseline exclusions were added.
+
+### Operator configuration on the Mac
+
+Both variables are unset. Supply the existing operator-controlled absolute directory and the exact executor identifier from the matching signed delegation through the trusted host environment. In zsh, the following prompts keep the values out of shell history. Use only an already provisioned store.
+
+```zsh
+read -r 'VN30_OPERATOR_STORE?Existing absolute operator directory: '
+read -r 'VN30_DELEGATION_EXECUTOR?Approved executor identifier: '
+export VN30_OPERATOR_STORE VN30_DELEGATION_EXECUTOR
+python3 -B -m tools.scoring.vn30_lifecycle --mode status --ticker MBB --cutoff 2026-11-30 --delegation auto
+```
+
+The directory and regular non-symlink `owner-public.pem` must not be group/world writable. Preserve existing signed `<id>.delegation.json` and applicable `<id>.revocation.json` files. Never substitute a Personal Owner directory or a fixture, or supply a private key as an executor. The current probe returns READ_ONLY and OPERATOR_STORE_NOT_CONFIGURED. AWAITING_QUALIFIED_STAGE_SUBJECT only confirms configuration discovery. Selection requires a unique active least-privilege grant matching ticker, sector, pinned universe and security, cutoff, purpose, environment, executor, methodology, acceptance criteria, operations, expiry, revocation and any checkpoint hash. Configuration alone grants no execution.
+
+### Regression and live gates
+
+Node 22.23.2. TypeScript passed with incremental compilation disabled. Python ran 269 tests with 268 passes and one Windows-only skip using `PYTHONPATH=tests/unit`. This includes canonical hash verification, atomic JSON persistence, delegation and nine company-release tests including rollback and resume on a temporary SQLite clone. Vitest ran 163 tests across 16 files with 162 passes and one failure in the strict real graph assertion. All five migrated suites, CafeF checks, VCB replay and Phase F business tests passed.
+
+All six isolated fixtures passed. Read-only ACB checks at 2026-11-30 invoked zero workers. Registry dispatch remains disabled. The first five functions are BLOCKED_BY_AUTHORITY. Reconciliation is BLOCKED_BY_DATA.
+
+| Function | Inputs and gates still required |
+|---|---|
+| formal_scoring | Approved assessment, evidence freeze, snapshot, methodology, sector normalization and matching dataset authorization |
+| ranking | All 30 pinned identities with approved scorecards or explicit non-scorable dispositions, methodology and sector normalization |
+| decision | Persisted approved scorecard, ranking, valuation, risk, portfolio, ownership, methodology and M4 approvals |
+| portfolio_review | Approved reconciled M6.3 portfolio, cost basis, decisions, ranking, thesis and review evidence |
+| dca_review | Posted contribution and cash, portfolio, scorecards, ranking, decisions, risk and opportunity checks, 100-share lot and human confirmation |
+| post_trade_reconciliation | Approved recommendation, human approval, actual broker fill, ledger transaction, quantity, cash, fee, tax and reconciliation evidence |
+
+MBB remains PRODUCTION_CLOSED at 41/100 across 23 rubrics with ACCEPT_WITH_LIMITATIONS. Historical PIT and actionability remain blocked. No lifecycle was reopened. Production SQLite passed immutable read-only integrity checking. Its unchanged SHA-256 is `f21dc38e9db7424ec39db51bb463de3d11cc60cd64fe4729321fbde323c40883`.
+
+### Owner-accepted source checkpoint
+
+The Owner accepted the validated maintenance scope and deferred all 41 findings to [System Maintenance](../maintenance/SYSTEM_MAINTENANCE_BACKLOG.json) under `VN30-ARCHITECTURE-BOUNDARIES-20261220`. The graph regression still fails. All architecture rules and mandatory release gates remain in force. Architecture implementation remains frozen.
+
+The checkpoint covers 15 maintenance files, this report and the backlog. The next activity is real workflow pilot acceptance in the existing approved operating environment. This checkpoint grants no execution authority.

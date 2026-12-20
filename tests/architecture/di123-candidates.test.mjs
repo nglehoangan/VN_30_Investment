@@ -1,7 +1,7 @@
 // @vitest-environment node
 import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
-import {candidateHash,validateMembership,validateIdentities,activeMembership,identityForAlias,validateSector,sealCandidate,reconcileUniverse,referenceCandidateGates} from '../../scripts/lib/reference-candidates.mjs';
+import {candidateHash,validateMembership,validateIdentities,activeMembership,identityForAlias,validateSector,sealCandidate,reconcileUniverse,referenceCandidateGates} from '../fixtures/reference-candidates.mjs';
 import {SECTORS} from '../../src/domain/scoring/methodology/sectors';
 const row=(n=1)=>({ticker:`T${String(n).padStart(2,'0')}`,securityId:`synthetic-security-${n}`,index:'VN30',exchange:'HOSE',effectiveFrom:'2026-08-03',effectiveTo:null,sourceReference:'SYNTHETIC_TEST_ONLY',evidenceHash:'a'.repeat(64)});
 const rows=Array.from({length:30},(_,i)=>row(i+1));

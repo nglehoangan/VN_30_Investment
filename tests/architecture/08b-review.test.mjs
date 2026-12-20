@@ -1,6 +1,6 @@
 // @vitest-environment node
 import {describe,it,expect} from 'vitest';
-import {transcriptionDraft,researchReadiness} from '../../scripts/lib/transcription-draft.mjs';
+import {transcriptionDraft,researchReadiness} from '../fixtures/transcription-draft.mjs';
 import {parseReviewedStatement,normalizationHash} from '../../src/infrastructure/fundamentals/reviewed-statement';
 import {normalizeStatement} from '../../src/domain/fundamentals/normalization';
 import {requireQualifiedDocument} from '../../src/domain/fundamentals/document-qualification';

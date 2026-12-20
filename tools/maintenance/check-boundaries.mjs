@@ -41,7 +41,20 @@ export function checkBoundaries(root) {
   for (const file of files) {
     const name = relative(file), from = layer(name);
     graph.set(name, []);
-    const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
+    const content = readFileSync(file, 'utf8');
+    // Resolve shadowed window through TypeScript bindings. No imports or ambient libraries are needed.
+    const program = ['shared', 'domain', 'ports', 'application'].includes(from) && content.includes('window')
+      ? ts.createProgram([file], { noResolve: true, noLib: true, types: [], allowJs: true }) : undefined;
+    const checker = program?.getTypeChecker();
+    const source = program?.getSourceFile(file) ?? ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true);
+    const localWindow = node => {
+      if (node.text !== 'window' || !checker) return false;
+      const symbol = ts.isShorthandPropertyAssignment(node.parent)
+        ? checker.getShorthandAssignmentValueSymbol(node.parent) : checker.getSymbolAtLocation(node);
+      const declaration = symbol?.valueDeclaration;
+      return declaration && ts.isParameter(declaration) && ts.isArrowFunction(declaration.parent) &&
+        ts.isIdentifier(declaration.name) && !declaration.initializer;
+    };
     const report = (node, message) => errors.push(`${name}:${source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1}: ${message}`);
     if (!allowed[from]) { report(source, 'Unclassified source layer'); continue; }
     const directives = source.statements.filter(ts.isExpressionStatement).filter(s => ts.isStringLiteral(s.expression)).map(s => s.expression.text);
@@ -77,7 +90,7 @@ export function checkBoundaries(root) {
       else if (ts.isCallExpression(node) && (node.expression.kind === ts.SyntaxKind.ImportKeyword || (ts.isIdentifier(node.expression) && node.expression.text === 'require'))) edge(node, node.arguments[0]);
       if (ts.isIdentifier(node) && node.text === 'require' && !(ts.isCallExpression(node.parent) && node.parent.expression === node)) report(node, 'Aliased module loaders are forbidden');
       if (['shared', 'domain', 'ports', 'application'].includes(from)) {
-        if (ts.isIdentifier(node) && ['process', 'fetch', 'window', 'document', 'XMLHttpRequest', 'WebSocket', 'globalThis', 'eval'].includes(node.text)) report(node, `Ambient IO/global escape forbidden: ${node.text}`);
+        if (ts.isIdentifier(node) && ['process', 'fetch', 'window', 'document', 'XMLHttpRequest', 'WebSocket', 'globalThis', 'eval'].includes(node.text) && !localWindow(node)) report(node, `Ambient IO/global escape forbidden: ${node.text}`);
         if (ts.isPropertyAccessExpression(node) && ['Date.now', 'Math.random'].includes(node.getText(source))) report(node, 'Use controlled clock/ID ports');
         if (ts.isNewExpression(node) && node.expression.getText(source) === 'Date' && !node.arguments?.length) report(node, 'Uncontrolled current time');
       }

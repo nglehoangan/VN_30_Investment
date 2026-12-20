@@ -16,6 +16,17 @@ function fixture(files) {
 }
 afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: true }); });
 describe('dependency boundaries', () => {
+  it('distinguishes arrow parameters from ambient window in the same file', () => {
+    const result = fixture({'src/domain/example.ts': [
+      'const ok = [1].map(window => window + 1);',
+      'const bad = window.location;',
+      'const nested = [1].map(value => window.location);',
+      'const escape = [1].map(window => globalThis.window);',
+    ].join('\n')});
+    expect(result.errors.filter(error => error.endsWith('forbidden: window')).map(error => error.split(':')[1]))
+      .toEqual(['2', '3', '4']);
+    expect(result.errors.some(error => error.endsWith('forbidden: globalThis'))).toBe(true);
+  });
   it('accepts the real nonempty source graph', () => {
     const result = checkBoundaries(process.cwd());
     expect(result.files).toBeGreaterThan(8); expect(result.errors).toEqual([]);
