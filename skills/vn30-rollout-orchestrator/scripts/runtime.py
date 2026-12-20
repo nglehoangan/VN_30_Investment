@@ -237,6 +237,40 @@ def validate_retained_resolution(symbol, cutoff, version, store):
     return result
 
 
+def runtime_preflight(function, symbol, cutoff):
+    """Report the registered gate without constructing a worker or granting authority."""
+    from agent_registry import validate_phase_f
+    from approved_snapshot_adapter import ApprovedSnapshotAdapter
+    from datetime import date
+
+    result = dict(function=function, workersInvoked=0, runtimeDispatchEnabled=False,
+                  status='BLOCKED_BY_DATA', reason='PRODUCTION_RUNTIME_REQUIRES_APPROVED_SNAPSHOT')
+    try:
+        symbol = ticker(symbol)
+        if date.fromisoformat(cutoff).isoformat() != cutoff:
+            raise ValueError('INVALID_CUTOFF')
+        config = read(ROOT / 'config/vn30-agent-registry.json')
+        validate_phase_f(config)
+        phase = config['phaseF']
+        row = next(item for item in phase['functions'] if item['function'] == function)
+        result.update(ticker=symbol, cutoff=cutoff, requiredArtifacts=row['inputArtifacts'],
+                      nextAction=row['exactDependency'], registryGate=row['runtimeAuthorizationStatus'])
+        pilot = phase['approvedSnapshotAdapter']['retainedPilot']
+        if (symbol, cutoff) != (pilot['ticker'], pilot['cutoff']):
+            return result
+        binding = ApprovedSnapshotAdapter(ROOT).read_retained_acb_bundle()
+        if (binding['scope']['ticker'], binding['scope']['cutoff']) != (symbol, cutoff):
+            raise ValueError('SNAPSHOT_SCOPE_MISMATCH')
+        result.update(status=row['runtimeAuthorizationStatus'], reason='READ_ONLY_SNAPSHOT_NO_DISPATCH',
+                      closureSha256=binding['closureSha256'], purpose=binding['purpose'],
+                      formalScoringAuthorized=binding['formalScoringAuthorized'],
+                      rankingEligibility=binding['rankingEligibility'],
+                      investmentActionability=binding['investmentActionability'])
+    except (ValueError, KeyError, TypeError, OSError, AttributeError, StopIteration) as error:
+        result['reason'] = str(error) if isinstance(error, ValueError) and str(error).isidentifier() else 'INVALID_RUNTIME_BINDING'
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sub = parser.add_subparsers(dest='operation', required=True)
@@ -273,9 +307,16 @@ def main(argv=None):
     execute.add_argument('--function', choices=('formal_scoring','ranking','decision','portfolio_review','dca_review','post_trade_reconciliation'), required=True)
     execute.add_argument('--scenario', choices=('initial','unchanged','price','financial','methodology','evidence_expiry','resume','retry'), default='initial')
     execute.add_argument('--fixture', action='store_true')
+    execute.add_argument('--ticker', action='append')
+    execute.add_argument('--cutoff', action='append')
     execute.add_argument('--timeout', type=int, default=120)
     args = parser.parse_args(argv)
     if args.operation == 'execute-runtime':
+        if args.ticker or args.cutoff:
+            if args.fixture or args.scenario != 'initial' or len(args.ticker or []) != 1 or len(args.cutoff or []) != 1:
+                parser.error('REQUIRE_ONE_TICKER_AND_CUTOFF_WITHOUT_FIXTURE_OR_SCENARIO')
+            print(json.dumps(runtime_preflight(args.function, args.ticker[0], args.cutoff[0])), file=sys.stderr)
+            return 1
         if not args.fixture:
             print(json.dumps({'status': 'BLOCKED_BY_DATA', 'reason': 'PRODUCTION_RUNTIME_REQUIRES_APPROVED_SNAPSHOT',
                               'function': args.function, 'workersInvoked': 0}), file=sys.stderr)

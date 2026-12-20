@@ -185,3 +185,19 @@ Remaining external inputs:
 - separate formal/ranking/investment/post-trade authority where applicable.
 
 Recommended first pilot: MBB 2026-11-30, currently blocked by missing successor evidence and formal authority. ACB and FPT remain closed; VNM/TCB remain historical replay scope. No production database or operator store was recreated.
+
+## Mac readiness recheck on 2026-12-20
+
+Base commit `b2758388`. The six fixture entrypoints passed on Node 22.23.2. Python ran 244 tests with 243 passes and one platform skip. The Phase F2, F3, handoff and VCB Vitest suites passed 15/15. TypeScript passed with incremental compilation disabled. The VCB replay test reconstructs the original CRLF bytes on LF checkouts and checks all four original Windows hashes. This verifies source equivalence under that conversion only.
+
+Run the read-only readiness check with
+`python3 -B skills/vn30-rollout-orchestrator/scripts/runtime.py execute-runtime --function formal_scoring --ticker ACB --cutoff 2026-11-30`.
+A blocked request exits 1 and writes JSON to stderr. The registry and retained ACB adapter verify the registered pilot. The response reports required inputs and next action without granting execution. All six requests invoked zero workers. Five gates returned BLOCKED_BY_AUTHORITY and post_trade_reconciliation returned BLOCKED_BY_DATA. Other scopes cannot inherit ACB evidence. Live dispatch remains disabled.
+
+The MBB successor packet listed above is present and matches the expected hash. Its WR01 disposition rejects that execution. The separate 15 December record
+`outputs/vn30-rollout/acceptance/mbb-2026-11-30/WP5_HISTORICAL_NORMALIZED_CANDIDATE/MBB_PORT_3000_READ_ONLY_CLOSURE.json`
+records PRODUCTION_CLOSED with ACCEPT_WITH_LIMITATIONS and 41/100 across 23 rubrics. Historical PIT and investment actionability remain blocked. Do not reopen MBB based on the older pilot recommendation. Delegation auto status on this Mac is OPERATOR_STORE_NOT_CONFIGURED. Personal Owner directories do not establish a delegated executor or grant.
+
+C-01 now runs from `tools/maintenance/check-boundaries.mjs` with the original SHA-256 `59af31e46b7107006a106e2cb1a07f41504d283de9ee61be6f596493aa9317f3`. The graph still reports 49 diagnostics, including eight local parameter references named window. The CafeF policy test flags two direct raw field reads on line 44 of cafef-standing-v2.ts. Five legacy architecture suites cannot import transcription-draft, reference-candidates, 08b-governance-boundary, 08b-mapping-closure-classification and fundamental-initialization-preflight from the removed scripts tree. The full architecture gate remains red. Preserve historical source pins during remediation.
+
+No scoring, publication, approval or database writes were performed. SQLite SHA-256 remained `f21dc38e9db7424ec39db51bb463de3d11cc60cd64fe4729321fbde323c40883`.

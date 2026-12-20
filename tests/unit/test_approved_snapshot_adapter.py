@@ -89,3 +89,40 @@ class ApprovedSnapshotAdapterTests(unittest.TestCase):
         self.assertEqual(binding["rankingEligibility"], "INELIGIBLE")
         self.assertEqual(binding["investmentActionability"], "BLOCKED")
         self.assertFalse(binding["runtimeDispatch"])
+
+
+class RuntimePreflightTests(unittest.TestCase):
+    def run_cli(self, *args):
+        import subprocess
+        return subprocess.run([sys.executable, '-B', str(ROOT / 'skills/vn30-rollout-orchestrator/scripts/runtime.py'),
+                               'execute-runtime', *args], cwd=ROOT, capture_output=True, text=True, timeout=20)
+
+    def test_registered_pilot_never_dispatches(self):
+        rows = json.loads((ROOT / 'config/vn30-agent-registry.json').read_text())['phaseF']['functions']
+        self.assertEqual(len(rows), 6)
+        for row in rows:
+            with self.subTest(function=row['function']):
+                run = self.run_cli('--function', row['function'], '--ticker', 'ACB', '--cutoff', '2026-11-30')
+                self.assertEqual(run.returncode, 1)
+                report = json.loads(run.stderr)
+                self.assertEqual(report['status'], row['runtimeAuthorizationStatus'])
+                self.assertEqual(report['requiredArtifacts'], row['inputArtifacts'])
+                self.assertEqual(report['reason'], 'READ_ONLY_SNAPSHOT_NO_DISPATCH')
+                self.assertFalse(report['formalScoringAuthorized'])
+                self.assertFalse(report['runtimeDispatchEnabled'])
+                self.assertEqual(report['workersInvoked'], 0)
+
+    def test_no_pilot_fallback(self):
+        for symbol, cutoff in [('MBB', '2026-11-30'), ('ACB', '2026-12-01'), ('ALL', '2026-11-30')]:
+            run = self.run_cli('--function', 'ranking', '--ticker', symbol, '--cutoff', cutoff)
+            self.assertEqual(run.returncode, 1)
+            report = json.loads(run.stderr)
+            self.assertNotIn('closureSha256', report)
+            self.assertEqual(report['status'], 'BLOCKED_BY_DATA')
+            self.assertEqual(report['workersInvoked'], 0)
+
+    def test_no_mixed_or_repeated_scope(self):
+        for extra in [('--fixture',), ('--ticker', 'ACB'), ('--cutoff', '2026-11-30'), ('--scenario', 'retry')]:
+            run = self.run_cli('--function', 'decision', '--ticker', 'ACB', '--cutoff', '2026-11-30', *extra)
+            self.assertEqual(run.returncode, 2)
+            self.assertIn('REQUIRE_ONE_TICKER', run.stderr)

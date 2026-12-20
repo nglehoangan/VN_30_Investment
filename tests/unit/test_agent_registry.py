@@ -99,6 +99,8 @@ class RegistryTests(unittest.TestCase):
         original = git('show', removed + '^:' + path)
         self.assertEqual(hashlib.sha256(original).hexdigest(),
                          '59af31e46b7107006a106e2cb1a07f41504d283de9ee61be6f596493aa9317f3')
+        path = 'tools/maintenance/check-boundaries.mjs'
+        self.assertEqual((ROOT / path).read_bytes(), original)
         scripts = handoff.read(ROOT / 'package.json')['scripts']
         self.assertTrue(all(path in scripts[k] for k in ('lint','test:boundaries')))
         self.assertIn(path, (ROOT / 'tests/architecture/boundaries.test.mjs').read_text(encoding='utf-8'))

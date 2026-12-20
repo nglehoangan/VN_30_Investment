@@ -33,9 +33,12 @@ describe("VCB executable requalification replay", () => {
     });
   });
 
-  it("matches the exact four working module hashes", () => {
+  it("reproduces all four Windows module pins from a uniform LF or CRLF checkout", () => {
     for (const [path, expected] of VCB_MODULES) {
-      expect(createHash("sha256").update(readFileSync(path)).digest("hex")).toBe(expected);
+      const raw = readFileSync(path);
+      // Preserve the original Windows replay pins. Reject mixed endings and all other edits.
+      const windowsBytes = raw.includes(13) ? raw : Buffer.from(raw.toString("utf8").replaceAll("\n", "\r\n"));
+      expect(createHash("sha256").update(windowsBytes).digest("hex")).toBe(expected);
     }
   });
 
@@ -53,7 +56,7 @@ describe("VCB executable requalification replay", () => {
       reviewedFinancialPeriod: "2025-12-31",
       reviewCutoff: VCB_SUBJECT.cutoff,
       updateStatus: "REVIEW_REQUIRED",
-      confidence: { dimensions: [0, 0, 0, 0, 0] as const, rationale: "VCB isolated replay gap" },
+      confidence: { total: 0, dimensions: [0, 0, 0, 0, 0] as const, rationale: "VCB isolated replay gap" },
       materialDependencies: [],
       reassessmentTriggers: [],
       limitations: ["No formal VCB assessment authority"],
@@ -84,7 +87,7 @@ describe("VCB executable requalification replay", () => {
       cutoff: VCB_SUBJECT.cutoff,
       sector: "BANK",
       market,
-      confidence: { dimensions: [0, 0, 0, 0, 0] as const, rationale: "VCB isolated replay" },
+      confidence: { total: 0, dimensions: [0, 0, 0, 0, 0] as const, rationale: "VCB isolated replay" },
       assumptions: [],
       routes: { A: {}, B: {} },
       modelFresh: false,
@@ -136,7 +139,7 @@ describe("VCB executable requalification replay", () => {
       cutoff: VCB_SUBJECT.cutoff,
       sector: "BANK",
       market,
-      confidence: { dimensions: [0, 0, 0, 0, 0] as const, rationale: "VCB isolated replay" },
+      confidence: { total: 0, dimensions: [0, 0, 0, 0, 0] as const, rationale: "VCB isolated replay" },
       assumptions: [],
       routes: { A: {}, B: {} },
       modelFresh: false,

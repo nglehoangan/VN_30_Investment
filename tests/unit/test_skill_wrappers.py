@@ -181,8 +181,20 @@ class WrapperRegistry(unittest.TestCase):
         self.assertEqual(protected['disposition'], 'KEEP_ACTIVE')
         self.assertEqual(protected['skills'], [r['skill'] for r in SPECS])
         self.assertEqual(manifest['verifiedHistoricalDependencies'][TCB]['disposition'], 'KEEP_ACTIVE_REPLAY')
-        self.assertFalse(manifest['deletionAuthorized'])
-        self.assertFalse(manifest['deletions'])
+        # Phase G authorized exactly one obsolete, Vitest-dependent entrypoint.
+        phase_g = manifest['phaseG']
+        obsolete = 'tools/phase-f3/runtime_acceptance.py'
+        self.assertIs(manifest['deletionAuthorized'], True)
+        self.assertEqual(manifest['deletions'], [obsolete])
+        self.assertEqual(phase_g['deletions'], [obsolete])
+        self.assertFalse((ROOT / obsolete).exists())
+        self.assertNotIn(obsolete, protected['paths'])
+        self.assertCountEqual(phase_g['keptRuntimeEntrypoints'], [
+            'tools/phase-f3/runtime_entrypoint.py', 'tools/phase-f3/runtime_bridge.mjs',
+            'tools/phase-f3/runtime_bridge.ts',
+        ])
+        for path in [*protected['paths'], *phase_g['keptRuntimeEntrypoints']]:
+            self.assertTrue((ROOT / path).is_file(), path)
         for spec in SPECS:
             links = graph['phaseDSkillWrappers'][spec['skill']]
             self.assertEqual(links, {k:spec[k] for k in links})

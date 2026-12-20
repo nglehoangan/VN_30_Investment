@@ -122,7 +122,10 @@ class HandoffTests(unittest.TestCase):
         manifest = read(docs / 'cleanup-manifest.json')
         pin = manifest['verifiedHistoricalDependencies'][h]
         self.assertEqual(pin['disposition'], 'KEEP_ACTIVE_REPLAY')
-        self.assertFalse(manifest['deletions'])
+        protected = {pin['path'], pin['report'], *(ref['path'] for ref in pin['patches'])}
+        self.assertTrue(protected.isdisjoint(manifest['deletions']))
+        self.assertTrue(all((ROOT / path).is_file() for path in protected))
+        self.assertIs(manifest['phaseG']['phaseH']['runtimeDispatchEnabled'], False)
         self.assertEqual(pin['status'], 'VERIFIED_HISTORICAL_WORKER')
         for ref in pin['patches']:
             self.assertEqual(sha256_file(ROOT / ref['path']), ref['sha256'])

@@ -69,7 +69,7 @@ Trang `/transactions/new` cung cấp manual transaction flow có xác nhận; `/
 | `scripts/` | Database, backup/restore, smoke, boundary và M6.8 validation harness |
 | `docs/` | M1–M8 specifications, reviews, validation evidence, release manifest và [ADRs](docs/adr/) |
 
-Trước khi sửa Next.js code, đọc guide phù hợp trong `node_modules/next/dist/docs/` theo [AGENTS.md](AGENTS.md). Project kiểm tra dependency direction và client transitive imports qua `scripts/check-boundaries.mjs`.
+Trước khi sửa Next.js code, đọc guide phù hợp trong `node_modules/next/dist/docs/` theo [AGENTS.md](AGENTS.md). Project kiểm tra dependency direction và client transitive imports qua `tools/maintenance/check-boundaries.mjs`.
 
 ## Development
 

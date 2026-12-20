@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { checkBoundaries } from '../../scripts/check-boundaries.mjs';
+import { checkBoundaries } from '../../tools/maintenance/check-boundaries.mjs';
 const roots = [];
 function fixture(files) {
   const root = mkdtempSync(path.join(tmpdir(), 'vn30-boundaries-')); roots.push(root);
