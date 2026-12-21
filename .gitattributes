@@ -11,3 +11,20 @@ data/manual-fundamentals/SSI/*.pdf binary
 data/manual-fundamentals/VHM/*.pdf binary
 data/manual-fundamentals/VRE/*.pdf binary
 data/manual-fundamentals/VPL/*.pdf binary
+
+# UTO v1 approved byte-pinned baseline and VCB preflight inputs.
+docs/maintenance/uto-v1/PILOT.json -text
+docs/maintenance/uto-v1/README.md -text
+skills/vn30-rollout-orchestrator/SKILL.md -text
+tests/unit/test_vn30_uto.py -text
+tools/scoring/vn30_uto.py -text
+tools/scoring/vn30_uto_vcb.py -text
+outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_OPERATIONAL_AUTHORITY_ACTIVATION_RECEIPT.json -text
+docs/maintenance/VCB_SG01_PREFLIGHT_20261130.json -text
+docs/maintenance/uto-v1/VCB_WR01_FREEZE_V2.json -text
+docs/maintenance/uto-v1/wr01-VCB-2026-11-30.subject.json -text
+
+# UTO H2 isolated implementation and exact approved decision bytes.
+docs/maintenance/uto-v1/h2-isolated/OWNER_DECISION_SUBJECT.json -text
+tools/scoring/vn30_uto_h2.py -text whitespace=cr-at-eol
+tests/unit/test_vn30_uto_h2.py -text whitespace=cr-at-eol
