@@ -292,3 +292,74 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(g['phaseE']['rubrics'],graph())
         self.assertEqual(g['phaseE']['groups'],GROUPS)
         self.assertEqual(len(graph()),23)
+
+
+class IncrementalTransferTests(unittest.TestCase):
+    def test_price_round_trip_uses_only_two_remaining_rubrics(self):
+        from tools.maintenance import campaign_retention as transfer
+        from tools.maintenance.common import atomic_json
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory(
+                dir=ROOT / 'outputs/vn30-rollout/acceptance') as docs, patch.object(
+                    transfer, '_host', return_value='macOS') as host:
+            root = Path(tmp).resolve()
+            evidence = Path(docs) / 'source.json'
+            atomic_json(evidence, {'ticker':'VNM','source':'synthetic'})
+            first, changed = fixture(), scenario('price')
+            for data in (first, changed):
+                for row in data['inputs'].values():
+                    row['sourceHash'] = sha256_file(evidence)
+                    row['artifactId'] = 'art-' + digest({k:v for k,v in row.items()
+                                                        if k not in ('artifactId','calculatedAt')})
+            a = Fixture(root / 'A')
+            prior = a.runner.run(first)[0]['newScorecardId']
+            a.calls.clear()
+            a.stop = 2
+            with self.assertRaisesRegex(ValueError, 'FIXTURE_INTERRUPT'):
+                a.runner.run(changed, prior=prior)
+            q = next(p.name for p in (root / 'A').glob('queue-*')
+                     if a.runner.queue.status(p.name)['jobs'][0]['status'] == 'FAILED')
+            package = root / 'out'
+            with self.assertRaisesRegex(ValueError, 'UNRESOLVED_EVIDENCE'):
+                transfer.prepare_transfer(a.runner.queue,q,'VNM',package)
+            result = transfer.prepare_transfer(a.runner.queue,q,'VNM',package,
+                                                [evidence.relative_to(ROOT).as_posix()])
+            host.return_value = 'Windows'
+            transfer.verify_transfer(package,result['manifestSha256'],'VNM',destination=root/'B')
+            # Simulate fresh clients. Only store, queue and simulated OS cross the process boundary.
+            import json
+            import subprocess
+            def fresh(store, system):
+                script = """
+import json, sys
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0, str(Path.cwd() / 'tests/unit'))
+from test_incremental_successor import Fixture, read, digest
+from tools.maintenance import campaign_retention
+with patch.object(campaign_retention, '_host', return_value=sys.argv[3]):
+    client = Fixture(Path(sys.argv[1]))
+    job, = client.runner.queue.jobs(sys.argv[2])
+    params = job['request']['parameters']
+    data = read(client.runner.path(params['snapshot']))
+    if 'art-' + digest(data) != params['snapshot']:
+        raise ValueError('SNAPSHOT_CHANGED')
+    card, metrics = client.runner.run(data, prior=params['prior'])
+    print(json.dumps([card, metrics, client.calls]))
+"""
+                return json.loads(subprocess.check_output(
+                    [sys.executable, '-I', '-B', '-c', 'import sys; sys.path.insert(0, ".")\n' + script,
+                     str(store), q, system], cwd=ROOT))
+            card, metrics, calls = fresh(root/'B', 'Windows')
+            b = Fixture(root/'B')
+            self.assertEqual((metrics['rubricCalls'],metrics['reused']), (2,19))
+            self.assertEqual(len(set(a.calls+calls)),4)
+            self.assertEqual(card['executionId'],result['executionId'])
+            back = transfer.prepare_transfer(b.runner.queue,q,'VNM',root/'back')
+            host.return_value = 'macOS'
+            transfer.verify_transfer(root/'back',back['manifestSha256'],'VNM',root/'A',root/'C')
+            returned, _, reverse_calls = fresh(root/'C', 'macOS')
+            self.assertEqual(returned, card)
+            self.assertEqual(reverse_calls, [])
+            uninterrupted = Fixture(root/'reference')
+            original = uninterrupted.runner.run(first)[0]['newScorecardId']
+            self.assertEqual(uninterrupted.runner.run(changed, prior=original)[0], card)

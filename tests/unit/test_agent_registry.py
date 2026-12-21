@@ -25,6 +25,31 @@ class RegistryTests(unittest.TestCase):
         self.store = Path(temp.name)
         self.host = handoff.Handoff(temp.name, 'vn30-20260803-reviewed-20261115')
 
+    def test_shared_skill_discovery_contract(self):
+        # Native CLI discovery is a separate platform check. Both clients use this directory.
+        config = handoff.read(handoff.REGISTRY)
+        expected = {row['skill'] for row in config['functions'] + config['skillWrappers'] if row['skill']}
+        found = set()
+        for path in (ROOT / 'skills').glob('*/SKILL.md'):
+            start, header, body = path.read_text(encoding='utf-8').split('---', 2)
+            self.assertEqual(start, '')
+            fields = dict(line.split(': ', 1) for line in header.strip().splitlines())
+            name = fields['name']
+            self.assertEqual(name, path.parent.name)
+            self.assertRegex(name, r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
+            self.assertLessEqual(len(name), 64)
+            self.assertTrue(0 < len(fields['description'].strip()) <= 1024 and body.strip())
+            self.assertNotIn(name, found)
+            found.add(name)
+            metadata = path.parent / 'agents/openai.yaml'
+            if metadata.exists():
+                self.assertIn('$' + name, metadata.read_text(encoding='utf-8'))
+        self.assertEqual(found, expected)
+        for alias in ('.agents/skills', '.github/skills'):
+            location = ROOT / alias
+            if location.exists() or location.is_symlink():
+                self.assertTrue(location.samefile(ROOT / 'skills'))
+
     def reject(self, change):
         config = handoff.read(handoff.REGISTRY)
         change(config)

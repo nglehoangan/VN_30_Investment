@@ -1,6 +1,7 @@
 """Invoke approved rubric selectors with source-bound, attributable Analyst inputs."""
 import json
 import subprocess
+from platform_lock import run_leased
 from pathlib import Path
 
 from tools.maintenance.common import digest_json, sha256_file
@@ -149,9 +150,9 @@ def execute(freeze, owner, inputs, *, recheck, lease, reviewer=None, reviewer_ke
             payload["proposalOnly"] = True
         recheck()
         try:
-            invocation = subprocess.run(["node", str(runner)], input=json.dumps(payload), text=True,
+            invocation = run_leased(["node", str(runner)], input=json.dumps(payload), text=True,
                                         capture_output=True, timeout=45, check=True, cwd=ROOT,
-                                        pass_fds=(lease,))
+                                        lease=lease)
             result = json.loads(invocation.stdout)
         except (subprocess.SubprocessError, ValueError, OSError):
             receipts[rubric] = {"status": "BLOCKED", "reason": "NATIVE_EXECUTION_ERROR",
@@ -354,6 +355,25 @@ class FinancialNativeAdapter:
 
     def recheck(self):
         pinned(ROOT, self.pin)
+
+    def validate_resume(self, rubric, entry, result):
+        """Recheck evidence and independently signed results without running the selector."""
+        self.recheck()
+        at = entry['date']
+        binding = self.bundle['inputs'].get(at, {}).get(rubric)
+        if not binding and self.workpaper_pin:
+            pinned(ROOT, self.workpaper_pin)
+            binding = self.workpaper['checkpoints'].get(at, {}).get(rubric)
+        if binding:
+            if 'input' in binding:
+                pinned(ROOT, binding['input'])
+            for source in binding.get('sources', {}).values():
+                pinned(ROOT, source['pin'])
+        if result and result.get('points') is not None:
+            require(binding and 'acceptance' in binding, 'FR_RESUME_ACCEPTANCE_REQUIRED')
+            accepted = self.verify_predecessor(rubric, binding['acceptance'])
+            require(result == accepted, 'FR_RESUME_ACCEPTANCE_CHANGED')
+            self.verified_rows[accepted['id']] = accepted
 
     def assess(self, rubric, entry, assessment_id, previous, history):
         from tools.scoring.vn30_research_worker import campaign_evidence

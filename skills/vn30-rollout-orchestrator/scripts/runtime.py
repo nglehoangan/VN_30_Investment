@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Planning-only CLI: no network, live Skill dispatch, scoring, deployment or publication."""
+"""Offline planning, transfer and isolated research. No formal scoring or publication."""
 import argparse
 import hashlib
 import json
@@ -122,7 +122,7 @@ def prepare_research(raw, universe, financial_index=None):
 
 
 def run_financial_research(raw, universe, store, index=None, *, prior=None, assess=None, verified=None, applicable=None,
-                           native_bundle=None):
+                           native_bundle=None, reconciled_state=None, adapter_revision=None):
     """Run FR checkpoints through the sequential queue and existing trusted adapters.
 
     The host authenticates every adapter and the indexed evidence before invoking
@@ -141,6 +141,8 @@ def run_financial_research(raw, universe, store, index=None, *, prior=None, asse
             raise ValueError('FR_DISCLOSURE_INDEX_REQUIRED')
         index = json.loads(pinned(ROOT, source))
     planned = prepare_research(raw, universe, index)
+    if adapter_revision is not None and (native_bundle or not isinstance(adapter_revision, str) or not adapter_revision):
+        raise ValueError('FR_ADAPTER_REVISION_REQUIRED')
     bound = {**raw, 'parameters': {**raw.get('parameters', {}), 'financialIndexSha256': digest(index)}}
     plan = planned['financialReporting']['plan']
     adapter = None
@@ -155,13 +157,65 @@ def run_financial_research(raw, universe, store, index=None, *, prior=None, asse
     if not all(callable(service) for service in (prior, assess, verified, applicable)):
         raise ValueError('FR_TRUSTED_NATIVE_ADAPTER_REQUIRED')
     rollout = Rollout(store, universe)
+    if adapter_revision is not None:
+        bound['parameters']['financialAdapterRevision'] = adapter_revision
     queue = rollout.plan([bound])
 
     def execute(context, checkpoint):
         if adapter is not None:
             adapter.lease = rollout.lock_fd
-        report = execute_financial_reporting(context['request'], plan, prior=prior, assess=assess,
-                                            verified=verified, applicable=applicable, checkpoint=checkpoint)
+        # Replay policy decisions against current reviews. Only the expensive assessment
+        # callback is memoized, never applicability, acceptance or external effects.
+        saved = {}
+        cursor = context['resume']
+        from tools.maintenance.common import sha256_file
+        implementations = ['annual_reassessment.py']
+        if adapter:
+            implementations.extend(['vn30_wr01_native.py', 'vn30_wr01_native.mjs', 'vn30_research_worker.py'])
+        binding = digest([context['operationKey'], plan, FINANCIAL_REPORTING_POLICY,
+                          [sha256_file(ROOT / 'tools/scoring' / name) for name in implementations]])
+        if cursor:
+            payload = cursor['payload']
+            if (cursor['step'] not in ('FR_CHECKPOINT', 'FR_ASSESSMENT') or
+                    payload.get('binding') != binding or not (adapter or adapter_revision)):
+                raise ValueError('FR_RESUME_BINDING_REQUIRED')
+            saved = payload['assessments']
+            if not isinstance(saved, dict):
+                raise ValueError('FR_RESUME_SCHEMA')
+        completed = dict(saved)
+        replaying = set(saved)
+
+        def save(step, data):
+            # Re-validating an earlier event must never rewind the durable cursor.
+            if not replaying:
+                checkpoint(step, dict(binding=binding, assessments=completed, event=data))
+
+        def assess_once(rubric, entry, assessment_id, previous, history):
+            key = digest([assessment_id, rubric])
+            packet = digest([binding, rubric, entry, previous, history])
+            if key in saved:
+                record = saved[key]
+                if record['packet'] != packet or digest(record['result']) != record['hash']:
+                    raise ValueError('FR_RESUME_DEPENDENCY_CHANGED')
+                result = record['result']
+                if adapter:
+                    adapter.validate_resume(rubric, entry, result)
+                    adapter.history_errors.extend(record['errors'])
+                replaying.remove(key)
+                return result
+            if replaying:
+                raise ValueError('FR_RESUME_RECONCILE_CHANGED_HISTORY')
+            start = len(adapter.history_errors) if adapter else 0
+            result = assess(rubric, entry, assessment_id, previous, history)
+            completed[key] = dict(packet=packet, result=result, hash=digest(result),
+                                  errors=adapter.history_errors[start:] if adapter else [])
+            save('FR_ASSESSMENT', dict(assessmentId=assessment_id, rubric=rubric))
+            return result
+
+        report = execute_financial_reporting(context['request'], plan, prior=prior, assess=assess_once,
+                                            verified=verified, applicable=applicable, checkpoint=save)
+        if replaying:
+            raise ValueError('FR_RESUME_RECONCILE_CHANGED_HISTORY')
         response = {'ticker': raw['ticker'], 'executionId': context['executionId']}
         if report['status'] == 'BLOCKED':
             return {**response, 'status': 'BLOCKED', 'blockers': [report['reason']]}
@@ -174,7 +228,7 @@ def run_financial_research(raw, universe, store, index=None, *, prior=None, asse
     # Assessments are artifacts supplied by the host. The queue preserves
     # completed requests by operation key. Interrupted external effects must
     # be reconciled by the host before a retry.
-    return rollout.run_next(queue, Worker(raw['skill'], execute), retry_ticker=raw['ticker'])
+    return rollout.run_next(queue, Worker(raw['skill'], execute, reconciled_state=reconciled_state), retry_ticker=raw['ticker'])
 
 
 RETAINED_BINDINGS = 'docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_RETAINED_EXECUTION_BINDINGS.json'
@@ -271,6 +325,36 @@ def runtime_preflight(function, symbol, cutoff):
     return result
 
 
+def resume_transferred_financial(args, symbol):
+    """Only a previously admitted isolated FR request, never a production service."""
+    from tools.maintenance.campaign_retention import isolated_store
+    if not isolated_store(ROOT, args.store):
+        raise ValueError('RESEARCH_STORE_REQUIRED')
+    universe = Universe(args.universe_version)
+    rollout = Rollout(args.store, universe)
+    receipt = read(rollout.store / '.transfer-in.json')
+    if args.manifest_sha256 != receipt['manifest']:
+        raise ValueError('TRANSFER_RECEIPT_MISMATCH')
+    queue_id = receipt['queueId']
+    rollout.check_transfer_scope(queue_id)
+    job, = rollout.jobs(queue_id)
+    state = rollout.state(job)
+    if (digest(state) != args.reconciled_state or receipt['operationKey'] != job['operationKey']
+            or job['request']['ticker'] != symbol):
+        raise ValueError('EXACT_RECONCILED_STATE_REQUIRED')
+    raw = {k: v for k, v in job['request'].items() if k not in ('securityId', 'universe')}
+    params = raw['parameters']
+    bundle = params.get('financialNativeBundle')
+    if not bundle or not params.get('financialIndexSha256') or params.get('contract'):
+        raise ValueError('TRANSFERRED_NATIVE_FR_ONLY')
+    index = json.loads(pinned(ROOT, json.loads(pinned(ROOT, bundle))['disclosureIndex']))
+    if digest(index) != params['financialIndexSha256']:
+        raise ValueError('FR_INDEX_DRIFT')
+    result = run_financial_research(raw, universe, args.store, index, native_bundle=bundle,
+                                    reconciled_state=args.reconciled_state)
+    return {k: v for k, v in result.items() if k != 'evidence'}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sub = parser.add_subparsers(dest='operation', required=True)
@@ -310,7 +394,45 @@ def main(argv=None):
     execute.add_argument('--ticker', action='append')
     execute.add_argument('--cutoff', action='append')
     execute.add_argument('--timeout', type=int, default=120)
+    for name in ('transfer-prepare', 'transfer-verify', 'transfer-accept', 'resume-financial'):
+        cmd = sub.add_parser(name, allow_abbrev=False)
+        cmd.add_argument('--ticker', required=True, action='append')
+        if name != 'transfer-verify':
+            cmd.add_argument('--store', required=True, type=Path)
+        if name != 'resume-financial':
+            cmd.add_argument('--package', required=True, type=Path)
+        if name == 'transfer-prepare':
+            cmd.add_argument('--universe-version', required=True)
+            cmd.add_argument('--queue-id', required=True)
+            cmd.add_argument('--evidence', action='append', default=[])
+            cmd.add_argument('--owner-stopped-and-reconciled', action='store_true', required=True)
+        else:
+            cmd.add_argument('--manifest-sha256', required=True)
+            if name != 'resume-financial':
+                cmd.add_argument('--previous-store', type=Path)
+        if name == 'transfer-accept':
+            cmd.add_argument('--install-missing-evidence', action='store_true')
+            cmd.add_argument('--owner-accepts-sole-execution', action='store_true', required=True)
+        if name == 'resume-financial':
+            cmd.add_argument('--universe-version', required=True)
+            cmd.add_argument('--reconciled-state', required=True)
     args = parser.parse_args(argv)
+    if args.operation.startswith('transfer-') or args.operation == 'resume-financial':
+        from tools.maintenance.campaign_retention import prepare_transfer, verify_transfer
+        if len(args.ticker) != 1:
+            parser.error('EXACTLY_ONE_TICKER_REQUIRED')
+        symbol = ticker(args.ticker[0])
+        if args.operation == 'transfer-prepare':
+            result = prepare_transfer(Rollout(args.store, Universe(args.universe_version)), args.queue_id,
+                                      symbol, args.package, args.evidence)
+        elif args.operation == 'resume-financial':
+            result = resume_transferred_financial(args, symbol)
+        else:
+            result = verify_transfer(args.package, args.manifest_sha256, symbol, args.previous_store,
+                                     args.store if args.operation == 'transfer-accept' else None,
+                                     getattr(args, 'install_missing_evidence', False))
+        print(json.dumps(result, ensure_ascii=False))
+        return int(result['status'] in ('FAILED', 'BLOCKED'))
     if args.operation == 'execute-runtime':
         if args.ticker or args.cutoff:
             if args.fixture or args.scenario != 'initial' or len(args.ticker or []) != 1 or len(args.cutoff or []) != 1:
@@ -369,11 +491,16 @@ def main(argv=None):
         rollout = Rollout(args.store, universe)
         output = ({'queueId': rollout.plan(read(args.requests_json)), 'concurrency': 1, 'workersInvoked': 0}
                   if args.operation == 'plan' else rollout.status(args.queue_id))
+    if args.operation == 'status':
+        output['stateHashes'] = {
+            row['executionId']: digest({k: v for k, v in row.items() if k not in ('ticker', 'executionId')})
+            for row in output['jobs'] if row['status'] != 'INTEGRITY_BLOCKED'
+        }
     print(json.dumps(output, ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':
     try: sys.exit(main())
-    except (ValueError, KeyError, OSError) as error:
+    except (ValueError, KeyError, OSError, TypeError, AttributeError, subprocess.CalledProcessError) as error:
         print(json.dumps({'status': 'BLOCKED', 'reason': str(error), 'workersInvoked': 0}), file=sys.stderr)
         sys.exit(1)

@@ -30,6 +30,24 @@ class CampaignTest(unittest.TestCase):
                      'worker': worker.digest(registered), 'implementation': worker.campaign_implementation(),
                      'methodologyPins': worker.methodology_pins(), 'ownerDirection': put('direction.json', {'fixture': True}),
                      'analyst': 'fixture Analyst', 'reviewer': 'fixture Reviewer', **worker.CAMPAIGN_POLICY}
+            # Supply the prospective FR prerequisite from the real isolated coordinator.
+            from runtime import run_financial_research
+            from control import Universe
+            universe = Universe('vn30-20260803-lifecycle-20261130')
+            context['request']['universe'] = identity['universe'] = universe.pin
+            raw = dict(ticker='MBB', referenceDate=identity['cutoff'], sector='BANK',
+                       skill='equity-s1-s5-assessment', purpose='RETROSPECTIVE_RESEARCH')
+            index = dict(ticker='MBB', sector='BANK', cutoff=identity['cutoff'], events=[
+                dict(id='interim', kind='INTERIM', periodEnd='2026-09-30', publishedOn='2026-10-30',
+                     source='fixture', qualified=True, dependencies=['earnings'])])
+            index_pin = put('index.json', index)
+            subject = {**identity, 'securityId': universe.eligible('MBB', identity['cutoff'])['securityId']}
+            bundle = put('bundle.json', dict(contract='vn30-fr-native-inputs-v1', identity=subject,
+                         disclosureIndex=index_pin, indexHash=worker.digest(index), analyst='fixture', inputs={}))
+            result = run_financial_research(raw, universe, scratch, native_bundle=bundle)
+            grant['financialReporting'] = put('fr.json', dict(contract='vn30-fr-native-execution-v1',
+                identity=identity, index=index_pin, trace=result['evidence'][0]['report'],
+                authorizedOpenReasons=['FR_DATED_NATIVE_INPUT_UNBOUND']))
             pin = put('grant.json', grant)
             args = SimpleNamespace(mode=worker.MODES[0], authorization=pin['sha256'], reviewer=None,
                                    result_readback=False, analyst=home / 'input.json')

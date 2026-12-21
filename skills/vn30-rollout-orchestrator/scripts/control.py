@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from datetime import date
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -157,6 +158,7 @@ class Worker:
     skill: str
     call: object
     retry_mode: str = 'RECONCILE_REQUIRED'
+    reconciled_state: str | None = None
 
 
 class Rollout:
@@ -169,11 +171,17 @@ class Rollout:
             raise ValueError('PROTECTED_OUTPUT_ROOT')
 
     @contextmanager
-    def lock(self):
+    def lock(self, queue_id=None):
         self.store.mkdir(parents=True, exist_ok=True)
+        if ((self.store / '.transfer-pending').exists() or
+                (self.store.name == 'store' and (self.store.parent / 'MANIFEST.json').exists())):
+            raise ValueError('TRANSFER_NOT_ACCEPTED')
         with (self.store / '.rollout.lock').open('a+b') as handle:
             try:
                 with exclusive_nonblocking(handle):
+                    if (self.store / '.transfer-out.json').exists():
+                        raise ValueError('SOURCE_PARKED_FOR_TRANSFER')
+                    self.check_transfer_scope(queue_id)
                     self.lock_fd = handle.fileno()
                     try:
                         yield
@@ -192,7 +200,7 @@ class Rollout:
             raise ValueError('DUPLICATE_TICKER_JOB_USE_IDEMPOTENT_RETRY')
         plan = {'contract': 'sequential-vn30-rollout-v1', 'universe': self.universe.pin, 'concurrency': 1, 'jobs': jobs}
         queue_id = 'queue-' + digest(plan)[:24]
-        with self.lock():
+        with self.lock(queue_id):
             atomic(self.store / queue_id / 'PLAN.json', plan, True)
             for job in jobs:
                 home = self.home(job)
@@ -207,6 +215,13 @@ class Rollout:
         if path.resolve() != path:
             raise ValueError('EXECUTION_PATH_ALIAS_REJECTED')
         return path
+
+    def check_transfer_scope(self, queue_id):
+        incoming = self.store / '.transfer-in.json'
+        if incoming.exists():
+            from tools.maintenance.campaign_retention import check_incoming
+            owner = read(incoming)
+            check_incoming(self, queue_id, owner)
 
     def jobs(self, queue_id):
         if not re.fullmatch(r'queue-[a-f0-9]{24}', queue_id):
@@ -243,6 +258,8 @@ class Rollout:
                 raise ValueError('CACHED_RESULT_TICKER')
         elif state['status'] in ('COMPLETED', 'FAILED'):
             raise ValueError('EXECUTION_RESULT_MISSING')
+        if ('checkpointFile' in state) != ('checkpointHash' in state):
+            raise ValueError('CHECKPOINT_POINTER_INCOMPLETE')
         if 'checkpointFile' in state:
             if not isinstance(state['checkpointFile'], str) or not re.fullmatch(r'attempt-\d{4,}/checkpoint-\d{4,}.json', state['checkpointFile']):
                 raise ValueError('CHECKPOINT_PATH')
@@ -264,7 +281,7 @@ class Rollout:
         if worker.skill not in SKILLS or worker.retry_mode not in ('IDEMPOTENT', 'RECONCILE_REQUIRED'):
             raise ValueError('TRUSTED_WORKER_CONTRACT_REQUIRED')
         if retry_ticker is not None: retry_ticker = ticker(retry_ticker)
-        with self.lock():
+        with self.lock(queue_id):
             jobs = self.jobs(queue_id)
             if retry_ticker is not None and retry_ticker not in [j['request']['ticker'] for j in jobs]:
                 raise ValueError('RETRY_TICKER_NOT_IN_QUEUE')
@@ -278,10 +295,17 @@ class Rollout:
                     if retry_ticker: return read(self.home(job) / state['resultFile'])
                     continue
                 if state['status'] in ('FAILED', 'BLOCKED') and retry_ticker is None: continue
-                if state['status'] in ('RUNNING', 'FAILED', 'BLOCKED') and worker.retry_mode != 'IDEMPOTENT':
+                reconciled = (worker.reconciled_state == digest(state)
+                              and job['request']['purpose'] == 'RETROSPECTIVE_RESEARCH'
+                              and worker.skill == 'equity-s1-s5-assessment'
+                              and 'financialIndexSha256' in job['request'].get('parameters', {}))
+                if state['status'] in ('RUNNING', 'FAILED', 'BLOCKED') and (
+                        worker.retry_mode != 'IDEMPOTENT' and not reconciled):
                     return {'ticker': job['request']['ticker'], 'executionId': job['executionId'], 'status': 'BLOCKED', 'blockers': ['RECONCILE_EXTERNAL_EFFECTS_BEFORE_RETRY'], 'permissions': PERMISSIONS.copy()}
                 home, attempt = self.home(job), state['attempt'] + 1
-                atomic(home / 'STATE.json', {'status': 'RUNNING', 'attempt': attempt})
+                # A second crash before the worker's first save must retain the verified cursor.
+                cursor = {k: state[k] for k in ('checkpointFile', 'checkpointHash') if k in state}
+                atomic(home / 'STATE.json', {'status': 'RUNNING', 'attempt': attempt, **cursor})
                 atomic(home / f'attempt-{attempt:04d}/START.json', {'executionId': job['executionId'], 'ticker': job['request']['ticker'], 'operationKey': job['operationKey']}, True)
                 sequence = 0
                 def checkpoint(step, payload):
@@ -291,6 +315,14 @@ class Rollout:
                     record = {'ticker': job['request']['ticker'], 'executionId': job['executionId'], 'step': step, 'payload': deepcopy(payload)}
                     relative = f'attempt-{attempt:04d}/checkpoint-{sequence:04d}.json'
                     atomic(home / relative, record, True)
+                    if os.name == 'posix':
+                        directory = os.open((home / relative).parent, os.O_RDONLY)
+                        try:
+                            os.fsync(directory)
+                        finally:
+                            os.close(directory)
+                    if (home / relative).read_bytes() != (canonical(record) + '\n').encode('utf-8'):
+                        raise ValueError('CHECKPOINT_READBACK_FAILED')
                     atomic(home / 'STATE.json', {'status': 'RUNNING', 'attempt': attempt, 'checkpointFile': relative, 'checkpointHash': digest(record)})
                 try:
                     # A detached copy cannot mutate another job or the immutable request.

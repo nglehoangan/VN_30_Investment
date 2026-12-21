@@ -4,10 +4,11 @@ from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 from pathlib import Path
 import subprocess
+from tools.scoring.vn30_research_readiness import DIRECTORY, METHOD, ROOT, require, validate_coverage
+from platform_lock import run_leased
 from tools.maintenance.campaign_retention import isolated_store
 
 from control import Rollout, Worker, atomic, day, digest, pinned, prepare, read, require_input_identity
-from tools.scoring.vn30_research_readiness import DIRECTORY, METHOD, ROOT, require, validate_coverage
 
 WR01 = DIRECTORY.parent / 'wr01-v1.0'
 MODES = ('full-research-assessment', 'incremental-research-assessment')
@@ -380,9 +381,9 @@ def validate_judgment(key, proposal, review, eligible, rubric, alternate, rej_re
 
 def validate_rej(requests, lock_fd):
     if requests:
-        process = subprocess.run(['node', 'tools/scoring/validate_wr01_rej.mjs'], cwd=ROOT,
+        process = run_leased(['node', 'tools/scoring/validate_wr01_rej.mjs'], cwd=ROOT,
                                  input=json.dumps([payload for _, payload in requests]), text=True,
-                                 capture_output=True, timeout=60, pass_fds=(lock_fd,))
+                                 capture_output=True, timeout=60, lease=lock_fd)
         require(process.returncode == 0, 'REJ_EXECUTABLE_VALIDATOR_FAILED')
         outcomes = json.loads(process.stdout)
         require(len(outcomes) == len(requests) and all(not output['gaps'] and output['points'] == points

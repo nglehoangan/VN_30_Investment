@@ -47,6 +47,13 @@ class AutoDelegationTests(DelegationFixture, TestCase):
         result = self.discover()
         self.assertEqual((result["status"], result["candidateIds"]), ("AMBIGUOUS", ["equivalent", "first"]))
 
+    def test_provider_switch_does_not_inherit_signed_executor(self):
+        self.issue("research", executor="Codex")
+        self.assertEqual(self.discover(executor="Codex")["delegationId"], "research")
+        result = self.discover(executor="GitHub Copilot")
+        self.assertEqual(result["status"], "NO_MATCH")
+        self.assertEqual(result["rejected"], {"research": "EXECUTOR_MISMATCH"})
+
     def test_rejected_records_and_no_match(self):
         self.assertEqual(self.discover()["status"], "NO_MATCH")
         start = instant(self.parent["validFrom"])

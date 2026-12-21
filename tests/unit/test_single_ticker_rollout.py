@@ -437,3 +437,283 @@ class FinancialNativeIntegrationTests(unittest.TestCase):
             financial_trace({'sha256': '0' * 64}, grant)
         with self.assertRaisesRegex(ValueError, 'FR_EXECUTION_RECEIPT_REQUIRED'):
             financial_trace({'sha256': '0' * 64}, {**grant, 'financialReporting': {'status': 'COMPLETE_TRACE'}})
+
+
+class SequentialTransferTests(unittest.TestCase):
+    def setUp(self):
+        from unittest.mock import patch
+        from tools.maintenance import campaign_retention
+        self.transfer = campaign_retention
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name).resolve()
+        self.store = self.root / 'source'
+        self.universe = Universe(VERSION)
+        self.queue = Rollout(self.store, self.universe)
+        self.package = self.root / 'outbound'
+        self.dest = self.root / 'relocated destination'
+        platform = patch.object(self.transfer, '_host', return_value='macOS')
+        self.host = platform.start()
+        self.addCleanup(platform.stop)
+
+    def test_consecutive_crashes_failed_write_restart_and_retry(self):
+        from unittest.mock import patch
+        queue = self.queue.plan([request()])
+        job, = self.queue.jobs(queue)
+        home = self.queue.home(job)
+
+        def crash(context, save):
+            if not context['resume']:
+                save('VERIFIED', {'completed': 7})
+            raise KeyboardInterrupt()
+
+        for _ in range(3):
+            with self.assertRaises(KeyboardInterrupt):
+                Rollout(self.store, self.universe).run_next(queue, Worker(SKILL, crash, 'IDEMPOTENT'))
+            self.assertEqual(self.queue.state(job)['checkpointFile'], 'attempt-0001/checkpoint-0001.json')
+
+        def fail_write(path, value, immutable=False):
+            if path.name.startswith('checkpoint-'):
+                raise OSError('disk failure')
+            atomic(path, value, immutable)
+
+        def work(context, save):
+            self.assertEqual(context['resume']['payload']['completed'], 7)
+            save('NEXT', {'completed': 8})
+            return response(context)
+        worker = Worker(SKILL, work, 'IDEMPOTENT')
+        with patch('control.atomic', side_effect=fail_write):
+            self.assertEqual(self.queue.run_next(queue, worker)['status'], 'FAILED')
+        self.assertEqual(read(home / 'STATE.json')['checkpointFile'], 'attempt-0001/checkpoint-0001.json')
+        cli = ROOT / 'skills/vn30-rollout-orchestrator/scripts/runtime.py'
+        probe = subprocess.check_output([sys.executable, '-B', str(cli), 'status', '--universe-version',
+                                         VERSION, '--store', str(self.store), '--queue-id', queue])
+        self.assertEqual(json.loads(probe)['stateHashes'][job['executionId']], digest(self.queue.state(job)))
+        result = self.queue.run_next(queue, worker, retry_ticker='VNM')
+        self.assertEqual(result['status'], 'COMPLETED')
+        self.assertEqual(result, self.queue.run_next(queue, worker, retry_ticker='VNM'))
+
+    def test_interrupted_fr_rechecks_history_and_requires_exact_reconciliation(self):
+        from runtime import run_financial_research
+        raw = request()
+        index = FinancialReportingRolloutTests().index(raw)
+        calls = []
+        def assess(rubric, entry, *rest):
+            key = (rubric, entry['date'])
+            if len(calls) == 25 and not ready:
+                raise KeyboardInterrupt()
+            self.assertNotIn(key, calls)
+            calls.append(key)
+            return dict(status='OPEN', points=None, reason='fixture')
+        def run(reconciled=None):
+            return run_financial_research(raw, self.universe, self.store, index,
+                assess=assess, prior=lambda *a: [], applicable=lambda *a: 'APPLICABLE',
+                verified=lambda *a: False, reconciled_state=reconciled, adapter_revision='fixture-v1')
+        ready = False
+        with self.assertRaises(KeyboardInterrupt):
+            run()
+        state = read(next(self.store.rglob('STATE.json')))
+        self.assertEqual(run()['status'], 'BLOCKED')
+        self.assertEqual(run('0'*64)['status'], 'BLOCKED')
+        ready = True
+        result = run(digest(state))
+        self.assertEqual(result['status'], 'COMPLETED', result.get('blockers'))
+        self.assertEqual(len(result['evidence'][0]['report']['checkpoints']), 4)
+        self.assertEqual(run(), result)
+
+    def test_native_fr_transfer_and_reverse(self):
+        from runtime import run_financial_research
+        from unittest.mock import patch
+        from tools.scoring.vn30_wr01_native import FinancialNativeAdapter
+        import hashlib
+        docs = tempfile.TemporaryDirectory(dir=ROOT / 'outputs/vn30-rollout/acceptance')
+        self.addCleanup(docs.cleanup)
+        def pin(name, obj):
+            p = Path(docs.name) / name
+            atomic(p, obj)
+            return dict(path=p.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+        raw = request()
+        index = FinancialReportingRolloutTests().index(raw)
+        identity = dict(ticker='VNM', cutoff=raw['referenceDate'], sector=raw['sector'],
+                        securityId=prepare(raw, self.universe)['request']['securityId'])
+        bundle = pin('inputs.json', dict(contract='vn30-fr-native-inputs-v1', identity=identity,
+                     disclosureIndex=pin('index.json', index), indexHash=digest(index), inputs={}, analyst='test'))
+        original = FinancialNativeAdapter.assess
+        calls = []
+        def interrupt(adapter, rubric, entry, *args):
+            if len(calls) == 4:
+                raise KeyboardInterrupt()
+            calls.append((rubric, entry['date']))
+            return original(adapter, rubric, entry, *args)
+        with patch.object(FinancialNativeAdapter, 'assess', interrupt), self.assertRaises(KeyboardInterrupt):
+            run_financial_research(raw, self.universe, self.store, native_bundle=bundle)
+        queue = next(self.store.glob('queue-*')).name
+        (self.store / 'private-key.pem').write_text('not exported')
+        package = self.transfer.prepare_transfer(self.queue, queue, 'VNM', self.package)
+        self.assertFalse(list(self.package.rglob('*.pem')))
+        self.assertFalse(list(self.package.rglob('*.lock')))
+        with self.assertRaisesRegex(ValueError, 'PARKED'):
+            with self.queue.lock():
+                pass
+        key = package['manifestSha256']
+        with self.assertRaisesRegex(ValueError, 'WRONG_DESTINATION'):
+            self.transfer.verify_transfer(self.package, key, 'VNM')
+        self.host.return_value = 'Windows'
+        with self.assertRaisesRegex(ValueError, 'MANIFEST_DIGEST'):
+            self.transfer.verify_transfer(self.package, '0'*64, 'VNM')
+        item = next(self.package.rglob('PLAN.json'))
+        before = item.read_bytes()
+        item.write_bytes(before.replace(b'\n', b'\r\n'))
+        with self.assertRaisesRegex(ValueError, 'TRANSFER_FILE_INTEGRITY'):
+            self.transfer.verify_transfer(self.package, key, 'VNM')
+        item.write_bytes(before)
+        with patch.object(self.transfer, '_revision', return_value={'commit': 'other'}):
+            with self.assertRaisesRegex(ValueError, 'REVISION_DRIFT'):
+                self.transfer.verify_transfer(self.package, key, 'VNM')
+        evidence_path = Path(docs.name) / 'index.json'
+        elsewhere = self.root / 'original-index'
+        evidence_path.rename(elsewhere)
+        with self.assertRaisesRegex(ValueError, 'INSTALL_EXACT'):
+            self.transfer.verify_transfer(self.package, key, 'VNM', destination=self.dest)
+        self.transfer.verify_transfer(self.package, key, 'VNM', destination=self.dest, install_missing=True)
+        self.assertEqual(evidence_path.read_bytes(), elsewhere.read_bytes())
+        with self.assertRaisesRegex(ValueError, 'QUEUE_OR_HOST'):
+            with Rollout(self.dest, self.universe).lock():
+                pass
+        with self.assertRaisesRegex(ValueError, 'FRESH_DESTINATION'):
+            self.transfer.verify_transfer(self.package, key, 'VNM', destination=self.dest)
+        from runtime import main
+        args = ['resume-financial','--store',str(self.dest),'--ticker','VNM','--universe-version',VERSION,
+                '--manifest-sha256',key,'--reconciled-state',package['stateHash']]
+        def rest(adapter, rubric, entry, *args):
+            self.assertNotIn((rubric, entry['date']), calls)
+            return original(adapter, rubric, entry, *args)
+        with patch.object(FinancialNativeAdapter, 'assess', rest):
+            self.assertEqual(main(args), 0)
+        destination_queue = Rollout(self.dest, self.universe)
+        job, = destination_queue.jobs(queue)
+        self.assertEqual(job['executionId'], package['executionId'])
+        self.assertEqual(destination_queue.state(job)['status'], 'COMPLETED')
+        back = self.root / 'back'
+        reverse = self.transfer.prepare_transfer(destination_queue, queue, 'VNM', back)
+        self.host.return_value = 'macOS'
+        with self.assertRaisesRegex(ValueError, 'PREVIOUS_PARKED'):
+            self.transfer.verify_transfer(back, reverse['manifestSha256'], 'VNM')
+        old_state = next(self.store.rglob('STATE.json'))
+        prior_bytes = old_state.read_bytes()
+        old_state.write_bytes(b'{}')
+        with self.assertRaisesRegex(ValueError, 'PARKED_STORE_DIVERGED'):
+            self.transfer.verify_transfer(back, reverse['manifestSha256'], 'VNM', self.store)
+        old_state.write_bytes(prior_bytes)
+        third = self.root / 'returned'
+        self.transfer.verify_transfer(back, reverse['manifestSha256'], 'VNM', self.store, third)
+        with patch.object(FinancialNativeAdapter, 'assess', side_effect=AssertionError()):
+            result = run_financial_research(raw, self.universe, third, native_bundle=bundle)
+        self.assertEqual(result['status'], 'COMPLETED')
+        self.assertEqual(result['executionId'], job['executionId'])
+
+    def test_child_lease_success_failure_and_timeout(self):
+        from platform_lock import run_leased
+        with self.queue.lock():
+            def run(code, timeout=5):
+                return run_leased([sys.executable, '-c', code], self.queue.lock_fd,
+                                  input='test', text=True, capture_output=True, timeout=timeout, check=True)
+            self.assertEqual(run('print(input())').stdout.strip(), 'test')
+            with self.assertRaises(subprocess.CalledProcessError):
+                run('raise SystemExit(2)')
+            with self.assertRaises(subprocess.TimeoutExpired):
+                run('import time;time.sleep(10)', .1)
+            with self.assertRaisesRegex(ValueError, 'ROLLOUT_BUSY'):
+                with Rollout(self.store, self.universe).lock():
+                    pass
+
+    def test_recursive_handoff_no_adapter_rerun_or_secret_export(self):
+        from handoff import Handoff
+        from tools.maintenance.common import sha256_file
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory(dir=ROOT / 'outputs/vn30-rollout/acceptance') as docs:
+            evidence = Path(docs) / 'research.json'
+            atomic(evidence, {'ticker':'VNM','kind':'fixture'})
+            ref = dict(reference=evidence.relative_to(ROOT).as_posix(), sha256=sha256_file(evidence))
+            calls = []
+            def run(host, function, ids):
+                def adapter(e):
+                    calls.append(e['executionId'])
+                    return dict(ticker='VNM', executionId=e['executionId'], body=ref)
+                return host.run(function, 'VNM', '2026-10-30', 'INDUSTRIAL', ids, adapter)
+            host = Handoff(self.store, VERSION)
+            parent = run(host, 'intake', [])['outputArtifactId']
+            with patch.object(host, 'verify_output', side_effect=ValueError('READBACK_FAILED')):
+                active = run(host, 'data_readiness', [parent])
+            queue = next(p.name for p in self.store.glob('queue-*')
+                         if host.queue.jobs(p.name)[0]['executionId'] == active['executionId'])
+            with self.assertRaisesRegex(ValueError, 'ROLLOUT_BUSY'), self.queue.lock():
+                self.transfer.prepare_transfer(self.queue, queue, 'VNM', self.package)
+            with self.assertRaisesRegex(ValueError, 'TRANSFER_TICKER'):
+                self.transfer.prepare_transfer(self.queue, queue, 'FPT', self.package)
+            old = evidence.read_bytes()
+            evidence.write_bytes(b'{}')
+            with self.assertRaisesRegex(ValueError, 'EVIDENCE_DIGEST'):
+                self.transfer.prepare_transfer(self.queue, queue, 'VNM', self.package)
+            evidence.write_bytes(old)
+            result = self.transfer.prepare_transfer(self.queue, queue, 'VNM', self.package)
+            self.host.return_value = 'Windows'
+            self.transfer.verify_transfer(self.package, result['manifestSha256'], 'VNM', destination=self.dest)
+            self.assertEqual(run(Handoff(self.dest, VERSION), 'data_readiness', [parent])['status'], 'COMPLETED')
+            self.assertEqual(len(calls), 2)
+
+    def test_no_private_or_machine_bound_input(self):
+        for key in ('privateKey', 'password', 'ownerUid', 'database', 'machine'):
+            with self.subTest(key=key):
+                req = request() | {'parameters': {'contract':'handoff-v1', key:'restricted'}}
+                queue = self.queue.plan([req])
+                self.queue.run_next(queue, Worker(SKILL, lambda job, save: response(job)))
+                with self.assertRaisesRegex(ValueError, 'HOST_BOUND_OR_SECRET'):
+                    self.transfer.prepare_transfer(self.queue, queue, 'VNM', self.package)
+                self.assertFalse(self.package.exists())
+
+    def test_abrupt_parent_exit_releases_local_lock(self):
+        import os
+        script = """from control import Rollout,Universe
+import sys,os
+with Rollout(sys.argv[1],Universe(sys.argv[2])).lock():
+    os._exit(17)
+"""
+        env = dict(os.environ, PYTHONPATH=str(ROOT / 'skills/vn30-rollout-orchestrator/scripts'))
+        run = subprocess.run([sys.executable, '-B', '-c', script, str(self.store), VERSION], env=env, cwd=ROOT)
+        self.assertEqual(run.returncode, 17)
+        with self.queue.lock():
+            self.assertTrue((self.store / '.rollout.lock').exists())
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows Job Object acceptance')
+    def test_windows_child_cannot_continue_after_parent_death(self):
+        import os
+        import time
+        marker = self.root / 'ready'
+        late = self.root / 'unexpected'
+        child = ("from pathlib import Path;import sys,time;"
+                 "Path(sys.argv[1]).touch();time.sleep(2);Path(sys.argv[2]).touch()")
+        parent = """from control import Rollout, Universe
+from platform_lock import run_leased
+import sys
+rollout = Rollout(sys.argv[1], Universe(sys.argv[2]))
+with rollout.lock():
+    run_leased([sys.executable, '-c', *sys.argv[3:]], rollout.lock_fd,
+               input='', text=True, capture_output=True, timeout=15)
+"""
+        env = dict(os.environ, PYTHONPATH=str(ROOT / 'skills/vn30-rollout-orchestrator/scripts'))
+        with subprocess.Popen([sys.executable, '-B', '-c', parent, str(self.store), VERSION,
+                               child, str(marker), str(late)], env=env, cwd=ROOT) as supervisor:
+            try:
+                for _ in range(100):
+                    if marker.exists() or supervisor.poll() is not None:
+                        break
+                    time.sleep(.05)
+                self.assertTrue(marker.exists())
+            finally:
+                supervisor.kill()
+                supervisor.wait()
+        time.sleep(2.5)
+        self.assertFalse(late.exists())
+        with self.queue.lock():
+            pass
