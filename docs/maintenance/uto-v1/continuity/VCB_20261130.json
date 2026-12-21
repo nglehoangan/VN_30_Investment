@@ -1,0 +1,166 @@
+{
+  "nativeCommand": "python3 -B -m tools.scoring.vn30_lifecycle --ticker VCB --cutoff 2026-11-30 --universe-version vn30-20260803-lifecycle-20261130 --mode goal --target-stage close --delegation auto",
+  "exitCode": 1,
+  "goal": {
+    "status": "BLOCKED_WITH_EXACT_DEPENDENCIES",
+    "targetStage": "close",
+    "goalIdentity": {
+      "contract": "vn30-goal-v1",
+      "ticker": "VCB",
+      "cutoff": "2026-11-30",
+      "sector": "BANK",
+      "exchange": "HOSE",
+      "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+      "universe": {
+        "version": "vn30-20260803-lifecycle-20261130",
+        "registryEntryHash": "156a7a11913374b1d4c7e6c783f20babc73dcbb7bc8349b576f3de84b244bf1a",
+        "profile": {
+          "path": "docs/fundamental-data-engine/vn30-membership-lifecycle/2026-12-01/MARKET_PROFILE.json",
+          "sha256": "b5fa339cbfb0facd91159726f3465851d61dcd84cf2acd5eb8554abaa29a5d48"
+        }
+      }
+    },
+    "concurrency": 1,
+    "completedStages": [
+      "initialize",
+      "membership",
+      "security_sector",
+      "inventory"
+    ],
+    "waiting": {
+      "dataset_admission": [
+        "normalize"
+      ],
+      "assess": [
+        "execution_authority",
+        "normalize"
+      ],
+      "effective_scores": [
+        "assess",
+        "execution_authority"
+      ],
+      "challenge": [
+        "effective_scores"
+      ],
+      "research_adoption": [
+        "effective_scores",
+        "execution_authority",
+        "challenge"
+      ],
+      "consumer": [
+        "dataset_admission",
+        "research_adoption"
+      ],
+      "formal_prepare": [
+        "consumer"
+      ],
+      "CA01": [
+        "formal_prepare"
+      ],
+      "register_executable": [
+        "CA01"
+      ],
+      "CA02": [
+        "register_executable"
+      ],
+      "official_score": [
+        "CA02"
+      ],
+      "persist_scorecard": [
+        "official_score"
+      ],
+      "materialize": [
+        "persist_scorecard"
+      ],
+      "qualify_release": [
+        "materialize"
+      ],
+      "CA03": [
+        "qualify_release"
+      ],
+      "publish": [
+        "CA03"
+      ],
+      "deploy": [
+        "publish"
+      ],
+      "api_verify": [
+        "deploy"
+      ],
+      "website_verify": [
+        "api_verify"
+      ],
+      "historical_verify": [
+        "website_verify"
+      ],
+      "database_integrity": [
+        "historical_verify"
+      ],
+      "close": [
+        "database_integrity"
+      ]
+    },
+    "reusedReceipts": 3,
+    "stopReason": "NO_FURTHER_ELIGIBLE_OPERATIONS",
+    "blockers": {
+      "normalize": {
+        "status": "BLOCKED",
+        "class": "MANDATORY_EXTERNAL_AUTHORITY_DEPENDENCY",
+        "code": "SG01_RELEASE_REGISTRATION_REQUIRED"
+      },
+      "execution_authority": {
+        "status": "BLOCKED",
+        "class": "MANDATORY_EXTERNAL_AUTHORITY_DEPENDENCY",
+        "code": "EXACT_WR01_GRANT_REQUIRED",
+        "matchingGrants": 0
+      }
+    }
+  },
+  "host": "macOS Codex, retained hardware/account match, executor not bound",
+  "store": "OPERATOR_STORE_NOT_CONFIGURED",
+  "personal": "WP5_HOST_PIN_MISMATCH",
+  "historicalFreeze": {
+    "path": "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_WR01_FREEZE.json",
+    "sha256": "b65f5be00dcd83bd95537a6dee8408ecd51ece507397c6b17159964ee93f6e81"
+  },
+  "historicalResultReference": {
+    "path": "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_WR01_ISOLATED_EFFECTIVE_SCORES_RESULT.json",
+    "sha256": "5233c0853f2073c383afcd759b61cd9154d99f9e2ce45a829e997fe539976065"
+  },
+  "historicalResult": "LF checkout differs from receipt. CRLF comparison matches in memory only. No modification or transfer of authority.",
+  "historicalDispatch": "fad2cbb3e6483bffa0d44a73898313d8218572a5eb45fe7bd30f3d01e04f9cda",
+  "standing": "UNVERIFIABLE_WITHOUT_PROVISIONED_OPERATOR",
+  "retainedIntake": {
+    "analyst": "Codex",
+    "cutoff": "2026-11-30",
+    "freezeHash": "a7eebdb4bd26f3ff3d21fa304502e4dc4b1b15e03a506d854f84090366c1229c",
+    "inputHash": "9c9883425f0b14863f748145ec115c0cc489dd98610b93b39c3346cfa3cb4244",
+    "methodology": "vn30-unified-research-methodology-v1.0",
+    "methodologyPinsHash": "7ff9c86ee4389452d0246f859a1fdbd7f1c0400e5c3d4c20b6435d9a2095cd63",
+    "reviewer": "VCB Independent Reviewer",
+    "sector": "BANK",
+    "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+    "sourcePolicyHash": "c64950e2aa9ce211842f037f49d6c52140922bd868901376d17da8a791b02120",
+    "ticker": "VCB",
+    "universe": {
+      "profile": {
+        "path": "docs/fundamental-data-engine/vn30-membership-lifecycle/2026-12-01/MARKET_PROFILE.json",
+        "sha256": "b5fa339cbfb0facd91159726f3465851d61dcd84cf2acd5eb8554abaa29a5d48"
+      },
+      "registryEntryHash": "156a7a11913374b1d4c7e6c783f20babc73dcbb7bc8349b576f3de84b244bf1a",
+      "version": "vn30-20260803-lifecycle-20261130"
+    },
+    "worker": "19d271316b9a8157e9f56467c88e5a6e2eb06fa34d7638aebdf8fb9289075084"
+  },
+  "formalRoute": "NO_VCB_ROUTE",
+  "fallback": "HELD_PENDING_AUTHENTICATED_STANDING_DISCOVERY",
+  "pins": {
+    "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_Q3_MAPPING_20261221.json": "cd8618cc8655dc4ce8940d57b493f8b0dda4e2ab2cc441691faf8b540df8d5af",
+    "docs/maintenance/uto-v1/VCB_WR01_FREEZE_V2.json": "a7eebdb4bd26f3ff3d21fa304502e4dc4b1b15e03a506d854f84090366c1229c",
+    "docs/maintenance/uto-v1/wr01-VCB-2026-11-30.subject.json": "9c9883425f0b14863f748145ec115c0cc489dd98610b93b39c3346cfa3cb4244",
+    "docs/maintenance/VCB_SG01_PREFLIGHT_20261130.json": "f0fc846631d8e62cdd6ebe61b07446905d4d6d4c1c8e43cfee47dd931f5040a8",
+    "docs/maintenance/uto-v1/production-enrollment/VCB_WR01_DECISION_SUBJECT.json": "5ffc3a7dd1e6271baa4d5e1faa33a523b93643269b83efa11b32c9359f02db92",
+    "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_WR01_ISOLATED_EFFECTIVE_SCORES_RESULT.json": "a1f716be3e00420c21108b337e1113be3b9e2710ac167d34cb91cd9376cfd721",
+    "tools/scoring/vn30-score-routes.json": "9a144f707e1200ef5df82e28777e9b36b115326286fd5e104508df10fac3d825"
+  }
+}

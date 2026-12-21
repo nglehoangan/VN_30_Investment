@@ -1,0 +1,32 @@
+{
+  "contract": "VN30-H3-Q2-MANUAL-PROSPECTIVE-REVIEW-v1",
+  "decisionRequested": "Approve a time-limited manual research review policy permitting duplicate read-only inspection without a protected monotonic witness. Retain all witness gates for stateful operations.",
+  "status": "PROPOSED_ONLY",
+  "platform": "macOS Codex on the accepted Q1 host, UID 501, interactive Owner only",
+  "machineSHA256": "24d4e794dfbeab7268c417b00e0e2ffd63a6c0985424c903d592ed9d209c58a4",
+  "scope": "Prospective research only. One explicit ticker, cutoff, purpose and exact retained inputs per interactive session. Manual comparison of research materials and review of original analytical decisions only. No automated authorization.",
+  "validity": "Record the explicit Owner approval instant in UTC, this exact policy digest and the exact expiry instant 720 hours later in UTC. No session before that approval. End the policy on withdrawal or expiry, whichever is earlier. End every session immediately on policy end, loss of revocation certainty, disconnect, scope change, loss of Owner presence or 15 minutes after session start, whichever comes first. No renewal by implication.",
+  "controls": [
+    "At the start of every session the Owner checks the current decision, expiry, revocation and original exact input hashes against a separately held copy. Stop on missing, conflicting or uncertain history.",
+    "Obtain fresh explicit Owner direction for each inspection. No queued work, saved approval reuse, background jobs, resumable permissions or delegation.",
+    "Require distinct attributable AI analyst and reviewer contexts. Preserve original source, decision bytes, timestamps, role, rationale and digest. Only the Owner may attest. Label OWNER_ATTESTED and never promote to a cryptographic reviewer signature.",
+    "Mark every result UNVERIFIED_READ_ONLY_NO_AUTHORITY. Confine notes to the interactive session and retain the separate Owner record outside the operational stores. No machine-consumable authorization, durable consumption, registry writes or native dispatch."
+  ],
+  "residualRisks": [
+    "Same-user substitution, relayed caller identity and restored local state can mislead the Owner. Original AI provenance depends on human checking.",
+    "Duplicate inspection, stale inputs and silent rollback cannot be technically excluded. Human review may miss revocation or expiry. No exactly-once or protected audit guarantee."
+  ],
+  "exclusions": [
+    "Hybrid activation",
+    "credential or trust changes",
+    "privileged provisioning",
+    "registration of executable pins",
+    "SG-01 or WR01 execution",
+    "issuer grants",
+    "economic dispatch",
+    "production mutation or publication",
+    "scoring",
+    "investment actionability, ranking, trading or allocation"
+  ],
+  "rollback": "Owner withdraws this policy, ends all interactive sessions and discards pending proposals. Preserve historical records and return to the unchanged fail-closed gates. Any future protected operation requires its separate exact approval."
+}

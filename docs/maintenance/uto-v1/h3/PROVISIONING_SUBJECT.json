@@ -1,0 +1,54 @@
+{
+  "artifacts": {
+    "/Library/Application Support/VN30/H3-Q1/launcher": "d794bc0d8f45669ffc474d12e4e3d91c2db74571165238e660fff8a67db1f0fc",
+    "/Library/Application Support/VN30/H3-Q1/probe": "142d3f4c38bdea84f2f92d076dd95d9da86dac2da3056b820740d37e80fc39ba"
+  },
+  "build": "26B131",
+  "commands": "#!/bin/sh\n# Run as UID 501 from the repository only after explicit H3-Q1 approval.\n# Use the independently authenticated command bytes. Never run this script as root.\nset -eu\nPATH=/usr/bin:/bin:/usr/sbin:/sbin\nexport PATH\ntest \"$(id -u)\" = 501\ntest \"$(sw_vers -buildVersion)\" = 26B131\ntest \"$(uname -m)\" = arm64\ntest \"$(ioreg -rd1 -c IOPlatformExpertDevice | grep IOPlatformUUID | cut -d'\"' -f4 | tr -d '\\n' | shasum -a 256 | cut -d' ' -f1)\" = 24d4e794dfbeab7268c417b00e0e2ffd63a6c0985424c903d592ed9d209c58a4\nD='/Library/Application Support/VN30/H3-Q1'\nfor p in /Library '/Library/Application Support' '/Library/Application Support/VN30'\ndo\n    test \"$(stat -f '%u:%Lp' \"$p\")\" = 0:755\n    test -d \"$p\" && test ! -L \"$p\" || exit 1\n    test \"$(ls -lde \"$p\" | wc -l | tr -d ' ')\" = 1\ndone\ntest ! -e \"$D\"\ntest ! -L \"$D\"\nsudo /bin/mkdir -m 700 \"$D\"\nsudo /usr/sbin/chown root:wheel \"$D\"\nfor file in launcher probe\ndo\n    case \"$file\" in\n        launcher) hash=d794bc0d8f45669ffc474d12e4e3d91c2db74571165238e660fff8a67db1f0fc ;;\n        probe) hash=142d3f4c38bdea84f2f92d076dd95d9da86dac2da3056b820740d37e80fc39ba ;;\n    esac\n    # Open the source as the operator. Only raw bytes enter the new root directory.\n    sudo /usr/bin/tee \"$D/$file\" < \"outputs/h3-q1/$file\" > /dev/null\n    sudo /usr/sbin/chown root:wheel \"$D/$file\"\n    sudo /bin/chmod 400 \"$D/$file\"\n    test \"$(sudo /usr/bin/shasum -a 256 \"$D/$file\" | cut -d' ' -f1)\" = \"$hash\"\n    sudo /bin/chmod 555 \"$D/$file\"\ndone\nsudo /bin/chmod 555 \"$D\"\nfor p in \"$D\" \"$D/launcher\" \"$D/probe\"\ndo\n    test \"$(stat -f '%u:%g:%Lp' \"$p\")\" = 0:0:555\n    test \"$(ls -lde \"$p\" | wc -l | tr -d ' ')\" = 1\ndone\n/usr/bin/codesign --verify --strict \"$D/probe\"\n/usr/bin/codesign --verify --strict \"$D/launcher\"\n/usr/bin/env -i PATH=/usr/bin:/bin LC_ALL=C \"$D/launcher\"\n",
+  "criteria": [
+    "Root wheel 0555 directory and two regular files only. No ACL grants or writable ancestors. Both exact hashes and strict code checks pass.",
+    "Unprivileged clean launch emits HOST_PROBE_ONLY NO_AUTHORITY NO_DISPATCH and exits zero. Wrong arguments and changed test copies must be refused. Never modify installed evidence for negative tests.",
+    "Record results for independent review. This does not qualify service peer authentication, reviewer custody, rollback protection or dispatch."
+  ],
+  "decisionRequested": "Authorize one installation and read-only qualification of the exact launcher and probe only",
+  "destination": "/Library/Application Support/VN30/H3-Q1",
+  "forbidden": [
+    "enrollment",
+    "new trust anchors",
+    "launch daemon",
+    "live authentication or activation",
+    "signing or grants",
+    "production changes",
+    "economic dispatch",
+    "investment actions"
+  ],
+  "host": {
+    "accountHash": "1158e7e12c5e7362318e5e3c2e1f2f1ab49578ab1d1691e9818a7c3f6b30b528",
+    "machine": "24d4e794dfbeab7268c417b00e0e2ffd63a6c0985424c903d592ed9d209c58a4",
+    "platform": "darwin"
+  },
+  "observedExecutor": {
+    "authenticatedOperation": false,
+    "cdhash": "d72c3c3c47d1d6bc4178592b5d1376c1a4d98f5d",
+    "path": "/Users/nglehoangan/.vscode/extensions/openai.chatgpt-26.1215.41732-darwin-arm64/bin/macos-aarch64/codex",
+    "sha256": "0fe4ede02297ff07539be00c74e08812ad817c19e04ad355156d533fe6db5393",
+    "team": "2DC432GLL2"
+  },
+  "pins": {
+    "docs/maintenance/uto-v1/h3/DRIFT.json": "f1e90cbc78008850260e9f2961ef085fdddcb46472be23ec029798c1db1fd90a",
+    "docs/maintenance/uto-v1/h3/H2_ACCEPTANCE.json": "042a36354909e43ad524b5057cf2843007b4879ba606a239d2fdd4624058878a",
+    "docs/maintenance/uto-v1/h3/PROVISION.sh": "d999e22e99251955cd4a3f035ad3a2490b6de856926d8230d95c287f5b403bfe",
+    "docs/maintenance/uto-v1/h3/QUALIFICATION.md": "42df028b9c18789b08666978dfa472af6fd725de61d887f1923a8256b78d7384",
+    "docs/maintenance/uto-v1/h3/REVIEW.json": "6054d58be23b2d19709a990936e184d6cf56e69aa634dacad09c95f847f2635c",
+    "docs/maintenance/uto-v1/h3/RUNTIME.json": "e62fbb80bb2645044e8bf0f3753c5d43f30bcbb0adccbbca9e5923ccbbba91d2"
+  },
+  "preconditions": [
+    "Use a clean trusted local UID 501 admin session on the specified machine. Verify the subject hash against the independently received Owner decision. Authenticate all pinned bytes. Execute the exact embedded commands from the repository root via trusted /bin/sh, never sudo the script.",
+    "One installation only. Stop on any drift, existing destination or failed check. No inheritance by successors."
+  ],
+  "privilege": "Local administrator via sudo solely for new directory, byte copy, ownership, hash verification, permissions and disabling the new directory. No privileged execution of staged programs.",
+  "provider": "codex",
+  "rollback": "Stop use. Verify the directory belongs to this transaction. An administrator may disable only this new directory with sudo /bin/chmod 700 \"/Library/Application Support/VN30/H3-Q1\". Preserve receipts and partial files. Inspect any partial install before separately authorized recovery. Never overwrite or retry blindly.",
+  "uid": 501,
+  "version": "VN30-UTO-H3-Q1-macOS-provisioning-v1"
+}
