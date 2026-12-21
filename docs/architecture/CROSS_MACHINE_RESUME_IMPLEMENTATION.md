@@ -2,7 +2,7 @@
 
 **CROSS_MACHINE_RESUME_IMPLEMENTATION_PASS_PLATFORM_ACCEPTANCE_PENDING**
 
-Reviewed on macOS against main at `af0e1f8403d22ace382408c20d6c389831311202` with the uncommitted implementation applied. Actual Windows process, filesystem and two-machine acceptance remain pending. The Owner is responsible for maintaining a single live copy and communicating the current manifest digest independently of the transport medium.
+Reviewed on macOS against main at `af0e1f8403d22ace382408c20d6c389831311202` with the implementation subsequently recorded in `1bab2aad5fbb2f9107e7ba36c6e7094b069bcfc2`. The source checkpoint removes the tracked discovery link while preserving the tested runtime bytes. Actual Windows process, filesystem and two-machine acceptance remain pending. The Owner is responsible for maintaining a single live copy and communicating the current manifest digest independently of the transport medium.
 
 **CROSS_AI_PROVIDER_IMPLEMENTATION_PASS_ACCEPTANCE_PENDING**
 
@@ -32,29 +32,33 @@ Run from the repository root. Examples use a trusted encrypted removable device 
 
 ### 1. Align source without moving production data
 
-On Mac check the baseline and export only the changed tracked implementation and tests. Review the patch before using it. Both hosts need this patch until the code is committed separately.
-
-```zsh
-git rev-parse HEAD
-git diff --check
-git diff --binary --output=/Volumes/VN30/resume.patch HEAD -- skills/vn30-rollout-orchestrator/scripts/control.py skills/vn30-rollout-orchestrator/scripts/platform_lock.py skills/vn30-rollout-orchestrator/scripts/runtime.py tools/maintenance/campaign_retention.py tools/scoring/vn30_research_worker.py tools/scoring/vn30_wr01_native.py tests/unit/test_agent_registry.py tests/unit/test_vn30_delegation_discovery.py tests/unit/test_incremental_successor.py tests/unit/test_single_ticker_rollout.py tests/unit/test_vn30_wr01_campaign.py
-shasum -a 256 /Volumes/VN30/resume.patch
-```
-
-On a clean Windows source checkout at the exact baseline, verify the patch digest independently and apply once. Use an LF checkout from the start. Temporarily configuring Git during patch application does not repair already converted files.
+Use an existing isolated Windows research checkout with LF source files and the project dependencies. Keep the production database and operator configuration inaccessible. The repository historically tracks data/vn30.sqlite. Never clone the production database into the research environment or use it as a transfer input. The following fast-forward is for a clean checkout on main at the baseline or the implementation commit. Stop on local changes, an unrelated revision or an unexpected data change. A clean checkout of the final checkpoint needs no patch. Compare its full HEAD with the Owner-confirmed Mac SHA before any execution. An execution packaged on an earlier HEAD must remain under its original revision. Do not rehash a parked package.
 
 ```powershell
+$ErrorActionPreference = 'Stop'
+if ((git branch --show-current) -ne 'main' -or (git status --porcelain)) { throw 'Check branch and worktree' }
+git -c core.autocrlf=false fetch origin main
+if ($LASTEXITCODE) { throw 'Fetch failed' }
+git diff --quiet HEAD origin/main -- data outputs
+if ($LASTEXITCODE) { throw 'Review data changes before updating' }
+git -c core.autocrlf=false merge --ff-only origin/main
+if ($LASTEXITCODE) { throw 'Fast-forward failed' }
 git rev-parse HEAD
-git status --short
-Get-FileHash E:\resume.patch -Algorithm SHA256
-git -c core.autocrlf=false apply --check E:\resume.patch
-if ($LASTEXITCODE) { throw 'Patch check failed' }
-git -c core.autocrlf=false apply E:\resume.patch
-if ($LASTEXITCODE) { throw 'Patch failed' }
 $env:PYTHONUTF8 = '1'
-python -B -c "from zoneinfo import ZoneInfo; print(ZoneInfo('Asia/Ho_Chi_Minh'))"
+if ($env:VN30_OPERATOR_STORE -or $env:VN30_DELEGATION_EXECUTOR -or $env:DATABASE_URL) { throw 'Use a clean research shell' }
+python -B -c "from zoneinfo import ZoneInfo; from pathlib import Path; from tools.maintenance.campaign_retention import _revision; print(ZoneInfo('Asia/Ho_Chi_Minh')); r=_revision(Path.cwd()); print(r); assert r['sourceHash']=='3a6fc0b5776d137bdb4aa6f85aa2e32308a83d67262346a0da699d5fd19440f6'"
+if ($LASTEXITCODE) { throw 'Stop on missing dependencies or source drift' }
 node --version
+pnpm --version
 ```
+
+Require Node >=22.23.2 and <23, pnpm 10.34.5 and the locked dependencies. In an isolated source checkout install missing packages with `pnpm install --frozen-lockfile`. Use the discovery instructions below. The sourceHash covers runtime files. Compare HEAD separately for documentation and tests.
+
+### PDF reference disposition
+
+Keep `skills/read-pdf-json-first/SKILL.md` at SHA-256 `6406399019cdd387dd3a741ad8ccc6bd009bcd45bb16fd28795a4bdc1379b854`. No revision is needed for retained JSON lookup. Use the existing `pdf` wrapper with RETAINED_JSON_FIRST. Match ticker, document, period, scope, revision, source hash and page lineage in the retained statements, notes and supplements before reuse. The wrapper produces a PDF_REFERENCE and cannot authorize extraction or admission.
+
+The retired `scripts/lib/manual_display.py` and `scripts/process-b6-supplemental-pdfs.py` are historical references. No qualified current replacement was found for direct page and box extraction or supplemental variant assembly. The rebuild validator `scripts/verify-vn30-rebuilt.py` is also absent. The root scripts cleanup is recorded at `91267322`. If retained evidence is insufficient, stop that operation pending a qualified extractor, variant writer and validator for the original schema and lineage. Scanned material also needs a qualified OCR path. Neither a download helper nor a standalone PDF library satisfies this contract. Keep signed skill and worker pins unchanged.
 
 ### 2. Mac to Windows
 
@@ -168,7 +172,8 @@ Run the following on Windows from the prepared isolated source checkout before a
 
 ```powershell
 $env:PYTHONPATH = 'tests/unit;skills/vn30-rollout-orchestrator/scripts'
-python -B -m unittest tests.unit.test_agent_registry.RegistryTests.test_shared_skill_discovery_contract tests.unit.test_vn30_delegation_discovery.AutoDelegationTests.test_provider_switch_does_not_inherit_signed_executor tests.unit.test_single_ticker_rollout.SequentialTransferTests tests.unit.test_incremental_successor.IncrementalTransferTests tests.unit.test_atomic_json_safety tests.unit.test_canonical_hash_verification tests.unit.test_vn30_wr01_native tests.unit.test_vn30_wr01_campaign
+python -B -m unittest tests.unit.test_agent_registry.RegistryTests.test_shared_skill_discovery_contract tests.unit.test_single_ticker_rollout.SequentialTransferTests tests.unit.test_incremental_successor.IncrementalTransferTests tests.unit.test_atomic_json_safety tests.unit.test_canonical_hash_verification tests.unit.test_vn30_wr01_native.EvidenceExpiryTests tests.unit.test_vn30_wr01_native.NativeGrowthTests.test_bounded_growth_fallback_zero_and_unqualified_gap tests.unit.test_vn30_wr01_campaign
+if ($LASTEXITCODE) { throw 'Windows checks failed' }
 ```
 
 Require successful Windows native execution, parent-death containment and both real transfer directions before claiming platform acceptance. The deferred 41 architecture findings and existing production gates remain unchanged.
@@ -177,7 +182,7 @@ Require successful Windows native execution, parent-death containment and both r
 
 ### Discovery
 
-Keep all 11 authoritative definitions under `skills/<name>/SKILL.md`. The Mac checkout now has a local directory symlink `.agents/skills -> ../skills`. The source patch above deliberately omits this host-local link. In a new Mac checkout, use the following once, only if the path is absent.
+Keep all 11 authoritative definitions under `skills/<name>/SKILL.md`. The Mac checkout now has a local directory symlink `.agents/skills -> ../skills`. The discovery link is ignored by Git. An existing Mac checkout updating from the tracked-link revision may need to recreate it once after fast-forward. In a new Mac checkout, use the following once, only if the path is absent.
 
 ```zsh
 mkdir -p .agents
@@ -254,6 +259,12 @@ Follow steps 1–3 above in fresh sessions. The Owner supplies the actual IDs an
 
 ### Test interpretation
 
-The combined command above includes the provider tests. Registry resolution and discovery schema passed for all 11 definitions. A fresh isolated Python process per receiving hop loaded the accepted queue and verified snapshot from disk without receiving the original snapshot or prior object in memory. Simulated Windows finished two remaining rubrics, reused 19 unchanged results and retained the two completed before interruption. A fresh return process made zero rubric calls. The full fixture scorecard, including result and review data, matched an independent uninterrupted run. This verifies deterministic fixture behavior only. Native FR recovery, recursive artifact integrity, consecutive failures and disposable publication idempotency passed. A temporary signed Codex fixture rejected GitHub Copilot with EXECUTOR_MISMATCH.
+The earlier combined run included provider tests. The Windows command below the acceptance matrix targets isolated platform checks. Registry resolution and discovery schema passed for all 11 definitions. A fresh isolated Python process per receiving hop loaded the accepted queue and verified snapshot from disk without receiving the original snapshot or prior object in memory. Simulated Windows finished two remaining rubrics, reused 19 unchanged results and retained the two completed before interruption. A fresh return process made zero rubric calls. The full fixture scorecard, including result and review data, matched an independent uninterrupted run. This verifies deterministic fixture behavior only. Native FR recovery, recursive artifact integrity, consecutive failures and disposable publication idempotency passed. A temporary signed Codex fixture rejected GitHub Copilot with EXECUTOR_MISMATCH.
 
 The incremental test, registry test and delegation discovery test are the only test files changed for this extension. No runtime, registry, methodology or skill definition changed for provider support. The CLI and VS Code Copilot extension were unavailable here. The two Windows-only checks, actual Copilot discovery, real provider-to-provider continuation and reverse continuation remain outstanding. Neither a passing schema test nor Codex discovery proves a live Copilot resume.
+
+## Source checkpoint verification
+
+The remote already contained the 11 implementation and test files in 1bab2aad. Their binary Git diff from af0e1f84 under skills, tools and tests has SHA-256 `f542e98c7b46753665b8edf82432b4996d62633b30f71d1682087d2536ddea1c`. The follow-up untracks the Mac link, ignores local discovery links and updates this runbook. No runtime source changed in the follow-up.
+
+Focused verification on macOS ran 29 tests with 28 passing and one Windows atomic replacement check skipped. This covered registry validation, canonical hashes, local lease handling, interruption recovery and financial reconciliation. Codex discovered all 11 skills after untracking the link. The 11 definitions, registry and scoring methodology matched the baseline bytes. Both historical TCB patches reconstructed the same 11,295 bytes with SHA-256 `09d1e5376a2e70850686aaa3f567d4aac557610e02c1e218f10505d338de8886`. The historical report expects six Git candidates. The current check used the observed seven in memory, leaving all historical records intact. SQLite immutable integrity returned ok with the unchanged digest above. No provider simulation was repeated. Windows Copilot acceptance remains partial. The 41 deferred boundary findings and production release gates remain in force.
