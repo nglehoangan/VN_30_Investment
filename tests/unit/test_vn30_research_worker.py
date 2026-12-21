@@ -4,9 +4,13 @@ from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
+import shutil
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from tools.scoring import vn30_research_readiness as readiness
 from tools.scoring.vn30_research_worker import CHECKS, MODES, POLICY, REJ, WR01, digest, methodology_pins
@@ -523,9 +527,12 @@ class WorkerTransaction(unittest.TestCase):
         directory = self.store / "acceptance-operator"
         directory.mkdir(mode=0o700)
         key = self.inputs / "fixture-key.pem"
-        subprocess.run(["/usr/bin/openssl", "genrsa", "-out", str(key), "2048"],
+        openssl = shutil.which("openssl")
+        if openssl is None:
+            self.skipTest("OpenSSL is unavailable on this host")
+        subprocess.run([openssl, "genrsa", "-out", str(key), "2048"],
                        check=True, capture_output=True)
-        subprocess.run(["/usr/bin/openssl", "rsa", "-in", str(key), "-pubout", "-out",
+        subprocess.run([openssl, "rsa", "-in", str(key), "-pubout", "-out",
                         str(directory / "owner-public.pem")], check=True, capture_output=True)
         operator = OperatorStore(directory)
         identity = card["identity"]
