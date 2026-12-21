@@ -97,7 +97,7 @@ def issuer_inventory(symbol):
     return inventory
 
 
-def prepare_bank(context, policy, *, inventory=None):
+def prepare_bank(context, policy, *, inventory=None, preflight_identity=None):
     request = context['request']
     symbol = request['ticker']
     expected = {key: request[key] for key in ('ticker', 'securityId', 'sector')}
@@ -111,6 +111,14 @@ def prepare_bank(context, policy, *, inventory=None):
     catalog = json.loads(pinned(ROOT, wr01['researchCatalog']))['rubrics']
     if {row['rubric'] for row in matrix} != set(wr01['rubrics']) or set(catalog) != set(wr01['rubrics']):
         raise ValueError('BANK_PREPARATION_RUBRIC_SCOPE')
+    release = None
+    if preflight_identity is not None:
+        from tools.scoring.vn30_sg01_release import resolve
+        if (any(request[k] != preflight_identity[k] for k in ('ticker', 'securityId', 'sector', 'universe', 'exchange'))
+                or request['referenceDate'] != preflight_identity['cutoff']
+                or request['purpose'] != 'RETROSPECTIVE_RESEARCH'):
+            raise ValueError('SG01_RELEASE_SCOPE')
+        catalog, release = resolve(preflight_identity, catalog)
     if inventory is None:
         inventory = issuer_inventory(symbol)
     rows = {}
@@ -158,6 +166,7 @@ def prepare_bank(context, policy, *, inventory=None):
 
     worker = resolve_worker(MODES[0], request['sector'])
     return {
+        **({'executableRelease': release} if release else {}),
         'contract': VERSION,
         'context': context,
         'retainedInventory': inventory,

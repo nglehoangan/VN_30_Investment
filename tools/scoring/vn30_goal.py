@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 from types import SimpleNamespace
 
+from tools.scoring import vn30_sg01_release as release_pins
 from tools.scoring import vn30_research_readiness as research
 from tools.scoring import vn30_research_worker as worker
 from tools.scoring.vn30_score import SECTORS
@@ -48,7 +49,9 @@ def short_digest(value):
 def migrate_legacy_goal_receipts(home):
     """Create short immutable names for legacy full-digest goal receipts."""
     for legacy in sorted(home.glob("*.json")):
-        if len(legacy.name) <= SHORT_DIGEST_CHARS + len(".json"):
+        # Refresh snapshots are result-addressed. Never collapse two successive
+        # preflight outcomes into the same input-addressed journal.
+        if len(legacy.stem) not in (64, 129):
             continue
         try:
             receipt = read(legacy)
@@ -59,11 +62,16 @@ def migrate_legacy_goal_receipts(home):
                 continue
         except (OSError, ValueError, KeyError, TypeError):
             continue
-        short_name = f"{short_digest(inputs)}.json"
+        if len(legacy.stem) == 129:
+            if legacy.stem != f"{digest(inputs)}-{digest(result)}":
+                raise ValueError("GOAL_LEGACY_RECEIPT_INTEGRITY")
+            short_name = f"r-{short_digest(result)}.json"
+        else:
+            short_name = f"{short_digest(inputs)}.json"
         target = home / short_name
         if not target.exists():
             atomic(target, receipt, True)
-        elif read(target)["resultHash"] != receipt["resultHash"]:
+        elif read(target) != receipt:
             raise ValueError("GOAL_LEGACY_RECEIPT_NAME_CONFLICT")
         legacy.unlink()
 
@@ -243,6 +251,10 @@ def research_preflight(identity, grant_pin):
     policy = research.document(SG01_CONTRACT)
     catalog_pin = policy["wr01"]["researchCatalog"]
     catalog = research.document(catalog_pin)["rubrics"]
+    if release_pins.applies(identity):
+        catalog, release = release_pins.resolve(identity, catalog)
+        if release["status"] != "REGISTERED_PREFLIGHT_ONLY":
+            return blocked(Blocker.AUTHORITY, "SG01_RELEASE_REGISTRATION_REQUIRED", release=release)
     if set(catalog) != set(matrix):
         raise ValueError("WR01_NATIVE_CATALOG_SCOPE")
     bindings = {}
@@ -393,6 +405,8 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
 
         return complete(inventory=issuer_inventory(symbol))
 
+    scoped_release = release_pins.applies(identity)
+
     def prepare_candidate(deps):
         from tools.scoring.vn30_issuer_preparation import prepare_bank
 
@@ -400,7 +414,12 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
                            "purpose": "RETROSPECTIVE_RESEARCH",
                            "skill": "equity-s1-s5-assessment"}, universe)
         bank = prepare_bank(context, research.document(SG01_CONTRACT),
-                            inventory=deps["inventory"]["inventory"])
+                            inventory=deps["inventory"]["inventory"],
+                            preflight_identity=identity if scoped_release else None)
+        release = bank.get("executableRelease")
+        if release and release["status"] != "REGISTERED_PREFLIGHT_ONLY":
+            return blocked(Blocker.AUTHORITY, "SG01_RELEASE_REGISTRATION_REQUIRED",
+                           release=release, historicalDrift=bank["nativePinBlockers"])
         if bank["nativePinBlockers"]:
             return blocked(Blocker.IMPLEMENTATION, "SG01_NATIVE_CATALOG_PIN_DRIFT", preparation=bank)
         return complete(preparation=bank)
@@ -418,7 +437,7 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
             Operation(("effective_scores",), lambda deps: complete(reviewed=deps["effective_scores"]["reviewedRows"])),
         "execution_authority": Operation(("challenge" if mbb else "security_sector",),
                                          resolve_authority, refresh=True),
-        "assess": Operation(("execution_authority",),
+        "assess": Operation(("execution_authority", "normalize") if scoped_release else ("execution_authority",),
                             lambda deps: (research_preflight(identity, deps["execution_authority"]["grant"])
                                           if "grant" in deps["execution_authority"] else
                                           complete(preflight="STANDING_WR01_VALIDATES_AT_DISPATCH")), True),

@@ -42,3 +42,7 @@ The ACB `Clock`/`Instant` diagnostics remain in the [maintenance backlog](SYSTEM
 ### Blocker prevention audit
 
 The [existing maintenance registry](SYSTEM_MAINTENANCE_BACKLOG.json) records the MBB blocker history, exact recovery contracts, automated coverage and open limitations. The [audit and replay evidence](MBB_BLOCKER_PREVENTION_AUDIT.md) distinguish live read-only verification, actual fixture results and future issuer prerequisites. Failed identity, grant, clock, executable and source checks remain fail-closed.
+
+## Unified Trusted Operator v1.0
+
+[Operator enrollment, scope and recovery](uto-v1/README.md) · [VCB intake](uto-v1/wr01-VCB-2026-11-30.subject.json) · [Validation record](uto-v1/ACCEPTANCE.json). Track shared host enrollment and independent platform acceptance under VN30-UTO-01 in the maintenance backlog.

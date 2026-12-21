@@ -1144,6 +1144,21 @@
           ]
         }
       ]
+    },
+    {
+      "id": "VN30-UTO-01",
+      "category": "SYSTEM_MAINTENANCE",
+      "status": "OPEN_HOST_ENROLLMENT_REQUIRED",
+      "classification": "SHARED_TRUST_AND_AUTHORITY",
+      "description": "Owner and reviewer RSA enrollment, executor identity, signed registry and platform evidence remain external dependencies. VCB pilot requires independent registration and exact WR01 discovery.",
+      "dependencies": [
+        "OPERATOR_STORE_NOT_CONFIGURED",
+        "SG01_RELEASE_REGISTRATION_REQUIRED",
+        "EXACT_WR01_GRANT_REQUIRED"
+      ],
+      "originalReference": "docs/maintenance/uto-v1/README.md",
+      "regressionTest": "tests/unit/test_vn30_uto.py",
+      "validation": "Require real signed profiles on macOS/Codex and Windows/Copilot, valid role separation, exact VCB preflight registration and verified current WR01 authority. Preserve earlier publications."
     }
   ]
 }
