@@ -1,6 +1,7 @@
 import json
 from copy import deepcopy
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -572,7 +573,7 @@ class SequentialTransferTests(unittest.TestCase):
                 self.transfer.verify_transfer(self.package, key, 'VNM')
         evidence_path = Path(docs.name) / 'index.json'
         elsewhere = self.root / 'original-index'
-        evidence_path.rename(elsewhere)
+        shutil.move(str(evidence_path), elsewhere)
         with self.assertRaisesRegex(ValueError, 'INSTALL_EXACT'):
             self.transfer.verify_transfer(self.package, key, 'VNM', destination=self.dest)
         self.transfer.verify_transfer(self.package, key, 'VNM', destination=self.dest, install_missing=True)
