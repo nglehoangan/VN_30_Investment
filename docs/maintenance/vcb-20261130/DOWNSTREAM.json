@@ -1,0 +1,242 @@
+{
+  "admission": false,
+  "catalog": {
+    "path": "docs/maintenance/vcb-20261130/BANK_MAPPING.json",
+    "sha256": "78250f877885995f43e089648ac818b8f88e51b899437374fcd5ec68568bdc0c"
+  },
+  "companyCheck": {
+    "blockers": [
+      "FR_COMPANY_TRUSTED_EXECUTION_RECEIPT_REQUIRED"
+    ],
+    "cutoff": "2026-11-30",
+    "exchange": "HOSE",
+    "publicationAuthorized": false,
+    "purpose": "COMPANY_ASSESSMENT_ONLY",
+    "scoringAuthorized": false,
+    "sector": "BANK",
+    "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+    "stage": "FINANCIAL_REPORTING",
+    "status": "BLOCKED",
+    "ticker": "VCB",
+    "universe": {
+      "profile": {
+        "path": "docs/fundamental-data-engine/vn30-membership-lifecycle/2026-12-01/MARKET_PROFILE.json",
+        "sha256": "b5fa339cbfb0facd91159726f3465851d61dcd84cf2acd5eb8554abaa29a5d48"
+      },
+      "registryEntryHash": "156a7a11913374b1d4c7e6c783f20babc73dcbb7bc8349b576f3de84b244bf1a",
+      "version": "vn30-20260803-lifecycle-20261130"
+    },
+    "universeVersion": "vn30-20260803-lifecycle-20261130"
+  },
+  "companyInput": {
+    "path": "docs/maintenance/vcb-20261130/FR_ADAPTER_INPUT_CANDIDATE.json",
+    "sha256": "2da7dc8541699cf29e3617a275c24ae7b86cd23b1482d9b3002f9ccd94e50314"
+  },
+  "companyInputTest": "FinancialNativeAdapter constructor and pin recheck passed only. No registered accepted predecessors.",
+  "companyRemaining": "Trusted registered FR execution, security-bound inputs and accepted effective coverage. Original trace unchanged.",
+  "consumer": {
+    "cutoff": "2026-11-30",
+    "sector": "BANK",
+    "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+    "ticker": "VCB"
+  },
+  "contract": "VCB_PREPARATION_ONLY",
+  "eventEvidence": {
+    "path": "data/manual-download/VCB/events-2026-09-30_2026-11-30/VCB_20261103_APPROVAL.json",
+    "sha256": "64f16bd817f061631357867e274cc8093bacf2f8e6788a355e14e69831cb1228"
+  },
+  "eventScope": "Approval for private placement only. Completion not established. Calendar and treasury coverage incomplete. No cutoff carry.",
+  "executionSubject": {
+    "path": "docs/maintenance/uto-v1/wr01-VCB-2026-11-30.subject.json",
+    "sha256": "9c9883425f0b14863f748145ec115c0cc489dd98610b93b39c3346cfa3cb4244"
+  },
+  "financialRequirements": [
+    {
+      "end": "2026-09-30",
+      "itemId": "BANK_CUSTOMER_DEPOSITS",
+      "scope": "CONSOLIDATED",
+      "source": "deposits",
+      "start": "2026-09-30",
+      "unit": "VND"
+    },
+    {
+      "end": "2026-09-30",
+      "itemId": "BANK_GROSS_CUSTOMER_LOANS",
+      "scope": "CONSOLIDATED",
+      "source": "gross",
+      "start": "2026-09-30",
+      "unit": "VND"
+    },
+    {
+      "end": "2026-09-30",
+      "itemId": "BANK_RESERVE_GENERAL",
+      "scope": "CONSOLIDATED",
+      "source": "general",
+      "start": "2026-09-30",
+      "unit": "VND"
+    },
+    {
+      "end": "2026-09-30",
+      "itemId": "BANK_RESERVE_SPECIFIC",
+      "scope": "CONSOLIDATED",
+      "source": "specific",
+      "start": "2026-09-30",
+      "unit": "VND"
+    },
+    {
+      "end": "2026-09-30",
+      "itemId": "NET_INCOME",
+      "scope": "CONSOLIDATED",
+      "source": "profit",
+      "start": "2026-01-01",
+      "unit": "VND"
+    },
+    {
+      "end": "2026-09-30",
+      "itemId": "TOTAL_ASSETS",
+      "scope": "CONSOLIDATED",
+      "source": "assets",
+      "start": "2026-09-30",
+      "unit": "VND"
+    },
+    {
+      "end": "2026-09-30",
+      "itemId": "TOTAL_EQUITY",
+      "scope": "CONSOLIDATED",
+      "source": "equity",
+      "start": "2026-09-30",
+      "unit": "VND"
+    },
+    {
+      "end": "2026-06-30",
+      "itemId": "BANK_REPORTED_CET1",
+      "scope": "REGULATORY_CONSOLIDATED",
+      "source": "p2:c1:r0",
+      "start": "2026-06-30",
+      "unit": "RATIO"
+    },
+    {
+      "end": "2026-06-30",
+      "itemId": "BANK_REPORTED_CAR",
+      "scope": "REGULATORY_CONSOLIDATED",
+      "source": "p2:c1:r2",
+      "start": "2026-06-30",
+      "unit": "RATIO"
+    },
+    {
+      "end": "2026-09-30",
+      "itemId": "BANK_LOAN_LOSS_RESERVES",
+      "scope": "CONSOLIDATED",
+      "source": [
+        "general",
+        "specific"
+      ],
+      "start": "2026-09-30",
+      "unit": "VND"
+    }
+  ],
+  "formalPurpose": "CURRENT_FORMAL_VALUATION",
+  "formalRouteCheck": {
+    "blockers": [
+      {
+        "reason": "CANDIDATE_PIN_REQUIRED",
+        "role": "adapter"
+      },
+      {
+        "reason": "CANDIDATE_PIN_REQUIRED",
+        "role": "assessment"
+      },
+      {
+        "reason": "CANDIDATE_PIN_REQUIRED",
+        "role": "reference"
+      },
+      {
+        "path": null,
+        "reason": "'path'",
+        "role": "executable"
+      },
+      {
+        "reason": "NO_ADMITTED_CURRENT_DATASET_AT_CUTOFF",
+        "role": "dataset"
+      }
+    ],
+    "cutoff": "2026-11-30",
+    "inventory": {
+      "available": true,
+      "current_financial_admission": [],
+      "current_financial_dataset": [],
+      "current_score_artifact": []
+    },
+    "scoringAuthorized": false,
+    "status": "BLOCKED",
+    "ticker": "VCB",
+    "universeVersion": "vn30-20260803-lifecycle-20261130"
+  },
+  "market": {
+    "carryForward": "NOT_ADOPTED_EVENT_COVERAGE_UNVERIFIED",
+    "date": "2026-11-30",
+    "pin": {
+      "path": "data/market-history/cafef/VCB.json",
+      "sha256": "5d85ad86db1e520c4c3f7f49191ab05e7786a848b709252e73e7c5af0b24e19f"
+    },
+    "rawClose": "49.7",
+    "unit": "UNRESOLVED_IN_RAW_FILE",
+    "unitPolicy": {
+      "path": "docs/fundamental-data-engine/CAFEF_RAW_CLOSE_ONLY_POLICY.md",
+      "sha256": "aba048b6ddcd75eeab57565846d9ca2fb50a2a736875a9a20169094f7cf41eef"
+    }
+  },
+  "publication": false,
+  "registration": false,
+  "scoring": false,
+  "sg01": {
+    "path": "docs/maintenance/VCB_SG01_PREFLIGHT_20261130.json",
+    "sha256": "f0fc846631d8e62cdd6ebe61b07446905d4d6d4c1c8e43cfee47dd931f5040a8"
+  },
+  "shares": {
+    "attribution": "ISSUER",
+    "caption": "Cổ phiếu đang lưu hành – Cổ phiếu phổ thông",
+    "pdfPage": 46,
+    "period": "2026-09-30",
+    "unit": "SHARES",
+    "value": "8355675094"
+  },
+  "sourceGap": "Both documents need exact native documentId and traceable mirror receipt bindings. Derive vintages from approved roles and IDs only.",
+  "sourceInterfaces": [
+    {
+      "path": "src/infrastructure/source-admission/current-bank-admission.ts",
+      "sha256": "21cab89d036e0ebe4148822722c73a72489ed2ce2861f177145c8cf08b3bff02"
+    },
+    {
+      "path": "src/infrastructure/source-admission/current-bank-dataset.ts",
+      "sha256": "140a7433a45166471343427f6a253dcb84a5d0e356325e2d96a35c3f14a49c68"
+    },
+    {
+      "path": "src/infrastructure/source-admission/current-bank-scoring.ts",
+      "sha256": "00c6cc391c0fc53e070f6c95a8bc845376f5e60c7f45bbc2e758dcc19b0223b8"
+    },
+    {
+      "path": "src/infrastructure/source-admission/current-dataset.ts",
+      "sha256": "7db2e1f2a5df4e2ccd1f841b20ded3795d30713f359517ddb135aa0e623a5b74"
+    },
+    {
+      "path": "src/infrastructure/source-admission/company-bank-incremental.ts",
+      "sha256": "34f8ba7301bd3373e3dd8137a347854d556875825f07e3af384bd288892a12a8"
+    }
+  ],
+  "subject": {
+    "exchange": "HOSE",
+    "referenceDate": "2026-11-30",
+    "sector": "BANK",
+    "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+    "ticker": "VCB",
+    "universe": {
+      "profile": {
+        "path": "docs/fundamental-data-engine/vn30-membership-lifecycle/2026-12-01/MARKET_PROFILE.json",
+        "sha256": "b5fa339cbfb0facd91159726f3465851d61dcd84cf2acd5eb8554abaa29a5d48"
+      },
+      "registryEntryHash": "156a7a11913374b1d4c7e6c783f20babc73dcbb7bc8349b576f3de84b244bf1a",
+      "version": "vn30-20260803-lifecycle-20261130"
+    }
+  }
+}

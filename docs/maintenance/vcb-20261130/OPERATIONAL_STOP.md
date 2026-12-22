@@ -1,0 +1,17 @@
+# VCB 2026-11-30 · Operational dependency stop · 2026-12-22
+
+Owner accepted the isolated implementation and 10/10 results only. OPERATIONAL_DEPENDENCIES.json records the retained receipt and read-only observations. No activation or live-host qualification granted. Stop Single-Owner development.
+
+## First reopening condition
+
+Infrastructure custodian must identify an available, supported, independently controlled persistent monotonic state provider outside both the restorable workspace and same-UID approval store. Supply its exact implementation/version, device or service identity, access boundary, provisioning procedure, atomic reservation and durable readback interface, and verifiable evidence of continuity across restart and stale restore. Require denial on reset, missing state, counter regression, concurrent reuse or ambiguous commit. A named candidate with that evidence permits scoped reassessment only.
+
+No qualifying provider or registration was found in the VN30 system/user installations, Personal Owner backends, scoped service files, launch registrations or environment names examined. This does not rule out unconnected hardware. The enrolled P-256 public key verifies records. It cannot establish latest state. Root file permissions do not prove rollback resistance. No privileged installation is specified or authorized.
+
+## Subsequent gates and contribution to WR01
+
+- Runtime maintainer must reconcile the five root differences and the shared user activation difference, qualify the complete protected loader and dependency manifest, bind a separately trusted fingerprint and verify actual executor identity. The seven historical MBB differences are informational only. Do not refresh MBB. Installed intake bytes match the source. Local public-key verification of prior signatures proves neither live presence nor a new trust binding. A protected current runtime is necessary for WR01.
+- After separately authorized provisioning and host qualification, the local Owner must authenticate on the trusted display with the existing credential. Administrator installs only a separately reviewed exact manifest if privileged installation proves necessary. No current install or authentication request.
+- Native maintainers need separate qualified checks in vn30_sg01_release.registered/resolve, vn30_goal.run_goal authority resolution and dispatch, and vn30_research_worker.authorization and resume. Bind exact preflight, intake, successor freeze, worker, decision, executor, independent review provenance and ledger reservation. Recheck expiry and revocation before use and commit. Existing direct and standing selectors remain unchanged. These gates directly control WR01. FR, admission, consumer, formal and publication adapters remain downstream.
+- Independent technical reviewer must reproduce the exact installed manifest and host proof, challenge replay, restore, concurrent use, revocation, runtime drift, interrupted commit and readback on disposable targets, verify legacy denials and preserved publication fingerprints, and issue an attributable scoped decision. Retain separate Analyst and Reviewer records and OWNER_ATTESTED provenance. No independent operational acceptance exists yet.
+- Only after these proofs and separate operational activation may exact SG-01 and isolated WR01 permissions be consumed. Alternatively, resume on an independently verified existing native release plus eligible exact WR01 authority. No rerun for governance acceptance alone.
