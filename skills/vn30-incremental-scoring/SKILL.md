@@ -1,145 +1,79 @@
 ---
 name: vn30-incremental-scoring
-description: Resolve a financial reporting baseline and run chronological incremental assessment for one VN30 ticker. Compare qualified evidence, reassess affected rubrics, and carry forward verified assessments through existing scoring and publication gates.
+description: Resolve one VN30 ticker's reporting baseline and run a chronological, authority-bounded incremental assessment at an explicit cutoff.
 ---
 
 # VN30 incremental scoring
 
-Accept exactly one ticker, a new explicit cutoff and an approved universe version. Use the [single-ticker contract](../vn30-rollout-orchestrator/references/single-ticker-contract.md) and qualified sector reference. Send multiple tickers through the sequential orchestrator. The requested cutoff may coincide with the baseline disclosure date.
+## Scope and inputs
 
-1. Apply the mandatory [FR01–FR12 financial reporting baseline and incremental scoring](../../docs/03%20SCORING/FINANCIAL_REPORTING_BASELINE_AND_INCREMENTAL_SCORING.md). Look for eligible accepted research assessments and authorized publications before scheduling a missing baseline. Use the actual disclosure date. Open a successor only for the affected rubric paths.
-2. Compare the new-cutoff admitted facts and selected sources with those consumed by the baseline. Reuse [S1–S5](../equity-s1-s5-assessment/SKILL.md), existing market, corporate-action and source-admission services, and the Future Evidence Register. Compare actual input values, dates, scope, definitions, freshness, hashes and authorizations. Distinguish display-only prices, newly available reports, revisions and effective events from formally admitted inputs. Keep separate economic and knowledge dates. Reject future leakage and flag unresolved conflicts.
-3. Trace changes to rubric and shared-gate dependencies, including indirect ones. For example, a raw close change can affect VAL-RET and VAL-MOS, while a share-count change can also affect per-share history and valuation inputs. Check the actual sector rules and formulas before finalizing the affected set. If methodology, sector, authority or reusable evidence validity changed, widen the review to all dependent rubrics and gates.
-4. For each carried-forward rubric, verify unchanged economics, unchanged applicable rule and evidence validity through the new cutoff. Record its previous disposition, supporting hashes and the reason reuse remains valid. Reassess everything else using the [one-pass coverage skill](../vn30-evidence-coverage-closure/SKILL.md). Preserve unresolved N/R as null where permitted and report any gating limitation.
-5. Assemble a complete successor assessment with all applicable rubric dispositions and recompute totals, coverage, bounds and eligibility in the existing governed engine. Record old and new rubric points, the driver of each change, and coverage changes separately from economic score changes. Keep the prior publication immutable and use a new assessment identity, route and approval package tied to the new cutoff.
-6. Treat the owner's explicit request to run this ticker/cutoff as authorization for the complete in-scope scoring run through its final result. Agents perform the required substantive and independent reviews, prepare and verify exact route subjects, reuse existing trusted authority, and execute scoring without requesting repeated intermediate approval. Generate internal subject hashes, pins and receipts as workflow evidence, not as separate owner approval requests. If a truly indispensable source or trusted authority is unavailable, complete safe work and report one consolidated blocker rather than asking the owner to approve the same run again. Return the complete result for owner review. Production publication, deployment, allocation and trading are outside a scoring-run request unless expressly included in its exact scope; if publication is requested and authorized, verify website readback using [publication hygiene](../vn30-scoring-publication-hygiene/SKILL.md).
+- Accept exactly one ticker, one explicit cutoff, and one approved universe version.
+- Use `../vn30-rollout-orchestrator/references/single-ticker-contract.md`.
+- Send multiple tickers through the sequential orchestrator.
+- Reject `ALL`, wildcards, arrays, joined symbols, and repeated ticker arguments.
 
-For handoff, show the baseline reporting period and disclosure date, newest qualified observation dates by source, changed evidence, affected rubrics, what was carried forward, remaining blockers and the next gate. A later market observation is a reassessment signal, not a new score or admission decision.
+## Core workflow
 
-## Annual fundamentals and incremental research
+1. Apply the canonical FR01-FR12 baseline at `docs/03 SCORING/FINANCIAL_REPORTING_BASELINE_AND_INCREMENTAL_SCORING.md`.
+2. Reuse an eligible accepted baseline or authorized publication. Pin the actual disclosure date and period.
+3. Compare admitted facts, source clocks, scopes, revisions, units, hashes, and authorizations against predecessor evidence.
+4. Separate economic, knowledge, publication, effective-event, and market-observation dates.
+5. Trace only affected rubric and shared-gate dependencies. Recheck methodology or authority changes across all dependent paths.
+6. Carry a rubric forward only when economics, rule, evidence validity, and cutoff applicability remain unchanged.
+7. Reassess other rows through [one-pass evidence closure](../vn30-evidence-coverage-closure/SKILL.md).
+8. Recompute totals, coverage, bounds, and eligibility with the existing governed engine.
+9. Preserve prior publications and assessments immutably. New output requires a new identity and exact approval package.
 
-Pin the latest admitted final FY separately from interim observations. Use the [SEGM v1.2 annual contract](../../docs/fundamental-data-engine/structural-evaluation-gaps/2026-11-23/SEGM_V12_ANNUAL_REASSESSMENT.md) to compare immutable prior and current evidence indexes through the read-only Prepare companion. Do not roll the FY forward for an interim filing. Preserve original known-at and publication clocks. Carry a review only when its basis, evidence and validity window still match. Pass the affected valuation and decision dependencies to the existing owner-approved model and decision workflows.
+No future leakage. No zero or fallback for missing evidence. Preserve genuine `N/R` and unresolved limits. A research result grants no formal admission or publication authority.
 
-Use `--rubric-completion <diagnostic-packet>` on `tools/scoring/vn30_prepare_evaluation.py` to include the reviewed N/R inventory in read-only Prepare. Match ticker, cutoff, qualified sector and pinned universe to the native request. The companion result records research dispositions with no authority effect. The native successor still requires exact candidate pins, reviews and approval.
+## Required handoff
 
-## Public-data assessment routes
+Report:
 
-Compare admitted evidence, calculated metrics and retained assessments first. Apply the relevant public route and record the route review during the one allowed evidence-improvement round. Follow the [Approved Baseline v1.0 and stopping rules](../../docs/03%20SCORING/PUBLIC_DATA_PROXY_SPECIFICATION_23_RUBRICS.md#evidence-discovery-workflow-and-stopping-rule).
+- reporting baseline and actual disclosure date;
+- newest qualified observation by source;
+- changed evidence and affected rubrics;
+- carried-forward rows and supporting hashes;
+- reassessed rows;
+- remaining blockers and next gate;
+- exact predecessor and successor identities.
 
-## Governed category rollout
+## Route references
 
-Category execution parameters use one ticker with `category`, `cutoff`, `methodologyVersion`, `priorAcceptedCategories` and `executionScope`. Resolve the cutoff and category from the approved candidate. Preserve prior accepted categories on identical inputs.
+Load only the route relevant to the requested rubric or sector:
 
-Retain the annual baseline and latest valid assessment separately from the incremental review, confirmed/provisional Effective Score and current eligibility. Recalculate affected operands only. Reassess financial positions at authoritative statements, debt-maturity rollover, new borrowing or repayment, cash or asset deterioration, covenant warning, distress, capital impairment and structural change. Block historical use when funding applicability or supported expiry fails. Preserve unresolved materiality separately from confirmed invalidation.
+- `docs/fundamental-data-engine/structural-evaluation-gaps/2026-11-23/SEGM_V12_ANNUAL_REASSESSMENT.md`
+- `docs/03 SCORING/PUBLIC_DATA_PROXY_SPECIFICATION_23_RUBRICS.md`
+- `docs/03 SCORING/WP2_FINANCIAL_HEALTH_AMENDMENT_v1.0.json`
+- `docs/03 SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json`
+- `docs/03 SCORING/WP3_GROWTH_QUALITY_AMENDMENT_v1.0.json`
+- `docs/03 SCORING/WP4_INDUSTRY_COMPETITIVE_POSITION_AMENDMENT_v1.0.json`
+- `docs/03 SCORING/WP7_CAPITAL_ALLOCATION_AMENDMENT_v1.1.json`
+- `docs/03 SCORING/REASONED_ECONOMIC_JUDGMENT_v1.0.md`
+- `docs/03 SCORING/PUBLIC_INFORMATION_FINANCIAL_ANALYST_STANDARD_v1.0.json`
+- `docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md`
+- `docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json`
 
-[Approved Financial Health baseline](../../docs/03%20SCORING/WP2_FINANCIAL_HEALTH_AMENDMENT_v1.0.json)
+## BANK-specific constraints
 
-### Approved Financial Health A/B routes
+- Preserve predecessor fact IDs, reporting periods, source clocks, and authorizations.
+- Bind unchanged facts by reference; do not silently recopy or reclassify them.
+- Keep direct `N/R`, Method A/B, analyst bands, confidence, and historical points separate.
+- Keep capital/RWA date and regulatory entity scope visible.
+- Use detailed routes before reasoned fallback. Preserve unknown exposure and missing evidence.
+- RG-RISK requires exact annual continuity, PA05, freshness, executable registration, issuer authorization, and independent review. CA-DIST and CA-DIL retain separate routes and formal gates.
+- Public and market observations do not replace admitted financial statements or regulatory disclosures.
 
-If fresh qualified evidence enables B after A, prioritize the current B result, including an adverse downgrade. Document the route transition and rerun freshness and maturity applicability before carrying a prior score.
+## Prepare companions
 
-For FH-LIQ and FH-STRESS, apply the [approved v1.2 amendment](../../docs/03%20SCORING/WP2_FINANCIAL_HEALTH_ANALYST_RISK_v1.2.json) to one ticker and the requested Financial Health periods. Method B retains the canonical direct bands and takes priority. For eligible detail gaps, Method A assesses a distinct public-data risk profile, capped at 3/4 for FH-LIQ and 4/5 for FH-STRESS. Reuse the qualified source-bound financial product and sector normalization, including bank and property conventions. Preserve observed facts, calculations, estimates and scenario assumptions separately. Avoid repeat discovery.
+The existing tools require exact parameters:
 
-Record an explicit analyst band or N/R before validation, with evidence for the selected conclusion, adjacent-band rationale, counterevidence disposition and limitations. Review whether each unresolved dependency affects that band. Never infer points from a ratio or treat unverified resources or actions as certain. Record the five confidence dimensions independently of points, and enforce the existing freshness, invalidation and historical eligibility checks. Carry method and band semantics through research consumers with no formal gate credit or assumed cross-route cardinal equivalence.
+- `tools/scoring/vn30_prepare_evaluation.py --ticker TICKER --cutoff CUTOFF --universe-version VERSION --evaluation-feasibility PACKET`
+- Use `--rubric-completion PACKET` for reviewed `N/R` inventory.
+- Use `--annual-reassessment PACKET --annual-continuity-plan` only for annual continuity.
 
-For BANK Method A, keep the reported capital/RWA date and entity scope visible when a newer maturity ladder or credit observation drives the scenario. Apply rollover only to the matching maturity bucket. Keep any residual liquidity gap separate from the modeled capital loss, and show replacement funding premiums as conditional costs. Credit additional assets or funding only after checking usability and overlap. A parent capital result using a consolidated shock is a conservative sensitivity. [ACB WP2 replay](../../docs/fundamental-data-engine/acb-wp2-financial-health/2026-11-30/ACB_WP2_FINANCIAL_HEALTH_RESOLUTION_REPORT.md) · [Approved ACB WP2 baseline](../../docs/fundamental-data-engine/acb-wp2-financial-health/2026-11-30/ACB_WP2_FINANCIAL_HEALTH_APPROVED_RESEARCH_BASELINE_v1.0.json). Retain the direct and analyst-risk method identities for Company Assessment. Reopen approved research on eligible material evidence. Keep genuine N/R distinct from outside scope.
+Companion results are read-only research/diagnostic output unless the exact candidate, review, registration, dataset, and authority contracts pass.
 
-[Historical v1.1 replay contract](../../docs/03%20SCORING/WP2_FINANCIAL_HEALTH_DUAL_ROUTE_v1.1.json)
+## Scope stop
 
-
-### Approved Growth Quality research routes
-
-For one ticker and an eligible cutoff, apply the [WP3 Growth Quality baseline](../../docs/03%20SCORING/WP3_GROWTH_QUALITY_AMENDMENT_v1.0.json). Use B first for History and Forward, and Direct → unchanged PX02 → Capital Productivity Profile for Incremental. Method A uses route-specific bands capped at 4/5, 4/5 and 3/5 respectively. Record proposals before validation and preserve sector normalization, confidence, counterevidence, method identity and research-only authority. Preserve the separate economic channels and mixed-route comparability limits.
-
-Review adjusted historical growth continuity, new forward drivers, material disclosures, deployment and commissioning. Preserve scope and action comparability. An unbridged scope change can block a current productivity profile while allowing a separately eligible historical PROVISIONAL result.
-
-For BANK Growth Quality, chain EPS from within-report restated pairs after proportional stock dividends. Keep fixed-share normalized earnings as a diagnostic series. Model lending and earning assets, NIM, provisions, deposits, common equity and RWA in distinct bridges. Show static regulatory capital alongside any sensitivity to recognition of retained earnings. Use aligned annual earnings/equity windows to test incremental productivity and preserve attribution limits. When the comparable current capital bridge is missing, keep direct N/R visible and apply the existing historical eligibility and materiality review. [ACB BANK replay](../../docs/fundamental-data-engine/acb-wp3-growth-quality/2026-11-30/ACB_WP3_GROWTH_QUALITY_RESOLUTION_REPORT.md)
-
-
-### Approved Industry & Competitive Position research routes
-
-Apply the [WP4 baseline](../../docs/03%20SCORING/WP4_INDUSTRY_COMPETITIVE_POSITION_AMENDMENT_v1.0.json) for one ticker, a pinned cutoff and sector. Use Direct before Public Industry Structure or Cycle Exposure. Competitive Position uses Direct → unchanged PX03 → Competitive Capability. Method A ceilings are 3/4, 3/4 and 1/2. Preserve canonical bands, sector normalization, source eligibility, counterevidence and confidence. Qualify evidence ownership against accepted BQ, FH and GQ. Keep shared observations distinct from independent corroboration and research separate from formal gates.
-
-Refresh for changes in demand, competitive entry, customer access, delivery economics, industry regulation and cycle phase. Review economic associate exposure separately from reported consolidation. A stale cycle profile is ineligible for provisional carry.
-
-
-### WP5 valuation research
-
-Use the [single WP5 public information and forecast policy](../equity-s1-s5-assessment/SKILL.md#wp5-public-information-and-forecast-policy) for valuation methods, input qualification and Analyst judgment. Apply this skill’s existing operational and authorization scope.
-
-For cumulative research, carry linked earnings and exit sensitivities into WP6, keep control-operation evidence distinct from related-party approval, and compare observed pro-rata actions and deployed capital with dated outcomes for WP7. Preserve predecessor Effective Scores by hash.
-
-### WP6 Risk & Governance research
-
-Use the [assessment skill method and evidence contract](../equity-s1-s5-assessment/SKILL.md#wp6-risk--governance-research) for this research. This skill retains its own operational scope.
-
-### WP7 Capital Allocation Quality research
-
-Use the [assessment skill method and evidence contract](../equity-s1-s5-assessment/SKILL.md#wp7-capital-allocation-quality-research) for this research. This skill retains its own operational scope.
-
-### WP7 v1.1 bounded economic closure
-
-Apply [CA25–CA34](../../docs/03%20SCORING/WP7_CAPITAL_ALLOCATION_AMENDMENT_v1.1.json) for one eligible ticker and sector. Group capital decisions only where deployed resources and observed economic outcomes support attribution. Consider the latest eligible parent cash assessment with a dated subsequent-event review. Keep the original date and direct N/R visible when provisional research carry applies. Distinguish unresolved scope or materiality from proven invalidation. Use event-aligned analyst valuation and benefit materiality with dated facts, economic bounds and share-entitlement reconciliation. Unknown ESOP offsets remain unknown. PX04/PX05, canonical maxima and formal gates continue to apply. Finalize the bounded review with at most one analyst revision.
-
-### Targeted capital-allocation evidence updates
-
-Audit retained materials first and distinguish extracted, unextracted, derivable, unused, missing and nonrequired inputs. Pin the narrow evidence inventory and its availability window. Match project identities and classify outcomes as financial, operational or execution evidence. For ESOP, verify each cohort's terms, KPI, rights, event dates, eligible raw prices and actual gross versus net proceeds. Use human-capital indicators as scoped proxies, calculate reverse benefit thresholds and challenge overlap across annual programmes. Stop after the authorized pass and preserve unaffected Effective Scores, proxy behavior and formal authority.
-
-### Reasoned Economic Judgment v1.0
-
-Track REJ methodology independently of canonical and legacy research semantics. Qualify dated applicability before preserving historical points, keep direct current N/R visible, and preserve confidence separately from points and validity. Only CA-REINV and CA-DIL have approved REJ research band semantics. See the [approved REJ baseline](../../docs/03%20SCORING/REASONED_ECONOMIC_JUDGMENT_v1.0.md).
-
-### Unified research workflow reference
-
-Distinguish first assessment, incremental evidence, material events, dated provisional review, annual baseline, methodology migration and full re-score. Reopen only approved affected rows; a quarterly filing does not by itself reopen all rubrics. [Unified methodology and precedence](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_UNIFIED_RESEARCH_METHODOLOGY_v1.0.md) · [Skill responsibility matrix](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_SKILL_RESPONSIBILITY_MATRIX.json)
-
-## M1 reasoned risk assessment
-
-Reopen the M1 gate only where dated new evidence or a changed material assumption affects its conclusion. Preserve prior issuer outcome and never port a pilot gate by carrying historical points. [Method and validator command](../../docs/fundamental-data-engine/fpt-m1-reasoned-risk-assessment/v1.0/M1_REASONED_RISK_ASSESSMENT_v1.0.md)
-
-## Company Assessment purpose
-
-Retain historical origin, direct N/R, dated applicability and review triggers for provisional Company Assessment credit. A research carry does not automatically grant a formal carry. [Separation contract](../../docs/fundamental-data-engine/scoring-investment-eligibility-separation/v1.0/SCORING_INVESTMENT_ELIGIBILITY_SEPARATION_v1.0.md)
-
-### Shared membership and BANK refresh
-
-Resolve the centrally maintained effective membership version from native Prepare. A cutoff inside qualified coverage reuses the same universe and authority. Use the concrete returned version on an exact candidate or replay. Verify constituent changes in the shared register once per effective event.
-
-For a BANK successor, read back the exact predecessor dataset and preserve original fact IDs, hashes, reporting periods, source clocks and authorizations. Review the delta window, qualify the new raw close and share/action bridge, and bind unchanged facts by reference. Keep original validity on the predecessor evidence. A successor eligibility bridge must be verified by the consuming adapter before the new cutoff can use those facts. Company Assessment has independent dataset, method, substantive review, executable and publication bindings.
-
-## Prospective reasoned risk and distribution research
-
-For RG-RISK and CA-DIST, keep detailed and existing Method A results ahead of the isolated reasoned fallback. Preserve the full eligible predecessor result even when the fallback suggests more points. Bind the exact prospective research scope, dated evidence, separate proposal and review, materiality and historical applicability. Unknown exposure and missing disclosures cannot establish safety, harm or discipline. Keep genuine N/R if uncertainty could reverse the band. This candidate starts with isolated BANK validation. Preserve approved issuers and historical hashes, decline automatic rescoring, and escalate material correctness findings to CIO. Formal scoring and publication retain their separate authority requirements. [Methodology precedence v1.1](../../docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_METHODOLOGY_PRECEDENCE_AND_CONFLICT_REGISTER_v1.1.md)
-
-## Targeted BANK evidence acquisition
-
-For IC-POS, RG-RISK and CA-DIST, apply the [BANK evidence checklist](../../docs/fundamental-data-engine/acb-three-rubric-evidence/2026-11-30/BANK_TARGETED_EVIDENCE_CHECKLIST.md). Reuse retained documents and comparator definitions, retrieve only eligible missing sources, and resolve extraction gaps before evaluating the economics. Keep registered and outstanding shares separate and distinguish qualified no-event evidence from incomplete coverage. Execute eligible existing routes before using the authorized reasoned research fallback or retaining N/R.
-
-## Public Information Financial Analyst Standard
-
-Apply [PA01–PA05](../../docs/03%20SCORING/PUBLIC_INFORMATION_FINANCIAL_ANALYST_STANDARD_v1.0.json) inside the exact isolated research scope. Use latest eligible public statements and subsequent-event review. For treasury, use the separate documented treasury transfer category with disclosure and cancellation cross-checks. Evaluate whether a remaining gap can reverse the economic band. Keep observable emerging risk separate from actual loss. Preserve detailed, existing Method A and reasoned route priority, confidence, eligible zero and versioned historical carry. Keep formal and publication authority separate.
-
-## BANK RG-RISK freshness-only research carry
-
-After exact registration and execution authorization, use the [RG19a–h eligibility reference](../../docs/fundamental-data-engine/bank-rg-risk-freshness-amendment/2026-12-04/BANK_RG_RISK_IMPLEMENTATION_REPORT.md). Use an accepted, unexpired annual assessment, bound PA05, independently validated freshness-only finding and evidence-backed risk-perimeter continuity. Keep direct N/R, historical points, provisional effective classification, both confidence measures and original clocks. Suspend or invalidate reliance on the documented triggers. Keep WP7 distribution and dilution routes intact.
-
-## Annual Baseline Continuity
-
-Use the existing SEGM Prepare companion with `--annual-reassessment <packet> --annual-continuity-plan` to see KEEP, REASSESS or SUSPEND by dependency. A plan is read-only. Apply the existing rubric consumer, original validity and WR01 scope before any carry. Refresh cutoff-sensitive outcomes with the approved sector model when market, entitlement or model inputs change.
-
-For BANK RG-RISK, the [approved retention-only clauses](../../docs/fundamental-data-engine/annual-baseline-continuity/2026-12-04/VN30_ANNUAL_BASELINE_CONTINUITY_AMENDMENT_PROPOSAL.md) require separate executable registration and issuer authorization. Bind the accepted annual assessment and scoped independent PA05 review. Authenticate original availability and clock precision, test ordering across date-only intervals and keep UNKNOWN explicit. Preserve direct N/R or NOT_RUN, provisional effective points, both confidence values and reassessment triggers.
-
-### Annual receipt recovery
-
-Keep an approved annual result as historical evidence when a later retention route cannot authenticate original receipt-to-approval ordering. Apply the route's existing DATE_ONLY and causal-proof rules to the exact records. A new verification timestamp cannot substitute for original receipt. A distinct retrospective annual lineage may reuse equivalent economics only after genuinely qualified new intake, independent equivalence review and exact new acceptance under the governing rubric. Preserve the original result and clocks. If eligibility remains substantively blocked after the authorized bounded review, close the remediation as genuine N/R and preserve partial research coverage. [TCB recovery example](../../docs/fundamental-data-engine/tcb-rg-risk-final-evidence/2026-12-04/TCB_RG_RISK_FINAL_ANNUAL_BASELINE_RECOVERY_REPORT.md)
-
-For an owner-approved recovery preparation, pin the original accepted outcome, evidence and authority and distinguish retained-byte verification from an actual new source receipt. Prepare a separate equivalent annual lineage only with a qualified intake, independently checked fiscal period, control scope, facts, method, points and confidence, and actual receipt, admission, review and approval clocks. The owner's in-principle policy does not supply those receipts or an issuer grant. Then apply the existing rubric-specific continuation review to incremental changes. [Recorded recovery application](../../docs/fundamental-data-engine/tcb-rg-risk-final-evidence/2026-12-04/TCB_RG_RISK_APPROVED_RECOVERY_EXECUTION_REPORT.md)
-
-
-## RG-RISK WP6 successor pilot
-
-For the explicitly authorized isolated RG-RISK cycle, use the existing rollout Prepare for one ticker. Set `parameters.rubric` to `RG-RISK` and `parameters.validationMode` to `ISOLATED_CANDIDATE`. Prepare selects the candidate and sector mapping from the versioned research registry and binds the registry hash into the operation identity. Preserve exact source and independent review authority at execution. Existing RG-RISK route references above apply to their historical lineage during the pilot. PA and REA remain available for their separately governed rubric uses. The candidate has no prospective active selection until final CIO acceptance. Keep historical continuity downstream of direct assessment and route formal escalation through Risk Policy.
-
-### Unified rubric resolution candidate planning
-
-Use the existing one-ticker assessment Prepare with parameters `validationMode: UNIFIED_RESOLUTION_PLAN` and one canonical `rubric`. The returned scope binds the candidate catalog digest and grants no executable authority. Preserve native family selectors as compound operations. Resolve each prospective execution against exact method, version, source/review proof, sector and incoming-gap conditions. Keep the isolated WP6 v2.0.0 scoring candidate outside this chain.
+Do not initiate formal scoring, official persistence, publication, deployment, ranking, trading, allocation, or ledger actions unless the exact request and separate authority explicitly include them.
