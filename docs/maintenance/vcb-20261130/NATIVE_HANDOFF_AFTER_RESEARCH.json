@@ -1,0 +1,407 @@
+{
+  "bank": {
+    "allowedReceiptStatus": [
+      "CAPTURED",
+      "RETAINED"
+    ],
+    "mapping": {
+      "path": "docs/maintenance/vcb-20261130/BANK_MAPPING.json",
+      "sha256": "78250f877885995f43e089648ac818b8f88e51b899437374fcd5ec68568bdc0c"
+    },
+    "originalReceiptGaps": {
+      "capital": {
+        "missingFields": [
+          "documentId",
+          "sourceRole",
+          "sourceUrl"
+        ],
+        "observedStatus": "DOWNLOADED",
+        "pdf": {
+          "path": "data/manual-download/VCB/2026-10-30-source-recovery/VCB_BaocaoTyleAnToanVon_6T_2026.pdf",
+          "sha256": "00398b608ac1b0d6d3aafe958e4d041ee8c1972812550a744c7fb2146c9c7481"
+        },
+        "retainedRecord": {
+          "path": "docs/fundamental-data-engine/scoring-dataset-acceptance/2026-10-30/b6-close-inputs-r1/archive-recovery-additional.json",
+          "sha256": "a36393ed9a5f5f99ac7c94d2f456003fd0ea26192360f0d5911e0f0f9df4de86"
+        }
+      },
+      "statement": {
+        "missingFields": [
+          "documentId",
+          "retrievedAt",
+          "sha256",
+          "sourceRole",
+          "sourceUrl",
+          "status",
+          "ticker"
+        ],
+        "observedStatus": null,
+        "pdf": {
+          "path": "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_Q3_2026_CONSOLIDATED_DISCLOSURE_SOURCE.pdf",
+          "sha256": "9c69b62c629e7c4d586535c99277bbc6c4ba785d04ff765371fea07ece5daa08"
+        },
+        "retainedRecord": {
+          "path": "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_MIRROR_PUBLICATION_RECEIPT_AUTOMATED.json",
+          "sha256": "3cc80862072cb11c3971a9fd02826fd5ab3dd578ce97cb8ba9003af625cf83b0"
+        }
+      }
+    },
+    "requiredRole": "VIETSTOCK_MIRROR_NOT_ORIGINAL_PUBLICATION",
+    "requirements": [
+      {
+        "end": "2026-09-30",
+        "itemId": "BANK_CUSTOMER_DEPOSITS",
+        "scope": "CONSOLIDATED",
+        "source": "deposits",
+        "start": "2026-09-30",
+        "unit": "VND"
+      },
+      {
+        "end": "2026-09-30",
+        "itemId": "BANK_GROSS_CUSTOMER_LOANS",
+        "scope": "CONSOLIDATED",
+        "source": "gross",
+        "start": "2026-09-30",
+        "unit": "VND"
+      },
+      {
+        "end": "2026-09-30",
+        "itemId": "BANK_RESERVE_GENERAL",
+        "scope": "CONSOLIDATED",
+        "source": "general",
+        "start": "2026-09-30",
+        "unit": "VND"
+      },
+      {
+        "end": "2026-09-30",
+        "itemId": "BANK_RESERVE_SPECIFIC",
+        "scope": "CONSOLIDATED",
+        "source": "specific",
+        "start": "2026-09-30",
+        "unit": "VND"
+      },
+      {
+        "end": "2026-09-30",
+        "itemId": "NET_INCOME",
+        "scope": "CONSOLIDATED",
+        "source": "profit",
+        "start": "2026-01-01",
+        "unit": "VND"
+      },
+      {
+        "end": "2026-09-30",
+        "itemId": "TOTAL_ASSETS",
+        "scope": "CONSOLIDATED",
+        "source": "assets",
+        "start": "2026-09-30",
+        "unit": "VND"
+      },
+      {
+        "end": "2026-09-30",
+        "itemId": "TOTAL_EQUITY",
+        "scope": "CONSOLIDATED",
+        "source": "equity",
+        "start": "2026-09-30",
+        "unit": "VND"
+      },
+      {
+        "end": "2026-06-30",
+        "itemId": "BANK_REPORTED_CET1",
+        "scope": "REGULATORY_CONSOLIDATED",
+        "source": "p2:c1:r0",
+        "start": "2026-06-30",
+        "unit": "RATIO"
+      },
+      {
+        "end": "2026-06-30",
+        "itemId": "BANK_REPORTED_CAR",
+        "scope": "REGULATORY_CONSOLIDATED",
+        "source": "p2:c1:r2",
+        "start": "2026-06-30",
+        "unit": "RATIO"
+      },
+      {
+        "end": "2026-09-30",
+        "itemId": "BANK_LOAN_LOSS_RESERVES",
+        "scope": "CONSOLIDATED",
+        "source": [
+          "general",
+          "specific"
+        ],
+        "start": "2026-09-30",
+        "unit": "VND"
+      }
+    ],
+    "status": "NOT_ADMITTED"
+  },
+  "companyPreparation": {
+    "blockers": [
+      "FR_COMPANY_TRUSTED_EXECUTION_RECEIPT_REQUIRED"
+    ],
+    "cutoff": "2026-11-30",
+    "exchange": "HOSE",
+    "publicationAuthorized": false,
+    "purpose": "COMPANY_ASSESSMENT_ONLY",
+    "scoringAuthorized": false,
+    "sector": "BANK",
+    "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+    "stage": "FINANCIAL_REPORTING",
+    "status": "BLOCKED",
+    "ticker": "VCB",
+    "universe": {
+      "profile": {
+        "path": "docs/fundamental-data-engine/vn30-membership-lifecycle/2026-12-01/MARKET_PROFILE.json",
+        "sha256": "b5fa339cbfb0facd91159726f3465851d61dcd84cf2acd5eb8554abaa29a5d48"
+      },
+      "registryEntryHash": "156a7a11913374b1d4c7e6c783f20babc73dcbb7bc8349b576f3de84b244bf1a",
+      "version": "vn30-20260803-lifecycle-20261130"
+    },
+    "universeVersion": "vn30-20260803-lifecycle-20261130"
+  },
+  "consumer": {
+    "purpose": "CURRENT_FORMAL_VALUATION",
+    "status": "UNBOUND_REQUIRES_ADMITTED_DATASET",
+    "subject": {
+      "cutoff": "2026-11-30",
+      "sector": "BANK",
+      "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+      "ticker": "VCB"
+    }
+  },
+  "crosswalk": [
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 3,
+      "rubric": "BQ-EQ",
+      "weight": 8
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 3,
+      "rubric": "BQ-MOAT",
+      "weight": 6
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 3,
+      "rubric": "BQ-CASH",
+      "weight": 6
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 3,
+      "rubric": "BQ-RES",
+      "weight": 5
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 3,
+      "rubric": "FH-BS",
+      "weight": 6
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 2,
+      "rubric": "FH-LIQ",
+      "weight": 4
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 2,
+      "rubric": "FH-STRESS",
+      "weight": 5
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 3,
+      "rubric": "GQ-HIST",
+      "weight": 5
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 3,
+      "rubric": "GQ-FWD",
+      "weight": 5
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 2,
+      "rubric": "GQ-INC",
+      "weight": 5
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 2,
+      "rubric": "IC-IND",
+      "weight": 4
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 2,
+      "rubric": "IC-POS",
+      "weight": 4
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 1,
+      "rubric": "IC-CYCLE",
+      "weight": 2
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 2,
+      "rubric": "VAL-PRIMARY",
+      "weight": 8
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 0,
+      "rubric": "VAL-RET",
+      "weight": 8
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 0,
+      "rubric": "VAL-MOS",
+      "weight": 4
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 2,
+      "rubric": "RG-GOV",
+      "weight": 4
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "OPEN",
+      "researchPoints": null,
+      "rubric": "RG-RISK",
+      "weight": 4
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "PROVISIONAL_RESEARCH",
+      "researchPoints": 0,
+      "rubric": "RG-UNC",
+      "weight": 2
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "OPEN",
+      "researchPoints": null,
+      "rubric": "CA-REINV",
+      "weight": 2
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "OPEN",
+      "researchPoints": null,
+      "rubric": "CA-DIST",
+      "weight": 1
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "OPEN",
+      "researchPoints": null,
+      "rubric": "CA-DIL",
+      "weight": 1
+    },
+    {
+      "nativeDisposition": "OPEN",
+      "researchOnly": "OPEN",
+      "researchPoints": null,
+      "rubric": "CA-PSV",
+      "weight": 1
+    }
+  ],
+  "financialIntake": {
+    "acceptedPredecessors": 0,
+    "freeze": {
+      "path": "docs/maintenance/uto-v1/VCB_WR01_FREEZE_V2.json",
+      "sha256": "a7eebdb4bd26f3ff3d21fa304502e4dc4b1b15e03a506d854f84090366c1229c"
+    },
+    "identityCheckOnly": {
+      "path": "docs/maintenance/vcb-20261130/FR_ADAPTER_INPUT_CANDIDATE.json",
+      "sha256": "2da7dc8541699cf29e3617a275c24ae7b86cd23b1482d9b3002f9ccd94e50314"
+    },
+    "input": {
+      "path": "docs/maintenance/uto-v1/wr01-VCB-2026-11-30.subject.json",
+      "sha256": "9c9883425f0b14863f748145ec115c0cc489dd98610b93b39c3346cfa3cb4244"
+    },
+    "originalBundle": {
+      "path": "docs/maintenance/uto-v1/VCB_FR_BUNDLE.json",
+      "sha256": "a4206f96927855fae554da7749e869cd06bf00d3d8781d33629b1f99cbdbd78b"
+    },
+    "trace": {
+      "path": "docs/maintenance/uto-v1/VCB_FR_PORTABLE.json",
+      "sha256": "7ce3f6b19e0512c8f48bef8fb99957ad8de7381b4e7efa928537b437f6c95e25"
+    }
+  },
+  "formalCandidate": {
+    "path": "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_NATIVE_REGISTRY_CATALOG_CANDIDATE.json",
+    "sha256": "930e2a7f1a4701d594443f60ed4a31643c951c62d73fde692375c630e319c7a0"
+  },
+  "formalPreparation": {
+    "blockers": [
+      {
+        "reason": "CANDIDATE_PIN_REQUIRED",
+        "role": "adapter"
+      },
+      {
+        "reason": "CANDIDATE_PIN_REQUIRED",
+        "role": "assessment"
+      },
+      {
+        "reason": "CANDIDATE_PIN_REQUIRED",
+        "role": "reference"
+      },
+      {
+        "path": null,
+        "reason": "'path'",
+        "role": "executable"
+      },
+      {
+        "reason": "NO_ADMITTED_CURRENT_DATASET_AT_CUTOFF",
+        "role": "dataset"
+      }
+    ],
+    "cutoff": "2026-11-30",
+    "inventory": {
+      "available": true,
+      "current_financial_admission": [],
+      "current_financial_dataset": [],
+      "current_score_artifact": []
+    },
+    "scoringAuthorized": false,
+    "status": "BLOCKED",
+    "ticker": "VCB",
+    "universeVersion": "vn30-20260803-lifecycle-20261130"
+  },
+  "limitations": "Accept only the partial VCB manual research candidate, its linked independent AI review, conditional assumptions and limitations. Retain all five open items. No historical carry, formal adoption, dispatch, grant, publication, ranking, trading, allocation or actionability.",
+  "priorPreparationReferenceOnly": {
+    "path": "docs/maintenance/vcb-20261130/DOWNSTREAM.json",
+    "sha256": "fdfbd1b4a75a5dd294f6267295a4210f31510f0167e5cfe1bdedca78bc37e72b"
+  },
+  "researchReceipt": {
+    "path": "docs/maintenance/vcb-20261130/research/exec-531777fb479d96fa2354e7e0/OWNER_RESEARCH_ACCEPTANCE.json",
+    "sha256": "cd34bed1c8a93d52e75df0c0f05af9698ea86d9e01a7a69a9e1e06d317ca0333"
+  },
+  "scope": "VCB 2026-11-30 preparation only. No authority or admission."
+}
