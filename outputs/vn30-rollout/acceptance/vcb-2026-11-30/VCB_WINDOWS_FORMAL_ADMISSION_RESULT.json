@@ -1,0 +1,187 @@
+{
+  "contract": "vn30-vcb-windows-formal-source-admission-result-v1",
+  "status": "FORMAL_SOURCE_ADMISSION_NOT_COMPLETED",
+  "ticker": "VCB",
+  "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+  "cutoff": "2026-11-30",
+  "sector": "BANK",
+  "universeVersion": "vn30-20260803-lifecycle-20261130",
+  "repository": {
+    "activeBranch": "main",
+    "branchExpected": "main",
+    "revision": "707080213db58d45d6d2ac87f75aa14165a1ecfe",
+    "localChangesPreserved": true,
+    "evidenceOnlyBranchMerged": false,
+    "evidenceOnlyBranch": "handoff/vcb-20261130-evidence",
+    "worktreeStatus": "CLEAN"
+  },
+  "evidenceRecovery": {
+    "packageSha256": "00113f24bd8c1e4f277937ca8ffddc09fbaab526269d7a85c13b2272442beeac",
+    "manifestStatus": "PASS",
+    "ownerResearchReceipt": {
+      "destination": "docs/maintenance/vcb-20261130/research/exec-531777fb479d96fa2354e7e0/OWNER_RESEARCH_ACCEPTANCE.json",
+      "sha256": "cd34bed1c8a93d52e75df0c0f05af9698ea86d9e01a7a69a9e1e06d317ca0333",
+      "lineEnding": "LF",
+      "lfCount": 23,
+      "crlfCount": 0,
+      "crCount": 0,
+      "protectedByGitInfoAttributes": true
+    },
+    "crlfBackup": {
+      "destination": "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_OWNER_RESEARCH_ACCEPTANCE.CRLF_PRESERVED.json",
+      "sha256": "1cc14466b1e0728e62d4b4cf1a497c8d43da3f29b7e53dca4c5c808cb3c01c5b"
+    },
+    "capitalPdf": {
+      "destination": "data/manual-download/VCB/2026-10-30-source-recovery/VCB_BaocaoTyleAnToanVon_6T_2026.pdf",
+      "sha256": "00398b608ac1b0d6d3aafe958e4d041ee8c1972812550a744c7fb2146c9c7481",
+      "bytes": 4614716
+    }
+  },
+  "acceptedBaseline": {
+    "assessedPoints": 36,
+    "weightedCoveragePercent": 91,
+    "provisionalRubrics": 18,
+    "openRubrics": [
+      "RG-RISK",
+      "CA-REINV",
+      "CA-DIST",
+      "CA-DIL",
+      "CA-PSV"
+    ]
+  },
+  "nativeVerification": {
+    "command": "py -3 -B docs/maintenance/vcb-20261130/verify_native.py",
+    "exitCode": 1,
+    "sg01SubjectMatched": true,
+    "registered": false,
+    "exception": "SOURCE_PATH_ESCAPE_OR_MISSING",
+    "firstExactFailingPin": {
+      "freezeSourceKey": "assets",
+      "path": "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_Q3_MAPPING_20261221.json",
+      "expectedSha256": "cd8618cc8655dc4ce8940d57b493f8b0dda4e2ab2cc441691faf8b540df8d5af",
+      "observedSha256": null,
+      "observation": "FILE_MISSING",
+      "whyItFails": "Native freeze pin resolution cannot validate the Q3 mapped source bytes."
+    },
+    "additionalPinMismatches": [
+      {
+        "key": "fy25p7/fy25p67/fy25p68",
+        "path": "data/manual-extracted-pdf/notes/VCB.json",
+        "expectedSha256": "44d7b84b01f49087d2f7bde44f53f45e92772a69c2dda31a0ea9dc96afc3c3d5",
+        "observedSha256": "975b50cd245fa736499645a27b14aef45c18581da9a8c156502c91505bd6fd27"
+      },
+      {
+        "key": "imf",
+        "path": "docs/fundamental-data-engine/acb-final-23-rubric-research/2026-11-30/ACB_INDUSTRY_EXTERNAL_EVIDENCE.json",
+        "expectedSha256": "a1ae390354514852d47a73a81f562372eb7c80f05d6f611d5a2003cbdebf7640",
+        "observedSha256": "37abdab9ea9e2637ea9eb2c70d10c5e7e3310e6c8940fdaa8b11a08f63210d71"
+      },
+      {
+        "key": "worldBank",
+        "path": "docs/fundamental-data-engine/acb-final-23-rubric-research/2026-11-30/ACB_INDUSTRY_EXTERNAL_EVIDENCE.json",
+        "expectedSha256": "a1ae390354514852d47a73a81f562372eb7c80f05d6f611d5a2003cbdebf7640",
+        "observedSha256": "37abdab9ea9e2637ea9eb2c70d10c5e7e3310e6c8940fdaa8b11a08f63210d71"
+      }
+    ],
+    "missingQ3PinReuse": "No qualifying VCB Q3 mapping artifact exists on main or the evidence-only handoff branch."
+  },
+  "q3SourceAdmission": {
+    "document": "VCB Q3/2026 consolidated financial statements",
+    "period": "Q3_2026",
+    "periodEnd": "2026-09-30",
+    "scope": "CONSOLIDATED",
+    "pdfSha256": "9c69b62c629e7c4d586535c99277bbc6c4ba785d04ff765371fea07ece5daa08",
+    "listingPublishedAt": "2026-11-02T03:39:40+07:00",
+    "freshMirrorReceipt": "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_MIRROR_PUBLICATION_RECEIPT_FRESH.json",
+    "freshMirrorReceiptSha256": "e9ee57a57082291fdf01c9dd6391964c7b009b2c1e86ad91caedb744b9effd71",
+    "freshRetrievedAt": "2026-12-22T14:04:11.692096+00:00",
+    "unsatisfiedFormalFields": [
+      "documentId",
+      "issuer-native or separately qualified source receipt",
+      "exact standing bank source catalog/document binding",
+      "qualified VCB 10/10 mapping artifact",
+      "trusted FR native execution receipt",
+      "formal source-admission authority"
+    ],
+    "status": "MIRROR_CLOCK_AND_PDF_RETAINED_NOT_FORMALLY_ADMITTED"
+  },
+  "capitalSourceAdmission": {
+    "document": "VCB June 2026 regulatory capital disclosure",
+    "period": "2026-06-30",
+    "scope": "REGULATORY_CONSOLIDATED",
+    "framework": "TT14_2025_STANDARDIZED",
+    "pdfSha256": "00398b608ac1b0d6d3aafe958e4d041ee8c1972812550a744c7fb2146c9c7481",
+    "freshSourceUrl": "https://static2.vietstock.vn/data/HOSE/2026/BCTLATV/VN/QUY%202/VCB_BaocaoTyleAnToanVon_6T_2026.pdf",
+    "freshHttpStatus": 200,
+    "freshRetrievedAt": "2026-12-22T14:04:35.8063688Z",
+    "publicationDate": null,
+    "retainedArchiveRetrievedAt": "2026-10-30T02:48:01.503849+00:00",
+    "unsatisfiedFormalFields": [
+      "documentId",
+      "sourceRole",
+      "sourceUrl",
+      "issuer-native or separately qualified source receipt",
+      "exact standing bank source catalog/document binding",
+      "trusted FR native execution receipt",
+      "formal source-admission authority"
+    ],
+    "status": "PDF_AND_MIRROR_CAPTURE_VERIFIED_NOT_FORMALLY_ADMITTED"
+  },
+  "formalAdmissionContract": {
+    "requiredStandingVersion": "standing-bank-financial-admission-version-v1",
+    "standingVersionApprovedArtifactPresentForVCB": false,
+    "requiredCatalog": "bank-admission-review-catalog-v1",
+    "catalogArtifactPresentForVCB": false,
+    "approvedBankVersionsPresent": [
+      "ACB",
+      "TCB"
+    ],
+    "ownerSourceForVCB": "NOT_PRESENT",
+    "trustedFRNativeExecutionReceipt": "NOT_PRESENT",
+    "formalAdmissionGranted": false
+  },
+  "datasetAdmission": {
+    "status": "NOT_ADMITTED",
+    "datasetIdentity": null,
+    "currentFinancialAdmission": "NOT_PRESENT",
+    "currentFinancialDataset": "NOT_PRESENT",
+    "liveDatabaseModified": false,
+    "substituteProductionDatabaseCreated": false
+  },
+  "consumerBinding": {
+    "purpose": "CURRENT_FORMAL_VALUATION",
+    "status": "UNBOUND_REQUIRES_ADMITTED_DATASET",
+    "datasetBindingIdentity": null
+  },
+  "authorizedResults": {
+    "retained17of17Validation": "ACCEPTED",
+    "disposableRehearsal": "NOT_RERUN",
+    "targetedTests": "NOT_RERUN",
+    "scoringAuthorized": false,
+    "publicationAuthorized": false,
+    "productionActivated": false,
+    "tradingAuthorized": false,
+    "allocationAuthorized": false,
+    "ledgerPostingAuthorized": false
+  },
+  "exactRemainingDependencies": [
+    "Exact VCB Q3 mapping artifact at outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_Q3_MAPPING_20261221.json with SHA-256 cd8618cc8655dc4ce8940d57b493f8b0dda4e2ab2cc441691faf8b540df8d5af",
+    "Exact VCB standing bank financial admission version and VCB source catalog",
+    "VCB issuer-native or qualified exact document IDs and mirror receipt bindings",
+    "Trusted VCB FR native execution receipt",
+    "Exact owner/reviewer registration and authority for the formal VCB admission route",
+    "Admitted VCB current dataset and consumer binding"
+  ],
+  "forbiddenActionsNotPerformed": [
+    "UTO",
+    "RSA recovery",
+    "Hybrid",
+    "research re-scoring",
+    "formal scoring",
+    "production publication",
+    "investment actionability",
+    "ranking",
+    "trading",
+    "allocation"
+  ]
+}

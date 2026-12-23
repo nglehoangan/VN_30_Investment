@@ -1,0 +1,352 @@
+{
+  "contract": "vn30-vcb-five-open-rubric-resolution-v1",
+  "ticker": "VCB",
+  "sector": "BANK",
+  "cutoff": "2026-11-30",
+  "universeVersion": "vn30-20260803-lifecycle-20261130",
+  "status": "RESEARCH_ONLY_COMPLETE_PASS_NO_QUALIFYING_NUMERIC_CANDIDATE",
+  "authority": {
+    "formalScoringAuthorized": false,
+    "publicationAuthorized": false,
+    "productionAuthorized": false,
+    "tradingAuthorized": false,
+    "rankingAuthorized": false,
+    "investmentActionabilityAuthorized": false
+  },
+  "acceptedBaseline": {
+    "assessedPoints": 36,
+    "weightedCoveragePercent": 91,
+    "provisionalNumericResults": 18,
+    "openRubrics": [
+      "RG-RISK",
+      "CA-REINV",
+      "CA-DIST",
+      "CA-DIL",
+      "CA-PSV"
+    ],
+    "baselineStatus": "PRESERVED_UNCHANGED",
+    "baselineScorecard": "docs/maintenance/vcb-20261130/research/exec-531777fb479d96fa2354e7e0/FINAL_RESEARCH.json"
+  },
+  "methodRegistry": {
+    "registry": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_RESEARCH_METHODOLOGY_REGISTRY_v1.6.json",
+    "catalog": "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_RESOLUTION_PLAN_CATALOG.json",
+    "executionIndex": "docs/fundamental-data-engine/vn30-research-consolidation/fa01-fa05-v1.0/VN30_RUBRIC_EXECUTION_INDEX.json",
+    "registryValidation": "23 canonical rubrics loaded",
+    "instrumentation": "Existing implementations and tests only; no new methodology or architecture"
+  },
+  "rubrics": [
+    {
+      "id": "RG-RISK",
+      "maximum": 4,
+      "approvedMethod": "WP6 risk/governance research v1.0",
+      "approvedFallbacks": [
+        "reasoned-residual-risk-distribution-discipline-v1.0",
+        "public-information-financial-analyst-v1.0",
+        "BANK RG-RISK freshness-only carry, if exact annual and PA05 prerequisites exist"
+      ],
+      "precedence": [
+        "WP6 v1.0 detailed",
+        "WP6 v1.0 Method A",
+        "reasoned residual risk fallback",
+        "public information fallback",
+        "genuine N/R"
+      ],
+      "applicability": "BANK-specific route is documented. VCB applicability is not established because the reasoned and public fallbacks retain validated ACB/BANK or exact isolated issuer evidence scope.",
+      "requiredEvidence": [
+        "dated control/effectiveness evidence for VCB and subsidiaries",
+        "related-party terms and exposure",
+        "credit/funding/operational channel loss ownership",
+        "bounded exposure and mitigation evidence",
+        "independent reviewer binding",
+        "exact sector, cutoff, freeze and method authority"
+      ],
+      "availableEvidence": [
+        "Q3 2026 consolidated statements and mapping",
+        "June 2026 reported CAR/CET1",
+        "loan group and reserve mapping",
+        "existing VCB gap register",
+        "existing VCB retrospective research baseline"
+      ],
+      "executionResult": {
+        "status": "OPEN",
+        "points": null,
+        "resultType": "GENUINE_EVIDENCE_INSUFFICIENCY_WITHIN_RESEARCH_SCOPE",
+        "publicInformationProbeGaps": [
+          "REVIEW_BINDING",
+          "AFFIRMATIVE_EVIDENCE_AND_REASONING_REQUIRED",
+          "ENTERPRISE_CHANNELS_UNQUALIFIED"
+        ]
+      },
+      "exactGapReason": "No VCB-specific qualified residual-risk channel packet, loss bound or dated effectiveness evidence. Missing evidence may reverse the band.",
+      "nextEligibleFallback": "Existing reasoned/public fallback can be re-entered only with exact VCB evidence, proposal/review freeze and issuer-qualified scope.",
+      "notApplicableAsGenuineNR": "The route remains OPEN rather than claimed economic N/R because no exact VCB reasoned packet or approved predecessor result was executed.",
+      "historicalApplicability": "No eligible predecessor VCB RG-RISK assessment is retained."
+    },
+    {
+      "id": "CA-REINV",
+      "maximum": 2,
+      "approvedMethod": "WP7 capital allocation v1.1",
+      "approvedFallbacks": [
+        "PX04",
+        "scoped REJ v1.0",
+        "public successor research candidate"
+      ],
+      "precedence": [
+        "applicable WP7 B",
+        "PX04",
+        "applicable WP7 A",
+        "scoped REJ v1.0",
+        "genuine N/R"
+      ],
+      "applicability": "Applicable to capital decisions only. The BANK public successor sector-equivalent route rejects CA-REINV as not an approved sector-equivalent route.",
+      "requiredEvidence": [
+        "identified VCB reinvestment/acquisition/divestment decisions",
+        "deployed resources",
+        "commissioning or realization dates",
+        "linked outcome and return evidence",
+        "review of subsequent M&A/disposal outcomes",
+        "independent review and historical applicability"
+      ],
+      "availableEvidence": [
+        "VCB FY2025 and interim/Q3 financial statements",
+        "Q3 mapped lending, equity and profit facts",
+        "existing VCB research gap register",
+        "existing VCB baseline"
+      ],
+      "executionResult": {
+        "status": "OPEN",
+        "points": null,
+        "resultType": "METHODOLOGY_APPLICABILITY_AND_EVIDENCE_INSUFFICIENCY",
+        "publicSuccessorReason": "SUCCESSOR_SECTOR_EQUIVALENT_REQUIRED",
+        "capitalRouteGaps": [
+          "ANALYST_REASONING_OR_OWNERSHIP",
+          "NO_DEFENSIBLE_BAND",
+          "identifiedDecisions",
+          "deployedResources",
+          "outcomeLinkage",
+          "commissioningReviewed",
+          "maAndDisposalsReviewed"
+        ]
+      },
+      "exactGapReason": "No linked VCB investment decisions and attributable subsequent outcomes are retained.",
+      "nextEligibleFallback": "PX04 or qualified VCB-specific public/REJ analysis only after exact deployment-outcome evidence and review are available.",
+      "historicalApplicability": "No accepted VCB capital-allocation predecessor or economic outcome bridge."
+    },
+    {
+      "id": "CA-DIST",
+      "maximum": 1,
+      "approvedMethod": "WP7 capital allocation v1.1",
+      "approvedFallbacks": [
+        "reasoned-residual-risk-distribution-discipline-v1.0",
+        "public-information-financial-analyst-v1.0",
+        "bounded historical CA-DIST continuity"
+      ],
+      "precedence": [
+        "applicable WP7 B",
+        "applicable WP7 A",
+        "reasoned distribution fallback",
+        "public information fallback",
+        "genuine N/R"
+      ],
+      "applicability": "Applicable in principle; VCB fallback execution is blocked by missing parent cash, treasury, buyback and distribution evidence.",
+      "requiredEvidence": [
+        "standalone parent cash",
+        "declared versus paid distribution reconciliation",
+        "retention versus distribution economics",
+        "buyback, disposal, cancellation and ownership movement coverage",
+        "contemporaneous valuation",
+        "post-event regulatory-capital sensitivity"
+      ],
+      "availableEvidence": [
+        "Q3 share/corporate-action carry review",
+        "2026-11-03 placement approval only",
+        "existing distribution/research gap register",
+        "June regulatory capital disclosed PDF",
+        "FY2025 and interim/Q3 financial statements"
+      ],
+      "executionResult": {
+        "status": "OPEN",
+        "points": null,
+        "resultType": "GENUINE_EVIDENCE_INSUFFICIENCY_PLUS_TREASURY_COVERAGE_GAP",
+        "publicInformationProbeGaps": [
+          "REVIEW_BINDING",
+          "AFFIRMATIVE_EVIDENCE_AND_REASONING_REQUIRED",
+          "DISTRIBUTION_OR_CAPITAL_EVIDENCE_REQUIRED"
+        ],
+        "capitalRouteGaps": [
+          "NO_DEFENSIBLE_BAND",
+          "parentCash",
+          "paidVsAnnounced",
+          "retentionEconomics",
+          "buybackDisposition",
+          "resilience"
+        ]
+      },
+      "exactGapReason": "The 2026-11-03 placement approval proves proposed permission, not issue, proceeds or share economics. Parent distribution capacity and treasury movement coverage remain incomplete.",
+      "nextEligibleFallback": "Qualified parent cash and cash/dividend/buyback events, independent review, and exact historical applicability.",
+      "historicalApplicability": "No eligible VCB current or annual CA-DIST predecessor result."
+    },
+    {
+      "id": "CA-DIL",
+      "maximum": 1,
+      "approvedMethod": "WP7 capital allocation v1.1",
+      "approvedFallbacks": [
+        "PX05",
+        "scoped REJ v1.0",
+        "approved share-count and corporate-action carry-forward",
+        "CA-DIL discipline pilot only where exact pilot authority applies"
+      ],
+      "precedence": [
+        "applicable WP7 B",
+        "PX05",
+        "applicable WP7 A",
+        "scoped REJ v1.0",
+        "genuine N/R"
+      ],
+      "applicability": "The share carry-forward is applicable to the share denominator only. The FPT-only CA-DIL discipline pilot is not VCB-authorized. Any economic zero or 1 requires actual issue and shareholder economics.",
+      "requiredEvidence": [
+        "actual issued shares and effective dates",
+        "authorized or completed placement terms",
+        "issue price and gross/net proceeds",
+        "deployment or offset evidence",
+        "entitlement/alignment",
+        "complete relevant event coverage"
+      ],
+      "availableEvidence": [
+        "Q3 shares: 8355675094",
+        "CARRIED_FORWARD_NO_CHANGE_FOUND_IN_REVIEWED_DOCUMENTS",
+        "2026-11-03 placement approval only",
+        "Vietstock calendar coverage incomplete",
+        "EPS and share denominator in Q3 mapping"
+      ],
+      "executionResult": {
+        "status": "OPEN",
+        "points": null,
+        "resultType": "CORPORATE_ACTION_EVIDENCE_INSUFFICIENCY",
+        "publicSuccessorMissingFields": [
+          "issued",
+          "outstanding_before",
+          "issue_price",
+          "proceeds",
+          "esop_event_economics",
+          "material_event_review",
+          "shareholder_protection_review"
+        ],
+        "capitalRouteGaps": [
+          "NO_DEFENSIBLE_BAND",
+          "materialEventCoverage",
+          "authoritativeTerms",
+          "eventValue",
+          "netProceedsOrBounds",
+          "offsetsBounded",
+          "entitlementAligned"
+        ]
+      },
+      "exactGapReason": "The share carry establishes no-change in reviewed inventory only. It does not prove no issue or establish proceeds, dilution economics or offsets.",
+      "nextEligibleFallback": "Qualified completed corporate-action evidence and exact proceeds/effectiveness packet.",
+      "historicalApplicability": "No eligible VCB annual/current CA-DIL band."
+    },
+    {
+      "id": "CA-PSV",
+      "maximum": 1,
+      "approvedMethod": "WP7 capital allocation v1.1",
+      "approvedFallbacks": [
+        "applicable WP7 B",
+        "applicable WP7 A",
+        "public per-share normalization only within exact sector route"
+      ],
+      "precedence": [
+        "applicable WP7 B",
+        "applicable WP7 A",
+        "genuine N/R"
+      ],
+      "applicability": "Applicable only after comparable action-adjusted common-owner per-share reconstruction across a cycle.",
+      "requiredEvidence": [
+        "comparable per-share historical series",
+        "corporate actions and entitlement terms",
+        "distributions and retained value",
+        "matching denominator/capital scope",
+        "cycle and second economic cross-check"
+      ],
+      "availableEvidence": [
+        "FY2025 common earnings and weighted shares",
+        "Q3 shares 8355675094",
+        "EPS mapping",
+        "Q3 and FY2025 statements",
+        "A77/A101 limited adjusted comparisons retained in baseline"
+      ],
+      "executionResult": {
+        "status": "OPEN",
+        "points": null,
+        "resultType": "GENUINE_EVIDENCE_INSUFFICIENCY",
+        "capitalRouteGaps": [
+          "NO_DEFENSIBLE_BAND",
+          "actionsComparable",
+          "cycleReviewed",
+          "scopeComparable",
+          "distinctPerShareCrossCheck"
+        ]
+      },
+      "exactGapReason": "No complete action-adjusted common-owner per-share cycle is retained. The FY2025 and Q3 observations are not a per-share compounding series.",
+      "nextEligibleFallback": "A complete VCB share/action, distribution and common-owner earnings/per-share reconstruction across a comparable cycle.",
+      "historicalApplicability": "No eligible VCB historical CA-PSV band."
+    }
+  ],
+  "executionMeasurements": {
+    "methodRegistryValidation": "PASS",
+    "methodRegistryRubrics": 23,
+    "targetedMechanismTests": {
+      "passed": 36,
+      "failed": 7,
+      "failureClassification": [
+        "pre-existing FPT valuation/capital pin mismatch",
+        "Node sqlite bundling in one discipline-pilot test",
+        "three capital fixture expectations affected by the same pre-existing replay drift"
+      ]
+    },
+    "publicInformationProbe": "EXECUTED",
+    "publicSuccessorProbe": "EXECUTED",
+    "capitalAllocationRouteProbe": "EXECUTED",
+    "independentAnalyticalReview": "COMPLETED_READ_ONLY"
+  },
+  "updatedCoverage": {
+    "assessedPoints": 36,
+    "weightedCoveragePercent": 91,
+    "provisionalNumericResults": 18,
+    "openRubrics": [
+      "RG-RISK",
+      "CA-REINV",
+      "CA-DIST",
+      "CA-DIL",
+      "CA-PSV"
+    ],
+    "remainingOpenWeight": 9,
+    "fullOfficialTotal": null,
+    "successorScorecardRequired": false,
+    "successorScorecardPrepared": false,
+    "reason": "No qualifying numeric result was obtained; preserving baseline is mandatory."
+  },
+  "independentReview": {
+    "status": "CONFIRM_ALL_FIVE_OPEN",
+    "defectsFound": 0,
+    "caveat": "Several items are route/evidence/authority blockers rather than proven economic N/R. Do not report them as economic N/R findings.",
+    "reviewScope": "Method precedence, VCB evidence applicability, no issuer cross-porting, no unsupported numeric inference"
+  },
+  "retainedEvidenceHashes": {
+    "ownerResearchAcceptance": "cd34bed1c8a93d52e75df0c0f05af9698ea86d9e01a7a69a9e1e06d317ca0333",
+    "finalResearch": "2fde3a12512326eacde2cb3fe9e15687d0b163a14385de49275a19229188a9c",
+    "q3Mapping": "cd8618cc8655dc4ce8940d57b493f8b0dda4e2ab2cc441691faf8b540df8d5af",
+    "juneCapitalPdf": "00398b608ac1b0d6d3aafe958e4d041ee8c1972812550a744c7fb2146c9c7481",
+    "shareCarryMarket": "035db54cc674d4b4a3892649b8c5fb1b169420c69872404da776ed31b86e7f4d"
+  },
+  "limitations": [
+    "No formal admission or formal scoring authority was used.",
+    "No new methodology or architecture was created.",
+    "No score was copied from ACB, TCB or MBB.",
+    "No scoring, publication, production, ranking, trading or allocation was performed.",
+    "The 36/91/18 baseline remains unchanged.",
+    "The five rubrics remain OPEN with null points.",
+    "No successor scorecard was prepared because no qualifying numeric result was obtained.",
+    "The 18 unaffected rubrics were not reopened."
+  ]
+}
