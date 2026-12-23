@@ -1,0 +1,30 @@
+# Prospective F2 issuer disclosure amendment • VCB pilot
+
+Decision state is incomplete. This package provides review evidence only. No registration, admission, production D2 activation or per-document approval is requested.
+
+## Proposed change
+
+Retain the approved standing authority per version, existing financial roles and original Vietstock and CaféF paths. Preserve the historical registry, datasets, admission versions, executable pins and publications. Create a successor registry snapshot with exactly one F2 entry, the prior F1 entry unchanged, and a pinned issuer schedule. Each addition requires qualification of that version. A new origin alone never qualifies an observation. The pre-existing Vietstock-only PDF collection restriction needs a narrow explicit exception for a scheduled issuer. No broad domain exception applies.
+
+For VCB only, bind HOSE security 32002fe9-b6cd-4760-91ba-8b7a59d4758e to HTTPS origins vietcombank.com.vn and www.vietcombank.com.vn and the two exact listing and PDF pairs in CAPTURES. Require the named issuer's investor-relations listing, official immutable ID, exact approved path, final URL and all redirect hops, HTTP 200, actual response clock, file length and SHA-256, pinned listing and extraction. Reject credentials, nonstandard ports, suffix matches, ambiguous URLs and cross-issuer aliases. Bind the Q3 URL variant only through the separate equal-hash listed response. Never treat an ETag, a file name or a user-supplied catalog as enrollment. Reusable for another issuer only with its own validated security, origin, directory, document identifiers and qualified source version.
+
+Use ISSUER_DISCLOSURE as provenance. Preserve statement and capital roles independently. Bind native document identity to ticker, listing UUID and exact PDF hash. BANK vintage retains role plus this version-specific ID. Source clocks keep their full original precision. For normalized comparison round sub-millisecond knowledge up. Retain issuer, period start/end, interim versus annual, consolidated versus regulatory consolidated, framework, units, page and row, original lexical value, mapping version and source pin. Require approved extraction and semantic validation. Preserve the existing derived reserve computation. Equal bytes allow content reuse only. Distinct provenance and acquisition clocks remain separate.
+
+## Time and revisions
+
+A verified issuer or exchange publication date for the precise version suffices for D2 public-date analysis. Preserve DATE_ONLY with publishedAt null and use the next midnight in Asia/Ho_Chi_Minh. An exact verified timestamp keeps its precision. Never infer either from report date, signature, HTTP headers, URL, capture or a mirror listing. A dated authoritative record must identify the exact document, version and immutable publication evidence. Reject missing or conflicting evidence. Require the maximum of all D2 knowledge boundaries, including acquisition, verification, ingestion, mapping, registry, methodology and publication metadata. No retrospective AS_KNOWN qualification from December evidence. Current formal valuation may use later knowledge only at its actual knownAt under an approved current route with the correct economic vintage. Keep D2 evidence-only until separately activated.
+
+Block ambiguous revisions. Bind amendments and restatements to their predecessor, changed fields, effective period, publication, retrieval and review. Preserve old observations. Never adopt a later version merely because it is newer. Reconcile different bytes across channels by independent revision review before use. Revoke prospectively on source compromise or conflicting identity and suspend affected consumers until requalification.
+
+## Implementation and release boundaries
+
+1. VersionStandingAuthority needs a successor F2 origin and issuer schedule check, registered controlled collector catalogs and matching PDF semantics. Preserve the exact hash and URL checks. Retain the existing registry for replay. Current financial intake needs a separately selected native origin branch with the same validation. Do not weaken the mirror branch.
+2. GovernedBankAdmissions needs a version-selected receipt branch for UUID, version, provenance, time and collision checks, alongside the unchanged mirror validator. Keep bankVersionApprovalHash and pin the complete released runtime, policy, reviewed catalog, subject and issuer schedule. The evidence comparison and trial receipts do not meet that release contract.
+3. Reuse CurrentBankFinancialDatasets and CurrentBankScoringConsumer unchanged only after confirmed unique vintage matching, market and share bindings, availability, revocation and readback. Require targeted negative cases and preserved Vietstock replay on the released code before activation. No substitute IDs.
+4. One later decision should bind the prospective policy, release hashes, exact issuer schedule, registered evidence snapshot, independent qualification, reviewed VCB catalog and eligible BANK version hash. The Owner source must contain the existing exact approval statement. No inferred signing, scoring, activation or publication authority.
+
+## VCB qualification gaps
+
+Both issuer listings prove identity at retrieval without a verified original publication date. Q3 has 54 pages versus 66 on the mirror. Seven mapped values agree, but a revision determination is outstanding. The June capital disclosure has identical bytes, two matched cells and independent provenance. The tenth requirement is derived. Retain OCR limitations. Require independent review of source-version treatment and release controls, not recurring per-material approvals. No active trusted catalog contains these exact issuer captures. Both December acquisitions postdate the November cutoff. The only eligible work here is isolated source comparison and contract qualification.
+
+Run node --import tsx docs/maintenance/vcb-20261130/f2-issuer-isolated/qualify.mjs from repository root. The trial uses the approved registry with a process-local receipt list. It never changes its allowed origins. The catalog and requirements are proposed shapes only.

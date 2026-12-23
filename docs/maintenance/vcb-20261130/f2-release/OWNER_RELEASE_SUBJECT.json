@@ -1,0 +1,40 @@
+{
+  "title": "VN30 F2 issuer-native BANK and D2 shared code release v1",
+  "decision": "Accept the exact frozen successor implementation and isolated qualification for controlled release staging only. Retain existing D2 semantics. No operational activation.",
+  "base": "707080213db58d45d6d2ac87f75aa14165a1ecfe",
+  "implementationManifest": {
+    "path": "docs/maintenance/vcb-20261130/f2-release/SHA256SUMS",
+    "sha256": "205511faed0f3a40f493afd514f93c14b70c662f88e71d29f8024eb193f2805d"
+  },
+  "successor": [
+    {
+      "path": "src/infrastructure/source-admission/versioned-authority.ts",
+      "sha256": "355ff045740f5af8d8eecb0d212fa3aac1624aaea9fc078187424620cd1155b0"
+    },
+    {
+      "path": "src/infrastructure/source-admission/current-bank-admission.ts",
+      "sha256": "a0d343c909bf35727c6297dd0a8b58d220faffa9c563d1155ad9b93041696182"
+    }
+  ],
+  "reviewAndReleaseConditions": {
+    "path": "docs/maintenance/vcb-20261130/f2-release/REVIEW.md",
+    "sha256": "6c84813e586be7f550933bb9701a74de6c5e896d684e63429f4e25e050e92c33"
+  },
+  "validation": {
+    "path": "docs/maintenance/vcb-20261130/f2-release/VALIDATION.txt",
+    "sha256": "09caa44664eed04d2c11a295731789df9512eb0d830e8ec6fe6c071780790bf3"
+  },
+  "priorQualification": {
+    "path": "docs/maintenance/vcb-20261130/f2-issuer-isolated/SHA256SUMS",
+    "sha256": "10746b3808ab8dcf88062b5b49042f4452eb8ef4581c000d04cb6ffcbf81edbe"
+  },
+  "scope": "Prospective opt-in versioned F2 direct issuer disclosures through BANK. Existing mirror routes and historical pins preserved. Reuse D2 next local day boundary. No changes to AS_KNOWN knowledge requirements.",
+  "excluded": [
+    "live registry or authority activation",
+    "issuer or schedule approval",
+    "VCB admission or materialization",
+    "D2 production activation",
+    "backdating",
+    "scoring, publication or investment use"
+  ]
+}

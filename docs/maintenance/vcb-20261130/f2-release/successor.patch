@@ -1,0 +1,209 @@
+--- a/src/infrastructure/source-admission/versioned-authority.ts
++++ b/src/infrastructure/source-admission/versioned-authority.ts
+@@ -1,3 +1,13 @@
++import {d2ConservativeBoundary} from '@/domain/fundamentals/d2-availability';
++type IssuerSubject={ticker:string;securityId:string;referenceDate:string};
++type IssuerInput={subject:IssuerSubject;doc:SourcePin&{role:string;end:string;id:string;url:string;sourceRole:string;
++ originalRetrievedAt:string;receiptPath:string;receiptHash:string;receiptPointer:string};
++ knownAt:string;reviewedAt:string;receipt:Record<string,unknown>;registry:SourcePin;catalog:SourcePin};
++type IssuerSchedule={contract:string;status:string;authorityHash:string;entries:Array<{subject:IssuerSubject;role:string;end:string;
++ revisionStatus:string;documentHash:string;uuid:string;catalog:SourcePin;receipt:SourcePin;pointer:string;origin:string;url:string;publication:SourcePin}>};
++type IssuerPublication={status:string;documentHash:string;documentId:string;ticker:string;securityId:string;periodEnd:string;role:string;
++ kind:string;conflict:boolean;capture:SourcePin;locator:string;capturedAt:string;verifiedAt:string;precision:string;
++ publishedAt:string|null;publicationDate:string|null;timezone:string};
+ import {sourceBytes,sha,type SourcePin,type SourceMaterial,type SourceAdmissionTrust,type StandingFinancialVerification} from './registry';
+ import {snapshotHash as hash} from '@/infrastructure/fundamentals/snapshot-hash';
+ import {normalizeLexical} from '@/domain/fundamentals/normalization';
+@@ -6,7 +16,7 @@
+ import type {FinancialIngestPlan,RetainedFinancialCell} from './financial';
+ import type {Candidate,StandingTrust} from '@/infrastructure/market-boundary/cafef-standing';
+ export type SourceTrust='APPROVED_STANDING_SOURCE'|'VERIFIED_NEW_SOURCE_PENDING_AUTHORITY'|'UNVERIFIED_SOURCE'|'REJECTED_SOURCE';
+-export interface VersionAuthority {id:string;version:string;domain:'F1'|'F2';status:'APPROVED'|'REVOKED';provider:string;schemaVersion:string;adapterVersion:string;normalizerVersion:string;policyVersion:string;origins:readonly string[];sourceRoles:readonly string[];code:readonly SourcePin[]}
++export interface VersionAuthority {issuerSchedule?:SourcePin;id:string;version:string;domain:'F1'|'F2';status:'APPROVED'|'REVOKED';provider:string;schemaVersion:string;adapterVersion:string;normalizerVersion:string;policyVersion:string;origins:readonly string[];sourceRoles:readonly string[];code:readonly SourcePin[]}
+ export interface VersionRegistry {contract:'standing-source-authority-per-version-v1';version:string;recordedAt:string;ownerDecision:SourcePin;legacyAuthorizations:{F1:SourcePin;F2:SourcePin};authorities:readonly VersionAuthority[]}
+ export interface VersionAuthorityBindings {
+  /** Trusted composition supplies this pointer, never URL/file request parameters. */
+@@ -25,8 +35,8 @@
+  private readonly catalogs:VersionAuthorityBindings['catalogs'];private readonly references:VersionAuthorityBindings['marketReferences'];
+  constructor(private readonly root:string,private readonly registryPointer:VersionAuthorityBindings['registry'],bindings:Omit<VersionAuthorityBindings,'registry'>){this.catalogs=structuredClone(bindings.catalogs);this.references=structuredClone(bindings.marketReferences);}
+  private json(pin:SourcePin):unknown{return JSON.parse(sourceBytes(this.root,pin).toString());}
+- private registry(){const pin=this.registryPointer();must(pin,'STANDING_AUTHORITY_UNAVAILABLE');const r=this.json(pin) as VersionRegistry;instant(r.recordedAt);must(r.contract==='standing-source-authority-per-version-v1','UNKNOWN_AUTHORITY_REGISTRY');const decision=sourceBytes(this.root,r.ownerDecision).toString();must(decision.includes('Owner Decision — APPROVED')&&decision.includes('Replace per-material independent acceptance with:')&&decision.includes('explicit owner-approved amendment to the U1 governance model'),'OWNER_AUTHORITY_AMENDMENT_REQUIRED');return r;}
+- private authority(domain:'F1'|'F2',knownAt?:string){const r=this.registry(),matches=r.authorities.filter(a=>a.domain===domain);must(matches.length===1,'UNKNOWN_OR_AMBIGUOUS_AUTHORITY');const a=matches[0];must(a.status==='APPROVED','STANDING_AUTHORITY_REVOKED');if(knownAt){instant(knownAt);must(r.recordedAt<=knownAt,'AUTHORITY_NOT_YET_KNOWN');}
++ private registry(pin=this.registryPointer()){must(pin,'STANDING_AUTHORITY_UNAVAILABLE');const r=this.json(pin) as VersionRegistry;instant(r.recordedAt);must(r.contract==='standing-source-authority-per-version-v1','UNKNOWN_AUTHORITY_REGISTRY');const decision=sourceBytes(this.root,r.ownerDecision).toString();must(decision.includes('Owner Decision — APPROVED')&&decision.includes('Replace per-material independent acceptance with:')&&decision.includes('explicit owner-approved amendment to the U1 governance model'),'OWNER_AUTHORITY_AMENDMENT_REQUIRED');return r;}
++ private authority(domain:'F1'|'F2',knownAt?:string,r=this.registry()){const matches=r.authorities.filter(a=>a.domain===domain);must(matches.length===1,'UNKNOWN_OR_AMBIGUOUS_AUTHORITY');const a=matches[0];must(a.status==='APPROVED','STANDING_AUTHORITY_REVOKED');if(knownAt){instant(knownAt);must(r.recordedAt<=knownAt,'AUTHORITY_NOT_YET_KNOWN');}
+   const expected=domain==='F1'?{schema:'cafef-price-history-v1',adapter:'cafef-retained-collection-adapter-v1',normalizer:'cafef-raw-close-only-v1',policy:UNIFIED_SOURCE_POLICY.market.policyVersion}:{schema:'unified-current-financial-plan-v1',adapter:'retained-qualified-extraction-v1',normalizer:'financial-normalize-lexical-v1',policy:UNIFIED_SOURCE_POLICY.financial.version};
+   must(a.schemaVersion===expected.schema&&a.adapterVersion===expected.adapter&&a.normalizerVersion===expected.normalizer&&a.policyVersion===expected.policy,'STANDING_VERSION_REQUALIFICATION_REQUIRED');
+   const permitted=domain==='F1'?['https://cafef.vn']:['https://finance.vietstock.vn','https://static2.vietstock.vn','https://apiweb.cafef.vn'];must(a.origins.every(o=>permitted.includes(o)),'NEW_SOURCE_AUTHORITY_REQUIRES_AMENDMENT');
+@@ -34,6 +44,63 @@
+   const roles=domain==='F1'?['RAW_CLOSE']:[...UNIFIED_SOURCE_POLICY.financial.roles,'CAFEF_STRUCTURED'];must(same(a.sourceRoles,roles),'SOURCE_ROLE_SCOPE_CHANGED');
+   for(const p of a.code)sourceBytes(this.root,p);return a;
+  }
++ /** Only the BANK route calls this extension. Legacy classification remains unchanged. */
++ verifyIssuerDisclosure(input:IssuerInput){
++  const {subject,doc,knownAt,receipt,registry,catalog,reviewedAt}=input;
++  instant(knownAt);instant(reviewedAt);
++  const active=this.registryPointer();
++  must(active&&same(active,registry),'ISSUER_REGISTRY_NOT_ACTIVE');
++  const reg=this.registry(registry),a=this.authority('F2',knownAt,reg);
++  const schedule=a.issuerSchedule;
++  must(schedule&&a.sourceRoles.includes('ISSUER_DISCLOSURE')&&reg.recordedAt<=reviewedAt&&reviewedAt<=knownAt,
++   'ISSUER_VERSION_NOT_QUALIFIED');
++  const decision=sourceBytes(this.root,reg.ownerDecision).toString().split(/\r?\n/);
++  must(decision.includes('Approve F2 issuer schedule '+schedule.sha256+' for '+a.id+' '+a.version),
++   'ISSUER_SCHEDULE_NOT_APPROVED');
++  const list=this.json(schedule) as IssuerSchedule;
++  must(list.contract==='f2-issuer-schedule-v1'&&list.status==='APPROVED'&&list.authorityHash===hash({...a,issuerSchedule:null}),
++   'ISSUER_SCHEDULE_SCOPE');
++  const matches=list.entries.filter(x=>same(x.subject,subject)&&x.end===doc.end&&x.role===doc.role);
++  must(matches.length===1,'ISSUER_MISSING_OR_CONFLICTING_VERSION');
++  const x=matches[0];
++  must(x.revisionStatus==='RESOLVED'&&same(x.catalog,catalog)&&same(x.receipt,{path:doc.receiptPath,sha256:doc.receiptHash})&&
++   x.pointer===doc.receiptPointer&&this.catalogs.pdfReceipts.some(p=>same(p,x.receipt)),'ISSUER_CATALOG_BINDING');
++  const rows=this.json(x.receipt) as Record<string,unknown>[];
++  must(Array.isArray(rows)&&/^\/(0|[1-9]\d*)$/.test(x.pointer)&&
++   same(rows[Number(x.pointer.slice(1))],receipt),'ISSUER_RECEIPT_SUBSTITUTION');
++  const r=receipt;
++  must(r.status==='CAPTURED'&&r.httpStatus===200&&r.ticker===subject.ticker&&r.securityId===subject.securityId&&
++   r.sourceRole==='ISSUER_DISCLOSURE'&&doc.sourceRole===r.sourceRole&&r.documentId===x.uuid&&
++   /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(x.uuid)&&doc.id===[subject.ticker,x.uuid,doc.sha256].join(':')&&
++   r.sha256===doc.sha256&&x.documentHash===doc.sha256&&r.sourceUrl===doc.url&&r.url===doc.url&&
++   r.retrievedAt===doc.originalRetrievedAt&&utc(r.retrievedAt)<=reviewedAt,'ISSUER_RECEIPT_IDENTITY');
++  must(Array.isArray(r.redirects)&&r.finalUrl===doc.url&&r.redirects.length===0,'ISSUER_DIRECT_CAPTURE_REQUIRED');
++  const url=new URL(doc.url);
++  must(url.protocol==='https:'&&url.origin===x.origin&&url.href===doc.url&&!url.username&&!url.password&&!url.hash&&
++   !/%(2f|5c)/i.test(url.pathname)&&url.href===x.url,'ISSUER_ORIGIN');
++  const proof=this.json(x.publication) as IssuerPublication;
++  must(proof.status==='VERIFIED'&&proof.documentHash===doc.sha256&&proof.documentId===x.uuid&&
++   proof.ticker===subject.ticker&&proof.securityId===subject.securityId&&proof.periodEnd===doc.end&&proof.role===doc.role&&
++   ['ISSUER_DISCLOSURE','EXCHANGE_DISCLOSURE'].includes(proof.kind)&&proof.conflict===false,'ISSUER_PUBLICATION_IDENTITY');
++  const capture=sourceBytes(this.root,proof.capture);
++  must(capture.length>0&&typeof proof.locator==='string'&&!!proof.locator.trim()&&
++   utc(proof.capturedAt)<=utc(proof.verifiedAt)&&utc(proof.verifiedAt)<=reviewedAt,'ISSUER_PUBLICATION_EVIDENCE');
++  dateOnly(doc.end);dateOnly(subject.referenceDate);
++  const cutoff=d2ConservativeBoundary(subject.referenceDate);
++  let boundary:string;
++  if(proof.precision==='DATE_ONLY'){
++   must(proof.publishedAt===null&&proof.timezone==='Asia/Ho_Chi_Minh'&&typeof proof.publicationDate==='string','ISSUER_PRECISION');
++   boundary=d2ConservativeBoundary(proof.publicationDate);
++   must(Date.parse(utc(proof.capturedAt))>=Date.parse(boundary)-86400000,'ISSUER_DATE_AFTER_CAPTURE');
++  }else{
++   must(proof.precision==='TIMESTAMP'&&proof.publicationDate===null&&typeof proof.publishedAt==='string','ISSUER_PRECISION');
++   boundary=utc(proof.publishedAt);
++   must(boundary<=utc(proof.capturedAt),'ISSUER_PUBLICATION_AFTER_CAPTURE');
++  }
++  must(boundary>=d2ConservativeBoundary(doc.end)&&boundary<cutoff&&boundary<=knownAt,
++   'ISSUER_PUBLICATION_WINDOW');
++  return {boundary,schedule,publication:x.publication,capture:proof.capture,registry,receipt:x.receipt,catalog};
++ }
+  activeAuthorization(){return {...this.registry().legacyAuthorizations.F2};}
+  independentAcceptance(_hash:string){return null;}
+  verifyStandingMaterial(m:SourceMaterial,knownAt:string){const a=this.authority('F2',knownAt);must(same(m.standingAuthority?.registry,this.registryPointer()),'UNAPPROVED_REGISTRY_REFERENCE');must(m.standingAuthority?.id===a.id&&m.standingAuthority.version===a.version,'UNAPPROVED_FINANCIAL_AUTHORITY_VERSION');must(same(m.code,a.code),'FINANCIAL_ADAPTER_CODE_CHANGED');must(same(m.authorization,this.registry().legacyAuthorizations.F2),'FINANCIAL_SOURCE_AUTHORIZATION_CHANGED');must(same(m.identities,this.references.identities),'FINANCIAL_SECURITY_REFERENCE_UNTRUSTED');return {id:a.id,version:a.version};}
+--- a/src/infrastructure/source-admission/current-bank-admission.ts
++++ b/src/infrastructure/source-admission/current-bank-admission.ts
+@@ -1,3 +1,4 @@
++import type {VersionStandingAuthority} from './versioned-authority';
+ import type {Prisma,PrismaClient} from '@/infrastructure/db/generated/client';
+ import type {PreScoringContext} from '@/ports/pre-scoring-datasets';
+ import {dateOnly, instant} from '@/shared/time';
+@@ -37,7 +38,7 @@
+ type Cell = {concept:string;doc:string;start:string;end:string;native:string;unit:string;
+  page:number;locator:string;scope:string;framework?:string};
+ type Catalog = {contract:string;status:string;subject:Subject;documents:Document[];facts:Cell[]};
+-type Version = {contract:string;status:string;id:string;policyVersion:string;recordedAt:string;
++type Version = {issuerRegistry?:SourcePin;contract:string;status:string;id:string;policyVersion:string;recordedAt:string;
+  subject:Subject;catalog:SourcePin;standingPolicy:SourcePin;code:SourcePin[];
+  outstandingPermissions:false;ownerSource?:SourcePin};
+ type BodyRow = {body:string;body_hash:string};
+@@ -54,7 +55,7 @@
+ /** Separate approved F2 BANK version. Historical VNM authority and replay remain untouched. */
+ export class GovernedBankAdmissions {
+  constructor(private readonly db:PrismaClient,private readonly root:string,
+-  private readonly registry:()=>SourcePin,private readonly clock:{now():string}){}
++  private readonly registry:()=>SourcePin,private readonly clock:{now():string},private readonly issuer?:VersionStandingAuthority){}
+ 
+  private authorize(context:PreScoringContext){
+   instant(context.knownAt);instant(this.clock.now());dateOnly(context.economicCutoff);
+@@ -98,20 +99,31 @@
+    ['ticker','securityId','exchange','sector','referenceDate'].every(key=>
+     catalog.subject[key as keyof Subject]===subject[key as keyof Subject])&&
+    hash(catalog.subject.universe)===hash(subject.universe),'BANK_CATALOG_IDENTITY');
++  if(version.issuerRegistry){
++   requireBank(catalog.status==='APPROVED'&&this.issuer&&
++    ['src/infrastructure/source-admission/versioned-authority.ts','src/domain/fundamentals/d2-availability.ts',
++    'src/domain/fundamentals/d2-policy-candidate-v1.json'].every(path=>version.code.some(p=>p.path===path)),
++    'BANK_ISSUER_RELEASE_REQUIRED');
++  }
+   const documents=new Map(catalog.documents.map(doc=>{
+    const receiptPin={path:doc.receiptPath,sha256:doc.receiptHash};
+    const receipt=exactPointer(JSON.parse(sourceBytes(this.root,receiptPin).toString()),doc.receiptPointer) as
+     {ticker:string;documentId:number;sha256:string;sourceUrl:string;retrievedAt:string;sourceRole:string;status:string};
+    const url=new URL(doc.url);
+    const originalReceivedAt=currentReceiptTime(doc.originalRetrievedAt);
+-   requireBank(receipt.ticker===subject.ticker&&String(receipt.documentId)===doc.id&&receipt.sha256===doc.sha256&&
++   let disclosure;
++   if(doc.sourceRole==='ISSUER_DISCLOSURE'){
++    requireBank(version.issuerRegistry&&this.issuer,'BANK_ISSUER_AUTHORITY_REQUIRED');
++    disclosure=this.issuer.verifyIssuerDisclosure({subject,doc,knownAt:context.knownAt,reviewedAt:version.recordedAt,
++     receipt,registry:version.issuerRegistry,catalog:version.catalog});
++   }else requireBank(receipt.ticker===subject.ticker&&String(receipt.documentId)===doc.id&&receipt.sha256===doc.sha256&&
+     receipt.sourceUrl===doc.url&&receipt.retrievedAt===doc.originalRetrievedAt&&receipt.sourceRole===doc.sourceRole&&
+     doc.sourceRole==='VIETSTOCK_MIRROR_NOT_ORIGINAL_PUBLICATION'&&['RETAINED','CAPTURED'].includes(receipt.status)&&
+     url.origin==='https://static2.vietstock.vn'&&!url.username&&!url.password&&originalReceivedAt<=context.knownAt,
+     'BANK_DOCUMENT_SOURCE_MISMATCH');
+    const bytes=sourceBytes(this.root,doc);
+    requireBank(bytes.subarray(0,5).toString()==='%PDF-','BANK_PDF_ROLE_REQUIRED');
+-   return [doc.id,{doc,bytes,originalReceivedAt}] as const;
++   return [doc.id,{doc,bytes,originalReceivedAt,disclosure}] as const;
+   }));
+   requireBank(documents.size===catalog.documents.length,'BANK_DUPLICATE_DOCUMENT');
+   const asOf=context.economicCutoff+'T23:59:59.999Z';
+@@ -120,6 +132,10 @@
+    dateOnly(cell.start);dateOnly(cell.end);
+    requireBank(d&&cell.start<=cell.end&&cell.end===d.doc.end&&cell.end<=context.economicCutoff&&
+     Number.isSafeInteger(cell.page)&&cell.page>0&&cell.locator,'BANK_CELL_DIMENSIONS');
++   if(d.doc.sourceRole==='ISSUER_DISCLOSURE'){
++    requireBank(cell.start<=cell.end&&cell.end===d.doc.end&&cell.start.slice(0,4)===cell.end.slice(0,4)&&
++     (cell.concept==='NET_INCOME'?cell.start===cell.end.slice(0,4)+'-01-01':cell.start===cell.end),'BANK_ISSUER_PERIOD');
++   }
+    const capital=CAPITAL.has(cell.concept);
+    let value:string;
+    if(capital){
+@@ -151,7 +167,7 @@
+      authorizationReference:pin.path,rawHash:raw.sha256,qualificationReference,
+      originalReceivedAt:d.originalReceivedAt,reviewedAt:version.recordedAt,ingestedAt:context.knownAt,
+      availableAt:context.knownAt}};
+-   return {id,...identity,raw,value,evidence,retainedProvenance:{cell,qualificationReference},
++   return {id,...identity,raw,value,evidence,retainedProvenance:{cell,qualificationReference,...(d.disclosure?{disclosure:d.disclosure}:{})},
+     derivation:null as null|{formula:string;operandIds:string[]}};
+   });
+   requireBank(new Set(facts.map(f=>f.id)).size===facts.length,'BANK_DUPLICATE_FACT');
+@@ -179,7 +195,7 @@
+   const {documents,plan}=this.plan(context);
+   const id=this.admissionId(plan),body=canonicalJson(plan);
+   return this.db.$transaction(async tx=>{
+-   for(const key of [id,plan.versionId,plan.approvalHash,...plan.facts.map(f=>f.id)])await assertNotRevoked(tx,key);
++   for(const key of [id,...versionKeys(documents),plan.versionId,plan.approvalHash,...plan.facts.map(f=>f.id)])await assertNotRevoked(tx,key);
+    const [old]=await tx.$queryRawUnsafe<BodyRow[]>('SELECT body,body_hash FROM current_financial_admission WHERE id=?',id);
+    if(old){
+     await this.consumeWith(tx,id,context);
+@@ -220,7 +236,7 @@
+    original.knownAt<=context.knownAt&&hash(stored.registry)===hash(current.pin),'BANK_CONSUMPTION_SCOPE');
+   const replay=this.plan(original);
+   requireBank(id===this.admissionId(stored)&&hash(replay.plan)===hash(stored),'BANK_PLAN_REPLAY_MISMATCH');
+-  for(const key of [id,stored.versionId,stored.approvalHash,...stored.facts.map(f=>f.id)])await assertNotRevoked(db,key);
++  for(const key of [id,...versionKeys(replay.documents),stored.versionId,stored.approvalHash,...stored.facts.map(f=>f.id)])await assertNotRevoked(db,key);
+   for(const {doc} of replay.documents.values()){
+    const [raw]=await db.$queryRawUnsafe<{payload:Uint8Array}[]>('SELECT payload FROM current_financial_raw WHERE hash=?',doc.sha256);
+    requireBank(raw&&sha(raw.payload)===doc.sha256,'BANK_STORED_RAW_INTEGRITY');
+@@ -231,3 +247,11 @@
+   return {id,plan:stored,facts:stored.facts};
+  }
+ }
++
++function versionKeys(documents:ReadonlyMap<string,{disclosure?:ReturnType<VersionStandingAuthority['verifyIssuerDisclosure']>}>){
++ const keys=new Set<string>();
++ for(const {disclosure:d} of documents.values()){
++  if(d)for(const pin of [d.registry,d.schedule,d.publication,d.capture,d.receipt,d.catalog])keys.add(pin.sha256);
++ }
++ return [...keys];
++}

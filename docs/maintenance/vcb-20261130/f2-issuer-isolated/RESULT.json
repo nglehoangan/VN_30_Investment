@@ -1,0 +1,106 @@
+{
+  "comparison": {
+    "path": "docs/maintenance/vcb-20261130/ISSUER_SOURCE_COMPARISON.json",
+    "sha256": "952515880f3ec8372acec743550ab9536e9b601c55ab07454e3e0f300a5f5013"
+  },
+  "registry": {
+    "path": "docs/fundamental-data-engine/standing-authority-version/2026-11-12/VERSIONED_SOURCE_REGISTRY.json",
+    "sha256": "8846af07ce6ffc13bc016ada5da635e8f964d8f7a6d1c9b8097c448f26336fea"
+  },
+  "inputs": {
+    "path": "docs/fundamental-data-engine/standing-authority-version/2026-11-12/TRUSTED_SOURCE_INPUTS.json",
+    "sha256": "adc8241598013c94c26174e5bd9d68c9c1a33d1beae674899dc20c6106c17df1"
+  },
+  "receipts": {
+    "path": "docs/maintenance/vcb-20261130/f2-issuer-isolated/CAPTURES.json",
+    "sha256": "48b3c755c626fc6231fe68caa1e3aa0bbc4aa77481d9bba7dc71a6db28430634"
+  },
+  "catalog": {
+    "path": "docs/maintenance/vcb-20261130/f2-issuer-isolated/CATALOG.json",
+    "sha256": "30c4518db0752e9de30de243b2147355fc7fb70ea7d34dcfdb7392fc0bc47cf9"
+  },
+  "requirements": {
+    "path": "docs/maintenance/vcb-20261130/f2-issuer-isolated/REQUIREMENTS.json",
+    "sha256": "48d76d7321c5bd0886e7ea0183489ee1e0b2fd24a5323170ca97b2052848adb2"
+  },
+  "contracts": [
+    {
+      "path": "src/domain/fundamentals/standing-source-policy.ts",
+      "sha256": "7feab903ddd224f8760576e8bc8ac28434dfa8816400bcc0480e978f8713bb83"
+    },
+    {
+      "path": "src/domain/fundamentals/source-authority.ts",
+      "sha256": "d5733a930660c74f313cd531a09e48d4ed3f242afd0928f32b5a77645693bc79"
+    },
+    {
+      "path": "src/domain/fundamentals/d2-availability.ts",
+      "sha256": "b3a30630ecb20ae0876f898334b211caa4bddc3f0dce9ff230e8369cc6e1a1fa"
+    },
+    {
+      "path": "src/domain/fundamentals/d2-policy-candidate-v1.json",
+      "sha256": "8df67c1052eb71ca1da57651119d3de508e2e0c0c3a5fc350315ccacb9afd7b0"
+    },
+    {
+      "path": "src/infrastructure/source-admission/current-bank-admission.ts",
+      "sha256": "21cab89d036e0ebe4148822722c73a72489ed2ce2861f177145c8cf08b3bff02"
+    },
+    {
+      "path": "src/infrastructure/source-admission/current-bank-dataset.ts",
+      "sha256": "140a7433a45166471343427f6a253dcb84a5d0e356325e2d96a35c3f14a49c68"
+    },
+    {
+      "path": "src/infrastructure/source-admission/current-bank-scoring.ts",
+      "sha256": "00c6cc391c0fc53e070f6c95a8bc845376f5e60c7f45bbc2e758dcc19b0223b8"
+    },
+    {
+      "path": "src/infrastructure/source-admission/current-financial.ts",
+      "sha256": "00e6cb51940f8f7cebda98e7eaa3deaf6c27dd81d3cd2326e3b46b382f7be1a3"
+    },
+    {
+      "path": "src/infrastructure/source-admission/versioned-authority.ts",
+      "sha256": "9deb114c7504514c2b31c65e5b7585d0836f0acc4ed53a68e3efaa0a16524911"
+    },
+    {
+      "path": "src/infrastructure/source-admission/registry.ts",
+      "sha256": "0e83a2a0ed787be8efb39cad7be1e8e3c9abfb16bd3de4b1a990ef67a1608f97"
+    }
+  ],
+  "checks": [
+    {
+      "current": {
+        "classification": "UNVERIFIED_SOURCE",
+        "reason": "NO_TRUSTED_CAPTURE_RECEIPT"
+      },
+      "isolated": {
+        "classification": "VERIFIED_NEW_SOURCE_PENDING_AUTHORITY",
+        "reason": "VERIFIED_CAPTURE_OUTSIDE_AUTHORIZED_ORIGIN"
+      },
+      "documentId": "1d89b557-a4b4-4439-984f-bf59a56eed08",
+      "lateAcquisition": true
+    },
+    {
+      "current": {
+        "classification": "UNVERIFIED_SOURCE",
+        "reason": "NO_TRUSTED_CAPTURE_RECEIPT"
+      },
+      "isolated": {
+        "classification": "VERIFIED_NEW_SOURCE_PENDING_AUTHORITY",
+        "reason": "VERIFIED_CAPTURE_OUTSIDE_AUTHORIZED_ORIGIN"
+      },
+      "documentId": "c38f453f-95f7-425a-9994-eec81f2bad2c",
+      "lateAcquisition": true
+    }
+  ],
+  "negatives": [
+    "issuer",
+    "sourceUrl",
+    "end",
+    "issuerListingId",
+    "received",
+    "file",
+    "cells"
+  ],
+  "approvalEligible": false,
+  "admission": false,
+  "production": false
+}
