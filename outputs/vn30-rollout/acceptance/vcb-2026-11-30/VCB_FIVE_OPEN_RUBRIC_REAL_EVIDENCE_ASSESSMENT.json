@@ -1,0 +1,266 @@
+{
+  "contract": "vn30-vcb-five-open-rubric-real-evidence-assessment-v1",
+  "ticker": "VCB",
+  "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+  "sector": "BANK",
+  "cutoff": "2026-11-30",
+  "informationCutoff": "2026-11-30",
+  "status": "ACTUAL_EVIDENCE_EXECUTION_COMPLETED_NO_QUALIFYING_NUMERIC_SUCCESSOR",
+  "host": {
+    "activeHost": "Windows",
+    "requestedHost": "macOS",
+    "macOSExecution": "UNAVAILABLE_IN_CURRENT_SESSION",
+    "activeRepositoryBranch": "main",
+    "portableContinuationPrepared": true,
+    "macOSContinuation": [
+      "cd /path/to/VN_30_Investment",
+      "git fetch --prune origin",
+      "git switch main",
+      "git pull --ff-only origin main",
+      "git rev-parse HEAD",
+      "python3 -B tools/scoring/vn30_prepare_evaluation.py --ticker VCB --cutoff 2026-11-30 --universe-version vn30-20260803-lifecycle-20261130 --rubric-completion outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_FIVE_OPEN_RUBRIC_REAL_EVIDENCE_PACKET.json"
+    ]
+  },
+  "baselinePreserved": {
+    "assessedPoints": 36,
+    "weightedCoveragePercent": 91,
+    "provisionalNumericResults": 18,
+    "openRubrics": [
+      "RG-RISK",
+      "CA-REINV",
+      "CA-DIST",
+      "CA-DIL",
+      "CA-PSV"
+    ],
+    "baselineSource": "docs/maintenance/vcb-20261130/research/exec-531777fb479d96fa2354e7e0/FINAL_RESEARCH.json",
+    "baselineSourceSha256": "2fde3a12512326eacde2cb3fe9ce15687d0b163a14385de49275a19229188a9c"
+  },
+  "evidencePacket": {
+    "path": "outputs/vn30-rollout/acceptance/vcb-2026-11-30/VCB_FIVE_OPEN_RUBRIC_REAL_EVIDENCE_PACKET.json",
+    "status": "REAL_RETAINED_VCB_SOURCES_AND_ACTUAL_VALUES"
+  },
+  "rubrics": [
+    {
+      "id": "RG-RISK",
+      "maximum": 4,
+      "methodExecution": [
+        "WP6 v1.0 detailed",
+        "WP6 v1.0 Method A",
+        "Reasoned residual risk fallback",
+        "Public information fallback"
+      ],
+      "actualEvidence": [
+        "Q3 loans 1,816,093,286 million VND",
+        "Q3 deposits 1,781,703,044 million VND",
+        "Q3 assets 2,682,408,935 million VND",
+        "Q3 equity 253,761,146 million VND",
+        "Q3 G2/G3/G4/G5: 4,994,510 / 2,571,437 / 1,657,212 / 8,588,936 million VND",
+        "June CAR 11.71%",
+        "June CET1 11.43%",
+        "June general reserves 13,424,623 million VND",
+        "June specific reserves 17,743,484 million VND"
+      ],
+      "counterevidence": [
+        "Positive nine-month profit",
+        "capital buffers reported in June"
+      ],
+      "executionResult": {
+        "status": "OPEN",
+        "points": null,
+        "classification": "AUTHENTIC_EVIDENCE_INSUFFICIENCY_AND_EFFECTIVE-CONTROL_GAP",
+        "reason": "Actual VCB balance-sheet observations exist, but VCB Neo loss-sharing terms, exact subsidiary exposure, maturity ladder and dated control effectiveness do not establish a lower or upper residual-risk band.",
+        "publicFallbackGaps": [
+          "REVIEW_BINDING",
+          "ENTERPRISE_CHANNELS_UNQUALIFIED"
+        ],
+        "reasonedFallbackGaps": [
+          "AFFIRMATIVE_EVIDENCE_REASONING_OR_CONFIDENCE_REQUIRED"
+        ]
+      },
+      "nextStep": "Exact VCB channel, control-effectiveness and review packet."
+    },
+    {
+      "id": "CA-REINV",
+      "maximum": 2,
+      "methodExecution": [
+        "WP7 v1.1 B",
+        "PX04",
+        "WP7 v1.1 A",
+        "scoped REJ v1.0",
+        "M3 public successor sector check"
+      ],
+      "actualEvidence": [
+        "Q3 assets 2,682,408,935 million VND",
+        "Q3 equity 253,761,146 million VND",
+        "No issuer-specific deployment decision/outcome record identified"
+      ],
+      "executionResult": {
+        "status": "OPEN",
+        "points": null,
+        "classification": "ECONOMIC_EVIDENCE_INSUFFICIENCY",
+        "directWP7Gaps": [
+          "identifiedDecisions",
+          "deployedResources",
+          "outcomeLinkage",
+          "commissioningReviewed",
+          "maAndDisposalsReviewed"
+        ],
+        "publicSuccessorResult": "SUCCESSOR_SECTOR_EQUIVALENT_REQUIRED"
+      },
+      "nextStep": "Issuer deployment decision, cost, timing, economic outcome and independent attribution evidence."
+    },
+    {
+      "id": "CA-DIST",
+      "maximum": 1,
+      "methodExecution": [
+        "WP7 v1.1 B",
+        "WP7 v1.1 A",
+        "reasoned distribution fallback",
+        "public information fallback"
+      ],
+      "actualEvidence": [
+        "June 2026 reported CAR 11.71%",
+        "June 2026 CET1 11.43%",
+        "No qualified standalone parent cash record",
+        "No qualified paid distribution record",
+        "No qualified treasury/buyback record"
+      ],
+      "executionResult": {
+        "status": "OPEN",
+        "points": null,
+        "classification": "ECONOMIC_AND_COVERAGE_INSUFFICIENCY",
+        "directWP7Gaps": [
+          "parentCash",
+          "paidVsAnnounced",
+          "retentionEconomics",
+          "buybackDisposition",
+          "resilience"
+        ],
+        "publicFallbackGaps": [
+          "REVIEW_BINDING",
+          "DISTRIBUTION_OR_CAPITAL_EVIDENCE_REQUIRED"
+        ],
+        "reasonedFallbackGaps": [
+          "AFFIRMATIVE_EVIDENCE_REASONING_OR_CONFIDENCE_REQUIRED"
+        ]
+      },
+      "nextStep": "Parent cash statement, declaration/payment reconciliation, treasury/buyback coverage and contemporaneous valuation."
+    },
+    {
+      "id": "CA-DIL",
+      "maximum": 1,
+      "methodExecution": [
+        "WP7 v1.1 B",
+        "PX05",
+        "WP7 v1.1 A",
+        "scoped REJ check",
+        "CA-DIL public successor",
+        "share-count carry-forward"
+      ],
+      "actualEvidence": [
+        "Mapped Q3 shares 8,355,675,094",
+        "FY2024 basic EPS 2,872 VND",
+        "FY2025 basic EPS 3,854 VND",
+        "Share carry review found no change in reviewed inventory",
+        "Placement approval is a proposed placement, not completed issuance"
+      ],
+      "calculatedDiagnostics": {
+        "epsGrowth2024To2025Percent": 34.19
+      },
+      "executionResult": {
+        "status": "OPEN",
+        "points": null,
+        "classification": "CORPORATE-ACTION_EVIDENCE_INSUFFICIENCY",
+        "publicSuccessorMissingFields": [
+          "issued",
+          "issue_price",
+          "proceeds"
+        ],
+        "directWP7Gaps": [
+          "materialEventCoverage",
+          "authoritativeTerms",
+          "eventValue",
+          "netProceedsOrBounds",
+          "offsetsBounded",
+          "entitlementAligned"
+        ]
+      },
+      "counterevidence": [
+        "No effective completed issuance identified in the reviewed inventory"
+      ],
+      "nextStep": "Completed issue terms, effective date, gross/net proceeds, offsets and entitlement alignment."
+    },
+    {
+      "id": "CA-PSV",
+      "maximum": 1,
+      "methodExecution": [
+        "WP7 v1.1 B",
+        "WP7 v1.1 A",
+        "historical EPS/BVPS/share diagnostic"
+      ],
+      "actualEvidence": [
+        "FY2024 basic EPS 2,872 VND",
+        "FY2025 basic EPS 3,854 VND",
+        "FY2025 common-book total 224,558,726 million VND",
+        "Q3 share count 8,355,675,094",
+        "FY2025 weighted shares 8,355,675,094",
+        "FY2025 and weighted shares are explicitly not the same as an accepted historical action-adjusted denominator"
+      ],
+      "calculatedDiagnostics": {
+        "epsGrowth2024To2025Percent": 34.19,
+        "mixedDateCommonBookPerQ3Shares": 26875,
+        "mixedDateLabel": "Diagnostic only; not FY2025 BVPS"
+      },
+      "executionResult": {
+        "status": "OPEN",
+        "points": null,
+        "classification": "PER-SHARE_SERIES_INSUFFICIENCY",
+        "directWP7Gaps": [
+          "actionsComparable",
+          "cycleReviewed",
+          "scopeComparable",
+          "distinctPerShareCrossCheck"
+        ]
+      },
+      "counterevidence": [
+        "A limited two-point EPS comparison is not a complete cycle",
+        "The later share count cannot normalize FY2025 book without a matched share/action bridge"
+      ],
+      "nextStep": "FY2022-FY2025 action-adjusted EPS/BVPS, distribution history and treasury chronology."
+    }
+  ],
+  "updatedCoverage": {
+    "assessedPoints": 36,
+    "weightedCoveragePercent": 91,
+    "provisionalNumericResults": 18,
+    "openRubrics": [
+      "RG-RISK",
+      "CA-REINV",
+      "CA-DIST",
+      "CA-DIL",
+      "CA-PSV"
+    ],
+    "remainingOpenWeight": 9,
+    "fullOfficialTotal": null,
+    "successorScorecardPrepared": false,
+    "reason": "No rubric received a qualifying numeric result"
+  },
+  "independentReview": {
+    "status": "CONFIRMED_ALL_FIVE_OPEN",
+    "defectsFound": 1,
+    "defectResolved": "Mixed-date per-share book diagnostic relabeled; no mixed-date BVPS claim",
+    "highConfidenceDefectsRemaining": 0
+  },
+  "notPerformed": [
+    "new methodology or skill",
+    "other 18 rubric reassessment",
+    "F2/D2",
+    "UTO",
+    "formal native scoring",
+    "formal scoring authorization",
+    "production publication",
+    "ranking",
+    "trading",
+    "allocation"
+  ]
+}
