@@ -19,6 +19,37 @@ class GoalTests(unittest.TestCase):
         self.assertIn("incremental_assessment", stages)
         self.assertLess(stages.index("annual_baseline"), stages.index("assess"))
         self.assertLess(stages.index("incremental_assessment"), stages.index("effective_scores"))
+
+    def test_annual_and_incremental_are_executable_goal_prerequisites(self):
+        calls = []
+
+        graph = {
+            "annual_baseline": Operation((), lambda _: complete(rubricCount=23)),
+            "incremental_assessment": Operation(("annual_baseline",), lambda deps:
+                                                complete(annualBaseline=deps["annual_baseline"])) ,
+            "assess": Operation(("incremental_assessment",), lambda deps:
+                                complete(annualBaseline=deps["incremental_assessment"]["annualBaseline"])),
+            "effective_scores": Operation(("assess",), lambda deps:
+                                          complete(assessed=deps["assess"]["annualBaseline"])),
+        }
+        with TemporaryDirectory() as temp:
+            store = Rollout(Path(temp) / "store", None)
+            first = drive(store, {"ticker": "VCB", "cutoff": "2026-11-30"},
+                          graph, "effective_scores")
+            self.assertEqual(first["status"], "TARGET_REACHED")
+            self.assertEqual(first["completedStages"],
+                             ["annual_baseline", "incremental_assessment", "assess", "effective_scores"])
+
+            graph["annual_baseline"] = Operation((), lambda _: blocked(
+                Blocker.ECONOMIC, "FR_AUDITED_ANNUAL_REQUIRED"))
+            with TemporaryDirectory() as blocked_temp:
+                blocked_store = Rollout(Path(blocked_temp) / "store", None)
+                blocked_result = drive(blocked_store,
+                                       {"ticker": "VCB", "cutoff": "2026-11-29"},
+                                       graph, "effective_scores")
+            self.assertEqual(blocked_result["status"], "BLOCKED_WITH_EXACT_DEPENDENCIES")
+            self.assertEqual(blocked_result["waiting"]["incremental_assessment"],
+                             ["annual_baseline"])
     def test_normal_runtime_entrypoint_requires_fixture_or_production_authority(self):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "skills/vn30-rollout-orchestrator/scripts"))

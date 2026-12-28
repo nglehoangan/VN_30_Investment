@@ -1,0 +1,170 @@
+{
+  "contract": "vn30-annual-baseline-first-macos-final-acceptance-v1",
+  "status": "PORTABLE_ACCEPTANCE_VERIFIED_MACOS_EXECUTION_BLOCKED",
+  "operatingModel": "ANNUAL_BASELINE_FIRST",
+  "host": {
+    "currentHost": "Windows",
+    "requiredHost": "macOS",
+    "macOSExecutionPerformed": false,
+    "remainingDependency": "Run this acceptance handoff on the macOS Codex worktree."
+  },
+  "implementationReport": {
+    "path": "outputs/vn30-rollout/acceptance/annual-baseline-first/ANNUAL_BASELINE_FIRST_IMPLEMENTATION_REPORT.json",
+    "expectedSha256": "8788e8c039641120ff21dfc0d63c0b9c2a4fd462671636444beef2a30e368748",
+    "verification": "MATCH"
+  },
+  "repository": {
+    "branch": "main",
+    "revision": "9ffc1df0c5e792bcfcd63405f92ca0d6b9648ece",
+    "gitDiffCheck": "PASS",
+    "unrelatedLocalChanges": "NONE_IN_VISIBLE_WORKTREE",
+    "skillCopies": {
+      "rolloutSkill": "MATCH",
+      "incrementalSkill": "MATCH",
+      "queueContract": "MATCH",
+      "singleTickerContract": "MATCH"
+    }
+  },
+  "preservedAcceptedResults": {
+    "VCB": {
+      "points": 42,
+      "coveragePercent": 100,
+      "provisional": 23,
+      "status": "RESEARCH_ACCEPTED_ONLY",
+      "fullFormalScore": 42,
+      "notes": "Preserve the accepted FY2025-effective successor. Historical inheritances: CA-DIL and CA-PSV under MATERIAL_REVIEW_PENDING."
+    },
+    "ACB": {
+      "researchScore": 40,
+      "coveragePercent": 100,
+      "status": "APPROVED_ISOLATED_RESEARCH_ONLY",
+      "formalCompanyAssessment": "SEPARATE_UNSET"
+    },
+    "TCB": {
+      "candidatePoints": 37,
+      "assessedWeight": 86,
+      "fullScore": null,
+      "acceptedNovemberWR01": {
+        "points": 23,
+        "assessedWeight": 43,
+        "status": "RETAINED"
+      }
+    },
+    "MBB": {
+      "status": "BOUNDED_REMEDIATION_CLOSED_READY_FOR_CONSOLIDATED_REVIEW",
+      "nativeStatus": "PARTIAL_PROPOSALS_ONLY",
+      "formalCapitalDeferral": true
+    }
+  },
+  "annualBaselineImplementation": {
+    "stageOrderVerified": [
+      "annual_baseline",
+      "incremental_assessment",
+      "assess",
+      "effective_scores"
+    ],
+    "annualBaselinePrerequisiteExecutable": true,
+    "cutoffFirstBlocked": true,
+    "all23AnnualDispositionRequired": true,
+    "existingBaselineReuse": "ENABLED",
+    "automaticFallbackPlacement": "PRESERVED_IN_EXISTING_METHODS",
+    "historicalInheritance": "PRESERVED_AND_REVALIDATED",
+    "resumeAndIncrementalCompatibility": "PORTABLE_VALIDATION_PASS",
+    "unauthorizedExecution": "FAIL_CLOSED"
+  },
+  "portableValidation": {
+    "combinedAnnualFRAndGoal": {
+      "tests": 32,
+      "passed": 32
+    },
+    "incrementalSuccessor": {
+      "tests": 32,
+      "passed": 32
+    },
+    "singleTickerRollout": {
+      "tests": 34,
+      "passed": 34
+    },
+    "VCBFrEnforcement": {
+      "tests": 8,
+      "passed": 8
+    },
+    "MBBGoal": {
+      "tests": 1,
+      "passed": 1
+    },
+    "implementationReportHash": "8788e8c039641120ff21dfc0d63c0b9c2a4fd462671636444beef2a30e368748",
+    "pythonCompile": "PASS",
+    "gitDiffCheck": "PASS",
+    "skillConsistency": "PASS"
+  },
+  "boundedIssuerValidation": {
+    "VCB": {
+      "status": "PORTABLE_PASS",
+      "points": 42,
+      "coveragePercent": 100,
+      "arithmetic": "23 rows sum to 42 points and 100 weight",
+      "acceptanceIntegrity": {
+        "declaredSubjectSha256": "f2a5e84405a0a0ec3a318397a744e32e891d693b8e70a7218eb880efec06fc8d",
+        "observedSubjectSha256": "1f19418789449687b15d9557987fac84984dfb7d46af6f1cb724904c749d24db",
+        "declaredCandidateSha256": "d4bc0981f2be2ac08bcd414add0e165da602ee35117795063e5a7397f54a318f",
+        "observedCandidateSha256": "a619d3d333d56c0816b8cd48b5acf6d69d5221acf0a4828bec9c191ad5707094",
+        "status": "DATA_INTEGRITY_BLOCKER_NOT_RELEASE_SUBJECT"
+      }
+    },
+    "ACB": {
+      "status": "PRE_EXISTING_REPLAY_PIN_DRIFT",
+      "evidence": "Accepted ACB public-information baseline and replay artifacts remain byte-retained.",
+      "replayExpectedRegistryHash": "0d0ce56903886f3adc02a2389901940da8eae98ec7da47fecfe1879ab47899f0",
+      "replayObservedRegistryHash": "adab034e038eadf1452df247a7d51b0f216e31e448b6f6e8b253daaf27c3fbe6",
+      "classification": "Not introduced by Annual Baseline First implementation",
+      "formalResult": "No formal change"
+    },
+    "TCB": {
+      "status": "MACOS_ONLY_REPLAY_BLOCKED_ON_WINDOWS",
+      "candidateHash": "69c57660fc91a4e625aebee26eeae836cc69ddbfd08fe7d949736699768e5835",
+      "candidateSha256": "fb0a9cdec545012b8ea65f5888058ccc8b3afe6063ebe3496d1d2019eb6cb8e2",
+      "acceptanceReceiptSha256": "5eb7ab65049ecadb71d458ea3c5a0146f8fea069595627a0999cebbd2ab948a7",
+      "blockingCode": "ModuleNotFoundError: fcntl",
+      "classification": "Platform blocker, not economic or implementation regression"
+    },
+    "MBB": {
+      "status": "PASS",
+      "goalTests": 1,
+      "formalDeferral": "June 2026 consolidated regulatory capital deferral retained",
+      "acceptedCampaign": "Preserved"
+    }
+  },
+  "macOSExactCommands": [
+    "cd /path/to/VN_30_Investment",
+    "git switch main",
+    "git pull --ff-only origin main",
+    "git status --short --branch",
+    "git diff --check",
+    "python3 -B -m unittest tests.unit.test_annual_reassessment tests.unit.test_fr_execution_enforcement.Enforcement tests.unit.test_vn30_goal",
+    "python3 -B -m unittest tests.unit.test_incremental_successor",
+    "python3 -B -m unittest tests.unit.test_single_ticker_rollout",
+    "python3 -B -m unittest tests.unit.test_tcb_lifecycle_delegation",
+    "node docs/fundamental-data-engine/acb-public-information-resolution/2026-11-30/replay.mjs"
+  ],
+  "exactReleaseApprovalSubject": {
+    "required": false,
+    "reason": "This acceptance is portable implementation validation. Existing authority, formal score, and publication gates remain separate.",
+    "subject": null
+  },
+  "remainingExactDependencies": [
+    "macOS Codex execution for TCB and final issuer-independent replay",
+    "Resolution of VCB FY2025-effective declared subject/candidate hash drift before any exact successor release",
+    "ACB accepted campaign registry/hash reconciliation before replay activation",
+    "Exact formal authority, independent review, dataset admission, consumer binding and publication approval"
+  ],
+  "authorizationBoundaries": {
+    "formalScoringAuthorized": false,
+    "productionMutation": false,
+    "publicationAuthorized": false,
+    "rankingAuthorized": false,
+    "tradingAuthorized": false,
+    "allocationAuthorized": false,
+    "investmentActionability": "BLOCKED"
+  }
+}
