@@ -54,7 +54,13 @@ class ReleaseTests(unittest.TestCase):
                 path.write_text(json.dumps(record))
                 result = self.goal(base)
                 self.assertIn("normalize", result["completedStages"], str(result["blockers"])[:400])
-                self.assertEqual(result["waiting"]["assess"], ["execution_authority", "financial_execution"])
+                # Registration clears normalization only. The annual-first chain
+                # still requires the trusted FR receipt before incremental work.
+                waiting = result["waiting"]
+                self.assertEqual(waiting["assess"], ["incremental_assessment", "execution_authority"])
+                self.assertIn("annual_baseline", waiting["incremental_assessment"])
+                self.assertEqual(waiting["annual_baseline"], ["execution_authority", "financial_execution"])
+                self.assertEqual(waiting["financial_execution"], ["execution_authority"])
                 self.assertEqual(before, catalog.read_bytes())
                 path.write_text(json.dumps({**record, "reviewerSignature": record["ownerSignature"]}))
                 with self.assertRaises(ValueError):

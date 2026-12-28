@@ -1,0 +1,73 @@
+{
+  "host": "macOS Codex",
+  "head": "649ce9de149e900b0f61110cb44a9e1851a0b48e",
+  "acceptedBaseline": {
+    "path": "outputs/vn30-rollout/acceptance/annual-baseline-first/ANNUAL_BASELINE_FIRST_MACOS_CLOSURE.md",
+    "sha256": "9b390b2557b5cf04891e15a17c988b9c4f949486c6366c2c6b285b09937a22e1"
+  },
+  "diff": {
+    "path": "outputs/vn30-rollout/acceptance/annual-baseline-first/final-release/TCB_DIFF.json",
+    "sha256": "b9c1ee4b9fc76a76cfebf32b1be16c80e88b8a87a55ab00977f94fba3ead86b4"
+  },
+  "profile": {
+    "path": "outputs/vn30-rollout/acceptance/annual-baseline-first/final-release/TCB_PROFILE_CANDIDATE.json",
+    "sha256": "e145a6505ad5fcc293056826936f067fd863c3c965a70cffd38bbbd3d5340856"
+  },
+  "qualificationInputs": [
+    {
+      "path": "tests/unit/test_partial_company_assessment.py",
+      "sha256": "4b08b85a3d88b40dfbcc49b8e49fa31f5dbd071b6337d91ab2f4f642e0610a81"
+    },
+    {
+      "path": "tests/unit/test_tcb_lifecycle_delegation.py",
+      "sha256": "42aea929815b2592ffd7d2bbd6d72df57861be8c76b6251635f9832287976a00"
+    },
+    {
+      "path": "tests/unit/test_platform_lock.py",
+      "sha256": "c7b2a37040f3a087233ab77852b5027b2d6408ee3af0730ac4c00ff741721107"
+    },
+    {
+      "path": "tests/unit/test_atomic_json_safety.py",
+      "sha256": "71602686e44acedf30b851e28ee139f7eff3699c348afc3759c88851a5c40cad"
+    },
+    {
+      "path": "tests/unit/test_fr_execution_enforcement.py",
+      "sha256": "23e7339fac45c42887fe7fcb684f15bc9c526ccdeab1af4f92f51c7ea0cb5105"
+    },
+    {
+      "path": "tests/unit/partial-company-assessment-ui.test.tsx",
+      "sha256": "258a31cf940439490e47dfe1b750269a7bc6ea645b9d696db53a750b6c5db025"
+    },
+    {
+      "path": "skills/vn30-rollout-orchestrator/scripts/platform_lock.py",
+      "sha256": "10c172f8092c35b084c081993d236f07bb7f2e4ac9de8f256e0c3a8dd69b8514"
+    },
+    {
+      "path": "tools/scoring/tcb_lifecycle_delegation.py",
+      "sha256": "9dc3d429ab522dcdd9d4f42cad2df4c37de474572ef85dc30f42f7aaaba40690"
+    },
+    {
+      "path": "tools/scoring/tcb_delegated_lifecycle.py",
+      "sha256": "218be91b2edc12a161618693d4e0b44f1591702b19a125e31bd679a97bf78569"
+    },
+    {
+      "path": "tools/scoring/tcb_personal_mac_lifecycle.py",
+      "sha256": "9e38b5cf2191583de7dd4ebca23484c9e3397635d3eec0c4103280f11158c780"
+    }
+  ],
+  "result": "ISOLATED_TECHNICAL_PASS_ONLY",
+  "scope": "TCB 2026-11-30 COMPANY_ASSESSMENT_ONLY. The hard-coded TCB checkpoint is consumed by TCB delegated and Personal Mac paths. Annual-first graph has no dependency on that checkpoint. Shared runtime changes still require release controls.",
+  "comparison": "17 exact raw byte comparisons. Historical and current canonical proposals match both expected digests. 12 identical files. Each of five single-pin reversions fails both digests. Cross-issuer preparation rejected.",
+  "results": [
+    "13 Python tests passed including lock contention, atomic writes, partial coverage and signed lifecycle. Windows-specific replace test skipped. Sandbox loopback denied initially. Approved loopback-only rerun passed both paths and four HTTP 200 readbacks.",
+    "9 macOS database configuration checks passed including private default, explicit path and rejection of remote, query, public, build, relative, fragment and encoded targets.",
+    "Default jsdom worker timed out before tests. Same three SSR and API tests passed using Vitest node environment without DOM setup. API reader mocked. No browser or deployed site claim."
+  ],
+  "fixture": "Copied schema and data from immutable source into disposable SQLite excluding only the TCB partial methodology and its score and publication. Integrity and FK checks passed. Redirected snapshot reads. In process only, supplied fixture registration and matching registry/profile constants. Original authority assertions were retained. No registered files edited. Production snapshot hash verified unchanged.",
+  "review": "Separate Codex context independent_release reviewed the five-file delta and disposable harness. Ready for exact Owner technical review only. Reviewer relied on analyst loopback report, did not authenticate the live target or certify the UI run. No independent human signature.",
+  "limits": [
+    "Historical registration and production grants remain bound to old profile. Current-tree live checkpoint still rejects the successor. No automatic repinning or substitution.",
+    "The 17-file profile does not itself pin every imported dependency. Additional qualification inputs are evidence only. Windows and unrestricted shared-path compatibility are not certified.",
+    "Separate VCB evidence and preflight excluded. No economic changes."
+  ]
+}

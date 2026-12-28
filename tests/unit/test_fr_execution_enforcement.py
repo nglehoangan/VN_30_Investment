@@ -209,3 +209,78 @@ class Enforcement(TestCase):
             self.plan = plan
             with self.assertRaisesRegex(ValueError, 'FR_ANNUAL_SEQUENCE_REQUIRED'):
                 self.run_trace(lambda *_: self.fail('premature dispatch'), None, None)
+
+    def test_real_goal_consumes_revalidated_queue_and_rejects_cutoff_only(self):
+        """Exercise run_goal's own graph, stopping before issuer dispatch."""
+        import json
+        from contextlib import ExitStack
+        from pathlib import Path
+        from types import SimpleNamespace
+        from tools.scoring import vn30_goal as goal, vn30_goal_sources as sources
+        from tools.scoring import vn30_issuer_preparation as issuer
+        from tools.scoring.vn30_wr01_native import FinancialNativeAdapter
+
+        symbol, cutoff = self.raw['ticker'], self.raw['referenceDate']
+        member = self.universe.eligible(symbol, cutoff)
+        scope = dict(ticker=symbol, cutoff=cutoff, sector=self.raw['sector'], universe=self.universe.pin,
+                     mode=goal.worker.MODES[0], methodology=goal.research.METHOD)
+        with TemporaryDirectory(dir=ROOT / 'outputs') as tmp, ExitStack() as stack:
+            def pin(name, value):
+                path = Path(tmp) / name
+                path.write_text(json.dumps(value, sort_keys=True))
+                return dict(path=path.relative_to(ROOT).as_posix(), sha256=sha256_file(path))
+
+            index = pin('index.json', self.index)
+            bundle = pin('bundle.json', dict(contract='vn30-fr-native-inputs-v1',
+                identity={**scope, 'securityId': member['securityId']}, disclosureIndex=index,
+                inputs={}, analyst='fixture', indexHash=fr.digest(self.index)))
+            # Fixture signatures and sources only. Keep planning, scheduling, receipt
+            # validation, dependency traversal and checkpoint readback real.
+            stack.enter_context(patch.object(FinancialNativeAdapter, 'prior', return_value=[]))
+            stack.enter_context(patch.object(FinancialNativeAdapter, 'verified', return_value=True))
+            stack.enter_context(patch.object(FinancialNativeAdapter, 'applicable', return_value='APPLICABLE'))
+            stack.enter_context(patch.object(FinancialNativeAdapter, 'validate_resume'))
+            assess = stack.enter_context(patch.object(FinancialNativeAdapter, 'assess',
+                side_effect=lambda key, step, *_: self.score(key, step['date'], 0)))
+            for module, name, result in [
+                (issuer, 'issuer_inventory', {}), (issuer, 'prepare_bank', {'nativePinBlockers': []}),
+                (sources, 'financial', dict(attempts=[], facts=1)), (sources, 'capital_evidence', {}),
+                (sources, 'retained', {}), (sources, 'collect', {}), (sources, 'share_review', {}),
+                (sources, 'reconcile', {}), (sources, 'requirements', {})]:
+                stack.enter_context(patch.object(module, name, return_value=result))
+            grant = stack.enter_context(patch.object(goal, 'exact_grant'))
+            dispatch = stack.enter_context(patch.object(goal.research, 'run'))
+            args = SimpleNamespace(target_stage='incremental_assessment', store=Path(tmp)/'goal',
+                                   acquisition_start=None)
+
+            def run():
+                result = run_financial_research(self.raw, self.universe, Path(tmp)/'queue', native_bundle=bundle)
+                trace = result['evidence'][0]['report']
+                receipt = pin('receipt.json', dict(contract='vn30-fr-native-execution-v1', index=index,
+                                                   identity=scope, trace=trace))
+                grant.return_value = goal.complete(grant=pin('fixture.json', dict(financialReporting=receipt)))
+                return goal.run_goal(args=args, universe=self.universe, member=member, symbol=symbol,
+                                     cutoff=cutoff, handoff=None)
+
+            first = run()
+            self.assertEqual(first['status'], 'TARGET_REACHED', first['blockers'])
+            self.assertEqual(first['completedStages'][-2:], ['annual_baseline', 'incremental_assessment'])
+            self.assertEqual(len(first['operations']['annual_baseline']['effectiveScorecard']), 23)
+            expected = [(r, s['date']) for s in self.plan['checkpoints'] for r in s['rubrics']]
+            self.assertEqual([(c.args[0], c.args[1]['date']) for c in assess.call_args_list], expected)
+            resumed = run()
+            self.assertGreater(resumed['reusedReceipts'], 0)
+            self.assertEqual(first['operations']['financial_execution'], resumed['operations']['financial_execution'])
+            self.assertEqual(assess.call_count, len(expected))
+            broken = read(Path(tmp)/'receipt.json')
+            broken['trace']['checkpoints'] = broken['trace']['checkpoints'][-1:]
+            grant.return_value = goal.complete(grant=pin('changed.json', dict(
+                financialReporting=pin('cutoff.json', broken))))
+            args.target_stage = 'effective_scores'
+            rejected = goal.run_goal(args=args, universe=self.universe, member=member, symbol=symbol,
+                                     cutoff=cutoff, handoff=None)
+            self.assertEqual(rejected['blockers']['financial_execution']['dependency'],
+                             'FR_EXECUTION_RECEIPT_CHECKPOINTS')
+            self.assertIn('annual_baseline', rejected['waiting']['incremental_assessment'])
+            self.assertIn('incremental_assessment', rejected['waiting']['assess'])
+            dispatch.assert_not_called()
