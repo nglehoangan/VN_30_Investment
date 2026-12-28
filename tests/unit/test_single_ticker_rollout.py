@@ -304,7 +304,7 @@ class FinancialReportingRolloutTests(unittest.TestCase):
 
     @staticmethod
     def event(id, kind, period, disclosure):
-        return dict(id=id, kind=kind, periodEnd=period, publishedOn=disclosure, qualified=True,
+        return dict(id=id, kind=kind, audited=kind == "ANNUAL", periodEnd=period, publishedOn=disclosure, qualified=True,
                     dependencies=['earnings'], source='synthetic regression only')
 
     def index(self, req):
@@ -384,6 +384,7 @@ class FinancialNativeIntegrationTests(unittest.TestCase):
                     'securityId': universe.eligible('MBB', '2026-11-30')['securityId']}
         at = '2026-10-30'
         index = {'ticker': 'MBB', 'sector': 'BANK', 'cutoff': identity['cutoff'], 'events': [
+            FinancialReportingRolloutTests.event('annual', 'ANNUAL', '2025-12-31', '2026-03-10'),
             {'id': 'q3', 'kind': 'INTERIM', 'periodEnd': '2026-09-30', 'publishedOn': at,
              'qualified': True, 'source': 'MBB Q3 filing', 'dependencies': ['earnings', 'asset_quality']},
         ]}
@@ -417,7 +418,8 @@ class FinancialNativeIntegrationTests(unittest.TestCase):
             result = run_financial_research(raw, universe, store, native_bundle=manifest)
             self.assertEqual(result['status'], 'COMPLETED', result)
             trace = result['evidence'][0]['report']
-            first = next(row for row in trace['checkpoints'][0]['rows'] if row['rubric'] == 'FH-BS')
+            self.assertEqual(len(trace['checkpoints'][0]['rows']), 23)
+            first = next(row for row in trace['checkpoints'][1]['rows'] if row['rubric'] == 'FH-BS')
             self.assertEqual(first['current']['native']['status'], 'NATIVE_NUMERIC')
             self.assertEqual(first['current']['proposedPoints'], 3)
             self.assertEqual(first['disposition'], 'OPEN')

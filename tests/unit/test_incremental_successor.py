@@ -26,7 +26,7 @@ def fixture():
     for row in inputs.values():
         row['artifactId'] = 'art-' + digest({k:v for k,v in row.items() if k not in ('artifactId','calculatedAt')})
     identity = dict(ticker='VNM', sector='RETAIL', cutoff=DAY)
-    report = dict(id='fy', kind='ANNUAL', source='fixture', publishedOn=DAY,
+    report = dict(id='fy', kind='ANNUAL', audited=True, source='fixture', publishedOn=DAY,
                   periodEnd='2025-12-31', qualified=True, dependencies=['earnings'])
     return dict(identity, inputs=inputs, complete=True, disclosures=dict(identity, events=[report]))
 
@@ -194,11 +194,22 @@ class IncrementalTests(unittest.TestCase):
         card = self.successor(scenario('report'))
         self.assertIn('FH-BS',card['historicalCandidates'])
         self.assertIsNone(card['results']['FH-BS']['points'])
+        self.assertEqual(card['effectiveBasis']['FH-BS'], 'INHERITED')
+        self.assertEqual(card['effectiveResults']['FH-BS']['points'], 0)
+        self.assertEqual(card['coverageChanges']['after']['weight'], 100)
+        self.assertEqual(len(card['historicalChecks']), 23)
         data = scenario('portfolio')
         data['inputs']['asset_quality']=scenario('report')['inputs']['asset_quality']
         data['disclosures']=scenario('report')['disclosures']
         next_card,_=self.r.run(data,prior=card['newScorecardId'])
         self.assertEqual(next_card['states']['FH-BS'],'N_R_RETAINED')
+
+    def test_cached_inheritance_is_rechecked(self):
+        self.f.nr.add('FH-BS')
+        self.successor(scenario('report'))
+        self.r.applicable = lambda *args: args[-1] != 'HISTORICAL'
+        with self.assertRaisesRegex(ValueError, 'CACHED_HISTORICAL_APPLICABILITY_CHANGED'):
+            self.successor(scenario('report'))
 
     def test_invalid_authority(self):
         config = read(REGISTRY)

@@ -13,7 +13,7 @@ from tools.maintenance.common import canonical_json, digest_json, require_ticker
 from tools.scoring import vn30_lifecycle, vn30_goal, vn30_research_worker as worker
 from tools.scoring import vn30_standing_research as standing, vn30_sg01_release as sg01
 from tools.scoring import vn30_shared_production as shared
-from tools.scoring.annual_reassessment import require_financial_execution
+from tools.scoring.annual_reassessment import inspect_financial_execution
 from tools.scoring.delegated_approval import instant, require, openssl_executable
 from tools.scoring.vn30_delegation_operator import OperatorStore, IDENTIFIER
 from tools.scoring.vn30_delegation_discovery import discover
@@ -153,7 +153,7 @@ def intake(universe, ident, subject):
     matrix = {x['rubric']:x for x in read(worker.DIRECTORY/'VN30_23_RUBRIC_ASSESSMENT_MATRIX.json')['rubrics']}
     freeze = worker.load_freeze(dict(identity=scope,freeze=subject['freeze']),ctx,matrix)
     require(len(matrix)==23 and all(freeze['dependencies'].values()),'UTO_INCOMPLETE_FREEZE')
-    require_financial_execution(scope,subject['financialReporting'])
+    inspect_financial_execution(scope,subject['financialReporting'])
     selected = worker.resolve_worker(scope['mode'],scope['sector'])
     scope.pop('mode')
     return dict(**scope, securityId=ident['securityId'],
@@ -241,11 +241,17 @@ def native_references(ident, workflow):
 def vcb_preflight(provider):
     from tools.scoring.vn30_uto_vcb import SUBJECT, APPROVED, OUT
     universe,ident = identity('VCB','2026-11-30',sg01.SCOPE[-1])
-    require(sha256_file(SUBJECT)==APPROVED and sg01.candidate(ident)==read(SUBJECT),
-            'UTO_APPROVED_BASELINE_CHANGED')
+    require(sha256_file(SUBJECT)==APPROVED, 'UTO_APPROVED_BASELINE_CHANGED')
     decision = read(SUBJECT.with_name('VCB_SG01_OWNER_DECISION_20261130.json'))
     require(decision['decision']=='APPROVED_PREFLIGHT_ONLY' and decision['subject']['sha256']==APPROVED
             and decision['approvedBaseline']==read(SUBJECT), 'UTO_DECISION_CHANGED')
+    current = sg01.candidate(ident)
+    approved = decision['approvedBaseline']
+    if current != approved:
+        return dict(identity=ident, status='BLOCKED', productionAuthorized=False, approvedSubject=APPROVED,
+                    repeatOwnerApprovalRequired=False, registration='UTO_APPROVED_BASELINE_CHANGED',
+                    changedFields=sorted(k for k in current if current[k] != approved.get(k)),
+                    changedPins=[pin for pin in current['evidence'] if pin not in approved['evidence']])
     subject = read(OUT/'wr01-VCB-2026-11-30.subject.json')
     binding = intake(universe,ident,subject)
     result = dict(identity=ident, approvedSubject=APPROVED,repeatOwnerApprovalRequired=False,
@@ -275,6 +281,13 @@ def vcb_preflight(provider):
         return dict(result,wr01Blocker=str(exc))
     result['wr01']=selected
     if result['registration']=='REGISTERED_PREFLIGHT_ONLY':
+        from tools.scoring.annual_reassessment import require_financial_execution
+        scope = {k:ident[k] for k in ('ticker','cutoff','sector','universe')}
+        scope.update(mode=worker.MODES[0],methodology=worker.METHOD)
+        try:
+            require_financial_execution(scope, subject['financialReporting'])
+        except (KeyError,OSError,TypeError,ValueError) as exc:
+            return dict(result,frBlocker=str(exc))
         result['status']='READY_FOR_NATIVE_HANDOFF'
     return result
 

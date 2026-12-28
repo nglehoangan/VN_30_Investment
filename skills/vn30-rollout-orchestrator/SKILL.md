@@ -16,6 +16,12 @@ description: Plan a sequential, authority-bounded VN30 rollout with isolated sin
 
 Apply FR01-FR12 at `docs/03 SCORING/FINANCIAL_REPORTING_BASELINE_AND_INCREMENTAL_SCORING.md`.
 
+Run the goal's financial_execution prerequisite automatically for all 23 rubrics.
+Resolve the latest eligible annual baseline, reuse verified scores and execute missing assessments under the bound grant.
+Process dated changes in order. Prefer qualified current scores including zero, then check historical applicability for gaps.
+On resume, verify provenance, expiry and invalidation again. Report exact execution or review dependencies.
+Queue completion alone cannot establish economic N/R or authorize closure.
+
 ## Prepare and dispatch
 
 1. Resolve and pin effective universe version before queue creation.

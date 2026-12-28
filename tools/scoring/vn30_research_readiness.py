@@ -135,6 +135,13 @@ def run(args):
                'parameters': {'methodologyVersion': METHOD, 'executionMode': args.mode,
                               'evidenceAcquisitionPolicy': 'RETAINED_ONLY', 'outputScope': 'READINESS_ONLY'}}
     if args.mode in MODES:
+        standing = getattr(args, '_standing_execution', None)
+        if standing and 'retainedNativeCandidates' in standing.subject and not args.result_readback:
+            # Retained candidate verification is not an FR execution receipt.
+            from tools.scoring.annual_reassessment import require_financial_execution
+            require_financial_execution(dict(ticker=symbol, sector=sector, cutoff=args.cutoff,
+                                             universe=universe.pin, mode=args.mode, methodology=METHOD),
+                                        standing.subject.get('financialReporting'))
         if args.authorization and not args.analyst:
             from tools.scoring import vn30_research_worker as worker
             from tools.scoring import vn30_campaign_review as campaign

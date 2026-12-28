@@ -349,6 +349,84 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
             methodology_version=research.METHOD, authorization=authority.get("grant", {}).get("sha256"),
             store=work_store, analyst=None, reviewer=None, result_readback=readback)
 
+    def prepare_dated_research(authority, receipt, scope):
+        """Only an existing standing evaluation grant can run its bound workpaper here."""
+        from runtime import run_financial_research
+        from tools.scoring.annual_reassessment import financial_reporting_plan
+        record = research.document(receipt)
+        if record.get("contract") != "vn30-fr-native-execution-v1" or record.get("identity") != scope:
+            raise ValueError("FR_EXECUTION_RECEIPT_SCOPE")
+        index = research.document(record["index"])
+        raw = dict(ticker=symbol, referenceDate=cutoff, sector=sector,
+                   purpose="RETROSPECTIVE_RESEARCH", skill="equity-s1-s5-assessment")
+        plan = financial_reporting_plan(raw, index)
+        if plan["blocker"]:
+            return blocked(Blocker.IMPLEMENTATION, plan["blocker"])
+        bundle_pin = record.get("nativeBundle") or record.get("trace", {}).get("nativeBundle")
+        if not bundle_pin:
+            return blocked(Blocker.IMPLEMENTATION, "FR_NATIVE_BUNDLE_REQUIRED", baseline=plan["baseline"])
+        bundle = research.document(bundle_pin)
+        runner = standing_runner(authority)
+        if not bundle.get("analyst") or bundle.get("analyst") != runner.subject["analyst"] or "inputs" not in bundle:
+            return blocked(Blocker.IMPLEMENTATION, "FR_DATED_NATIVE_INPUT_UNBOUND",
+                           baseline=plan["baseline"], checkpoints=plan["checkpoints"])
+        if record.get("trace", {}).get("nativeBundle", bundle_pin) != bundle_pin:
+            raise ValueError("FR_BUNDLE_CONFLICT")
+        options = research_options(authority)
+        context = prepare(raw, universe)
+        registered = runner.worker_identity(worker.resolve_worker(options.mode, sector))
+        with runner.operator.lock():
+            _, grant = runner.authorize(options, context, registered, universe)
+            if grant.get("financialReporting") != receipt or grant["identity"] != scope:
+                raise ValueError("FR_STANDING_BINDING_CHANGED")
+            runner.recheck()
+            result = run_financial_research(raw, universe, options.store, index, native_bundle=bundle_pin,
+                                            recheck=runner.recheck)
+            runner.recheck()
+        if result["status"] != "COMPLETED":
+            return blocked(Blocker.IMPLEMENTATION, "FR_QUEUE_INCOMPLETE", result=result)
+        report = result["evidence"][0]["report"]
+        from tools.scoring.vn30_campaign_review import financial_review_subject
+        reviews = []
+        for step in report["checkpoints"]:
+            if any(row["rubric"] in step["rubrics"] and
+                   ((row.get("current") or {}).get("native") or {}).get("status") == "NATIVE_NUMERIC"
+                   for row in step["rows"]):
+                reviews.append(financial_review_subject(report, bundle, step["date"],
+                               analyst=runner.subject["analyst"], reviewer=runner.subject["reviewer"]))
+        # The subject pins the old receipt. Never silently promote a replacement.
+        return blocked(Blocker.REVIEW, "FR_REVIEWED_SUCCESSOR_RECEIPT_REQUIRED",
+                       store=str(options.store), executionId=result["executionId"], traceHash=digest(report),
+                       baseline=report["baseline"], coverage=report["coverage"],
+                       dependencies=report["executionBlockers"], reviewSubjects=reviews,
+                       effectiveScorecard=report["effectiveScorecard"])
+
+    def financial_execution(deps):
+        from tools.scoring.annual_reassessment import require_financial_execution
+        authority = deps["execution_authority"]
+        if "grant" in authority:
+            subject = research.document(authority["grant"])
+        else:
+            subject = standing_runner(authority).subject
+        scope = {k: identity[k] for k in ("ticker", "cutoff", "sector", "universe")}
+        scope.update(mode=worker.MODES[0], methodology=research.METHOD)
+        receipt = subject.get("financialReporting")
+        try:
+            trace = require_financial_execution(scope, receipt)
+        except (ValueError, KeyError, OSError, TypeError) as error:
+            if ("standingSubject" in authority and receipt and isinstance(error, ValueError)
+                    and str(error).startswith(("FR_EXECUTION_RECEIPT_TRACE_REQUIRED", "FR_EXECUTION_INCOMPLETE:", "FR_REQUIRED_NATIVE_OPERATION_UNVERIFIED"))):
+                try:
+                    return prepare_dated_research(authority, receipt, scope)
+                except (ValueError, KeyError, OSError, TypeError) as failure:
+                    return blocked(Blocker.AUTHORITY if "AUTHORITY" in str(failure) else Blocker.IMPLEMENTATION,
+                                   "FR_PREPARATION_BLOCKED", dependency=str(failure), receipt=receipt)
+            return blocked(Blocker.REVIEW if 'REVIEW' in str(error) else Blocker.IMPLEMENTATION,
+                           "FR_EXECUTION_REQUIRED", dependency=str(error), receipt=receipt)
+        return complete(receipt=receipt, baseline=trace["baseline"], coverage=trace["coverage"],
+                        effectiveScorecard=trace["effectiveScorecard"],
+                        checkpoints=[step["assessmentId"] for step in trace["checkpoints"]])
+
     def dispatch(deps):
         from tools.maintenance.campaign_retention import isolated_store
 
@@ -401,6 +479,25 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
         return complete(lineage=lineage)
 
     from tools.scoring import vn30_goal_sources as sources
+
+    def disclosure_inventory(_):
+        from tools.scoring.annual_reassessment import financial_reporting_plan
+        from tools.maintenance.common import sha256_file
+
+        # These are retained discovery inputs, never authority for a worker.
+        folder = ROOT / "outputs/vn30-rollout/acceptance" / f"{symbol.lower()}-{cutoff}"
+        paths = [folder / f"{symbol}_FR_NATIVE_INDEX.json",
+                 folder / f"{symbol}_FR_NATIVE_VALIDATION" / "DISCLOSURE_INDEX.json"]
+        candidates = []
+        for path in paths:
+            if not path.is_file():
+                continue
+            pin = dict(path=str(path.relative_to(ROOT)), sha256=sha256_file(path))
+            plan = financial_reporting_plan(dict(ticker=symbol, sector=sector, referenceDate=cutoff),
+                                            research.document(pin))
+            candidates.append(dict(index=pin, plan=plan))
+        return complete(candidates=candidates, authorityGranted=False,
+                        statusDetail="RETAINED_INDEX_ONLY" if candidates else "FR_BOUND_DISCLOSURE_INDEX_REQUIRED")
 
     def acquire_candidate(_):
         from tools.scoring.vn30_issuer_preparation import issuer_inventory
@@ -492,7 +589,12 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
         "cleanup": Operation(("database_integrity",)),
     })
     if not mbb:
+        # Historical MBB replay is terminally held by its existing review gate.
+        graph["financial_execution"] = Operation(("execution_authority",), financial_execution, True)
+        assess = graph["assess"]
+        graph["assess"] = Operation((*assess.dependencies, "financial_execution"), assess.run, True)
         graph.update({
+            "disclosure_inventory": Operation(("security_sector",), disclosure_inventory, True),
             "reconcile": Operation(("inventory", "source_inventory"), lambda deps: complete(
                 inventoryHash=digest(deps["inventory"]), mapping=sources.reconcile(
                     identity, deps["inventory"]["inventory"], deps["source_inventory"]["sources"])), True),
@@ -521,7 +623,7 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
     if not mbb and args.target_stage not in {
             "initialize", "membership", "security_sector", "inventory", "delegation",
             "reconcile", "market", "corporate_actions", "acquire"}:
-        independent = ("acquire",)
+        independent = ("disclosure_inventory", "acquire")
     report = drive(Rollout(store, universe), identity, graph, args.target_stage, independent=independent)
     operations = report["operations"]
     if "requirements" in operations:

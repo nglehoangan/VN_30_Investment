@@ -54,7 +54,7 @@ class ReleaseTests(unittest.TestCase):
                 path.write_text(json.dumps(record))
                 result = self.goal(base)
                 self.assertIn("normalize", result["completedStages"], str(result["blockers"])[:400])
-                self.assertEqual(result["waiting"]["assess"], ["execution_authority"])
+                self.assertEqual(result["waiting"]["assess"], ["execution_authority", "financial_execution"])
                 self.assertEqual(before, catalog.read_bytes())
                 path.write_text(json.dumps({**record, "reviewerSignature": record["ownerSignature"]}))
                 with self.assertRaises(ValueError):

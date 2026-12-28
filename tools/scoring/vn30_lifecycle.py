@@ -164,7 +164,10 @@ def codex_handoff(result, store, symbol):
             "submitFlag": "--reviewer" if reviewing else "--analyst",
             "independentReviewClaimed": False, "nativeDraftRows": native_drafts,
             "nativeJudgmentHeader": native_header,
-            "completionInstructions": "Check every eligible native, alternate and historical route against "
+            "completionInstructions": "Run FR01–FR12 automatically. Reuse the accepted baseline or assess missing "
+            "rows at disclosure, process changes chronologically, prefer current numbers including zero, "
+            "and document inheritance or its exact blocker for each unresolved row. "
+            "Check every eligible native, alternate and historical route against "
             "the pinned dispatch. Record results, evidence, unused-route reasons and residual dependencies. "
             "Missing execution, simulated packets and readiness never establish economic N/R."}
 

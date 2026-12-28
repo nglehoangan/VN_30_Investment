@@ -10,7 +10,8 @@ from tempfile import gettempdir
 from control import ROOT, SKILLS, PURPOSES, Universe, Rollout, Worker, prepare, read, digest, pinned, ticker
 from membership_lifecycle import resolve_universe
 from tools.scoring.annual_reassessment import (
-    FINANCIAL_REPORTING_POLICY, execute_financial_reporting, financial_reporting_plan,
+    FINANCIAL_REPORTING_POLICY, execute_financial_reporting, financial_reporting_plan, financial_blockers,
+    replay_financial_decisions,
 )
 
 
@@ -122,7 +123,7 @@ def prepare_research(raw, universe, financial_index=None):
 
 
 def run_financial_research(raw, universe, store, index=None, *, prior=None, assess=None, verified=None, applicable=None,
-                           native_bundle=None, reconciled_state=None, adapter_revision=None):
+                           native_bundle=None, reconciled_state=None, adapter_revision=None, recheck=None):
     """Run FR checkpoints through the sequential queue and existing trusted adapters.
 
     The host authenticates every adapter and the indexed evidence before invoking
@@ -159,9 +160,24 @@ def run_financial_research(raw, universe, store, index=None, *, prior=None, asse
     rollout = Rollout(store, universe)
     if adapter_revision is not None:
         bound['parameters']['financialAdapterRevision'] = adapter_revision
+    # Completed queue results are cached before the worker runs. Bind the FR
+    # implementation and predecessor registry here as well as on interruption.
+    from tools.maintenance.common import sha256_file
+    inputs = [ROOT / 'tools/scoring/annual_reassessment.py']
+    if native_bundle:
+        from tools.scoring.vn30_research_worker import WR01
+        inputs.extend([WR01 / 'RESEARCH_EXECUTION_AUTHORIZATIONS.json',
+                       ROOT / 'tools/scoring/vn30_wr01_native.py', ROOT / 'tools/scoring/vn30_wr01_native.mjs'])
+    revision = digest([sha256_file(path) for path in inputs])
+    if bound['parameters'].get('financialExecutionRevision', revision) != revision:
+        raise ValueError('FR_RESUME_EXECUTION_REVISION_CHANGED')
+    bound['parameters']['financialExecutionRevision'] = revision
     queue = rollout.plan([bound])
+    executed = False
 
     def execute(context, checkpoint):
+        nonlocal executed
+        executed = True
         if adapter is not None:
             adapter.lease = rollout.lock_fd
         # Replay policy decisions against current reviews. Only the expensive assessment
@@ -191,6 +207,8 @@ def run_financial_research(raw, universe, store, index=None, *, prior=None, asse
                 checkpoint(step, dict(binding=binding, assessments=completed, event=data))
 
         def assess_once(rubric, entry, assessment_id, previous, history):
+            if recheck:
+                recheck()
             key = digest([assessment_id, rubric])
             packet = digest([binding, rubric, entry, previous, history])
             if key in saved:
@@ -222,13 +240,26 @@ def run_financial_research(raw, universe, store, index=None, *, prior=None, asse
         if adapter is not None:
             report['nativeBundle'] = native_bundle
             report['historicalReviewBlockers'] = adapter.history_errors
+        # COMPLETED refers to the queue operation only. The admission gate
+        # independently verifies the pinned trace, never this summary.
+        report['executionBlockers'] = financial_blockers(report)
+        report['researchClosureAuthorized'] = False
         return {**response, 'status': 'COMPLETED',
                 'evidence': [{'subjectTicker': raw['ticker'], 'kind': 'FR_RESEARCH_TRACE', 'report': report}]}
 
     # Assessments are artifacts supplied by the host. The queue preserves
     # completed requests by operation key. Interrupted external effects must
     # be reconciled by the host before a retry.
-    return rollout.run_next(queue, Worker(raw['skill'], execute, reconciled_state=reconciled_state), retry_ticker=raw['ticker'])
+    result = rollout.run_next(queue, Worker(raw['skill'], execute, reconciled_state=reconciled_state),
+                              retry_ticker=raw['ticker'])
+    if result and result['status'] == 'COMPLETED' and not executed:
+        if recheck:
+            recheck()
+        report = result['evidence'][0]['report']
+        with rollout.lock(queue):
+            replay_financial_decisions(prepare(bound, universe)['request'], plan, report,
+                                       prior=prior, verified=verified, applicable=applicable, adapter=adapter)
+    return result
 
 
 RETAINED_BINDINGS = 'docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_RETAINED_EXECUTION_BINDINGS.json'

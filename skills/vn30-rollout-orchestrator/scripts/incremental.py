@@ -97,12 +97,15 @@ def clean_snapshot(snapshot, subject, previous):
             and snapshot['sector'] == subject['sector'], 'SNAPSHOT_SCOPE')
     require(snapshot['complete'] is True, 'FR_INVENTORY_INCOMPLETE')
     plan = financial_reporting_plan(subject, snapshot['disclosures'])
-    require(not plan['blocker'], 'FR_NO_ELIGIBLE_REPORT')
+    require(not plan['blocker'], plan['blocker'])
+    anchor_date = plan['checkpoints'][0]['date']
+    if previous and previous['baseline'] != plan['baseline']:
+        require(snapshot['cutoff'] == anchor_date and previous['cutoff'] < anchor_date,
+                'FR_BASELINE_SNAPSHOT_REQUIRED')
     # One snapshot per economic checkpoint. Do not jump over a disclosure.
-    start = previous['cutoff'] if previous else plan['baseline']['publishedOn']
+    start = previous['cutoff'] if previous else anchor_date
     require(previous is not None or snapshot['cutoff'] == start, 'FR_BASELINE_SNAPSHOT_REQUIRED')
-    require(not any(start < e['publishedOn'] < snapshot['cutoff']
-                    for e in snapshot['disclosures']['events'] if e['qualified'] is True and e['publishedOn']),
+    require(not any(start < step['date'] < snapshot['cutoff'] for step in plan['checkpoints']),
             'FR_INTERMEDIATE_SNAPSHOT_REQUIRED')
     return plan
 
@@ -215,7 +218,16 @@ class IncrementalRunner:
         require(response['evidence'][0]['successorHash'] == key[4:], 'RECEIPT_HASH')
         require(card['executionId'] == job['executionId'] and card['newDataSnapshotId'] == snapshot_id
                 and self.get(snapshot_id) == snapshot, 'CACHED_LINEAGE')
+        # Recheck historical decisions even on a completed queue hit. An
+        # unchanged current N/R does not imply unchanged carry eligibility.
         if not self.metrics['checkpoints']:
+            for rubric, status in card['historicalChecks'].items():
+                if status in ('CURRENT_NUMERIC_PRECEDENCE', 'INELIGIBLE_INPUTS'):
+                    continue
+                inherited, checks = {}, {}
+                self.history(rubric, old, subject, set(card['changedKeys']), inherited, checks)
+                require(checks[rubric] == status and inherited.get(rubric) == card['historicalCandidates'].get(rubric),
+                        'CACHED_HISTORICAL_APPLICABILITY_CHANGED')
             for rubric, result in card['results'].items():
                 require(self.applicable(rubric, deepcopy(result), deepcopy(subject), 'READBACK') is True,
                         'CACHED_RESULT_NOT_QUALIFIED')
@@ -250,8 +262,8 @@ class IncrementalRunner:
         changes.update(invalid)
         if old and old['implementation'] != self.implementation(params):
             changes.add('methodology')
-        events = {e['id']: e for e in snapshot['disclosures']['events']
-                  if e['qualified'] is True and e['publishedOn'] and e['publishedOn'] <= cutoff}
+        excluded = {e['id'] for e in plan['excluded']}
+        events = {e['id']: e for e in snapshot['disclosures']['events'] if e['id'] not in excluded}
         prior_events = old['events'] if old else {}
         for name in events.keys() | prior_events.keys():
             if events.get(name) != prior_events.get(name):
@@ -261,6 +273,7 @@ class IncrementalRunner:
                                 'UNKNOWN_DEPENDENCY')
                         changes.update(event['dependencies'])
         base = plan['baseline']
+        annual_reset = old is not None and old['baseline'] != base
         resume = context['resume']
         if resume and resume['step'] == 'SUCCESSOR_VERIFIED':
             card = self.get(resume['payload']['card'])
@@ -287,7 +300,7 @@ class IncrementalRunner:
                 'support': {k: hashes.get(k) for k in rule['supporting']}}, None)
             bases[rubric] = basis
             valid = eligible.get(rubric, False)
-            if valid and not missing and not changed and old['bases'][rubric] == basis:
+            if valid and not annual_reset and not missing and not changed and old['bases'][rubric] == basis:
                 check_result(prior, definitions[rubric], cutoff)
                 results[rubric] = prior
                 origins[rubric] = old['origins'][rubric]
@@ -333,7 +346,7 @@ class IncrementalRunner:
                 results[rubric] = result
                 origins[rubric] = dict(cutoff=cutoff, executionId=context['executionId'], resultId=saved[rubric])
                 states[rubric] = 'REASSESSED_CHANGED' if prior else 'NEW'
-            if (error or result['points'] is None) and old:
+            if error or result['points'] is None:
                 self.history(rubric, old, subject, changes, inherited, history_checks)
         require(set(states) == definitions.keys() and not set(affected) & set(reused), 'INCOMPLETE_SUCCESSOR')
 
@@ -342,9 +355,24 @@ class IncrementalRunner:
             return dict(weight=sum(definitions[k]['max'] for k in rated), count=len(rated),
                         points=sum(rows[k]['points'] for k in rated))
 
-        before, after = coverage(prior_results), coverage(results)
-        common = {k for k in results.keys() & prior_results.keys()
-                  if None not in (results[k]['points'], prior_results[k]['points'])}
+        # Preserve the direct row (or the reason it could not run). Only
+        # affirmative historical review supplies an inherited effective value.
+        effective = {k: v for k, v in results.items() if v['points'] is not None}
+        for rubric in effective:
+            history_checks[rubric] = 'CURRENT_NUMERIC_PRECEDENCE'
+        for rubric, proof in inherited.items():
+            original = self.prior(proof['scorecardId'], subject)['results'][rubric]
+            check_result(original, definitions[rubric], cutoff)
+            require(digest(original) == proof['resultHash'], 'HISTORICAL_SOURCE_CHANGED')
+            effective[rubric] = original
+        require(set(history_checks) == definitions.keys(), 'FR_HISTORICAL_OUTCOME_REQUIRED')
+        for rubric, outcome in history_checks.items():
+            if outcome in ('REVIEW_REQUIRED', 'RECALCULATION_REQUIRED'):
+                blockers.setdefault(rubric, []).append(outcome)
+        prior_effective = old.get('effectiveResults', prior_results) if old else {}
+        before, after = coverage(prior_effective), coverage(effective)
+        common = {k for k in effective.keys() & prior_effective.keys()
+                  if prior_effective[k]['points'] is not None}
         return dict(contract=CONTRACT, executionId=context['executionId'], ticker=subject['ticker'],
                     securityId=subject['securityId'], sector=subject['sector'], universe=subject['universe'],
                     cutoff=cutoff, priorScorecardId=params['prior'],
@@ -354,9 +382,12 @@ class IncrementalRunner:
                     reassessedRubrics=reassessed, carriedForwardResults={k:digest(results[k]) for k in reused},
                     newResults={k:digest(results[k]) for k in reassessed if k in results},
                     reuseReasons=reasons, states=states, results=results, historicalCandidates=inherited,
+                    effectiveResults=effective,
+                    effectiveBasis={k: ('INHERITED' if k in inherited else 'DIRECT' if k in effective
+                                        else 'OPEN' if k in blockers else 'N/R') for k in definitions},
                     coverageChanges=dict(before=before, after=after, weightDelta=after['weight']-before['weight']),
-                    scoreDelta=sum(results[k]['points']-prior_results[k]['points'] for k in common) if old else None,
-                    confidenceDelta={k:results[k]['confidence']-prior_results[k]['confidence'] for k in sorted(common)},
+                    scoreDelta=sum(effective[k]['points']-prior_effective[k]['points'] for k in common) if old else None,
+                    confidenceDelta={k:effective[k]['confidence']-prior_effective[k]['confidence'] for k in sorted(common)},
                     blockers=blockers, nextAction='RESOLVE_BLOCKERS' if blockers else 'INDEPENDENT_REVIEW',
                     downstreamReview='portfolio' in changes, authority='RESEARCH_ONLY', fingerprints=hashes,
                     bases=bases, events=events, baseline=base, historicalChecks=history_checks, origins=origins,
@@ -365,6 +396,7 @@ class IncrementalRunner:
     def history(self, rubric, history, subject, changes, inherited, checks):
         # Historical review is separate from current points. Never reinstate an invalidated route.
         checks[rubric] = 'NO_ELIGIBLE_PREDECESSOR'
+        changes = set(changes)
         while history:
             if history['states'][rubric] == 'INVALIDATED':
                 checks[rubric] = 'INVALIDATED_PREDECESSOR'
@@ -375,24 +407,31 @@ class IncrementalRunner:
                     checks[rubric] = 'EXPIRED'
                     return
                 review = self.applicable(rubric, deepcopy(candidate), deepcopy(subject), 'HISTORICAL')
-                if GLOBAL & changes or (rubric in MARKET_SENSITIVE and {'price','shares'} & changes):
+                if GLOBAL & changes or (rubric in MARKET_SENSITIVE and {'price','shares','corporate_actions'} & changes):
                     checks[rubric] = 'RECALCULATION_REQUIRED'
                     return
                 if review is True:
                     inherited[rubric] = dict(scorecardId='art-' + digest(history), resultHash=digest(candidate),
                                              origin=history['origins'][rubric])
-                    checks[rubric] = 'REVIEWED_CANDIDATE_ONLY'
+                    checks[rubric] = 'APPLICABLE'
+                    return
+                if review in ('CONTRADICTED', 'MATERIAL_INVALIDATION'):
+                    checks[rubric] = review
                     return
                 if review != 'INCOMPATIBLE':
                     checks[rubric] = 'REVIEW_REQUIRED'
                     return
+            if history.get('historicalChecks', {}).get(rubric) in ('CONTRADICTED', 'MATERIAL_INVALIDATION'):
+                checks[rubric] = 'INVALIDATED_PREDECESSOR'
+                return
+            changes.update(history['changedKeys'])
             older = history['priorScorecardId']
             history = self.prior(older, subject) if older else None
 
     def timeline(self, snapshots, *, prior=None):
         # The host provides snapshots frozen at actual disclosure dates, never reconstructed from T2.
         chain = []
-        for snapshot in snapshots:
+        for snapshot in sorted(snapshots, key=lambda row: day(row['cutoff'])):
             card, metrics = self.run(snapshot, prior=prior)
             chain.append((card, metrics))
             prior = card['newScorecardId']

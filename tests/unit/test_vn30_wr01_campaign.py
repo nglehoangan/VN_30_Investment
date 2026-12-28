@@ -38,6 +38,8 @@ class CampaignTest(unittest.TestCase):
             raw = dict(ticker='MBB', referenceDate=identity['cutoff'], sector='BANK',
                        skill='equity-s1-s5-assessment', purpose='RETROSPECTIVE_RESEARCH')
             index = dict(ticker='MBB', sector='BANK', cutoff=identity['cutoff'], events=[
+                dict(id='fy', kind='ANNUAL', audited=True, periodEnd='2025-12-31', publishedOn='2026-03-27',
+                     source='fixture', qualified=True, dependencies=['earnings']),
                 dict(id='interim', kind='INTERIM', periodEnd='2026-09-30', publishedOn='2026-10-30',
                      source='fixture', qualified=True, dependencies=['earnings'])])
             index_pin = put('index.json', index)
@@ -59,7 +61,8 @@ class CampaignTest(unittest.TestCase):
                 return real_read(path)
 
             with patch.object(worker, 'read', side_effect=read):
-                self.assertEqual(worker.authorization(args, context, registered), (pin, grant))
+                with self.assertRaisesRegex(ValueError, 'FR_EXECUTION_INCOMPLETE.*FR_DATED_NATIVE_INPUT_UNBOUND'):
+                    worker.authorization(args, context, registered)
                 with self.assertRaisesRegex(ValueError, 'RESEARCH_CAMPAIGN_AUTHORITY_SCOPE'):
                     worker.authorization(args, {'request': context['request'] | {'ticker': 'TCB'}}, registered)
 

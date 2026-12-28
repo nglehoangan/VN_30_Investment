@@ -89,7 +89,7 @@ def build():
         raise ValueError('FR_SCOPE')
     # Bind a portable copy only after reproducing the exact original Windows bytes.
     from hashlib import sha256
-    from tools.scoring.annual_reassessment import require_financial_execution
+    from tools.scoring.annual_reassessment import inspect_financial_execution
     def checked(item):
         raw = (ROOT / item['path']).read_bytes()
         if sha256(raw).hexdigest() != item['sha256']:
@@ -103,7 +103,7 @@ def build():
     bundle = save('VCB_FR_BUNDLE.json', checked(receipt['nativeBundle']))
     receipt['nativeBundle'] = receipt['trace']['nativeBundle'] = bundle
     receipt_pin = save('VCB_FR_PORTABLE.json',receipt)
-    require_financial_execution(identity,receipt_pin)
+    inspect_financial_execution(identity,receipt_pin)
     candidate = dict(original,freeze=fp,financialReporting=receipt_pin)
     return save('wr01-VCB-2026-11-30.subject.json', candidate)
 

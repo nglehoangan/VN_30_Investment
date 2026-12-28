@@ -309,7 +309,7 @@ def review(operations):
     sources = {key: dict(result=row['status'], receipt=digest(row), dependency=row.get('code'))
                for key, row in operations.items() if key in (
                    'inventory', 'reconcile', 'capital_inputs', 'financial_candidates', 'market', 'corporate_actions', 'share_review')}
-    reason = next((operations[key]['code'] for key in ('execution_authority', 'assess', 'effective_scores', 'normalize')
+    reason = next((operations[key]['code'] for key in ('execution_authority', 'financial_execution', 'assess', 'effective_scores', 'normalize')
                    if operations.get(key, {}).get('status') == 'BLOCKED'), None)
     rows = {}
     for key, spec in operations['requirements'].get('rubrics', {}).items():
