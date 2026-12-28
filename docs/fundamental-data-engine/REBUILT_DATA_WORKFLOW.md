@@ -23,30 +23,7 @@ The owner explicitly requested deleting all of `data/` except `vn30.sqlite`, the
 | `data/combine/review/<TICKER>.json` | Unresolved selections and user-authorized duplicate-fallback exclusions |
 | `data/combine/verification.json` | Corpus, lexical lineage, API lineage, database and source-priority verification |
 
-## Commands
-
-Use the project's supported Node version. Python PDF extraction requires PyMuPDF; scanned pages require the local Apple Vision reader built from `scripts/lib/vision-ocr.m`. OCR must run with access to the macOS Vision service.
-
-For large corpora, build `scripts/lib/vision-ocr-stream.m` with `clang -fobjc-arc -framework Foundation -framework Vision ... -o /path/to/vn30-vision-stream`, then pass `--vision /path/to/vn30-vision-stream --vision-stream` to the extractor. Each worker reuses its recognition request between pages; algorithm settings remain accurate recognition, no language correction, en-US. New readers record the persistent engine and executable hash; completed readers are not overwritten. The sample performance/equality check is recorded in `rebuild-2026-10-19/ocr-performance-check.json`.
-
-```sh
-# DESTRUCTIVE: only run --reset when a fresh reset is intended and authorized.
-python3 scripts/rebuild-vn30-downloads.py --reset
-node scripts/rebuild-vn30-api.mjs --repair-historical-schema
-
-export VN30_PDF_SOURCE_ROOT=data/manual-download
-export VN30_PDF_EXTRACT_ROOT=data/manual-extracted-pdf
-export VN30_PDF_IDENTITY_INPUT=docs/fundamental-data-engine/rebuild-2026-10-19/pdf-identity-input.json
-python3 scripts/extract-manual-display.py --vision /path/to/vn30-vision-ocr --workers 6
-python3 scripts/map-manual-display.py
-python3 scripts/verify-manual-display.py
-python3 scripts/build-rebuilt-pdf-notes.py
-python3 scripts/link-pdf-sources.py
-python3 scripts/combine-vn30-rebuilt.py
-python3 scripts/verify-vn30-rebuilt.py
-```
-
-Omit `--reset` to resume fresh downloads. Extraction caches are bound to PDF and reader hashes. Rerun the extractor after adding any PDFs; the final inventory must include every physical PDF. Separate URLs/revisions remain separate files; exact PDF duplicates share raw readers but keep all physical paths. A successful acquisition inventory means every saved link was attempted, not that every link returned a PDF.
+Use the [single-issuer evidence stage](../../skills/vn30-rollout-orchestrator/SKILL.md#capital-allocation-evidence--research-only) for retained route reconciliation and exact missing bytes. Its checks do not certify publication, complete discovery or admission. Historical Python rebuild, direct OCR and coverage commands are unavailable. Preserve existing variants and review the source page before using any OCR cell.
 
 CafeF captures cover four report endpoints in annual and quarterly modes, page 1 with page size 20. Eight additional annual requests with page size 4 recover FY2022–FY2025 for CTG and VCB because their longer historical payloads contain incompatible old records. The invalid longer captures remain immutable and recorded as schema failures. Rebuilding display JSON retains all captures rather than selecting the latest. Provider records outside valid period/schema boundaries stay visible through the raw request manifest.
 

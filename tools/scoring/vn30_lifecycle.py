@@ -163,7 +163,10 @@ def codex_handoff(result, store, symbol):
             "dispatch": dispatch, "evidence": freeze, "submissionHeader": submission,
             "submitFlag": "--reviewer" if reviewing else "--analyst",
             "independentReviewClaimed": False, "nativeDraftRows": native_drafts,
-            "nativeJudgmentHeader": native_header}
+            "nativeJudgmentHeader": native_header,
+            "completionInstructions": "Check every eligible native, alternate and historical route against "
+            "the pinned dispatch. Record results, evidence, unused-route reasons and residual dependencies. "
+            "Missing execution, simulated packets and readiness never establish economic N/R."}
 
 
 def research_arguments(args, universe, symbol, cutoff):
@@ -383,6 +386,7 @@ def main(argv=None):
     parser.add_argument("--universe-version", default="effective")
     parser.add_argument("--mode", required=True, choices=("replay", "status", "goal", "new", "resume",
                                                           "incremental", "publication-resume", "maintenance"))
+    parser.add_argument("--acquisition-start", help="Collect missing public research candidates from this ISO date through cutoff")
     parser.add_argument("--target-stage", choices=STAGES, default="report")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--safe-retry", action="store_true")
@@ -415,6 +419,8 @@ def main(argv=None):
     parser.add_argument("--personal-owner-caller-subject", type=Path)
     parser.add_argument("--personal-owner-caller-approval")
     args = parser.parse_args(argv)
+    if args.acquisition_start is not None and args.mode != "goal":
+        parser.error("--acquisition-start requires goal mode")
     auto = args.delegation == "auto"
     if args.delegation not in (None, "auto", "none"):
         args.delegation_id = args.delegation

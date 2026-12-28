@@ -65,7 +65,7 @@ def migrate_legacy_goal_receipts(home):
         if len(legacy.stem) == 129:
             if legacy.stem != f"{digest(inputs)}-{digest(result)}":
                 raise ValueError("GOAL_LEGACY_RECEIPT_INTEGRITY")
-            short_name = f"r-{short_digest(result)}.json"
+            short_name = f"r-{short_digest([inputs, result])}.json"
         else:
             short_name = f"{short_digest(inputs)}.json"
         target = home / short_name
@@ -103,7 +103,7 @@ def migrate_legacy_goal_folder(store, identity):
     legacy.rmdir()
 
 
-def drive(rollout, identity, graph, target):
+def drive(rollout, identity, graph, target, *, independent=()):
     """Reconcile a target's ancestor graph under one lease. Callbacks are trusted code."""
     ordered, visiting = {}, set()
 
@@ -118,6 +118,8 @@ def drive(rollout, identity, graph, target):
         visiting.remove(name)
         ordered[name] = graph[name]
 
+    for stage in independent:
+        visit(stage)
     visit(target)
     results, waiting = {}, {}
     reused = 0
@@ -156,7 +158,7 @@ def drive(rollout, identity, graph, target):
                 if not operation.refresh:
                     atomic(journal, {"inputs": inputs, "result": result, "resultHash": digest(result)}, True)
                 else:
-                    snapshot = home / f"r-{short_digest(result)[:16]}.json"
+                    snapshot = home / f"r-{short_digest([inputs, result])}.json"
                     if snapshot.is_symlink():
                         raise ValueError("GOAL_RECEIPT_PATH_ALIAS")
                     atomic(snapshot, {"inputs": inputs, "result": result, "resultHash": digest(result)}, True)
@@ -398,12 +400,30 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
             raise ValueError("GOAL_RESEARCH_ACCEPTANCE_EXECUTION_CHANGED")
         return complete(lineage=lineage)
 
+    from tools.scoring import vn30_goal_sources as sources
+
     def acquire_candidate(_):
-        if sector != "BANK":
-            return blocked(Blocker.IMPLEMENTATION, "GOAL_ISSUER_INVENTORY_ADAPTER_UNREGISTERED")
         from tools.scoring.vn30_issuer_preparation import issuer_inventory
 
         return complete(inventory=issuer_inventory(symbol))
+
+    def resolve_sources(deps, routes):
+        results = sources.collect(identity, universe, store, deps["source_inventory"]["sources"],
+                                  args.acquisition_start, routes)
+        if any(row["result"] in ("SOURCE_UNRESOLVED", "PUBLIC_COLLECTION_WINDOW_NOT_SUPPLIED")
+               for row in results.values()):
+            failed = any(row["result"] == "SOURCE_UNRESOLVED" for row in results.values())
+            return blocked(Blocker.IMPLEMENTATION if failed else Blocker.AUTOMATIC,
+                           "SOURCE_COLLECTION_INCOMPLETE", attempts=results)
+        return complete(attempts=results, qualification="CANDIDATE_ONLY")
+
+    def financial_candidates(_):
+        report = sources.financial(identity, universe, store)
+        if any(a["result"] == "UNRESOLVED" for a in report["attempts"]):
+            return blocked(Blocker.IMPLEMENTATION, "PROVIDER_NORMALIZATION_INCOMPLETE", **report)
+        if not report["facts"]:
+            return blocked(Blocker.IMPLEMENTATION, "NO_NORMALIZED_PROVIDER_CANDIDATES", **report)
+        return complete(**report)
 
     scoped_release = release_pins.applies(identity)
 
@@ -413,6 +433,8 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
         context = prepare({"ticker": symbol, "referenceDate": cutoff, "sector": sector,
                            "purpose": "RETROSPECTIVE_RESEARCH",
                            "skill": "equity-s1-s5-assessment"}, universe)
+        if sector != "BANK":
+            return blocked(Blocker.IMPLEMENTATION, "GOAL_SECTOR_NORMALIZATION_ADAPTER_UNREGISTERED")
         bank = prepare_bank(context, research.document(SG01_CONTRACT),
                             inventory=deps["inventory"]["inventory"],
                             preflight_identity=identity if scoped_release else None)
@@ -469,4 +491,39 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
         "evidence_improvement": Operation(("normalize",)),
         "cleanup": Operation(("database_integrity",)),
     })
-    return drive(Rollout(store, universe), identity, graph, args.target_stage)
+    if not mbb:
+        graph.update({
+            "reconcile": Operation(("inventory", "source_inventory"), lambda deps: complete(
+                inventoryHash=digest(deps["inventory"]), mapping=sources.reconcile(
+                    identity, deps["inventory"]["inventory"], deps["source_inventory"]["sources"])), True),
+            "share_review": Operation(("security_sector",),
+                                      lambda _: complete(review=sources.share_review(identity, universe)), True),
+            "evidence_improvement": Operation(("acquire", "normalize"), lambda deps: blocked(
+                Blocker.REVIEW, "REVIEWED_MAPPING_AND_FREEZE_REQUIRED",
+                requirements=deps["normalize"]["preparation"]["mappingReview"],
+                sourceReceipt=digest(deps["acquire"])), True),
+            "financial_candidates": Operation(("security_sector",), financial_candidates, True),
+            "source_inventory": Operation(("security_sector",),
+                                          lambda _: complete(sources=sources.retained(identity)), True),
+            "requirements": Operation(("security_sector",),
+                                      lambda _: complete(rubrics=sources.requirements(sector)), True),
+            "market": Operation(("source_inventory",), lambda deps: resolve_sources(deps, ("price",)), True),
+            "corporate_actions": Operation(("source_inventory",),
+                                           lambda deps: resolve_sources(deps, ("dividend", "treasury")), True),
+            "capital_inputs": Operation(("security_sector",), lambda _: complete(
+                **sources.capital_evidence(identity, universe, store, args.acquisition_start)), True),
+            "acquire": Operation(("capital_inputs", "reconcile", "requirements", "financial_candidates", "market", "corporate_actions", "share_review"),
+                                 lambda deps: complete(scope="SOURCE_CANDIDATES_ONLY",
+                                                       receipts={k: digest(v) for k, v in deps.items()}), True),
+        })
+    # Collection cannot amend a frozen grant. Continue independently of authority.
+    independent = ()
+    if not mbb and args.target_stage not in {
+            "initialize", "membership", "security_sector", "inventory", "delegation",
+            "reconcile", "market", "corporate_actions", "acquire"}:
+        independent = ("acquire",)
+    report = drive(Rollout(store, universe), identity, graph, args.target_stage, independent=independent)
+    operations = report["operations"]
+    if "requirements" in operations:
+        report["capabilityReview"] = sources.review(operations)
+    return report

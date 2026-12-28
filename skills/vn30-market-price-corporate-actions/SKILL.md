@@ -68,3 +68,9 @@ For IC-POS, RG-RISK and CA-DIST, apply the [BANK evidence checklist](../../docs/
 ## Public Information Financial Analyst Standard
 
 Apply [PA01–PA05](../../docs/03%20SCORING/PUBLIC_INFORMATION_FINANCIAL_ANALYST_STANDARD_v1.0.json) inside the exact isolated research scope. Use latest eligible public statements and subsequent-event review. For treasury, use the separate documented treasury transfer category with disclosure and cancellation cross-checks. Evaluate whether a remaining gap can reverse the economic band. Keep observable emerging risk separate from actual loss. Preserve detailed, existing Method A and reasoned route priority, confidence, eligible zero and versioned historical carry. Keep formal and publication authority separate.
+
+## Capital allocation evidence · research only
+
+Use the shared capital_inputs.py stage in skills/vn30-rollout-orchestrator/scripts once per eligible rollout. Reuse its RESULT.json. Do not re-fetch during individual rubric review.
+
+Read each capability receipt even when the inventory completes. Keep conflicting revisions, unknown units, incomplete calendars, category-only treasury results and listing versus outstanding differences visible. Retained OCR and sensitivity replay cannot qualify an economic band or admission. Verify original pages and hashes.

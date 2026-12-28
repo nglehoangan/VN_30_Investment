@@ -45,6 +45,17 @@ def proposal_inventory(store, pin, grant, matrix):
             require(item['file'] == 'evidence-' + item['sha256'] and
                     sha256_file(regular(store / item['file'])) == item['sha256'],
                     'CAMPAIGN_EVIDENCE_SNAPSHOT_MISMATCH')
+        if receipt.get('status') == 'NATIVE_UNQUALIFIED':
+            item = proposal['retained'].get('analystInput')
+            require(item and item['sha256'] == receipt.get('source', {}).get('sha256'),
+                    'CAMPAIGN_UNQUALIFIED_INPUT_BINDING')
+            packet = read(store / item['file'])
+            require(packet.get('contract') == 'vn30-wr01-native-input-v1' and
+                    packet.get('identity') == grant['identity'] and packet.get('author') == grant['analyst'] and
+                    packet.get('rubric') == rubric and isinstance(packet.get('assessment'), dict) and
+                    packet['assessment'] and not any(packet['assessment'].get(flag) for flag in
+                                                     ('synthetic', 'simulated', 'fixture', 'readinessOnly')),
+                    'CAMPAIGN_UNQUALIFIED_INPUT_SCOPE')
         proposals[digest(proposal)] = proposal
     return proposals
 
@@ -93,18 +104,44 @@ def validate_economic_nr(row, proposal):
     output = proposal['receipt']['output']
     grounds = row['economicNR']
     routes = output.get('routes')
-    require(output['rubricId'] == proposal['rubric'] and output['points'] is None and
-            proposal['receipt']['outputHash'] == digest(output) and isinstance(routes, dict) and routes and
+    # Native growth/industry selectors explicitly emit a null proxy outside
+    # their two scoped rubrics. No other null route demonstrates exhaustion.
+    rubric = proposal['rubric']
+    if isinstance(routes, dict):
+        routes = dict(routes)
+        for prefix, proxy, applicable in (('GQ-', 'PX02', 'GQ-INC'), ('IC-', 'PX03', 'IC-POS')):
+            if rubric.startswith(prefix) and rubric != applicable and routes.get(proxy) is None:
+                routes.pop(proxy, None)
+    required = {'B', 'A'} if rubric.startswith(('GQ-', 'IC-', 'RG-')) or rubric in ('FH-LIQ', 'FH-STRESS') else set()
+    if rubric in ('GQ-INC', 'IC-POS'):
+        required.add('PX02' if rubric == 'GQ-INC' else 'PX03')
+    receipt = proposal['receipt']
+    evidence = proposal['evidence']
+    retained = proposal.get('retained', {})
+    require(not any(output.get(flag) or (output.get('routeQualification') or {}).get(flag)
+                    for flag in ('synthetic', 'simulated', 'fixture', 'readinessOnly')) and
+            receipt.get('status') == 'NATIVE_UNQUALIFIED' and
+            all(worker.text(receipt.get(key)) for key in ('inputHash', 'runnerHash', 'entry')) and
+            evidence and set(retained) == set(evidence) | {'analystInput'} and
+            all(source.get('qualification') == 'QUALIFIED_PUBLIC_RESEARCH' and
+                worker.text(source.get('locator')) and worker.text(retained[ref].get('sha256')) and
+                source.get('pin', {}).get('sha256') == retained[ref]['sha256']
+                for ref, source in evidence.items()) and
+            output['rubricId'] == proposal['rubric'] and output['points'] is None and
+            proposal['receipt']['outputHash'] == digest(output) and isinstance(routes, dict) and routes and required <= set(routes) and
             set(grounds) == {'code', 'whyNoBand', 'routes'} and grounds['code'] in ECONOMIC_NR_CODES and
             worker.text(grounds['whyNoBand']) and isinstance(grounds['routes'], dict) and
-            set(grounds['routes']) == {key for key, route in routes.items() if route is not None} and
+            grounds['routes'] and set(grounds['routes']) == set(routes) and
+            all(isinstance(route, dict) for route in routes.values()) and
             bool(row['blockers']) and all(worker.text(message) for message in row['blockers']),
             'CAMPAIGN_GENUINE_NR_ECONOMIC_BASIS')
     for key, reason in grounds['routes'].items():
         route = routes[key]
         gaps = route.get('gaps', [])
-        require(route.get('points') is None and gaps and
+        require(route.get('evaluated', True) is True and 'points' in route and route['points'] is None and isinstance(gaps, list) and gaps and
+                all(worker.text(gap) for gap in gaps) and
                 not any(any(flag in gap.upper() for flag in ('AUTHORITY', 'SIGNATURE', 'UNREGISTERED',
+                            'SIMULATED', 'FIXTURE', 'READINESS', 'EMPTY_PACKET', 'NOT_EXECUTED',
                             'EXECUTION_ERROR', 'SOURCE_INTEGRITY', 'COUNTEREVIDENCE_BLOCKS',
                             'NO_PROFILE_ANALYST_PROPOSAL', 'SCENARIO_CONTRACT', 'REVIEW_BINDING',
                             'PROPOSAL_BINDING', 'ANALYST_REVIEW_INCOMPLETE', 'INVALID_BAND',

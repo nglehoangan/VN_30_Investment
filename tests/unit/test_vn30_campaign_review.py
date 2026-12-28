@@ -100,7 +100,8 @@ class CampaignReviewTests(unittest.TestCase):
     def test_genuine_nr_requires_economic_exhaustion(self):
         rubric = 'GQ-INC'
         output = {'rubricId': rubric, 'points': None,
-                  'routes': {'B': {'points': None, 'gaps': ['NORMALIZED_ALIGNED_INCREMENTAL_CAPITAL_UNAVAILABLE']},
+                  'routes': {'PX02': {'points': None, 'gaps': ['MATERIAL_COMPARABILITY_GAP']},
+                             'B': {'points': None, 'gaps': ['NORMALIZED_ALIGNED_INCREMENTAL_CAPITAL_UNAVAILABLE']},
                              'A': {'points': None, 'gaps': ['DEPLOYMENT_ATTRIBUTION_UNRESOLVED']}}}
         proposal = {'rubric': rubric, 'receipt': {'status': 'NATIVE_UNQUALIFIED', 'output': output,
                     'outputHash': digest_json(output)}, 'evidence': {'fixture': {}}}
@@ -108,7 +109,21 @@ class CampaignReviewTests(unittest.TestCase):
                'whyNoBand': 'Unresolved attribution can change the assessed band',
                'routes': {key: {'statement': 'Economic route exhausted in fixture', 'refs': ['fixture']}
                           for key in output['routes']}}}
+        with self.assertRaisesRegex(ValueError, 'CAMPAIGN_GENUINE_NR_ECONOMIC_BASIS'):
+            campaign.validate_economic_nr(row, proposal)
+        proposal['receipt'].update(inputHash='a'*64, runnerHash='b'*64, entry='scoreGrowth')
+        proposal['evidence']['fixture'] = {'qualification': 'QUALIFIED_PUBLIC_RESEARCH',
+                                         'locator': '/value', 'pin': {'sha256': 'c'*64}}
+        proposal['retained'] = {'fixture': {'sha256': 'c'*64}, 'analystInput': {'sha256': 'd'*64}}
         campaign.validate_economic_nr(row, proposal)
+        for invalid in (None, {}, {'points': None, 'gaps': ['READINESS_ONLY']},
+                        {'points': None, 'evaluated': False, 'gaps': ['COMPARABILITY_GAP']}):
+            from copy import deepcopy
+            bad = deepcopy(proposal)
+            bad['receipt']['output']['routes']['A'] = invalid
+            bad['receipt']['outputHash'] = digest_json(bad['receipt']['output'])
+            with self.assertRaises(ValueError):
+                campaign.validate_economic_nr(row, bad)
         row['economicNR']['routes'].pop('A')
         with self.assertRaisesRegex(ValueError, 'CAMPAIGN_GENUINE_NR_ECONOMIC_BASIS'):
             campaign.validate_economic_nr(row, proposal)

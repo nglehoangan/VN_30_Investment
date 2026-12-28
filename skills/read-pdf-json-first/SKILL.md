@@ -33,9 +33,6 @@ Lệnh này chỉ tạo context, không chạy worker. Dùng ticker/context đã
 - Nếu thiếu JSON phù hợp, tìm PDF có sẵn trong `data/manual-download/<TICKER>/`, inventory `data/manual-download/manifest.json`, hoặc đường dẫn người dùng cung cấp. Có đúng PDF thì trích xuất tại chỗ; không tạo bản tải trùng.
 - Chỉ tải khi thiếu PDF cần thiết. Báo cáo tài chính VN30 chỉ được khám phá/tải qua `finance.vietstock.vn` và `static2.vietstock.vn`; kiểm tra từng redirect trước request kế tiếp. Đọc `docs/fundamental-data-engine/VIETSTOCK_ONLY_SOURCE_POLICY.md` và cấu hình nguồn hiện hành. Không fallback issuer/exchange. File người dùng cung cấp không cần tải.
 - Lưu PDF theo layout hiện tại và cập nhật inventory theo schema hiện hữu: URL/tham số, receipt time, HTTP status, SHA-256, path. Giữ lỗi tải rõ ràng, không coi là dữ liệu 0. Không chạy reset hoặc tải lại toàn corpus/API để đọc một PDF.
-- Ưu tiên PyMuPDF text/geometry; chỉ OCR trang scan hoặc không đọc đủ bằng Apple Vision helper hiện có. Lưu bảng và full-page notes cho phạm vi xử lý; ghi rõ trang/nội dung chưa xử lý.
-- Tham khảo `scripts/lib/manual_display.py` và `scripts/process-b6-supplemental-pdfs.py` cho extraction trực tiếp PDF/page/boxes. Script supplemental có đợt xử lý và đường dẫn cố định: đọc code, giới hạn input/output cho tài liệu mới trước khi dùng; không chạy nguyên trạng cho tài liệu tùy ý.
-- Workflow rebuild mô tả các script extract/map/notes/link hiện hữu. Chỉ chạy rebuild khi thực sự được yêu cầu; không tái tạo `documents/` hoặc `readers/` đã xóa trong lần đọc thường. Render/OCR trung gian dùng thư mục tạm và dọn sau xử lý; giữ PDF, JSON kết quả, notes và inventory.
 
 ## 3. Lưu đúng quy trình hiện tại
 
@@ -44,5 +41,12 @@ Lệnh này chỉ tạo context, không chạy worker. Dùng ticker/context đã
 - Giữ nhãn/mã/thứ tự và lineage. Evidence trỏ PDF path, `#page=N`, normalized cell/caption boxes; hash chỉ là metadata. Không tạo pointer tới OCR readers đã xóa.
 - PDF numeric đọc được, kể cả 0, ưu tiên. Chỉ dùng CafeF đã có làm reference gắn nhãn khi thiếu số PDF phù hợp; tuân thủ source-priority v2 và giữ xung đột rõ ràng. Không map concept theo số tiền bằng nhau.
 - Kết quả tự động là presentation candidate chưa review; không tự admission/scoring, sửa sealed evidence hay database kế toán.
-- Kiểm tra JSON parse, document identity/hash, links/pages và variants cũ sau bổ sung. Khi thay corpus/combined, chạy `python3 scripts/verify-vn30-rebuilt.py`, xử lý lỗi liên quan và báo lỗi còn lại. Validator không chứng nhận OCR chính xác.
 - Báo ngắn gọn đã tái sử dụng JSON hay tải/trích xuất mới, đường dẫn kết quả, nguồn/trang và nội dung còn thiếu. Khi chỉ tạo/chỉnh skill, không khởi động tải hay extraction.
+
+## Capital allocation evidence · research only
+
+Use the shared capital_inputs.py stage in skills/vn30-rollout-orchestrator/scripts once per eligible rollout. Reuse its RESULT.json. Do not re-fetch during individual rubric review.
+
+Read each capability receipt even when the inventory completes. Keep conflicting revisions, unknown units, incomplete calendars, category-only treasury results and listing versus outstanding differences visible. Retained OCR and sensitivity replay cannot qualify an economic band or admission. Verify original pages and hashes.
+
+For a missing label or unreadable cell after the JSON check, use reconcile.extract_page(root, ticker, source, expected, page_number) only with the prepared single-ticker envelope and the exact registered SHA-256. The page number starts at one. Use PyMuPDF and macOS clang with Apple Vision for scans. Preserve the returned words, normalized boxes, engine pins, context and review state in an exclusive separate file. Never replace a retained page or automatically assign a score. A page candidate for this worker uses data/manual-extracted-pdf/TICKER-REVISION-maintenance-DATE.json with context and review fields.

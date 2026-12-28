@@ -40,6 +40,34 @@ python3 -B skills/vn30-rollout-orchestrator/scripts/runtime.py status --queue-id
 
 Read `references/queue-contract.md` and `references/delegation.md`.
 
+## Resolve prerequisites during goal execution
+
+Use the existing lifecycle controller for one eligible new research goal. Supply
+the start of the authorized market/action interval from the dated workpaper
+or request. Omit the collection option for retained-only work. Never derive
+a no-change interval from the last available quote or a failed manifest.
+
+```sh
+python3 -B -m tools.scoring.vn30_lifecycle --mode goal --ticker TICKER --cutoff CUTOFF --universe-version VERSION --target-stage acquire --acquisition-start START --store STORE
+```
+
+Later goal stages also visit acquisition independently. Inspect requirements,
+reconcile, financial_candidates, market and corporate_actions even if authority
+is blocked. Use the exact PDF source hash to locate notes and supplements.
+Preserve unresolved variants and review the unit, caption, scope and revision.
+Keep new candidates outside existing freezes. A completed acquisition is
+limited to its reported scope. Treasury transfer and calendar results cannot
+establish exhaustive action coverage or permit share carry-forward.
+
+For each rubric use the registered selector, applicable release and native
+order. Check proxy eligibility, alternate binding, historical expiry and
+material events. Record each invocation, evidence pin, result and dependency.
+Explain every unused route by applicable scope or missing authority. Continue
+independent work. If a route is unexecuted, return the execution dependency.
+An empty submission, simulated assessment, failed lookup or readiness result
+cannot support economic N/R. Use the existing signed review and approval
+subjects only when complete. Never reopen an accepted campaign for this check.
+
 ## Execution authority
 
 - An explicit owner run request authorizes the complete in-scope scoring workflow through final candidate/report generation.
@@ -86,3 +114,11 @@ Fixture execution is isolated synthetic validation only. Without `--fixture`, ap
 - `docs/03 SCORING/REASONED_ECONOMIC_JUDGMENT_v1.0.md`
 
 Category and sector details remain in `../equity-s1-s5-assessment/SKILL.md` and approved sector methodology.
+
+## Capital allocation evidence · research only
+
+For every new authorized research rollout covering CA-DIL, CA-PSV or CA-REINV, use the automatic capital_inputs dependency of goal acquire. The command below is for standalone maintenance only. Never dispatch both for the same window. Resolve START from the first uncovered economic date. Use the same store, pinned version and one ticker. Omit --online for retained-only authority. Supply a new --revision for materially changed input pins. Never run during plan, status, unchanged replay or closed-campaign review.
+
+    python3 -B skills/vn30-rollout-orchestrator/scripts/capital_inputs.py --ticker TICKER --start START --cutoff CUTOFF --universe-version VERSION --store STORE --online
+
+Read each capability receipt even when the inventory completes. Keep conflicting revisions, unknown units, incomplete calendars, category-only treasury results and listing versus outstanding differences visible. Retained OCR and sensitivity replay cannot qualify an economic band or admission. Verify original pages and hashes.
