@@ -29,6 +29,14 @@ Bad/missing issuer checkpoints/results/requests are INTEGRITY_BLOCKED for that i
 
 `run_next` returning None means no dispatchable job, not that every job succeeded. Inspect status and preserve unresolved FAILED/BLOCKED/INTEGRITY_BLOCKED outcomes. A worker for another Skill stage is rejected rather than consuming a different stage's completed receipt.
 
+Annual-baseline-first queue policy:
+
+- A ticker queue must establish the latest eligible audited annual baseline before cutoff-specific work.
+- The baseline stage must produce dispositions for all 23 rubrics: numeric, genuine N/R or exact blocker.
+- The chronological stage must process intermediate reports/material events in report clock order.
+- Only affected rubrics are reassessed at each checkpoint; unaffected eligible scores are reused.
+- Final cutoff effective-score assembly must reference annual baseline, intermediate history, direct current and historical inherited values separately.
+
 ## Goal journal naming
 
 Goal folders and journals use bounded canonical names:

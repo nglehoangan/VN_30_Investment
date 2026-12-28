@@ -1,0 +1,169 @@
+{
+  "contract": "vn30-annual-baseline-first-implementation-v1",
+  "operatingModel": "ANNUAL_BASELINE_FIRST",
+  "status": "IMPLEMENTED_VALIDATED_WITH_BOUND_REGRESSIONS",
+  "authorityEffect": "NONE",
+  "formalScoringAuthorized": false,
+  "publicationAuthorized": false,
+  "tradingAuthorized": false,
+  "rankingAuthorized": false,
+  "allocationAuthorized": false,
+  "repository": {
+    "branch": "main",
+    "revision": "9ffc1df0c5e792bcfcd63405f92ca0d6b9648ece",
+    "productionPublicationsPreserved": true
+  },
+  "implementedLifecycle": {
+    "stageOrder": [
+      "initialize",
+      "membership",
+      "security_sector",
+      "delegation",
+      "reconcile",
+      "inventory",
+      "acquire",
+      "normalize",
+      "annual_baseline",
+      "incremental_assessment",
+      "market",
+      "corporate_actions",
+      "assess",
+      "effective_scores"
+    ],
+    "mandatorySequence": [
+      "latest eligible audited annual reporting period",
+      "23-rubric annual baseline dispositions",
+      "chronological interim and material-event increments",
+      "affected-rubric reassessment only",
+      "final cutoff Effective Score assembly"
+    ],
+    "cutoffFirstForbidden": true
+  },
+  "codeChanges": [
+    {
+      "path": "tools/scoring/annual_reassessment.py",
+      "changes": [
+        "added annualBaselineFirst and operatingModel markers",
+        "added require_annual_baseline_first validator",
+        "normalized Windows repository-relative rubric pin separators",
+        "preserved 23-rubric baseline checkpoint and Effective Score trace"
+      ]
+    },
+    {
+      "path": "tools/scoring/vn30_lifecycle.py",
+      "changes": [
+        "added annual_baseline and incremental_assessment lifecycle stages",
+        "added annual-baseline-first fields to Codex handoff prompt"
+      ]
+    },
+    {
+      "path": "tools/scoring/vn30_goal.py",
+      "changes": [
+        "added annual_baseline and incremental_assessment goal operations",
+        "made assess and effective_scores depend on the annual-first stages",
+        "added lifecycleOrder and operatingModel to goal reports"
+      ]
+    },
+    {
+      "path": "skills/vn30-rollout-orchestrator/SKILL.md",
+      "changes": [
+        "documented mandatory annual-baseline-first lifecycle",
+        "documented cutoff-first rejection",
+        "documented 23-rubric disposition and Effective Score separation"
+      ]
+    },
+    {
+      "path": "skills/vn30-incremental-scoring/SKILL.md",
+      "changes": [
+        "documented mandatory annual baseline before cutoff reassessment",
+        "documented chronological increments and affected-rubric-only reassessment"
+      ]
+    },
+    {
+      "path": "skills/vn30-rollout-orchestrator/references/single-ticker-contract.md",
+      "changes": [
+        "added annual-baseline-first one-ticker contract"
+      ]
+    },
+    {
+      "path": "skills/vn30-rollout-orchestrator/references/queue-contract.md",
+      "changes": [
+        "added annual baseline and chronological queue policy",
+        "required 23-rubric baseline dispositions",
+        "required separate annual/intermediate/direct/inherited/final fields"
+      ]
+    },
+    {
+      "path": "skills/vn30-rollout-orchestrator/scripts/runtime.py",
+      "changes": [
+        "added operatingModel and annualBaselineFirst to financialReporting preparation"
+      ]
+    }
+  ],
+  "testResults": {
+    "combinedAnnualFrGoal": {
+      "tests": 32,
+      "passed": 32,
+      "status": "PASS"
+    },
+    "incrementalSuccessor": {
+      "tests": 32,
+      "passed": 32,
+      "status": "PASS"
+    },
+    "singleTickerRollout": {
+      "tests": 34,
+      "passed": 34,
+      "status": "PASS"
+    },
+    "VCBFrEnforcement": {
+      "tests": 8,
+      "passed": 8,
+      "status": "PASS"
+    },
+    "MBBGoal": {
+      "tests": 1,
+      "passed": 1,
+      "status": "PASS"
+    },
+    "ACBCompanyAssessment": {
+      "tests": 13,
+      "passed": 4,
+      "failed": 9,
+      "status": "BOUND_REGRESSION_BLOCKED_BY_EXISTING_REVIEW_PIN_DRIFT",
+      "blockingCode": "COMPANY_UNAUTHORIZED_REVIEW_MODE_OR_CONTENT"
+    },
+    "TCBLifecycle": {
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "status": "MACOS_ONLY_REMAINS_BLOCKED_ON_WINDOWS",
+      "blockingCode": "ModuleNotFoundError: fcntl"
+    }
+  },
+  "boundedRegressionCases": {
+    "VCB": "PASS",
+    "MBB": "PASS",
+    "ACB": "TECHNICAL_REGRESSION_BLOCKED_BY_REVIEW_BINDING_DRIFT",
+    "TCB": "HOST_PLATFORM_BLOCKED_MUST_RUN_ON_MACOS"
+  },
+  "acceptanceReport": {
+    "all23RubricCoverage": "ENFORCED",
+    "numericCoverageRequirement": "PARTIAL_COVERAGE_OR_GENUINE_N/R_ALLOWED",
+    "cutoffFirstRejected": true,
+    "annualBaselineRequired": true,
+    "chronologicalIncrementRequired": true,
+    "effectiveScoreFieldsSeparate": true,
+    "lookAheadRejected": true,
+    "productionPublication": "NOT_PERFORMED",
+    "formalScoring": "NOT_ACTIVATED",
+    "trading": "NOT_ACTIVATED",
+    "ranking": "NOT_ACTIVATED",
+    "allocation": "NOT_ACTIVATED"
+  },
+  "remainingExactDependencies": [
+    "ACB review packet/content hash must be reconciled without replaying or changing the accepted campaign.",
+    "TCB macOS-only lifecycle suite must run on macOS Codex.",
+    "Formal authority, independent review, dataset/consumer admission and publication gates remain unchanged."
+  ]
+}

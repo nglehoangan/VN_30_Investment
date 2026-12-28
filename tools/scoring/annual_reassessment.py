@@ -43,7 +43,8 @@ LOCAL = ZoneInfo('Asia/Ho_Chi_Minh')
 
 
 def _rubrics(pin):
-    require(pin['path'] == METHODOLOGY, 'APPROVED_RUBRIC_REGISTRY_REQUIRED')
+    pinned_path = pin['path'].replace('\\', '/')
+    require(pinned_path == METHODOLOGY, 'APPROVED_RUBRIC_REGISTRY_REQUIRED')
     text = source(pin).read_text().split('export const RUBRICS = deepFreeze(', 1)[1]
     definitions, _ = json.JSONDecoder().raw_decode(text)
     rubric_map = {row['id']: row for row in definitions}
@@ -291,6 +292,8 @@ def evaluate_annual(job, packet):
         except (ValueError, InvalidOperation, KeyError, OSError, TypeError) as error:
             derived['reportedFcf'] = {'status': 'BLOCKED', 'reason': str(error)}
     return {
+        'operatingModel': 'ANNUAL_BASELINE_FIRST',
+        'annualBaselineFirst': True,
         'sharedMetrics': derived,
         'status': 'PASS WITH LIMITATIONS' if not annual or any(r['outcome'] == 'REVIEW_REQUIRED' for r in results.values()) else 'PASS',
         'annualBaseline': annual, 'eligibleProvisionalVersions': provisional,
@@ -349,7 +352,8 @@ def financial_reporting_plan(subject, index, *, historical_readback=False):
         eligible.append(event)
     eligible.sort(key=lambda event: (reporting_clock(event), event['periodEnd'], event['id']))
     if index.get('complete') is False:
-        return dict(baseline=None, checkpoints=[], excluded=excluded, blocker='FR_INVENTORY_INCOMPLETE')
+        return dict(operatingModel='ANNUAL_BASELINE_FIRST', annualBaselineFirst=True,
+                    baseline=None, checkpoints=[], excluded=excluded, blocker='FR_INVENTORY_INCOMPLETE')
     reports = [event for event in eligible if event['kind'] in FINANCIAL_REPORT_KINDS]
     annuals = [event for event in reports if event['kind'] == 'ANNUAL']
     choices = [event for event in annuals if event.get('audited') is True]
@@ -358,7 +362,8 @@ def financial_reporting_plan(subject, index, *, historical_readback=False):
         choices = [e for e in reports if e['id'] in index.get('acceptedBaselineReports', [])] or annuals or reports
     baseline = max(choices, key=lambda event: (event['periodEnd'], reporting_clock(event), event['id']), default=None)
     if baseline is None:
-        return {'baseline': None, 'checkpoints': [], 'excluded': excluded, 'blocker':
+        return {'operatingModel': 'ANNUAL_BASELINE_FIRST', 'annualBaselineFirst': True,
+                'baseline': None, 'checkpoints': [], 'excluded': excluded, 'blocker':
                 'FR_AUDITED_ANNUAL_REQUIRED' if reports else 'FR_NO_ELIGIBLE_REPORT'}
     checkpoints = [{
         'date': reporting_clock(baseline), 'kind': 'BASELINE',
@@ -380,16 +385,35 @@ def financial_reporting_plan(subject, index, *, historical_readback=False):
     checkpoints[-1]['marketRefresh'] = sorted(MARKET_SENSITIVE)
     checkpoints[-1]['rubrics'] = [rubric for rubric in RUBRIC_DEPENDENCIES
                                   if rubric in checkpoints[-1]['rubrics'] or rubric in MARKET_SENSITIVE]
-    return {'baseline': baseline, 'checkpoints': checkpoints, 'excluded': excluded, 'blocker': None,
-            'annualHistory': [e for e in choices if reporting_clock(e) <= reporting_clock(baseline)]}
+    annual_history = [e for e in choices if reporting_clock(e) <= reporting_clock(baseline)]
+    return {'operatingModel': 'ANNUAL_BASELINE_FIRST',
+            'annualBaselineFirst': True,
+            'baseline': baseline, 'checkpoints': checkpoints, 'excluded': excluded, 'blocker': None,
+            'annualHistory': annual_history}
+
+
+def require_annual_baseline_first(plan):
+    """Fail closed if a caller tries to start at cutoff or omit the 23-rubric annual stage."""
+    require(plan.get('annualBaselineFirst') is True
+            and plan.get('operatingModel') == 'ANNUAL_BASELINE_FIRST',
+            'FR_ANNUAL_BASELINE_FIRST_REQUIRED')
+    require(plan.get('baseline') is not None, 'FR_AUDITED_ANNUAL_REQUIRED')
+    checkpoints = plan.get('checkpoints')
+    require(isinstance(checkpoints, list) and checkpoints
+            and checkpoints[0].get('kind') == 'BASELINE'
+            and checkpoints[0].get('rubrics') == list(RUBRIC_DEPENDENCIES),
+            'FR_ANNUAL_SEQUENCE_REQUIRED')
+    return True
 
 
 def execute_financial_reporting(subject, plan, *, prior, assess, verified, applicable, checkpoint):
     """Drive existing adapters one rubric at a time. Return a research trace."""
+    require_annual_baseline_first(plan)
     definitions = Path(__file__).resolve().parents[2] / METHODOLOGY
     rubric_map = _rubrics({'path': METHODOLOGY, 'sha256': sha256(definitions.read_bytes()).hexdigest()})
     if plan['blocker']:
-        return {'status': 'BLOCKED', 'reason': plan['blocker'], 'rows': [], 'checkpoints': []}
+        return {'status': 'BLOCKED', 'operatingModel': 'ANNUAL_BASELINE_FIRST',
+                'annualBaselineFirst': True, 'reason': plan['blocker'], 'rows': [], 'checkpoints': []}
     steps = plan['checkpoints']
     anchor = plan['baseline']
     require(anchor['kind'] == 'ANNUAL' and anchor.get('audited') is True and anchor['qualified'] is True
@@ -516,7 +540,8 @@ def execute_financial_reporting(subject, plan, *, prior, assess, verified, appli
         coverage[basis]['weight'] += rubric_map[rubric]['max']
         if effective:
             coverage[basis]['points'] += effective['original']['points']
-    return {'status': 'COMPLETE_TRACE', 'subject': subject, 'baseline': plan['baseline'], 'cutoff': subject['referenceDate'],
+    return {'status': 'COMPLETE_TRACE', 'operatingModel': 'ANNUAL_BASELINE_FIRST',
+            'annualBaselineFirst': True, 'subject': subject, 'baseline': plan['baseline'], 'cutoff': subject['referenceDate'],
             'checkpoints': lineage, 'rows': list(rows.values()), 'coverage': coverage,
             'annualHistory': plan.get('annualHistory', []), 'effectiveScorecard': effective_scorecard(lineage),
             'formalScore': None, 'rankingEligible': False}

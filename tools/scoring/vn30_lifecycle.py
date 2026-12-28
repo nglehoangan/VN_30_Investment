@@ -26,7 +26,8 @@ from membership_lifecycle import resolve_universe
 INDEX = ROOT / "docs/fundamental-data-engine/vn30-research-consolidation/VN30_TICKER_LIFECYCLE_INDEX.json"
 STAGES = (
     "initialize", "membership", "security_sector", "delegation", "reconcile",
-    "inventory", "acquire", "normalize", "market", "corporate_actions", "assess",
+    "inventory", "acquire", "normalize", "annual_baseline", "incremental_assessment",
+    "market", "corporate_actions", "assess",
     "effective_scores", "evidence_improvement", "challenge", "research_adoption",
     "dataset_admission", "consumer", "formal_prepare", "CA01", "register_executable",
     "CA02", "official_score", "persist_scorecard", "materialize", "qualify_release",
@@ -167,6 +168,10 @@ def codex_handoff(result, store, symbol):
             "completionInstructions": "Run FR01–FR12 automatically. Reuse the accepted baseline or assess missing "
             "rows at disclosure, process changes chronologically, prefer current numbers including zero, "
             "and document inheritance or its exact blocker for each unresolved row. "
+            "Annual Baseline First is mandatory: establish or reuse the latest eligible audited annual baseline "
+            "for all 23 rubrics before any cutoff-specific reassessment. Resolve or document every annual rubric "
+            "disposition, then process intermediate disclosures chronologically and reassess affected rubrics only. "
+            "Return annual baseline, direct current, inherited, intermediate and final Effective Score fields separately. "
             "Check every eligible native, alternate and historical route against "
             "the pinned dispatch. Record results, evidence, unused-route reasons and residual dependencies. "
             "Missing execution, simulated packets and readiness never establish economic N/R."}

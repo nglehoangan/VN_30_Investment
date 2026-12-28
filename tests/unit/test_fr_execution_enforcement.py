@@ -170,6 +170,8 @@ class Enforcement(TestCase):
         annual['availableBy'] = '2026-04-01'
         interim['availableBy'] = '2026-12-01'
         plan = fr.financial_reporting_plan(self.raw, self.index)
+        self.assertTrue(plan['annualBaselineFirst'])
+        self.assertEqual(plan['operatingModel'], 'ANNUAL_BASELINE_FIRST')
         self.assertEqual(plan['baseline'], annual)
         self.assertEqual(plan['annualHistory'], [older, annual])
         self.assertEqual(plan['checkpoints'][0]['date'], '2026-04-01')
@@ -186,6 +188,8 @@ class Enforcement(TestCase):
             if step['kind'] == 'BASELINE' and key == 'CA-DIL':
                 return self.score(key, step['date'], 0)
         trace = self.run_trace(lambda k, _: [self.score(k, '2025-03-03', 1)], assess, lambda *_: 'APPLICABLE')
+        self.assertTrue(trace['annualBaselineFirst'])
+        self.assertEqual(trace['operatingModel'], 'ANNUAL_BASELINE_FIRST')
         self.assertEqual(calls[:23], [(k, '2026-03-27') for k in fr.RUBRIC_DEPENDENCIES])
         card = trace['effectiveScorecard']
         self.assertEqual(len(card), 23)

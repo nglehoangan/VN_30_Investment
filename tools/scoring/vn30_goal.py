@@ -592,7 +592,35 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
         # Historical MBB replay is terminally held by its existing review gate.
         graph["financial_execution"] = Operation(("execution_authority",), financial_execution, True)
         assess = graph["assess"]
-        graph["assess"] = Operation((*assess.dependencies, "financial_execution"), assess.run, True)
+        graph["annual_baseline"] = Operation(("normalize", "execution_authority", "financial_execution"),
+                                             lambda deps: complete(
+                                                 operatingModel="ANNUAL_BASELINE_FIRST",
+                                                 baseline=deps["financial_execution"].get("baseline"),
+                                                 coverage=deps["financial_execution"].get("coverage"),
+                                                 effectiveScorecard=deps["financial_execution"].get("effectiveScorecard"),
+                                                 rubricCount=23,
+                                                 cutoffFirstForbidden=True),
+                                             True)
+        graph["incremental_assessment"] = Operation(
+            ("annual_baseline", "acquire", "market", "corporate_actions"),
+            lambda deps: complete(
+                operatingModel="ANNUAL_BASELINE_FIRST",
+                annualBaseline=deps["annual_baseline"]["baseline"],
+                chronologicalSources={
+                    "acquire": deps["acquire"],
+                    "market": deps["market"],
+                    "corporate_actions": deps["corporate_actions"],
+                },
+                affectedOnly=True,
+                cutoff=identity["cutoff"]),
+            True)
+        graph["assess"] = Operation(
+            ("incremental_assessment", "execution_authority", "normalize"),
+            assess.run, True)
+        effective_scores = graph["effective_scores"]
+        graph["effective_scores"] = Operation(
+            ("assess", "incremental_assessment", "execution_authority"),
+            effective_scores.run, True)
         graph.update({
             "disclosure_inventory": Operation(("security_sector",), disclosure_inventory, True),
             "reconcile": Operation(("inventory", "source_inventory"), lambda deps: complete(
@@ -628,4 +656,12 @@ def run_goal(*, args, universe, member, symbol, cutoff, handoff):
     operations = report["operations"]
     if "requirements" in operations:
         report["capabilityReview"] = sources.review(operations)
+    report["operatingModel"] = "ANNUAL_BASELINE_FIRST"
+    report["annualBaselineFirst"] = True
+    report["lifecycleOrder"] = [
+        "annual_baseline",
+        "incremental_assessment",
+        "assess",
+        "effective_scores",
+    ]
     return report

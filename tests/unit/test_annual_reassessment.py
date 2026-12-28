@@ -73,6 +73,8 @@ class AnnualReassessmentTests(TestCase):
         self.new = snap('2026-04-01')
         self.new['annualReports'].append(report(2025, '2026-05-01'))
         result = self.run_packet(prior=False)
+        self.assertTrue(result['annualBaselineFirst'])
+        self.assertEqual(result['operatingModel'], 'ANNUAL_BASELINE_FIRST')
         self.assertEqual(result['annualBaseline']['report']['statementVersion'], '2026-03-19')
         self.assertEqual(len(result['rubrics']), 23)
 

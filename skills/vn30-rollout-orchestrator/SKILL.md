@@ -22,6 +22,15 @@ Process dated changes in order. Prefer qualified current scores including zero, 
 On resume, verify provenance, expiry and invalidation again. Report exact execution or review dependencies.
 Queue completion alone cannot establish economic N/R or authorize closure.
 
+Mandatory lifecycle order:
+
+1. Financial reporting timeline and latest eligible audited annual period.
+2. 23-rubric annual baseline assessment or reuse.
+3. Chronological interim/reporting and material-event incremental assessment.
+4. Final cutoff market refresh and Effective Score assembly.
+
+Cutoff-only dispatch is prohibited. A new request must complete the annual baseline stage before `assess`, `effective_scores`, or final cutoff reassessment. Keep annual baseline, intermediate history, direct current, inherited score and final Effective Score separate.
+
 ## Prepare and dispatch
 
 1. Resolve and pin effective universe version before queue creation.

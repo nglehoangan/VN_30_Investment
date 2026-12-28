@@ -68,6 +68,8 @@ def prepare_research(raw, universe, financial_index=None):
     sector = raw.get('sector')
     if raw['skill'] == 'equity-s1-s5-assessment' and not params.get('validationMode') and not params.get('rubric'):
         output['financialReporting'] = {
+            'operatingModel': 'ANNUAL_BASELINE_FIRST',
+            'annualBaselineFirst': True,
             'policy': FINANCIAL_REPORTING_POLICY, 'required': True,
             'plan': financial_reporting_plan(output['request'], financial_index) if financial_index is not None else None,
             'blocker': 'FR_DISCLOSURE_INDEX_REQUIRED' if financial_index is None else None,

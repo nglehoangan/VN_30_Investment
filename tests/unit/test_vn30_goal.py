@@ -13,6 +13,12 @@ from control import Rollout, digest
 
 
 class GoalTests(unittest.TestCase):
+    def test_annual_baseline_first_lifecycle_stage_enforcement(self):
+        stages = vn30_lifecycle.STAGES
+        self.assertIn("annual_baseline", stages)
+        self.assertIn("incremental_assessment", stages)
+        self.assertLess(stages.index("annual_baseline"), stages.index("assess"))
+        self.assertLess(stages.index("incremental_assessment"), stages.index("effective_scores"))
     def test_normal_runtime_entrypoint_requires_fixture_or_production_authority(self):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "skills/vn30-rollout-orchestrator/scripts"))
