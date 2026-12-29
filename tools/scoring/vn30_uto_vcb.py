@@ -8,8 +8,11 @@ from control import ROOT, Universe, prepare, pinned, read
 
 HOME = ROOT / 'outputs/vn30-rollout/acceptance/vcb-2026-11-30'
 OUT = ROOT / 'docs/maintenance/uto-v1'
-SUBJECT = ROOT / 'docs/maintenance/VCB_SG01_PREFLIGHT_20261130.json'
-APPROVED = 'f0fc846631d8e62cdd6ebe61b07446905d4d6d4c1c8e43cfee47dd931f5040a8'
+# Keep the original replay subject separate from the approved successor.
+HISTORICAL_SUBJECT = ROOT / 'docs/maintenance/VCB_SG01_PREFLIGHT_20261130.json'
+HISTORICAL_APPROVED = 'f0fc846631d8e62cdd6ebe61b07446905d4d6d4c1c8e43cfee47dd931f5040a8'
+SUBJECT = ROOT / 'outputs/vn30-rollout/acceptance/annual-baseline-first/final-release/VCB_SG01_CANDIDATE.json'
+APPROVED = 'f398fe85637f2245b7cbbe93dd7a07acb09a91e10d45acb2fc2aacc2c8301cd7'
 
 
 def pin(path):
@@ -28,9 +31,9 @@ def save(name, obj):
 
 
 def build():
-    if sha256_file(SUBJECT) != APPROVED:
+    if sha256_file(HISTORICAL_SUBJECT) != HISTORICAL_APPROVED:
         raise ValueError('SG01_BASELINE_CHANGED')
-    target = read(SUBJECT)['identity']
+    target = read(HISTORICAL_SUBJECT)['identity']
     u = Universe(target['universe']['version'])
     ctx = prepare(dict(ticker='VCB', referenceDate=target['cutoff'], sector='BANK',
                        skill='equity-s1-s5-assessment', purpose='RETROSPECTIVE_RESEARCH'), u)
