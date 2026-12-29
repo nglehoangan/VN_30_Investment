@@ -103,6 +103,10 @@ Resolve mirror publication clocks before FR planning where the existing Vietstoc
 
 Use `scripts/capture_vietstock_publication_receipts.py` for exactly one ticker and document inventory.
 
+## Retained maintenance context
+
+By default, after single-ticker preparation, use the bounded [retained context](references/retained-context.md) for analyst and reviewer reads. Before loading a full log, search result, JSON or media file request only the needed fields or its digest. A missing packet does not skip any native stage. Use separate reviewer context, live authorization, expiry and revocation checks.
+
 ## Queue output
 
 Preserve execution ID, ticker, evidence/checkpoint/blocker, exact inputs, result hash, receipt lineage, authority status and retry/continue decision.

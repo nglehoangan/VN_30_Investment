@@ -389,6 +389,17 @@ def resume_transferred_financial(args, symbol):
 
 
 def main(argv=None):
+    # Read-only agent presentation. Never alter the native worker's payload or exit code.
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments[:1] == ['context']:
+        from tools.maintenance import retained_context
+        try:
+            retained_context.main(arguments[1:])
+        except (ValueError, KeyError, OSError, TypeError, AttributeError, IndexError, RecursionError) as error:
+            print(json.dumps(dict(status='CONTEXT_UNAVAILABLE', kind=type(error).__name__,
+                                  authorityReused=False, continueNativeChecks=True)))
+            return 1
+        return 0
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sub = parser.add_subparsers(dest='operation', required=True)
     for name in ('prepare', 'inventory', 'plan', 'status'):
@@ -449,7 +460,7 @@ def main(argv=None):
         if name == 'resume-financial':
             cmd.add_argument('--universe-version', required=True)
             cmd.add_argument('--reconciled-state', required=True)
-    args = parser.parse_args(argv)
+    args = parser.parse_args(arguments)
     if args.operation.startswith('transfer-') or args.operation == 'resume-financial':
         from tools.maintenance.campaign_retention import prepare_transfer, verify_transfer
         if len(args.ticker) != 1:

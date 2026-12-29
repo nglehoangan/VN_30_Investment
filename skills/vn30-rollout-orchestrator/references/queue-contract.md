@@ -87,6 +87,8 @@ publication. Report the exact first unavailable gate.
 
 ## Practical single-ticker workflow
 
+Default to [bounded retained context](retained-context.md) for human-facing reads. Keep full native payloads for verifiers and preserve the original return code. Group repeated blockers for display only. Re-evaluate live dependencies before every dispatch.
+
 > Use $vn30-rollout-orchestrator for ticker TICKER at cutoff YYYY-MM-DD through TARGET_STAGE, with delegation auto, and resume yes.
 >
 > This exact scoring-run request is the owner authorization for all in-scope scoring stages through the final result. Run every eligible stage in this session; agents handle routine source, reviewer, pin, hash, grant-discovery and receipt work without intermediate approval prompts. Return one consolidated final report. If a truly required trusted host/source is unavailable, finish safe work and report one exact blocker. The request does not authorize publication, deployment, allocation or trading unless those effects are expressly included in its exact scope.
@@ -152,3 +154,5 @@ Use one ticker, an explicit cutoff, the applicable sector, and a pinned universe
 - Hand the exact result to the assigned independent Reviewer and use existing research acceptance. Governed dataset admission and formal Company Assessment, scoring and publication have their separate purpose-specific gates.
 
 Goal-driven lifecycle expansion, experimental standing authority extensions, automated all-rubric receipt transport, ACB historical migration and continuous research-to-formal automation are maintained separately from active assessments. Existing qualified standing paths retain their exact ticker and operation scope.
+
+For the retained 2026-11-30 queue, run `PYTHONPATH=. python3 -B docs/maintenance/token-efficiency-v1/live/verify.py` before using the compact continuation. Read the next eligible ticker's packet only. Group identical operation and blocker codes once for display. On drift discard the affected summary and check the native dependency and authority again. Never skip an eligible operation based on another ticker's blocker.
