@@ -1,0 +1,110 @@
+--- a/tools/scoring/vn30_current_snapshot.py
++++ b/tools/scoring/vn30_current_snapshot.py
+@@ -17,6 +17,9 @@
+ def prepare(proposal, verified_review, preview):
+     """Bind direct cutoff rows to verified native lineage before Owner approval."""
+     bundle = read_pin(proposal["exactProposalSubject"])
++    if (bundle["identity"]["ticker"], bundle["identity"]["cutoff"]) == ("VCB", "2026-11-30"):
++        # No v1 receipt may erase a provisional origin, even on same-cutoff replay.
++        raise ValueError("VCB_VERSIONED_FINANCIAL_SNAPSHOT_REQUIRED")
+     source = preview["companyAndPublicationPreview"]
+     require(source["identity"] == bundle["identity"]
+             and source["reviewSha256"] == verified_review["sha256"]
+--- a/tools/scoring/vn30_snapshot_release.py
++++ b/tools/scoring/vn30_snapshot_release.py
+@@ -166,6 +166,7 @@
+ def execute(entry, database, *, write=False):
+     registration = entry["registration"]
+     native, subject_path, candidate, review, approval = authorize(entry, database)
++    require((candidate["identity"]["ticker"], candidate["identity"]["cutoff"]) != ("VCB", "2026-11-30"), "VCB_VERSIONED_FINANCIAL_SNAPSHOT_REQUIRED")
+     store = Path(registration["approvalStore"])
+     receipt = successor.receipt_body(approval, candidate)
+     if write:
+--- a/tools/scoring/vn30_company_assessment_prepare.py
++++ b/tools/scoring/vn30_company_assessment_prepare.py
+@@ -44,6 +44,10 @@
+     from control import digest
+ 
+     subject = {"identity": identity, "financialReporting": registration["financialReporting"], "rubrics": rows}
++    if identity["ticker"] == "VCB" and identity["cutoff"] == "2026-11-30":
++        from tools.scoring.vn30_current_snapshot_v2 import bind_financial_execution
++        # Only after native predecessor, applicability and expiry verification.
++        subject["effectiveSnapshot"] = bind_financial_execution(research, registration["financialReporting"])
+     rated = sum(row["weight"] for row in rows if row["effectivePoints"] is not None)
+     if not rated:
+         raise ValueError("FR_COMPANY_ACCEPTED_EFFECTIVE_COVERAGE_REQUIRED")
+--- a/src/ui/company-assessment.tsx
++++ b/src/ui/company-assessment.tsx
+@@ -14,7 +14,7 @@
+     scoringMode?: string; reviewDisposition?: string; reviewLimitations?: string; historicalPIT?: string;
+     reviewSources?: Record<string, { path: string; sha256: string }>;
+     scoringValidity: string; investmentActionability: string; rankingEligibility: string; reviewMode: string;
+-    coverage: { effective: Coverage; confirmedCurrent: Coverage; provisional: Coverage; genuineNR: Coverage; completedAssessments: number };
++    coverage: { effective: Coverage; confirmedCurrent: Coverage; provisional: Coverage; provisionalCurrent?: Coverage; genuineNR: Coverage; completedAssessments: number };
+     categories: { id: string; max: number; points: number }[];
+     riskAssessment: { stage0: string; externalStage0: string; hardVeto: string; financialSurvivability: string;
+       formalResidualRisk: string; analystResidualRisk: string; m1Review: string; unresolved: string };
+@@ -55,7 +55,11 @@
+       <dt>Review mode</dt><dd>{card.reviewMode} (not independent)</dd>
+       <dt>Effective coverage</dt><dd>{coverage.effective.count}/{coverage.completedAssessments}, weight {coverage.effective.weight}/100</dd>
+       <dt>Confirmed-current</dt><dd>{coverage.confirmedCurrent.count}/{coverage.completedAssessments}, weight {coverage.confirmedCurrent.weight}/100</dd>
+-      <dt>Provisional</dt><dd>{coverage.provisional.count}/{coverage.completedAssessments}, weight {coverage.provisional.weight}/100</dd>
++      {coverage.provisionalCurrent && <>
++        <dt>Direct provisional</dt><dd>{coverage.provisionalCurrent.count}, weight {coverage.provisionalCurrent.weight}/100</dd>
++        <dt>Confirmed-current points</dt><dd>{coverage.confirmedCurrent.count ? coverage.confirmedCurrent.points : "No confirmed score"}</dd>
++      </>}
++      <dt>{coverage.provisionalCurrent ? "Inherited provisional" : "Provisional"}</dt><dd>{coverage.provisional.count}/{coverage.completedAssessments}, weight {coverage.provisional.weight}/100</dd>
+       <dt>Unrated</dt><dd>{coverage.genuineNR.count}</dd>
+       <dt>Investment actionability</dt><dd>{card.investmentActionability}</dd>
+       <dt>Ranking eligibility</dt><dd>{card.rankingEligibility}</dd>
+@@ -74,12 +78,42 @@
+     <p>{risk.unresolved} The score does not authorize new capital allocation.</p>
+     <h2>Category totals</h2>
+     <ul>{card.categories.map(row => <li key={row.id}>{row.id} {row.points}/{row.max}</li>)}</ul>
++    <RubricTable card={card} />
++  </main>;
++}
++
++type CandidateSnapshot = {
++  contract: "vcb-effective-snapshot-preview-v2";
++  identity: { ticker: string; cutoff: string };
++  researchEffectiveScore: number;
++  companyAssessmentScore: null;
++  publicationAuthorized: false;
++  coverage: CompanyAssessmentPublication["card"]["coverage"] & { provisionalCurrent: Coverage };
++  rubrics: Rubric[];
++};
++
++export function EffectiveReviewView({ candidate }: { candidate: { effectiveSnapshot: CandidateSnapshot } }) {
++  const card = candidate.effectiveSnapshot;
++  if (card.contract !== "vcb-effective-snapshot-preview-v2" || card.companyAssessmentScore !== null ||
++      card.publicationAuthorized !== false) throw Error("INVALID_RESEARCH_PREVIEW");
++  const c = card.coverage;
++  return <main>
++    <h1>{card.identity.ticker} · Research only · {card.researchEffectiveScore}/100</h1>
++    <p>{card.identity.cutoff} · Unpublished · Coverage {c.effective.weight}/100</p>
++    <p>Direct provisional {c.provisionalCurrent.count} · Inherited provisional {c.provisional.count}</p>
++    <p>{c.confirmedCurrent.count ? c.confirmedCurrent.points : "No confirmed score"}</p>
++    <RubricTable card={card} />
++  </main>;
++}
++
++function RubricTable({ card }: { card: { rubrics: Rubric[] } }) {
++  return <section>
+     <h2>Rubric assessments</h2>
+     <table>
+       <thead><tr><th>Rubric</th><th>Effective</th><th>Direct current</th><th>Status</th><th>Origin and applicability</th><th>Confidence</th><th>Method and limitations</th></tr></thead>
+       <tbody>{card.rubrics.map(row => <tr key={row.id}>
+         <th scope="row">{row.id}</th><td>{row.effectivePoints === null ? "N/R" : `${row.effectivePoints}/${row.max}`}</td>
+-        <td>{row.directCurrentPoints ?? "N/R"}</td><td>{row.status}</td>
++        <td>{row.directCurrentPoints ?? (row.historicalOrigin ? "No direct score" : "N/R")}</td><td>{row.status}</td>
+         <td>{row.historicalOrigin ?? "—"} {row.applicability?.status} {row.applicability?.validUntil} {row.applicability?.rationale}</td>
+         <td>{retainedDetail(row.confidence)}</td>
+         <td>{row.methodology}{retainedDetail(row.limitations)}{retainedDetail(row.pendingEvidence)}
+@@ -88,5 +122,5 @@
+         </td>
+       </tr>)}</tbody>
+     </table>
+-  </main>;
++  </section>;
+ }

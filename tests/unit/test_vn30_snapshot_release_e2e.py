@@ -46,7 +46,11 @@ class SnapshotReleaseE2E(TestCase):
                 shutil.copytree(ROOT / directory, project / directory)
             for filename in ("package.json", "next.config.ts", "tsconfig.json", "proxy.ts", "pnpm-lock.yaml"):
                 shutil.copy2(ROOT / filename, project / filename)
-            (project / "node_modules").symlink_to(ROOT / "node_modules", target_is_directory=True)
+            # Cloud-backed macOS checkouts may hydrate thousands of files during startup.
+            deps = Path(os.getenv("VN30_SNAPSHOT_HTTP_DEPS_ROOT", ROOT)).resolve()
+            for manifest in ("package.json", "pnpm-lock.yaml"):
+                self.assertEqual(sha256_file(deps / manifest), sha256_file(project / manifest))
+            (project / "node_modules").symlink_to(deps / "node_modules", target_is_directory=True)
             (project / "data").mkdir()
             (project / "data/vn30.sqlite").symlink_to(release.PRODUCTION)
             inputs = project / "fixture-inputs"
@@ -176,7 +180,7 @@ except (ValueError, sqlite3.IntegrityError) as error:
                        VN30_SNAPSHOT_RELEASE_REGISTRY_SHA256=sha256_file(registry),
                        NEXT_TELEMETRY_DISABLED="1")
             with (home / "next.log").open("w+") as log:
-                server = subprocess.Popen([str(ROOT / "node_modules/.bin/next"), "dev", "--webpack",
+                server = subprocess.Popen([str(project / "node_modules/.bin/next"), "dev", "--webpack",
                                            "--hostname", "127.0.0.1", "--port", str(port)],
                                           cwd=project, env=env, stdout=log, stderr=subprocess.STDOUT,
                                           start_new_session=True)
