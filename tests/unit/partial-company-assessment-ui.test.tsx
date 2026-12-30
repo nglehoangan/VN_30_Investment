@@ -5,8 +5,8 @@ import { expect, it, vi } from "vitest";
 import { PartialCompanyAssessmentView, type PartialCompanyPublication } from "@/ui/partial-company-assessment";
 
 const { load } = vi.hoisted(() => ({ load: vi.fn() }));
-vi.mock("../../app/server/partial-company-assessment", () => ({ loadPartialCompanyAssessment: load }));
-import { GET } from "../../app/api/company-assessment/TCB/route";
+vi.mock("../../app/server/company-assessment", () => ({ loadCompanyAssessment: load }));
+import { GET } from "../../app/api/company-assessment/[ticker]/route";
 
 const draft = JSON.parse(readFileSync(
   "docs/fundamental-data-engine/tcb-partial-company-assessment/2026-11-30/TCB_PARTIAL_CA01_DRAFT_CANDIDATE.json", "utf8"));
@@ -39,7 +39,7 @@ it("renders the assessed partial result and original N/R without a misleading to
 
 it("serializes explicit nulls without coercing them", async () => {
   load.mockResolvedValueOnce(fixture);
-  const response = await GET();
+  const response = await GET(new Request("http://localhost/api/company-assessment/TCB"),{params:Promise.resolve({ticker:"TCB"})});
   expect(response.status).toBe(200);
   expect(response.headers.get("cache-control")).toBe("no-store");
   expect(await response.json()).toEqual(fixture);
@@ -47,6 +47,6 @@ it("serializes explicit nulls without coercing them", async () => {
 
 it("returns 404 when the governed reader supplies no authorized release", async () => {
   load.mockResolvedValueOnce(null);
-  const response = await GET();
+  const response = await GET(new Request("http://localhost/api/company-assessment/TCB"),{params:Promise.resolve({ticker:"TCB"})});
   expect(response.status).toBe(404);
 });

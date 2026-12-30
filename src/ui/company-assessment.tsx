@@ -85,9 +85,9 @@ export function CompanyAssessmentView({ data }: { data: CompanyAssessmentPublica
 }
 
 type CandidateSnapshot = {
-  contract: "vcb-effective-snapshot-preview-v2";
+  contract: string;
   identity: { ticker: string; cutoff: string };
-  researchEffectiveScore: number;
+  researchEffectiveScore: number | null; assessedPoints?: number;
   companyAssessmentScore: null;
   publicationAuthorized: false;
   coverage: CompanyAssessmentPublication["card"]["coverage"] & { provisionalCurrent: Coverage };
@@ -95,7 +95,7 @@ type CandidateSnapshot = {
 };
 
 export type ResearchDisplay = {
-  contract: "vn30-research-display-v1"; formal: false; downstreamAllowed: false;
+  contract: "vn30-research-display-v1" | "vn30-research-display-v2"; formal: false; downstreamAllowed: false;
   effectiveSnapshot: CandidateSnapshot; publicationId: string; limitations: string[];
 };
 
@@ -103,12 +103,12 @@ export function EffectiveReviewView({ candidate, published }: {
   candidate: { effectiveSnapshot: CandidateSnapshot }; published?: false
 } | { candidate: ResearchDisplay; published: true }) {
   const card = candidate.effectiveSnapshot;
-  if (card.contract !== "vcb-effective-snapshot-preview-v2" || card.companyAssessmentScore !== null ||
+  if (card.companyAssessmentScore !== null ||
       card.publicationAuthorized !== false) throw Error("INVALID_RESEARCH_PREVIEW");
   const c = card.coverage;
   return <main>
     <ol aria-label="Scoring workflow">{workflow.steps.map(step => <li key={step}>{step}</li>)}</ol>
-    <h1>{card.identity.ticker} · Research only · {card.researchEffectiveScore}/100</h1>
+    <h1>{card.identity.ticker} · Research only · {card.researchEffectiveScore === null ? card.assessedPoints + " assessed points" : card.researchEffectiveScore + "/100"}</h1>
     <p>{card.identity.cutoff} · {published ? "Published research" : "Unpublished"} · Coverage {c.effective.weight}/100</p>
     {published && <section>
       <strong>Research only. No formal score, investment use, ranking, trading or allocation.</strong>
@@ -127,13 +127,11 @@ function RubricTable({ card }: { card: { rubrics: Rubric[] } }) {
     <table>
       <thead><tr><th>Rubric</th><th>Effective</th><th>Direct current</th><th>Status</th><th>Origin and applicability</th><th>Confidence</th><th>Method and limitations</th></tr></thead>
       <tbody>{card.rubrics.map(row => <tr key={row.id}>
-        <th scope="row">{row.id}</th><td>{row.effectivePoints === null ? "N/R" : `${row.effectivePoints}/${row.max}`}</td>
-        <td>{row.directCurrentPoints ?? (row.historicalOrigin ? "No direct score" : "N/R")}</td><td>{row.status}</td>
+        <th scope="row">{row.id}</th><td>{row.effectivePoints === null ? row.status : `${row.effectivePoints}/${row.max}`}</td>
+        <td>{row.directCurrentPoints ?? (row.historicalOrigin ? "No direct score" : row.status)}</td><td>{row.status}</td>
         <td>{row.historicalOrigin ?? "—"} {row.applicability?.status} {row.applicability?.validUntil} {row.applicability?.rationale}</td>
         <td>{retainedDetail(row.confidence)}</td>
         <td>{row.methodology}{retainedDetail(row.limitations)}{retainedDetail(row.pendingEvidence)}
-          {row.id === "CA-DIL" && <div>Economic proportionality and issuance discipline. Net shareholder accretion is unverified.</div>}
-          {row.id === "CA-REINV" && <div>Portfolio-level assessment of deployment, execution and outcomes.</div>}
         </td>
       </tr>)}</tbody>
     </table>

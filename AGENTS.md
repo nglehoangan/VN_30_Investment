@@ -20,7 +20,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## VN30 single-ticker rules
 
 - Every ticker-processing skill accepts exactly one ticker, one explicit cutoff, and a pinned universe. Reject `ALL`, wildcards, arrays, joins, or repeated ticker arguments.
-- Universe inventory/readiness may be read-only. Scoring uses only `skills/vn30-rollout-orchestrator/SKILL.md` and the five steps in `config/vn30-workflow.json`. Only the VCB isolated migration is enabled. Historical workflow commands are archival.
+- Universe inventory/readiness may be read-only. Scoring uses only `skills/vn30-rollout-orchestrator/SKILL.md` and the five steps in `config/vn30-workflow.json`. Use the approved shared release and one pinned ticker per invocation. Historical workflow commands are archival.
 - Use `skills/vn30-rollout-orchestrator/references/single-ticker-contract.md` and the pinned universe.
 - Financial assessment starts with `docs/03 SCORING/FINANCIAL_REPORTING_BASELINE_AND_INCREMENTAL_SCORING.md` / FR01-FR12.
 - Research, accepted partial research, or an isolated replay grants no formal scoring, admission, grant, production, publication, ranking, trading, allocation, or ledger authority.

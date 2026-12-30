@@ -1,6 +1,6 @@
 ---
 name: vn30-rollout-orchestrator
-description: Run the five-step VN30 workflow for one pinned issuer. Initial qualification covers only the VCB research migration.
+description: Run the five-step VN30 workflow for one pinned issuer. One explicit cutoff and pinned universe per issuer.
 ---
 
 # VN30 scoring
