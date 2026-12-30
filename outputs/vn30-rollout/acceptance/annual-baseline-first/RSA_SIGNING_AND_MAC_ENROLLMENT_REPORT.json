@@ -1,0 +1,164 @@
+{
+  "contract": "vn30-rsa-signing-mac-enrollment-readonly-report-v1",
+  "status": "PUBLIC_KEYS_AND_LEGITIMATE_SIGNING_MECHANISM_VERIFIED_STILL_BLOCKED_ON_CUSTODIAN_PARTICIPATION",
+  "scope": "C:\\secure RSA identity recovery and latest VCB SG-01 successor preparation",
+  "readOnly": true,
+  "privateKeyDisclosure": "NONE",
+  "privateKeyCreated": false,
+  "privateKeyExported": false,
+  "grantIssued": false,
+  "scoringExecuted": false,
+  "productionMutation": false,
+
+  "publicKeys": [
+    {
+      "role": "Owner",
+      "path": "C:\\secure\\vn30-owner-public.pem",
+      "sha256": "e5e24770d92f9838365949f2b9114923d023031224a719232bbb96e8c2531277",
+      "operatorCopy": "C:\\secure\\vn30-operator\\owner-public.pem",
+      "status": "VERIFIED"
+    },
+    {
+      "role": "Independent Reviewer",
+      "path": "C:\\secure\\vn30-reviewer-public.pem",
+      "sha256": "65abc1f37ca5e73026f44ddfb4df4bdf25b6bbc151f5d691e9515444db9b072c0af4",
+      "operatorCopy": "C:\\secure\\vn30-operator\\reviewer-public.pem",
+      "status": "VERIFIED"
+    }
+  ],
+
+  "privateKeyAndCustody": {
+    "ownerPrivateKey": {
+      "path": "C:\\secure\\vn30-owner-private.pem",
+      "present": true,
+      "correspondenceVerified": true,
+      "publicDerDigest": "9bfa35713426e9594bf1bd3ad533767da57972264f223e07e45e1c8c70b078bc",
+      "aclOwner": "AzureAD\\AnNguyenLeHoang",
+      "aclAllowedFor": "NT AUTHORITY\\SYSTEM and AzureAD\\AnNguyenLeHoang",
+      "displayed": false,
+      "exported": false
+    },
+    "reviewerPrivateKey": {
+      "path": "C:\\secure\\vn30-reviewer-private.pem",
+      "present": true,
+      "correspondenceVerified": true,
+      "publicDerDigest": "8a674e026acd8c835558f7e9639f0aec3bada4ebfeedeff694e1a5506e9cae04",
+      "aclOwner": "AzureAD\\AnNguyenLeHoang",
+      "aclAllowedFor": "NT AUTHORITY\\SYSTEM and AzureAD\\AnNguyenLeHoang",
+      "displayed": false,
+      "exported": false
+    },
+    "custodianSeparationEstablished": false,
+    "independentReviewerCustodianIdentityVerified": false,
+    "existingRoleRecords": [
+      "VCB Independent Reviewer",
+      "VCB standing delegation reviewerKeyHash",
+      "Existing formal/review signatures"
+    ],
+    "limitation": "Both private keys are present under the same Windows account. There is no separately verified OS account, human custodian or signing service identity for each role."
+  },
+
+  "signingMechanism": {
+    "algorithm": "RSA-SHA256",
+    "existingRuntime": "C:\\Program Files\\Git\\usr\\bin\\openssl.exe",
+    "repositoryMechanism": "canonical_json(payload) + openssl dgst -sha256 -sign privateKey",
+    "verificationMechanism": "openssl dgst -sha256 -verify publicKey -signature sig",
+    "operatorEnvironment": {
+      "VN30_OPERATOR_STORE": false,
+      "VN30_DELEGATION_EXECUTOR": false
+    },
+    "standingDelegation": {
+      "id": "vcb-standing-20261219",
+      "recordSha256": "9c113affaa01b318205aeb7c6561100e4d4cc26cd758972597b940f34bb4d579",
+      "payloadSha256": "14460ae9eef097c5b4b8356a1c4db45fcfa888e27fe5a7b62bd36906d3ada3e6",
+      "revoked": false,
+      "allowedOperations": ["RESEARCH_EVALUATE_ISOLATED"],
+      "forbiddenOperations": ["FORMAL_SCORING", "FORMAL_DATASET_ADMISSION", "PUBLICATION", "PRODUCTION_ACTIVATION", "TRADING", "PORTFOLIO_ACTION"],
+      "scope": {
+        "ticker": "VCB",
+        "cutoff": "2026-11-30",
+        "sector": "BANK",
+        "securityId": "32002fe9-b6cd-4760-91ba-8b7a59d4758e",
+        "universe": "vn30-20260803-lifecycle-20261130",
+        "environment": "ISOLATED_RESEARCH"
+      },
+      "standingOwnerSignatureVerified": true,
+      "standingReviewerSignature": "NOT_VERIFIED_AS_REVIEWER_SIGNATURE",
+      "expiresAt": "2026-12-31T23:59:59+07:00"
+    }
+  },
+
+  "signatureVerification": {
+    "ownerFormalPayload": "VERIFIED",
+    "reviewerFormalPayload": "VERIFIED",
+    "ownerNativePayload": "VERIFIED",
+    "reviewerNativePayload": "VERIFIED",
+    "reviewerStandingPayload": "VERIFIED",
+    "standingDelegationOwnerSignature": "VERIFIED",
+    "standingDelegationReviewerSignature": "NOT_VERIFIED",
+    "latestSuccessorOwnerSignature": "ABSENT",
+    "latestSuccessorReviewerSignature": "ABSENT"
+  },
+
+  "latestSuccessorSubject": {
+    "candidate": "outputs/vn30-rollout/acceptance/annual-baseline-first/final-release/VCB_SG01_CANDIDATE.json",
+    "candidateSha256": "f398fe85637f2245b7cbbe93dd7a07acb09a91e10d45acb2fc2aacc2c8301cd7",
+    "ownerDecision": "outputs/vn30-rollout/acceptance/annual-baseline-first/final-release/VCB_SG01_OWNER_DECISION_20261130.json",
+    "ownerDecisionSha256": "80560822e813f2ed598a6639bfcc2cb9141a11b046d0a344b43c05b53165d511",
+    "ownerDecisionStatus": "APPROVED_PREFLIGHT_ONLY",
+    "executionAuthorized": false,
+    "formalAdmission": false,
+    "signatureStatus": "TEXT_DECISION_ONLY",
+    "priorHistoricalSubject": "f0fc846631d8e62cdd6ebe61b07446905d4d6d4c1c8e43cfee47dd931f5040a8",
+    "latestSubjectIsNew": true
+  },
+
+  "macEnrollment": {
+    "publicOnlyHandoff": [
+      "C:\\secure\\vn30-owner-public.pem",
+      "C:\\secure\\vn30-reviewer-public.pem"
+    ],
+    "macPathProposal": {
+      "operatorStore": "/opt/vn30/operator",
+      "ownerPublic": "/opt/vn30/operator/owner-public.pem",
+      "reviewerPublic": "/opt/vn30/operator/reviewer-public.pem"
+    },
+    "macInstructions": [
+      "Transfer only the two public PEM files and the latest successor candidate/hash.",
+      "Verify SHA-256 owner  e5e24770d92f9838365949f2b9114923d023031224a719232bbb96e8c2531277.",
+      "Verify SHA-256 reviewer 65abc1f37ca5e73026f44ddfb4df25b6bbc151f5d691e9515444db9b072c0af4.",
+      "Verify latest successor candidate SHA-256 f398fe85637f2245b7cbbe93dd7a07acb09a91e10d45acb2fc2aacc2c8301cd7.",
+      "Do not copy private PEM files.",
+      "No Mac signing or operator binding is active until both custodians participate and the latest subject is registered."
+    ],
+    "macActivationStatus": "NOT_PROVISIONED",
+    "signedRegistry": "NOT_CREATED_FOR_LATEST_SUCCESSOR",
+    "detachedSignatures": "NOT_CREATED_FOR_LATEST_SUCCESSOR"
+  },
+
+  "humanDecisionRequired": {
+    "required": true,
+    "minimumActions": [
+      "Identify the separate human Owner custodian and independent Reviewer custodian.",
+      "Confirm each custodian's authorized signing service or direct RSA-SHA256 signing participation.",
+      "Have the Owner custodian sign the exact latest successor candidate SHA-256 f398fe85637f2245b7cbbe93dd7a07acb09a91e10d45acb2fc2aacc2c8301cd7.",
+      "Have the Independent Reviewer custodian separately sign the exact same successor subject.",
+      "Provide distinct detached signatures and sign the macOS operator registry through the existing UTO process.",
+      "Register the signed successor and reconcile revocation before any active WR01 or formal route."
+    ]
+  },
+
+  "notPerformed": [
+    "private key export",
+    "private key display",
+    "new key creation",
+    "new grant issuance",
+    "new successorship signature",
+    "formal scoring",
+    "dataset admission",
+    "publication",
+    "production mutation",
+    "trading",
+    "allocation"
+  ]
+}
