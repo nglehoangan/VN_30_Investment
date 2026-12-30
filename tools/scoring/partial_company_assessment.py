@@ -341,8 +341,7 @@ def execute(mode, symbol, path):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(allow_abbrev=False)
-    parser.add_argument('--mode', choices=('prepare', 'check-scoring', 'check-materialization', 'materialize',
-                                           'check-release', 'publish', 'read', 'verify-http'), required=True)
+    parser.add_argument('--mode', choices=('read','verify-http'), required=True)
     parser.add_argument('--ticker', action='append', required=True)
     parser.add_argument('--database', required=True)
     parser.add_argument('--port', type=int)

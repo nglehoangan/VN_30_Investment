@@ -105,23 +105,3 @@ class AutoDelegationTests(DelegationFixture, TestCase):
                 criteria={}, revocation_lookup=self.operator.revoked, validate=lambda _: {},
                 prior_receipts=lambda _: {}, attempted=lambda _: 0, consumed=lambda _: False,
             )
-
-    def test_mbb_status_and_cli_modes(self):
-        def invoke(mode, environment):
-            stdout = StringIO()
-            with patch.dict("os.environ", environment, clear=True), redirect_stdout(stdout):
-                code = vn30_lifecycle.main(("--ticker", "MBB", "--cutoff", "2026-11-30",
-                                            "--mode", "status", "--delegation", mode))
-            return code, json.loads(stdout.getvalue())
-
-        for environment, expected in (({}, "OPERATOR_STORE_NOT_CONFIGURED"),
-                                      ({"VN30_OPERATOR_STORE": str(self.operator.directory / "absent")},
-                                       "OPERATOR_STORE_UNAVAILABLE")):
-            code, report = invoke("auto", environment)
-            self.assertEqual((code, report["status"]), (0, "READ_ONLY"))
-            self.assertEqual(report["delegationResolution"]["status"], expected)
-        code, report = invoke("none", {"VN30_OPERATOR_STORE": "/unavailable"})
-        self.assertEqual((code, report["delegationId"]), (0, None))
-        self.assertNotIn("delegationResolution", report)
-        self.assertEqual(invoke("explicit-fixture", {})[1]["reason"],
-                         "REPLAY_AND_STATUS_REQUIRE_READ_ONLY_REPORT_SCOPE")

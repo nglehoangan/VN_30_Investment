@@ -1,0 +1,3438 @@
+{
+  "revision": "e25afec280b853e3e4cc92afdf9c9d39ab7dda1b",
+  "stages": [
+    "initialize",
+    "membership",
+    "security_sector",
+    "delegation",
+    "reconcile",
+    "inventory",
+    "acquire",
+    "normalize",
+    "annual_baseline",
+    "incremental_assessment",
+    "market",
+    "corporate_actions",
+    "assess",
+    "effective_scores",
+    "evidence_improvement",
+    "challenge",
+    "research_adoption",
+    "dataset_admission",
+    "consumer",
+    "formal_prepare",
+    "CA01",
+    "register_executable",
+    "CA02",
+    "official_score",
+    "persist_scorecard",
+    "materialize",
+    "qualify_release",
+    "CA03",
+    "publish",
+    "deploy",
+    "api_verify",
+    "website_verify",
+    "historical_verify",
+    "database_integrity",
+    "cleanup",
+    "close",
+    "report"
+  ],
+  "extra": [
+    "capital_inputs",
+    "disclosure_inventory",
+    "execution_authority",
+    "financial_candidates",
+    "financial_execution",
+    "requirements",
+    "share_review",
+    "source_inventory"
+  ],
+  "dependencies": {
+    "vn30_research_worker": [
+      "skills/vn30-rollout-orchestrator/scripts/runtime.py",
+      "tools/scoring/vn30_acb_fixture.py",
+      "tools/scoring/vn30_campaign_review.py",
+      "tools/scoring/vn30_current_snapshot_v2.py",
+      "tools/scoring/vn30_goal.py",
+      "tools/scoring/vn30_issuer_preparation.py",
+      "tools/scoring/vn30_research_readiness.py",
+      "tools/scoring/vn30_research_worker.py",
+      "tools/scoring/vn30_standing_research.py",
+      "tools/scoring/vn30_uto.py",
+      "tools/scoring/vn30_uto_h2.py",
+      "tools/scoring/vn30_uto_vcb.py",
+      "tools/scoring/vn30_wr01_compatibility.py",
+      "tools/scoring/vn30_wr01_native.py"
+    ],
+    "vn30_lifecycle": [
+      "tools/maintenance/efficiency_inventory.py",
+      "tools/scoring/check_vn30_shared_production.py",
+      "tools/scoring/vn30_acb_fixture.py",
+      "tools/scoring/vn30_goal.py",
+      "tools/scoring/vn30_lifecycle.py",
+      "tools/scoring/vn30_mbb_native_replay.py",
+      "tools/scoring/vn30_uto.py",
+      "tools/scoring/vn30_uto_vcb.py"
+    ],
+    "vn30_goal": [
+      "tools/maintenance/efficiency_inventory.py",
+      "tools/scoring/vn30_lifecycle.py",
+      "tools/scoring/vn30_sg01_release.py",
+      "tools/scoring/vn30_uto.py"
+    ],
+    "vn30_score": [
+      "tools/scoring/partial_company_assessment.py",
+      "tools/scoring/prepare_tcb_limited.py",
+      "tools/scoring/tcb_live_company_prepare.py",
+      "tools/scoring/vn30_bank_company_readiness.py",
+      "tools/scoring/vn30_bq_successor.py",
+      "tools/scoring/vn30_company_assessment_prepare.py",
+      "tools/scoring/vn30_goal.py",
+      "tools/scoring/vn30_hybrid.py",
+      "tools/scoring/vn30_issuer_preparation.py",
+      "tools/scoring/vn30_prepare_evaluation.py",
+      "tools/scoring/vn30_public_disclosure.py",
+      "tools/scoring/vn30_structural_disclosure.py",
+      "tools/scoring/vn30_unified.py",
+      "tools/scoring/vn30_uto.py"
+    ],
+    "vn30_uto": [
+      "tools/scoring/vn30_uto.py",
+      "tools/scoring/vn30_uto_h2.py"
+    ]
+  },
+  "components": {
+    "AGENTS.md": {
+      "blob": "919543f341bfa4a945416377b1d5a0d0dea82d9c",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "b1225c7412f9eff719e91fff0e1d49f1699947bd59e016967b9e60443a5f229f"
+    },
+    "CLAUDE.md": {
+      "blob": "43c994c2d3617f947bcb5adf1933e21dabe46bb5",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "app/api/company-assessment/TCB/route.ts": {
+      "blob": "884aaee51c8c87cec697730c77b7839f8f65b1aa",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": []
+    },
+    "app/api/company-assessment/[ticker]/route.ts": {
+      "blob": "b4018a6203ffdb94f26c90eae48accd1377ccfbd",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": []
+    },
+    "app/company-assessment/TCB/page.tsx": {
+      "blob": "2d6a3c213226ce6cc72f4f0a1c9daeda6f066b86",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": []
+    },
+    "app/company-assessment/[ticker]/page.tsx": {
+      "blob": "8f9b3f2d32d67bec44207c2064dd3b70e0c880d3",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": []
+    },
+    "app/company-assessment/legacy/[ticker]/page.tsx": {
+      "blob": "937348a6bc0d60a43f1bb40c272b6298073b7eb9",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": []
+    },
+    "app/company-assessment/tcb-delegated/page.tsx": {
+      "blob": "30346231cb151e7bbfc72a7d443951715d73a7ef",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": []
+    },
+    "app/company-assessment/tcb-personal-mac/page.tsx": {
+      "blob": "ad69b0bd381fb35f405223ba02eedc34412dd46d",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": []
+    },
+    "app/server/company-assessment.ts": {
+      "blob": "e7f8af9e58a5d1de1b1a712d3441c5d437695191",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "d48b2c667c25c424b2a71fb18e5074797bc59b1ea477862f97198a2c687176c9"
+    },
+    "app/server/legacy-company-publication.ts": {
+      "blob": "d55527be635e9b5e5ff629ab4ef62864821b51aa",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": []
+    },
+    "app/server/partial-company-assessment.ts": {
+      "blob": "b50be31d6ad6ce1cd40f63d02996882297cb952c",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": []
+    },
+    "config/vn30-agent-registry.json": {
+      "blob": "acac0c981813e1cf0a641b7c86fe531841b7b1cc",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "docs/03 SCORING/ACB_FORMAL_SCORING_OPEN_ITEMS_2026-11-20.md": {
+      "blob": "827e7346ff7ff0e14da36204df52b17274ac8da4",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "docs/03 SCORING/PUBLIC_DATA_FEASIBILITY_AUDIT_23_RUBRICS.md": {
+      "blob": "4369044f60ccada8e26180d02bcf23f507a1295a",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator",
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "docs/03 SCORING/PUBLIC_DATA_PROXY_ADOPTION_CLOSURE.md": {
+      "blob": "810daba384783529b6cbebefdbb7a60e5140763c",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "docs/07_VALIDATION/SCORING_VALIDATION.md": {
+      "blob": "ba99e0b7d5e04f233f71dccfc269bd8c4fca9683",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "SG-01"
+      ],
+      "commands": []
+    },
+    "docs/architecture/AGENT_ARCHITECTURE_IMPLEMENTATION_REPORT.md": {
+      "blob": "6e51999ca124f6b26605e958b1d843f4566f05cd",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "PRODUCTION_CLOSED",
+        "WR01",
+        "vn30-rollout-orchestrator",
+        "vn30_lifecycle",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "docs/architecture/PHASE_E_INCREMENTAL_SCORING_REPORT.md": {
+      "blob": "f7d5cbc3638640fa9901b9aeece10c2eedee894d",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "WR01",
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/REBUILT_DATA_WORKFLOW.md": {
+      "blob": "12160dcbb28b1b42d0813eee1776eb4f8ac5c817",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/acb-autonomous-production/2026-11-30/ACB_AUTONOMOUS_PRODUCTION_FINAL_CLOSURE_REPORT.md": {
+      "blob": "cac84f0d8ab0915e4978c7ad42704b0b1dd52a69",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "PRODUCTION_CLOSED"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-19/ACB_READINESS.md": {
+      "blob": "a4d66f0093cac7a308614572a738904b1c6b0693",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/acb-scoring-readiness/2026-11-22-v4/README.md": {
+      "blob": "f36a99e17c025f8f8078d5b2fbec8c60ad4fb928",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/annual-baseline-continuity/2026-12-04/VN30_ABC03_CLARIFICATION_OWNER_REVIEW_PACKAGE.md": {
+      "blob": "0897cdbe4311c1da3a508bd35f937897fd7b3df2",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/annual-baseline-continuity/2026-12-04/VN30_ABC03_IMPLEMENTATION_REPORT.md": {
+      "blob": "9dc2a303440b554723a1956e5dd97a1828405e32",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/annual-baseline-continuity/2026-12-04/VN30_ANNUAL_BASELINE_CONTINUITY_AMENDMENT_PROPOSAL.md": {
+      "blob": "03ecc13971f11ff837a897390f6af14c79f923be",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/annual-baseline-continuity/2026-12-04/VN30_ANNUAL_BASELINE_CONTINUITY_IMPLEMENTATION_REPORT.md": {
+      "blob": "efcad4a8612f38862a651c062994ff00c883527c",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "WR01",
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/annual-baseline-continuity/2026-12-04/VN30_ANNUAL_BASELINE_CONTINUITY_REPORT.md": {
+      "blob": "c4ab95001ee854eba62180f64acd3120fcb05e74",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "WR01",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/annual-baseline-continuity/2026-12-04/VN30_ANNUAL_BASELINE_PRESUMPTION_POLICY_DISPOSITION.md": {
+      "blob": "8335f231971f8b602e85bf1edf880dea630cb81d",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/fpt-business-quality/prepare-scoring-v1/BUSINESS_QUALITY_PREPARE_SCORING_INTEGRATION_CLOSURE.md": {
+      "blob": "86c2d04aa7797981913d89e336e58c4c457eac7b",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/fpt-financial-health/v1.0/WP2_FINANCIAL_HEALTH_FPT_SCORING_CLOSURE.md": {
+      "blob": "3c3bbb2a0fc904bf80dbf03f8fc220a4ca26a720",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/fpt-risk-governance/v1.0/WP6_RISK_GOVERNANCE_FPT_FINAL_CLOSURE.md": {
+      "blob": "7a0f7883c655063711ba935a676da226da696281",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/FPT_SCORING_REVIEW_PACKAGE.md": {
+      "blob": "40230045e53b49ae0af9e2d4da136e4577d81d33",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator",
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_EXACT_SUCCESSOR_SCOPE_APPROVAL_PACKAGE.md": {
+      "blob": "939cb633ff2f115eabf6ce37ad266cca6463a19e",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/fpt-scoring-readiness/2026-11-22/exec-fc90c0fbdb8aac3f227340d7/admission-rehearsal/FPT_HYBRID_MIGRATION_ACCEPTANCE_V1.md": {
+      "blob": "9c96ff824c1df6b4d2d566ec74c0e6833097d529",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30_hybrid"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/single-ticker-architecture/2026-11-18/SCORING_CLI.md": {
+      "blob": "33692659cd603dfc67790ea186e4c64d02efd5b6",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/tcb-partial-company-assessment/2026-11-30/TCB_DELEGATED_LIFECYCLE_VALIDATION_REPORT.md": {
+      "blob": "e59074e8ab3be07f9fef0bd4decb976d5c6135df",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "CA02",
+        "PRODUCTION_CLOSED",
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/tcb-partial-company-assessment/2026-11-30/TCB_PARTIAL_PRODUCTION_RESUME_REPORT.md": {
+      "blob": "c75da5255dbfc0c3a069902286c04ae70d77169b",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "WR01",
+        "vn30_lifecycle"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/tcb-partial-company-assessment/2026-11-30/TCB_PERSONAL_MAC_GOVERNANCE_REPORT.md": {
+      "blob": "9740af07525141918be37c5d51fcb3ba8b0add33",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "PRODUCTION_CLOSED",
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/tcb-partial-company-assessment/2026-11-30/TCB_PRODUCTION_HOST_ENROLLMENT_PACKAGE.md": {
+      "blob": "eee2e90cafd64595bd128128d1658680cb66a6a1",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "PRODUCTION_CLOSED"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/tcb-partial-company-assessment/2026-11-30/VN30_LIVE_SCORING_LIFECYCLE_DELEGATION_PROPOSAL_v1.0.md": {
+      "blob": "2d8cfe0d12968e42d24813d22264cee6b08306e2",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "PRODUCTION_CLOSED",
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/tcb-scoring-readiness/2026-11-22/exec-c636021bde64b53de84eb66e/TCB_FINAL_SCORING_AUTHORIZATION_REPORT.md": {
+      "blob": "9cb66dc75488c98499aa57dafb41e104e9ec1609",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/vn30-research-consolidation/VN30_SCORING_ROLLOUT_TRACKER.md": {
+      "blob": "70fb88c79c8eed921cda19443b8db0b1dbce1fd5",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "PRODUCTION_CLOSED"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/RG_RISK_CONSOLIDATION_CIO_REVIEW.md": {
+      "blob": "b3d9e632c86edeb380ff8f59ede109bffb5160e2",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "PRODUCTION_CLOSED",
+        "WR01",
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/RG_RISK_IMPLEMENTATION_VALIDATION_REPORT.md": {
+      "blob": "dd959588d6a45d749e4cdb467e8c0617a20a30fa",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_SCORING_SYSTEM_CONSOLIDATION_FINAL_REPORT.md": {
+      "blob": "82662656f5abab874b849e621bc9ade203a21ab4",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "--target-stage",
+        "CA01",
+        "CA02",
+        "CA03",
+        "PRODUCTION_CLOSED",
+        "WR01",
+        "vn30-rollout-orchestrator",
+        "vn30_lifecycle",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_SG01_MBB_IMPLEMENTATION_REPORT.md": {
+      "blob": "3dcf4aec0fd2bc1c10d94bc80d530e50d6cfd0e4",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "SG-01",
+        "SG01",
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_SIMPLIFIED_PERSONAL_GOVERNANCE_CIO_PACKAGE.md": {
+      "blob": "5f77cacb418f1d2c5b74ceef57164c06db4e4cf3",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "SG-01",
+        "WR01",
+        "vn30-rollout-orchestrator",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_STANDING_AUTHORITY_READINESS_PACKAGE.md": {
+      "blob": "35c66d2b52c63208bbd1579e059d213cd175b80d",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_EXECUTION_READINESS_CLOSURE.md": {
+      "blob": "6cd26213a6aa82ab1a77ae113cc8ed3af855580c",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_RESOLUTION_IMPLEMENTATION_REPORT.md": {
+      "blob": "564b2089c94b1b3cda84fa9ef30c970eb61cb08a",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/vn30-research-consolidation/system-consolidation-v1.0/VN30_UNIFIED_RUBRIC_RESOLUTION_REVIEW.md": {
+      "blob": "9faa988bc5c136b824d92b914956cadb1c67007a",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/vn30-research-consolidation/wr01-v1.0/CODEX_RESEARCH_EXECUTION_PROMPT.md": {
+      "blob": "2c908fe75fb3e3580172cce0d83320ffd892fd09",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "WR01",
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/vn30-research-consolidation/wr01-v1.0/VN30_ECONOMIC_WORKER_REGISTRATION_AND_EXECUTION_READINESS.md": {
+      "blob": "ddf0c44f9d6c439c004ff1218fd99a3bc5a89750",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/fundamental-data-engine/wp5-bank-v30-release/SHARED_PRODUCTION_OPERATOR_WORKFLOW.md": {
+      "blob": "101b6f656b85352df200a1b1caec29fe98e27a58",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "--target-stage",
+        "PRODUCTION_CLOSED",
+        "vn30-rollout-orchestrator",
+        "vn30_lifecycle"
+      ],
+      "commands": []
+    },
+    "docs/maintenance/VN30_CAPABILITY_INTEGRATION.md": {
+      "blob": "f3ebafd3e4638c7c9c1b75daa1599fad9550a591",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "SG01",
+        "WR01",
+        "vn30-rollout-orchestrator",
+        "vn30_goal"
+      ],
+      "commands": []
+    },
+    "docs/maintenance/uto-v1/production-enrollment/HANDOFF.md": {
+      "blob": "8523d69f62adb1ebdcfd893dc588291a69781ce1",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "SG-01",
+        "SG01",
+        "WR01",
+        "vn30_uto"
+      ],
+      "commands": []
+    },
+    "docs/maintenance/vcb-20261130/root-production/HANDOFF.md": {
+      "blob": "ff32c5bbe2791784bee1a6a7ee6d43f5ca9ea40e",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "SG-01",
+        "SG01",
+        "WR01",
+        "vn30_goal",
+        "vn30_uto"
+      ],
+      "commands": []
+    },
+    "docs/maintenance/vcb-20261130/root-production/HANDOFF_20261229.md": {
+      "blob": "8e2f6fd824c6f9cb6869e0b33019ba799d749d33",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "SG-01",
+        "SG01",
+        "WR01",
+        "vn30_goal",
+        "vn30_uto"
+      ],
+      "commands": []
+    },
+    "docs/maintenance/vcb-20261130/root-production/UNATTENDED_RESEARCH.md": {
+      "blob": "0466b29e6bb60b33688af740d588d3eb6d288911",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "SG-01",
+        "WR01"
+      ],
+      "commands": []
+    },
+    "docs/maintenance/vcb-20261130/root-production/VCB_OPERATOR_HANDOFF.md": {
+      "blob": "5316df743fc909bedbc6f5a6d32d219cb81368d0",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "PRODUCTION_CLOSED",
+        "SG01",
+        "WR01",
+        "vn30_uto"
+      ],
+      "commands": []
+    },
+    "docs/maintenance/vcb-20261130/root-production/disclosures/REPORT.md": {
+      "blob": "79c1b149eb6767e4f6f5a3b8818fa23500ddd816",
+      "classification": "historical reference",
+      "decision": "KEEP",
+      "references": [
+        "SG-01",
+        "WR01"
+      ],
+      "commands": []
+    },
+    "scripts/start-vn30-website.py": {
+      "blob": "792975ef3769f66d36b2ab93e8144260251d70e7",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CA03"
+      ],
+      "commands": [
+        "--port"
+      ]
+    },
+    "skills/equity-s1-s5-assessment/SKILL.md": {
+      "blob": "89a682f719d7997f9cab00718169c95f056ca979",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "skills/equity-s1-s5-assessment/agents/openai.yaml": {
+      "blob": "7d168ddd1205e780eff1af8966b53e71fad01889",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/equity-s1-s5-assessment/references/contract.md": {
+      "blob": "bc84165a069c504f7750ba2fe5d796b6e20d02a4",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "WR01",
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "skills/equity-s1-s5-assessment/references/evidence-confidence.md": {
+      "blob": "f7234b28a9886388bebb8fcc69dc6a1d3d3f742a",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/equity-s1-s5-assessment/references/methods.md": {
+      "blob": "1b2e5d7cdb60937c7231189345b216fc12f5405f",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/equity-s1-s5-assessment/references/vnm-reference.md": {
+      "blob": "3913ba00f9a0d5ca5f29ef286176a206867a5d1d",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/fetch-cafef-price-history/SKILL.md": {
+      "blob": "c1d0ea5899ab8a5779d8481358e397518f0619fe",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "skills/fetch-cafef-price-history/scripts/fetch.py": {
+      "blob": "545d4ecde3d5e96c8a7e7184879f536b6a44a6ea",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": [
+        "--as-of",
+        "--end",
+        "--exchange",
+        "--retain-request-evidence",
+        "--start",
+        "--symbol",
+        "--years"
+      ]
+    },
+    "skills/fetch-vietstock-dividend-pdfs/SKILL.md": {
+      "blob": "bc3ce68b3609386a676dd2d19671d6eb77effd33",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "skills/fetch-vietstock-dividend-pdfs/references/event-api.md": {
+      "blob": "e1ad05509d3a548d87bcc0941362127e8f3840f6",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/fetch-vietstock-dividend-pdfs/scripts/fetch.py": {
+      "blob": "b62b0c3f381be81640bba3efc26a567faff5b014",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": [
+        "--end",
+        "--page-size",
+        "--scope",
+        "--start",
+        "--symbol"
+      ]
+    },
+    "skills/read-pdf-json-first/SKILL.md": {
+      "blob": "c1295d86bd51e62d7cadf7276c9ccf0be3a145b5",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "skills/read-pdf-json-first/reconcile.py": {
+      "blob": "d62d390ddf9b3081321001d4268866c18531c87f",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-evidence-coverage-closure/SKILL.md": {
+      "blob": "6665ec2a4e195288082e03ca9f9d0335b662b1bd",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "skills/vn30-external-research-evidence/SKILL.md": {
+      "blob": "24e0cfcb40e9a5a9d7682b637a900d6b08c0f715",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "skills/vn30-incremental-scoring/SKILL.md": {
+      "blob": "4f5a4f853582ff03d40f1a14bd2fea10b0f7685b",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "skills/vn30-market-price-corporate-actions/SKILL.md": {
+      "blob": "c64cc53923ed246461a3faa08560bf8f87f8ba14",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "skills/vn30-market-price-corporate-actions/agents/openai.yaml": {
+      "blob": "3709130737220fe1fad89cafcb90f4dc3b57ee49",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-market-price-corporate-actions/references/contract.md": {
+      "blob": "80af616ec02e126646bda61e8b88ffa406871202",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "skills/vn30-market-price-corporate-actions/references/migration.md": {
+      "blob": "ab570ed462f992b0fc2b26fb1536fb82429bfbae",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-market-price-corporate-actions/references/standing-authority-version.md": {
+      "blob": "10249cda6b4486ca356473584efc44a46eb8fa88",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-market-price-corporate-actions/references/standing-ingest.md": {
+      "blob": "7f0819fe93c6b8aaad5afe855898cfe4556873ec",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-market-price-corporate-actions/references/unified-admission.md": {
+      "blob": "c15055d1c953758e7346b55063809e40ac9d2003",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-market-price-corporate-actions/scripts/owner-decision.ts": {
+      "blob": "ea571639891e4a34538e7927c2c061fcac6c473a",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-market-price-corporate-actions/scripts/review.ts": {
+      "blob": "c45edaa4006a048260b56b58c94a9b59cbf596f4",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-market-price-corporate-actions/scripts/runtime.mjs": {
+      "blob": "b299972d3872943896b3426275215b80bd1a54a6",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-market-price-corporate-actions/scripts/share_count_carry_forward.py": {
+      "blob": "c9fbd074622d3eeff422a4cf69db498c319c9f53",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-rollout-orchestrator/SKILL.md": {
+      "blob": "57661799e1fe074136bab19ef05c1de8eeef74d7",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "--mode goal",
+        "--target-stage",
+        "vn30-rollout-orchestrator",
+        "vn30_lifecycle"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "9302da6e0390dcfb7be948aa4ecabbb8b23bb76ff7c26fbc996503030a95c2de"
+    },
+    "skills/vn30-rollout-orchestrator/agents/openai.yaml": {
+      "blob": "0a3fd438501ba531d66e083136e5a4ac29126b35",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "5553fffe0c4bffe404142378c29d124d1ab4ff0a8be71b6bcca0dc86334d862b"
+    },
+    "skills/vn30-rollout-orchestrator/references/delegation.md": {
+      "blob": "4c61308954aa3c7d5f2396da1314c4f52d955fd0",
+      "classification": "shared component",
+      "decision": "DELETE",
+      "references": [
+        "SG-01",
+        "WR01"
+      ],
+      "commands": [],
+      "change": "D"
+    },
+    "skills/vn30-rollout-orchestrator/references/mirror-publication-receipts-contract.md": {
+      "blob": "436ed191f126a9acc4caa5bde74289e765438848",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-rollout-orchestrator/references/queue-contract.md": {
+      "blob": "8a1f12bbcc737fe942f8c9ef501b2e2dc64ced85",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "--mode goal",
+        "--target-stage",
+        "CA01",
+        "CA02",
+        "CA03",
+        "WR01",
+        "run_next(",
+        "vn30-rollout-orchestrator",
+        "vn30_lifecycle",
+        "vn30_score"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "73b5c81d48406a73cc9dd2276e3d9022093058e30d257fd0dc2622f26764bb5f"
+    },
+    "skills/vn30-rollout-orchestrator/references/retained-context.md": {
+      "blob": "a967a9864299e1cd25df89cccd83971c0281b7b4",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "e2d8a46370058d41602bb49b92525a76352ca46e061df3b998d120e255d8a351"
+    },
+    "skills/vn30-rollout-orchestrator/references/single-ticker-contract.md": {
+      "blob": "cff8fba7facb75280d4ef57b76afe2bed7cf4bd6",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-rollout-orchestrator/references/universe-registry.json": {
+      "blob": "8d8bedf071b5e0fe119af7467edd69ef388d172d",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-rollout-orchestrator/scripts/agent_registry.py": {
+      "blob": "f9b0b894fac1aec841cabbb5cec1a1d20c43ec85",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "ac663db8cfd04ae2c2636fefdc8d2abf827438cad6da0f503143f26bd733e0c7"
+    },
+    "skills/vn30-rollout-orchestrator/scripts/approved_snapshot_adapter.py": {
+      "blob": "79d6528691d194b967b1a88889819fb408628ad7",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "PRODUCTION_CLOSED"
+      ],
+      "commands": []
+    },
+    "skills/vn30-rollout-orchestrator/scripts/capital_inputs.py": {
+      "blob": "eb2125f0482a7d6e35afb32db4851af14dadf7ad",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": [
+        "--online",
+        "--revision"
+      ]
+    },
+    "skills/vn30-rollout-orchestrator/scripts/capture_vietstock_publication_receipts.py": {
+      "blob": "7830d64d875b502e072cb089d405bbc7a7d685c8",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [
+        "--cutoff",
+        "--documents-json",
+        "--output",
+        "--sector",
+        "--ticker",
+        "--universe-version"
+      ]
+    },
+    "skills/vn30-rollout-orchestrator/scripts/control.py": {
+      "blob": "bdba998bc78d5ebcceb4038fa74020745e2c6a1d",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next(",
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "skills/vn30-rollout-orchestrator/scripts/handoff.py": {
+      "blob": "e7c6b164b422ec54ce8bccf0bdca63571f417c89",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": [
+        "--validate-registry"
+      ]
+    },
+    "skills/vn30-rollout-orchestrator/scripts/incremental.py": {
+      "blob": "9c59f54d23acbfd4b26f4eb609c400e9e75a79bc",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "skills/vn30-rollout-orchestrator/scripts/membership_lifecycle.py": {
+      "blob": "a0448f55ac2f409b50d649a4674d945c10b3fac0",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-rollout-orchestrator/scripts/platform_lock.py": {
+      "blob": "c5dcbb6d836819110b9807b05b99483c618b45e8",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "skills/vn30-rollout-orchestrator/scripts/runtime.py": {
+      "blob": "2ff6456bc04991d0f44972dfec13bc6b66311cb4",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "SG-01",
+        "SG01",
+        "WR01",
+        "run_next(",
+        "vn30_research_worker"
+      ],
+      "commands": [
+        "--cutoff",
+        "--evidence",
+        "--exchange",
+        "--financial-index",
+        "--fixture",
+        "--function",
+        "--install-missing-evidence",
+        "--manifest-sha256",
+        "--owner-accepts-sole-execution",
+        "--owner-stopped-and-reconciled",
+        "--package",
+        "--parameters-json",
+        "--previous-store",
+        "--purpose",
+        "--queue-id",
+        "--read-only",
+        "--reconciled-state",
+        "--reference-date",
+        "--requests-json",
+        "--retained-mapping",
+        "--scenario",
+        "--sector",
+        "--skill",
+        "--store",
+        "--ticker",
+        "--timeout",
+        "--universe-version"
+      ],
+      "change": "M",
+      "sha256": "80cc3bc677e385baa8e25ebc3966d66a54cc9f6b330eaa6a14506cd9c50286f0"
+    },
+    "skills/vn30-scoring-publication-hygiene/SKILL.md": {
+      "blob": "3e5589e240397eb0994995a507291b0b53f5d178",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "WR01",
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "skills/vn30-scoring-publication-hygiene/references/formal-scoring-handoff.md": {
+      "blob": "6b214ca940ff699cf1710243a1f53ecb6bb90058",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "vn30_score"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "6936eb2ed3e52df0f696ce06d7d3dd0bce77c4785a77284da2e0b9994071e071"
+    },
+    "skills/vn30-structural-nr-remediation/SKILL.md": {
+      "blob": "5ad18b27b4bfe40e0b121890f48b33e02f24b0f1",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "src/infrastructure/source-admission/current-scoring-authority.ts": {
+      "blob": "dc20c42d95c03d7640e492df1427467a6620861c",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "src/ui/company-assessment.tsx": {
+      "blob": "7a72281fbc1305db75306d4d35e53d1a8b3a622d",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "12a066243c12a5e7b72b7e19a089df3389cc93abb37192bae235e6e3e95d4fae"
+    },
+    "src/ui/partial-company-assessment.tsx": {
+      "blob": "8cd5835bc31e6f21e52d1f5946088f9be27303a8",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_agent_handoff.py": {
+      "blob": "cc6ee10e492584ee38bbcd3b7d871fee42d5e789",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_agent_registry.py": {
+      "blob": "d78a51785908de2dfad2e651a3754ec6f231d1b5",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_approved_snapshot_adapter.py": {
+      "blob": "5af3cbf1b38826d780bc89188de2c76baef25cec",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_ca_acquisition.py": {
+      "blob": "0e0843bbe3f1707fad444e7d9461574dd80b8fbe",
+      "classification": "test",
+      "decision": "MERGE",
+      "references": [
+        "run_goal",
+        "vn30-rollout-orchestrator",
+        "vn30_goal"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "043203b0857082d337639564e74563fbb63d2b592093ee532327e856cb4467d3"
+    },
+    "tests/unit/test_copilot_session_telemetry.py": {
+      "blob": "7dab9a1e87d331743e5710cea5261f49fb5109fe",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_evaluation_gaps.py": {
+      "blob": "93a7c3f19f17bde24d5ceb6e4979e9d16c8b7c1a",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_fr_execution_enforcement.py": {
+      "blob": "558afac760a6997d2a93fa5d602a0cc2fc6c0f9a",
+      "classification": "test",
+      "decision": "MERGE",
+      "references": [
+        "WR01",
+        "run_goal",
+        "vn30_goal"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "846194eb75541ab8981becc943b00071849cc590bc1922ed41582ea9125dfa19"
+    },
+    "tests/unit/test_hybrid_policy.py": {
+      "blob": "223a013ac036ae59b5046831e2f9c5be7cb77949",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30_hybrid"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_incremental_successor.py": {
+      "blob": "1f8aa4b1ad05376c842c9ab2e8f0db9f8f4d81ae",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_partial_company_assessment.py": {
+      "blob": "1703c998a8dd6b93bc34c6389427e24615eeeefc",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "CA02",
+        "CompanyAssessment"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_platform_lock.py": {
+      "blob": "80035eed0806402c8dd9a950807b6e4c664b15e7",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_single_ticker_rollout.py": {
+      "blob": "d932e609e8665669be31387279c956ed750c087b",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "SG01",
+        "run_next(",
+        "vn30-rollout-orchestrator",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_skill_wrappers.py": {
+      "blob": "ed1263c8ce4487f5938caaed14c20b980a1e4f2b",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_structural_nr.py": {
+      "blob": "957e04de75196c825feca33053f89dccabda51fa",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tests/unit/test_tcb_lifecycle_delegation.py": {
+      "blob": "baab0759e8d93b8226d502d8ae8a63f149ea1784",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "PRODUCTION_CLOSED"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vcb_effective_snapshot.py": {
+      "blob": "f3612517b5878961b296a31c49a3cdae027c89d8",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "current_snapshot"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_bounded_return_successor.py": {
+      "blob": "087b04c7189addc60b7c0bdcf9ab915640f4ead8",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_bq_successor.py": {
+      "blob": "2de58d54d7c03efbeb9c018d5f600549d03433ca",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_campaign_review.py": {
+      "blob": "9e34ed14d1ee4474ab8bdceb6e820e835ff5ea56",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_company_assessment.py": {
+      "blob": "156195d767a767254568641ce42d5acd439a2403",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "CompanyAssessment"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_company_assessment_release.py": {
+      "blob": "0c97e1654edca203a712a6faa7068a0ff45b98b2",
+      "classification": "test",
+      "decision": "MERGE",
+      "references": [
+        "--target-stage",
+        "vn30_lifecycle"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "f736cc162cc6efba287ce4f765e1d286a76b928d17760e4dbb1bace46b3a0170"
+    },
+    "tests/unit/test_vn30_delegation_discovery.py": {
+      "blob": "84dddffdc1314ef04b1b28370981f5eb6469bac0",
+      "classification": "test",
+      "decision": "MERGE",
+      "references": [
+        "vn30_lifecycle"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "2f3158410796796004de4959cb18af16e88958a2bd95286eb3e73d8029327b93"
+    },
+    "tests/unit/test_vn30_delegation_operator.py": {
+      "blob": "a5dcd6a14f58f514a46aa3af954a955bae900ecd",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "WR01"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_fh_dual_route.py": {
+      "blob": "693b62e275c0c76b0191395d4760d3abbe08bc5a",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_fh_successor.py": {
+      "blob": "f5daa5928cc3179a58214e307b9be3cfc9294f9a",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_goal.py": {
+      "blob": "85aad5bb32835e7c0f1b2f7fce081703af7bb04b",
+      "classification": "test",
+      "decision": "DELETE",
+      "references": [
+        "--target-stage",
+        "vn30-rollout-orchestrator",
+        "vn30_goal",
+        "vn30_lifecycle"
+      ],
+      "commands": [],
+      "change": "D"
+    },
+    "tests/unit/test_vn30_goal_sources.py": {
+      "blob": "3d79a1710091d78bda32a873bbb48ff2724469a0",
+      "classification": "test",
+      "decision": "MERGE",
+      "references": [
+        "vn30_goal",
+        "vn30_lifecycle"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "765456cc9cf6e3902d1df29d4976d581b2f77271d9b4f34a0c4879901d1f25d3"
+    },
+    "tests/unit/test_vn30_gq_successor.py": {
+      "blob": "183ed4e1982ec1f3f74f22eb7b78e45d6dcf3010",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_ic_successor.py": {
+      "blob": "0020ba1d00c32e2cc202aa8beb272fa67a919033",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_lifecycle_consolidation.py": {
+      "blob": "d3f15958ff50f5903b69ca0efb7371253435e76a",
+      "classification": "test",
+      "decision": "MERGE",
+      "references": [
+        "vn30_lifecycle"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "62f320c2b16953ba7fb077cf043a62793521980e45aa30745725439cbc83b234"
+    },
+    "tests/unit/test_vn30_membership_lifecycle.py": {
+      "blob": "371eab99732b733be77f8b8a6ed6b307d1710e91",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_research_worker.py": {
+      "blob": "c065b54bf613c9df7dbf85944a0b123c963e23c7",
+      "classification": "test",
+      "decision": "MERGE",
+      "references": [
+        "--target-stage",
+        "WR01",
+        "vn30_goal",
+        "vn30_lifecycle",
+        "vn30_research_worker"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "a34362634969b1f23107875e218d6e13864c21e5a51bef2f37c259d97ba9c1b7"
+    },
+    "tests/unit/test_vn30_score_cli.py": {
+      "blob": "17987b29543d2f8de69a8bfc5df53508386c47e3",
+      "classification": "test",
+      "decision": "MERGE",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "0dabe633d51a195b04be68cfcb0fcd997578493e165c414dbff46f35325385aa"
+    },
+    "tests/unit/test_vn30_sg01_release.py": {
+      "blob": "52dff028b634fcb5ee5caffae0c457beb0eecbfe",
+      "classification": "test",
+      "decision": "MERGE",
+      "references": [
+        "--target-stage",
+        "SG01",
+        "WR01",
+        "vn30_goal",
+        "vn30_lifecycle"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "37767ec3636e02cb49ebcbd3e9e717984bda3bc0e31c06a50743bc11a545b4e7"
+    },
+    "tests/unit/test_vn30_snapshot_release_e2e.py": {
+      "blob": "e44903d6b155b45e550623c1cdcf54965f1e85dd",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "current_snapshot"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_unified.py": {
+      "blob": "1279f1a352e0365fb19700c1b1005b06f1becfb8",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_uto.py": {
+      "blob": "f672632ee8d8ba53a877e07cf869a4e3b33c08fb",
+      "classification": "test",
+      "decision": "MERGE",
+      "references": [
+        "WR01",
+        "vn30_lifecycle",
+        "vn30_uto"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "576716fb789ad22da4ca367e68a939528ac0b2d5f108c91800806d139ba3f784"
+    },
+    "tests/unit/test_vn30_uto_h2.py": {
+      "blob": "00cc316f8cf86941c50ad143e9f2a6882e220733",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "SG01",
+        "WR01",
+        "vn30_uto"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_val_successor.py": {
+      "blob": "128467813a33eebc042f291500aa0caaa4aed83e",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_wr01_campaign.py": {
+      "blob": "83761d4d58056be57cd9119b8346cf8dd402e34d",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "tests/unit/test_vn30_wr01_native.py": {
+      "blob": "53f74c247d716c4ef1ab1bc26f447202b8b239fd",
+      "classification": "test",
+      "decision": "KEEP",
+      "references": [
+        "WR01",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "tools/build/active-company-v3/build.py": {
+      "blob": "1ba80f7e3e59cf615c8bf5293de71e8e9b7b5c70",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CA03"
+      ],
+      "commands": [
+        "--historical-runtime",
+        "--project"
+      ]
+    },
+    "tools/maintenance/download.py": {
+      "blob": "60c6b33ba677ea140d6c6f61365c8be97fda6467",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [
+        "--document-type",
+        "--period",
+        "--reference-date",
+        "--refresh",
+        "--scope",
+        "--ticker",
+        "--universe-version",
+        "--url"
+      ]
+    },
+    "tools/maintenance/efficiency_inventory.py": {
+      "blob": "b129f943e3d82ebdaa947ea500d1b80c13973e64",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30_goal",
+        "vn30_lifecycle"
+      ],
+      "commands": []
+    },
+    "tools/maintenance/efficiency_telemetry.py": {
+      "blob": "1ccc9cdb36bb281b79c31117aff3f509a9badbbe",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "--target-stage"
+      ],
+      "commands": []
+    },
+    "tools/maintenance/retained_context.py": {
+      "blob": "10a08f2a35a6967caa1a6e50046679429cb1b2c0",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [
+        "--cutoff",
+        "--receipt",
+        "--role",
+        "--rubric",
+        "--sector",
+        "--stage",
+        "--ticker",
+        "--universe-version"
+      ]
+    },
+    "tools/phase-f3/runtime_entrypoint.py": {
+      "blob": "b1a386839cbe0c69083619eda15c0ce8454caaed",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [
+        "--fixture",
+        "--function",
+        "--scenario",
+        "--timeout"
+      ]
+    },
+    "tools/scoring/acb-bank-adapter.ts": {
+      "blob": "5e30eb1ab022c845eebe7528e528892a0852cf5e",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/acb-november-market.mjs": {
+      "blob": "ad433c2ca12733507df4cea9365e640d4cb3d6fd",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/acb_bank_company_release.py": {
+      "blob": "27f586b99bf66459ee80ea125516bc894a22b923",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "CA02"
+      ],
+      "commands": [
+        "--mode"
+      ],
+      "change": "M",
+      "sha256": "4ff4cd53e91771d830ee87aee34deece858049d706d1a7be6c193b685e329ad0"
+    },
+    "tools/scoring/acb_ca02_prepare.py": {
+      "blob": "b592a55cbb30ed83db321faaee9a9f9de2092b71",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CA01"
+      ],
+      "commands": []
+    },
+    "tools/scoring/acb_future_evidence.py": {
+      "blob": "0849bc972ee2e9d306f84c0fb6bcfa44a5225c71",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": [
+        "--database",
+        "--event",
+        "--source"
+      ]
+    },
+    "tools/scoring/acb_live_company_prepare.py": {
+      "blob": "eff2dc0b1a77e7db553fb83089f4bd218ef16b01",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CA01"
+      ],
+      "commands": []
+    },
+    "tools/scoring/acb_november_admission_plan.py": {
+      "blob": "fb43ad6cd20039dc48d43440d6985a752af19987",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/annual_reassessment.py": {
+      "blob": "438d812839f0f78115f78b35bdb99c392d734e1c",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/bank_company_publication.py": {
+      "blob": "735e6ba2c69803bfada0dede8b6d3b9d5ffe0ac9",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "CA02",
+        "CA03"
+      ],
+      "commands": [
+        "--database",
+        "--mode"
+      ],
+      "change": "M",
+      "sha256": "a34328fa46716c5f5abd9b8fb5a0bde1216368d8cbad274f5607119777222857"
+    },
+    "tools/scoring/check_vn30_personal_owner.py": {
+      "blob": "0ed035df6b6f70085c44560ec2187ebf93f9a880",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/check_vn30_shared_production.py": {
+      "blob": "f301e3af312274f59265ac457a2a2cefc88c5ed7",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "vn30-rollout-orchestrator",
+        "vn30_lifecycle"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "bcb1c6cf057a832e22454a1a84be9f735d434e18ed593527dd6e1e23db656c37"
+    },
+    "tools/scoring/check_wp5_bank_host.py": {
+      "blob": "76b821c533821c91d0acc304196d5410c4d26727",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/delegated_approval.py": {
+      "blob": "3a126badce8f1b2bfec8b2fdcc7f5c6616f1d196",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/delegated_company_release.py": {
+      "blob": "aadc8aba2c2a2aa911055862ce03bf30dd31b9d8",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/delegated_research_acceptance.py": {
+      "blob": "aaf41d614ba6bc7e83730e663f29acf2a5380737",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "WR01"
+      ],
+      "commands": []
+    },
+    "tools/scoring/evaluate_fpt_rej.mjs": {
+      "blob": "179d16ee1d4fff9677efabb98163acbebfca4630",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/evaluation_gaps.py": {
+      "blob": "bec19946951bd078852b50656b0847c84146ab8d",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/fpt-technology-adapter.ts": {
+      "blob": "7d1c69b5ea7ca39ee289d499025ed5a0beb70731",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/h3/DecisionBoundary.swift": {
+      "blob": "dc0fc21a89cbbd2248cf063e868594fc7484e215",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/h3/Guard.swift": {
+      "blob": "cbacb6fc51473b1c7d1d6a6c0b76e30db8bba061",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/h3/Launcher.swift": {
+      "blob": "b8c7bebab6d8caade3530e95872d8492088ecd6b",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/h3/Probe.swift": {
+      "blob": "9f5d1d0779b1ca22226114f6d6e9592bea796c14",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/h3/Q2.swift": {
+      "blob": "0c4903d9162b9a454baa1f9ce0ce1ff45eb31a96",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/h3/consumption.py": {
+      "blob": "ea0d6625ee294cc3439d77b8d8eb040fe5ddd07b",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/h3/q2_audit.py": {
+      "blob": "bdba08349d7bc7d21d1b0d1c9213305674e9f205",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tools/scoring/h3/q2_witness.py": {
+      "blob": "820ad8e8cfcd8ffd3c616c89e027d6242591d6c9",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/hybrid_policy.py": {
+      "blob": "fab4224c6ef507b00d0f06f67d85887fa856a682",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/isolated/wp5-v30/check-policy.mjs": {
+      "blob": "cb8a6357e04eda9894948f5751fa4b691c76c148",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/isolated/wp5-v30/check_release.py": {
+      "blob": "44639375e9286c724f38d6f546b04db944cd6dd8",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/isolated/wp5-v30/forecast-policy.ts": {
+      "blob": "2d28a03dedbad8c52d6e1af6059d3ada9636d847",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/isolated/wp5-v30/qualify_release.py": {
+      "blob": "16dc4616e514291db5e59e48ea27958399106304",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/isolated/wp5-v30/release_preflight.py": {
+      "blob": "10e5b8773a8b576b6f36623108d37a22f0da986b",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/isolated/wp5-v30/run_mbb.py": {
+      "blob": "ec729a47c09279f3205236da6a27328979a3b543",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/isolated/wp5-v30/valuation-research-v11.ts": {
+      "blob": "672137587fdfee8706b0be4f87606cdd49910904",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/isolated/wp5-v30/valuation-research-v12.ts": {
+      "blob": "e3d6aa23a11469819c1e7a342ea648f01151d5e4",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/isolated/wp5-v30/valuation-research-v20-campaign.ts": {
+      "blob": "7ccba0fb4266a64ad0ad34f3ae1fb51d013d915f",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/m3_public_successor.py": {
+      "blob": "689f1f5d6a9b1c041383b83b308edb73968eaab8",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/partial_company_assessment.py": {
+      "blob": "9331aa42a7821c86b0859c752accbf1cb9f40b63",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "CA01",
+        "CA02",
+        "WR01",
+        "vn30-rollout-orchestrator",
+        "vn30_score"
+      ],
+      "commands": [
+        "--database",
+        "--mode",
+        "--port",
+        "--ticker"
+      ],
+      "change": "M",
+      "sha256": "c1754245edcd4e052a5856098d4dbb06bcd4e2c71fdac71945d2e4f8ab525722"
+    },
+    "tools/scoring/prepare_tcb_limited.py": {
+      "blob": "f2b5d2fd44b2f85bb0231beabe1a3bdf06134431",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "tools/scoring/prepare_tcb_scoring_candidate.mjs": {
+      "blob": "5e27215cc1571af4256a1a3702f235ffc5543a1e",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/public_disclosure.py": {
+      "blob": "6ba69957b09628f9c05ac5f198c7a75588b4273c",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/public_disclosure_v2.py": {
+      "blob": "7cbfd510a7ad4fcaad6662cbd318ccc81f5bb12d",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/public_disclosure_v3.py": {
+      "blob": "1ea34a608d786adce5d03e0f51e0ef86f48818f1",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/rehearse_acb_bank_admission.py": {
+      "blob": "bd3ccbf0c80f128b1a0b17779d292c15b690b4c5",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [
+        "--known-at",
+        "--q3-pdf"
+      ]
+    },
+    "tools/scoring/research_scoring_bridge.py": {
+      "blob": "cbfa3f8d6010c327e96f2e27b33d031fb01811ce",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/run_fpt_ca_dil_discipline_pilot.mjs": {
+      "blob": "85a268acaedaf28c027e2ad42276c1272d6b2411",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/structural_nr.py": {
+      "blob": "d363824d8e1a0c91f76eb7b2fe8cae6c44eacdeb",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [
+        "--packet",
+        "--ticker",
+        "--universe-version"
+      ]
+    },
+    "tools/scoring/tcb-bank-adapter.ts": {
+      "blob": "4546d4efbbe15bade2e0977f7f2ddaab8bdd9869",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/tcb-november-market.mjs": {
+      "blob": "3f447f523b3b819354b73976a7fce7fdea9c2250",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/tcb_delegated_lifecycle.py": {
+      "blob": "1f8a7bafca8ac82d9df0b3b7a4ee21a6f4b4c7a2",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "PRODUCTION_CLOSED"
+      ],
+      "commands": [
+        "--mode"
+      ],
+      "change": "M",
+      "sha256": "c82d1fc91514cb97bb0105180fbd1c700f8a9ef4b02d66b150d3bcbc9c56b833"
+    },
+    "tools/scoring/tcb_lifecycle_delegation.py": {
+      "blob": "a7971cc1e4593dea8961e2e0c5aa7a45391e814f",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "PRODUCTION_CLOSED"
+      ],
+      "commands": []
+    },
+    "tools/scoring/tcb_live_company_prepare.py": {
+      "blob": "5afe097070bc92998f8e0741cf816463d5acb91c",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "vn30_score"
+      ],
+      "commands": [
+        "--cutoff",
+        "--ticker",
+        "--universe-version"
+      ]
+    },
+    "tools/scoring/tcb_personal_mac_lifecycle.py": {
+      "blob": "3f16643e613559bc3fe0ba7b370f67ab7428f193",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "CA01",
+        "PRODUCTION_CLOSED"
+      ],
+      "commands": [
+        "--mode"
+      ],
+      "change": "M",
+      "sha256": "07ecc68d4ecdae4eafe530a3e9515efac23afb6a208d682c4da0e4cff97adaa0"
+    },
+    "tools/scoring/validate_fpt_analyst_valuation.mjs": {
+      "blob": "e61ea959b528f22fb96fc50d2756386e38efb2e7",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_bounded_capital_allocation.mjs": {
+      "blob": "45281dfd29e5145adfcfae5e8cecd7ba7c80a649",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_bounded_return.mjs": {
+      "blob": "8eb364ca25c7754d9a7141fdf30a61d4994e6a3c",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_bq_eq.mjs": {
+      "blob": "c95d8185eaf1f11f30b220aa60b7dc4f6063a4d7",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_bq_eq_effective.mjs": {
+      "blob": "201485e45b910c82e74a9dc24ea0fd6c18f30577",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_bq_eq_incremental.mjs": {
+      "blob": "ad585cf04e62d90e5fcbe962bcff03e96ed6c4a4",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_bq_eq_retention.mjs": {
+      "blob": "f39d845a01b4bfe96de065c8e4370509b192ea00",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_bq_moat.mjs": {
+      "blob": "4fc9703f4aa9c44dd197943798c9ea7ac8d4f074",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_business_quality.mjs": {
+      "blob": "99e15eda3b61c3f00b2f1f98d033e00ed6645eb0",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_capital_allocation.mjs": {
+      "blob": "b6ff6921dfa5f1e0630ebcb107e9433f16d403de",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_fh_analyst_risk.mjs": {
+      "blob": "4255ccfd519771818ebb7c23d52c92b6cfc9e6d9",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_fh_dual_route.mjs": {
+      "blob": "1d6c097c549fb53a5a2857b9f809777c8be8edaa",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_financial_health.mjs": {
+      "blob": "91ab6367ac60dc8a95a3703eda80ee99bef074e5",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_growth_quality.mjs": {
+      "blob": "276ad693c8b9ce741b3b4a22769933e794e8f52a",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_industry_position.mjs": {
+      "blob": "07fbb219bfa95a4357e6704ad2dbe8fae025629c",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_risk_governance.mjs": {
+      "blob": "6ae9784156e2d9079e11877cf3d6c34ebaa013b2",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_targeted_capital_evidence.mjs": {
+      "blob": "31329ca66a5657cb6077b51e748b2cadf2601b8f",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_valuation.mjs": {
+      "blob": "d1ae14cb78f587453da9a6634e09d456cc640a42",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_fpt_valuation_v11.mjs": {
+      "blob": "b08f2a776f5c352b342cee1b4049d581d225157b",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/validate_unified_rubric_resolution.mjs": {
+      "blob": "cd25290c16d8d95db1893be361e4253c02fc8cb7",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CA03"
+      ],
+      "commands": []
+    },
+    "tools/scoring/validate_wr01_rej.mjs": {
+      "blob": "d3cf455265fa75f381f07385c318a9e6c56fca79",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/verify-current-parity.mjs": {
+      "blob": "9410c552b340b934d6ff9fd86b067fc5cd86559e",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/verify-personal-ai-parity.mjs": {
+      "blob": "098af3fbbee516b55e3b510f4475c152b2ad0b24",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30-score-routes.json": {
+      "blob": "4ba6ebeeb6c301ea430f8ea4829ea8201f4c5bbc",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_acb_fixture.py": {
+      "blob": "12a6fbf0391bcb972c145bc3be65d42518e8946f",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "--target-stage",
+        "WR01",
+        "vn30_lifecycle",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_acb_fixture_admission.mjs": {
+      "blob": "917a6b5ff61118099d0ca337aee1a512bae02a7a",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_acb_legacy_read.py": {
+      "blob": "f43ad97153de8a872e9fd99249eaae67de935a86",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CA03"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_acb_moat_fixture.mjs": {
+      "blob": "d08384e474eb1ae46f0db4aac7039ce3556cfcb2",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_analyst_valuation_successor.py": {
+      "blob": "692aba7b620c9cf10822ff9703613de926b67b0c",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_bank_company_readiness.py": {
+      "blob": "4ec7d1446a042f4a7f40fd015ffb77b24dfcd8cc",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_bounded_capital_allocation_successor.py": {
+      "blob": "be5d0557e1bfd4f229a8987449cb2d4184a00c8e",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_bounded_return_successor.py": {
+      "blob": "22dcf31a4e0f9091453d6b665a4d50069f540bde",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_bq_successor.py": {
+      "blob": "7e536ee64714eb5d99390ce0388fc51a505d005f",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next(",
+        "vn30_score"
+      ],
+      "commands": [
+        "--cutoff",
+        "--ticker",
+        "--universe-version"
+      ]
+    },
+    "tools/scoring/vn30_campaign_review.py": {
+      "blob": "9ce977bc7a482fd75d972efb2bfbb850d2ae50a8",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "WR01",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_capital_allocation_successor.py": {
+      "blob": "e79df51b75397ffdf4fb536d9cbd9a5b8a00f759",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_company_assessment.py": {
+      "blob": "a3485d5aae95d9810c031f3038909deb19fbf352",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [
+        "--cutoff",
+        "--ticker",
+        "--universe-version"
+      ]
+    },
+    "tools/scoring/vn30_company_assessment_prepare.py": {
+      "blob": "c6473bb9ebad89c906bbd852a99693b719e8e353",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "CA01",
+        "vn30_score"
+      ],
+      "commands": [
+        "--approved-bank-research",
+        "--cutoff",
+        "--ticker",
+        "--universe-version"
+      ]
+    },
+    "tools/scoring/vn30_company_assessment_release.py": {
+      "blob": "3b2bd839ca1a4b014919cf60ae9040971375ebac",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [
+        "--database",
+        "--mode",
+        "--ticker"
+      ],
+      "change": "M",
+      "sha256": "6560c03d693f309e019ce4355915106d7e8d0bac0d69aa092069abdf1ea8147b"
+    },
+    "tools/scoring/vn30_company_candidate.py": {
+      "blob": "37ce60ade40f3605a6fb2803925d4b0bd3280d9e",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_current_snapshot.py": {
+      "blob": "0aa414099e17be5657d9a95f1d2b1b065d1913f5",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_current_snapshot_v2.py": {
+      "blob": "15260d3cd666321c9444f2d0ccd8ab2bf7de9ad2",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "current_snapshot",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_delegation_discovery.py": {
+      "blob": "134a74c6a637819854e5dbea2e5299443347d731",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_delegation_operator.py": {
+      "blob": "e55a02a09a0fbb10dbe36fbb4b032ae94b27e76e",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": [
+        "--id",
+        "--key",
+        "--operation",
+        "--payload",
+        "--reason",
+        "--store"
+      ]
+    },
+    "tools/scoring/vn30_ebcs_preview.mjs": {
+      "blob": "dd81b333f24064015c217e557645afdfb2c55232",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_fh_analyst_risk.py": {
+      "blob": "d40c7d81348a2e84ea37b2898d810f5028c0e2b9",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_fh_bounded_closure.py": {
+      "blob": "efb91de6fa5828dec847be4ec4612ab6664d2dbd",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_fh_dual_route.py": {
+      "blob": "c6c2b8140e675cf8032dec40beadf8fb0f06d1da",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_fh_successor.py": {
+      "blob": "64271363e58e46d8fae820d455009a17c77de1fd",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_fpt_rej.py": {
+      "blob": "6bb8fa9b642eae8351922f6ecdb91e99360f6c05",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_fpt_targeted_capital_evidence.py": {
+      "blob": "eb418341e5ef67a1f315c4d697559d395efadfb2",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_goal.py": {
+      "blob": "744ba2c5d553d42ff8c1745df8743d90e37b26f5",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "PRODUCTION_CLOSED",
+        "SG01",
+        "WR01",
+        "run_goal",
+        "vn30_lifecycle",
+        "vn30_research_worker",
+        "vn30_score"
+      ],
+      "commands": [],
+      "change": "M",
+      "sha256": "65b91e899d2ab998163c747a0eb69070bf8c881de2b8ca7f981986cb9acf2e06"
+    },
+    "tools/scoring/vn30_goal_financial.ts": {
+      "blob": "bca03453ffdc4149849a0ae27a369db71dff60af",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_goal_sources.py": {
+      "blob": "5e4a7787f452e8375f838bac12b62749826cfb37",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "SG01",
+        "WR01"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_gq_successor.py": {
+      "blob": "7f459dbae9d5a1422edad4c2d4d5228a8c5a644a",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_hybrid.py": {
+      "blob": "4788986b1df8cf03fbf6863d8656d9ae15306c96",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_ic_successor.py": {
+      "blob": "61077f53ab7413f8a5609381502e4bcc275b242f",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_issuer_preparation.py": {
+      "blob": "b73da56d337bc621303bc101112112ce5c2c2df2",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "SG01",
+        "vn30_research_worker",
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_lifecycle.py": {
+      "blob": "310d739aeae8f6fc364c6430eedd556f287bd6b9",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "--target-stage",
+        "CA01",
+        "CA02",
+        "CA03",
+        "PRODUCTION_CLOSED",
+        "WR01",
+        "current_snapshot",
+        "run_goal",
+        "vn30_goal",
+        "vn30_lifecycle"
+      ],
+      "commands": [
+        "--acquisition-start",
+        "--analyst",
+        "--cutoff",
+        "--database",
+        "--delegation",
+        "--delegation-id",
+        "--dry-run",
+        "--formal-lineage",
+        "--isolated-executor",
+        "--isolated-operator-store",
+        "--isolated-release-entry",
+        "--mode",
+        "--personal-owner-approval",
+        "--personal-owner-caller-approval",
+        "--personal-owner-caller-subject",
+        "--personal-owner-company-input",
+        "--personal-owner-consolidated-review",
+        "--personal-owner-subject",
+        "--research-authorization",
+        "--research-mode",
+        "--research-result-readback",
+        "--reviewer",
+        "--reviewer-public-key",
+        "--safe-retry",
+        "--sector",
+        "--signed-review",
+        "--snapshot-release-approval",
+        "--snapshot-release-registration",
+        "--snapshot-release-subject",
+        "--standing-subject",
+        "--store",
+        "--target-stage",
+        "--ticker",
+        "--universe-version",
+        "--verify-port"
+      ],
+      "change": "M",
+      "sha256": "d61de420d41cefee45168cfc5de3ff98efd744421e4582dc86a9a23b59ad41aa"
+    },
+    "tools/scoring/vn30_m1_reasoned_risk.py": {
+      "blob": "448e478c272d1d76d0bfc988d96922ab151bbc08",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": [
+        "--reviewer",
+        "--ticker"
+      ]
+    },
+    "tools/scoring/vn30_mbb_native_replay.py": {
+      "blob": "dbaa0cc7f4f5fd2dfc2ce998ad5223c4478585c3",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30_lifecycle"
+      ],
+      "commands": [
+        "--output"
+      ]
+    },
+    "tools/scoring/vn30_owner_presence.swift": {
+      "blob": "121aabe9fbc36ce0f598e570c6cd0441f9f215c0",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_personal_host.py": {
+      "blob": "13e8a0ff8cf303226f92aecdac783c88ac9125d4",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": [
+        "--approval-id",
+        "--request",
+        "--subject"
+      ]
+    },
+    "tools/scoring/vn30_personal_owner.py": {
+      "blob": "80eaacbd9b851b8fdcae43faf49d75e839edf9db",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": [
+        "--approval-id",
+        "--operation",
+        "--sha256",
+        "--subject"
+      ]
+    },
+    "tools/scoring/vn30_personal_owner_user.py": {
+      "blob": "82a238f8690ae39fa6b9236969321252a14ed8b6",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": [
+        "--approval-id",
+        "--key-sha256",
+        "--operation",
+        "--sha256",
+        "--store",
+        "--subject"
+      ]
+    },
+    "tools/scoring/vn30_personal_stages.py": {
+      "blob": "0ad9f34e41b1b5be91a83a1f7c8e3018af4621fd",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_prepare_evaluation.py": {
+      "blob": "feb028fd3b14d1635584202a74d9540bd05d5632",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": [
+        "--annual-continuity-plan",
+        "--annual-reassessment",
+        "--candidate",
+        "--cutoff",
+        "--evaluation-feasibility",
+        "--previous-proposal",
+        "--research-bridge",
+        "--rubric-completion",
+        "--ticker",
+        "--universe-version"
+      ]
+    },
+    "tools/scoring/vn30_public_disclosure.py": {
+      "blob": "b66c9b38df90409689a0d648a163a41d3d3fca54",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_research_readiness.py": {
+      "blob": "590d7628c8290ea7ed3b092bd242886fc7d62aa4",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "WR01",
+        "vn30-rollout-orchestrator",
+        "vn30_research_worker"
+      ],
+      "commands": [
+        "--analyst",
+        "--authorization",
+        "--cutoff",
+        "--methodology-version",
+        "--mode",
+        "--result-readback",
+        "--reviewer",
+        "--sector",
+        "--store",
+        "--ticker",
+        "--universe-version",
+        "--worker-registry"
+      ],
+      "change": "M",
+      "sha256": "78160bc5b14cef1f13e185aac8ed9022e8e906e7026aa868a92d5e9af4926655"
+    },
+    "tools/scoring/vn30_research_worker.py": {
+      "blob": "e5ce15456d83050583e269abacca99868adf488f",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "WR01",
+        "run_next(",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_risk_governance_successor.py": {
+      "blob": "95c952394056262eadd9ad5e7535438035a404fe",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_rubric_registry.py": {
+      "blob": "e02e1629aa183635fd31a584579e5da41f443c4d",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_score.py": {
+      "blob": "d0217f12a2832f22faf65163cc9f1934c021838d",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "run_next(",
+        "vn30-rollout-orchestrator"
+      ],
+      "commands": [
+        "--candidate",
+        "--cutoff",
+        "--mode",
+        "--previous-proposal",
+        "--ticker",
+        "--universe-version"
+      ],
+      "change": "M",
+      "sha256": "f296944dedbfa0bd2f46407dbadcea1e67fb4fbfa987d4da6f37d29fb931b06e"
+    },
+    "tools/scoring/vn30_score_worker.mjs": {
+      "blob": "853764bf419294174f41985e6805fc793c126ecb",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_sg01_release.py": {
+      "blob": "365336388a2d5f5ae3a8a5ce754821f94f48cfc8",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "SG-01",
+        "SG01",
+        "WR01",
+        "vn30_goal"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_shared_production.py": {
+      "blob": "0d89663eedead96efda414511de0e5ecb2d12ade",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": [
+        "--cutoff",
+        "--database",
+        "--payload",
+        "--signature",
+        "--ticker"
+      ]
+    },
+    "tools/scoring/vn30_snapshot_release.py": {
+      "blob": "87a44773a96a47dd5dcd2e1adc3024515b1029ac",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "PRODUCTION_CLOSED"
+      ],
+      "commands": [
+        "--database",
+        "--mode",
+        "--ticker"
+      ]
+    },
+    "tools/scoring/vn30_standing_research.py": {
+      "blob": "ae103d4677b07540717d4bf522dffe08056e3732",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "WR01",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_structural_disclosure.py": {
+      "blob": "76de5435b58af64e846208c326d5f7437a02e1c6",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_unified.py": {
+      "blob": "38acab20cb9f45332b6a8330ec1c5fbc8ee29b0d",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "vn30_score"
+      ],
+      "commands": [
+        "--execute-official"
+      ],
+      "change": "M",
+      "sha256": "00891775f833b0217624112af1ecc19d5bcea891900c98b7922902b2514ae56d"
+    },
+    "tools/scoring/vn30_user_snapshot_successor.py": {
+      "blob": "60d9efd7d7848426a5f28aafd219f3c0feb8b7f4",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "current_snapshot"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_uto.py": {
+      "blob": "b4b2fb79ed5e169e353e9e03fb59b0d81fa81a7d",
+      "classification": "shared component",
+      "decision": "MERGE",
+      "references": [
+        "--target-stage",
+        "SG01",
+        "WR01",
+        "vn30_goal",
+        "vn30_lifecycle",
+        "vn30_research_worker",
+        "vn30_score",
+        "vn30_uto"
+      ],
+      "commands": [
+        "--provider",
+        "--workflow"
+      ],
+      "change": "M",
+      "sha256": "f88428df7e4123a6e2bebfcf18cc3a10559755a6bc4be48c97ed3eb7c86cc85a"
+    },
+    "tools/scoring/vn30_uto_h2.py": {
+      "blob": "4ed38efaf98b90a28c89458c34979b3dc25b4d25",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "SG01",
+        "WR01",
+        "vn30-rollout-orchestrator",
+        "vn30_research_worker",
+        "vn30_uto"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_uto_vcb.py": {
+      "blob": "bbde2ea3178cfdd118c378aa593c91807d14146c",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "SG01",
+        "WR01",
+        "vn30_lifecycle",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_val_successor.py": {
+      "blob": "ed9576680088ec901fc2f8e63965b60f5bb4ea91",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_val_v11_successor.py": {
+      "blob": "0485dba24c4d63ad77f73942493ce828ac89c70d",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "run_next("
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_wr01_compatibility.py": {
+      "blob": "34f336a7b79cf30df4f63c7a5bb2df68a96f5b83",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "WR01",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "tools/scoring/vn30_wr01_native.mjs": {
+      "blob": "8867bf06c510483c30f90045bda5504da6d92708",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "tools/scoring/vn30_wr01_native.py": {
+      "blob": "121f0396c88f6c2b50391c5ecccd211122310613",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [
+        "SG-01",
+        "SG01",
+        "WR01",
+        "vn30_research_worker"
+      ],
+      "commands": []
+    },
+    "tools/scoring/wp5_bank_host.py": {
+      "blob": "9a7d0a7bda0672fdb7895abbf7c48ec879b5ceba",
+      "classification": "shared component",
+      "decision": "KEEP",
+      "references": [],
+      "commands": []
+    },
+    "config/vn30-workflow.json": {
+      "classification": "qualification change",
+      "decision": "KEEP",
+      "change": "A",
+      "sha256": "417ae088d0882721927c39a46c1c40dd5bd4f4d29c49018b024bd24531d247eb"
+    },
+    "tests/unit/test_vn30_five_steps.py": {
+      "classification": "qualification change",
+      "decision": "KEEP",
+      "change": "A",
+      "sha256": "63ff0924329bb2634a1e2e58004dab0ded37622460e663e71539bc52c8d186a9"
+    },
+    "tests/unit/vn30-five-readback.tsx.fixture": {
+      "classification": "qualification change",
+      "decision": "KEEP",
+      "change": "A",
+      "sha256": "acd7c96c86b387914a47911c7ad44231d0424530fc1c73e63e38b39b2e09ca9e"
+    },
+    "outputs/vn30-rollout/acceptance/resume-20261229/VCB/five-review.json": {
+      "classification": "qualification change",
+      "decision": "KEEP",
+      "change": "A",
+      "sha256": "61963a5962f2fd99d6c6bf68d1495927b1d5c24de93367e776945e85655c0540"
+    },
+    "app/api/company-assessment/VCB/research/route.ts": {
+      "classification": "qualification change",
+      "decision": "KEEP",
+      "change": "A",
+      "sha256": "521e7f400ea4403fe58510c04cc9d4bec3a9ec389a97122031814bd75c29044a"
+    },
+    "app/company-assessment/VCB/research/page.tsx": {
+      "classification": "qualification change",
+      "decision": "KEEP",
+      "change": "A",
+      "sha256": "673be37e8456ea9f058b3776417506dc47dc2ced52f44af2751735454f2b5e87"
+    },
+    "tests/unit/vn30_research_display_next.py": {
+      "classification": "qualification change",
+      "decision": "KEEP",
+      "change": "A",
+      "sha256": "91652d1d98722ae7f71904d6c72b35ea89d91f58e22e82f64ec9150713d3e368"
+    },
+    "outputs/vn30-rollout/acceptance/resume-20261229/VCB/research-display-review.json": {
+      "classification": "qualification change",
+      "decision": "KEEP",
+      "change": "A",
+      "sha256": "00d89fb8630bc57a97e3ee8967476cfd9c0f35691870143f81e78c5c3ed5f6c4"
+    }
+  },
+  "retiredGraph": [
+    {
+      "node": "'initialize'",
+      "requires": "()",
+      "line": 547
+    },
+    {
+      "node": "'membership'",
+      "requires": "('initialize',)",
+      "line": 548
+    },
+    {
+      "node": "'security_sector'",
+      "requires": "('membership',)",
+      "line": 549
+    },
+    {
+      "node": "'inventory'",
+      "requires": "('security_sector',)",
+      "line": 550
+    },
+    {
+      "node": "'normalize'",
+      "requires": "('inventory',)",
+      "line": 552
+    },
+    {
+      "node": "'execution_authority'",
+      "requires": "('challenge' if mbb else 'security_sector',)",
+      "line": 557
+    },
+    {
+      "node": "'assess'",
+      "requires": "('execution_authority', 'normalize') if scoped_release else ('execution_authority',)",
+      "line": 559
+    },
+    {
+      "node": "'effective_scores'",
+      "requires": "('assess', 'execution_authority')",
+      "line": 563
+    },
+    {
+      "node": "'research_adoption'",
+      "requires": "('effective_scores', 'execution_authority', 'challenge')",
+      "line": 564
+    },
+    {
+      "node": "'dataset_admission'",
+      "requires": "('normalize',)",
+      "line": 565
+    },
+    {
+      "node": "'consumer'",
+      "requires": "('dataset_admission', 'research_adoption')",
+      "line": 566
+    },
+    {
+      "node": "'formal_prepare'",
+      "requires": "('consumer',)",
+      "line": 567
+    },
+    {
+      "node": "'dataset_admission'",
+      "requires": "('normalize',)",
+      "line": 570
+    },
+    {
+      "node": "name",
+      "requires": "(previous,)",
+      "line": 581
+    },
+    {
+      "node": "'financial_execution'",
+      "requires": "('execution_authority',)",
+      "line": 593
+    },
+    {
+      "node": "'annual_baseline'",
+      "requires": "('normalize', 'execution_authority', 'financial_execution')",
+      "line": 595
+    },
+    {
+      "node": "'incremental_assessment'",
+      "requires": "('annual_baseline', 'acquire', 'market', 'corporate_actions')",
+      "line": 604
+    },
+    {
+      "node": "'assess'",
+      "requires": "('incremental_assessment', 'execution_authority', 'normalize')",
+      "line": 617
+    },
+    {
+      "node": "'effective_scores'",
+      "requires": "('assess', 'incremental_assessment', 'execution_authority')",
+      "line": 621
+    },
+    {
+      "node": "'delegation'",
+      "requires": "('security_sector',)",
+      "line": 583
+    },
+    {
+      "node": "'reconcile'",
+      "requires": "('inventory',)",
+      "line": 584
+    },
+    {
+      "node": "'acquire'",
+      "requires": "('inventory',)",
+      "line": 585
+    },
+    {
+      "node": "'market'",
+      "requires": "('inventory',)",
+      "line": 586
+    },
+    {
+      "node": "'corporate_actions'",
+      "requires": "('inventory',)",
+      "line": 587
+    },
+    {
+      "node": "'evidence_improvement'",
+      "requires": "('normalize',)",
+      "line": 588
+    },
+    {
+      "node": "'cleanup'",
+      "requires": "('database_integrity',)",
+      "line": 589
+    },
+    {
+      "node": "'disclosure_inventory'",
+      "requires": "('security_sector',)",
+      "line": 625
+    },
+    {
+      "node": "'reconcile'",
+      "requires": "('inventory', 'source_inventory')",
+      "line": 626
+    },
+    {
+      "node": "'share_review'",
+      "requires": "('security_sector',)",
+      "line": 629
+    },
+    {
+      "node": "'evidence_improvement'",
+      "requires": "('acquire', 'normalize')",
+      "line": 631
+    },
+    {
+      "node": "'financial_candidates'",
+      "requires": "('security_sector',)",
+      "line": 635
+    },
+    {
+      "node": "'source_inventory'",
+      "requires": "('security_sector',)",
+      "line": 636
+    },
+    {
+      "node": "'requirements'",
+      "requires": "('security_sector',)",
+      "line": 638
+    },
+    {
+      "node": "'market'",
+      "requires": "('source_inventory',)",
+      "line": 640
+    },
+    {
+      "node": "'corporate_actions'",
+      "requires": "('source_inventory',)",
+      "line": 641
+    },
+    {
+      "node": "'capital_inputs'",
+      "requires": "('security_sector',)",
+      "line": 643
+    },
+    {
+      "node": "'acquire'",
+      "requires": "('capital_inputs', 'reconcile', 'requirements', 'financial_candidates', 'market', 'corporate_actions', 'share_review')",
+      "line": 645
+    }
+  ],
+  "active": {
+    "contract": "vn30-single-owner-v1",
+    "steps": [
+      "DATA_COLLECTION",
+      "INPUT_VALIDATION",
+      "SCORING",
+      "AI_REVIEW",
+      "OWNER_ACCEPTANCE"
+    ],
+    "roles": [
+      "AI_ANALYST",
+      "AI_ANALYST",
+      "AI_ANALYST",
+      "INDEPENDENT_AI_REVIEWER",
+      "HUMAN_OWNER"
+    ],
+    "activation": "EXACT_SIGNED_RESEARCH_DISPLAY_ONLY",
+    "ownerOperations": [
+      "ACTIVATE_PERSONAL_OWNER_USER",
+      "ACCEPT_CURRENT_SNAPSHOT",
+      "MATERIALIZE_COMPANY_ASSESSMENT",
+      "PUBLISH_COMPANY_ASSESSMENT",
+      "VERIFY_PUBLICATION_READBACK"
+    ]
+  },
+  "changes": {
+    "AGENTS.md": "M",
+    "app/server/company-assessment.ts": "M",
+    "skills/vn30-rollout-orchestrator/SKILL.md": "M",
+    "skills/vn30-rollout-orchestrator/agents/openai.yaml": "M",
+    "skills/vn30-rollout-orchestrator/references/delegation.md": "D",
+    "skills/vn30-rollout-orchestrator/references/queue-contract.md": "M",
+    "skills/vn30-rollout-orchestrator/references/retained-context.md": "M",
+    "skills/vn30-rollout-orchestrator/scripts/agent_registry.py": "M",
+    "skills/vn30-rollout-orchestrator/scripts/runtime.py": "M",
+    "skills/vn30-scoring-publication-hygiene/references/formal-scoring-handoff.md": "M",
+    "src/ui/company-assessment.tsx": "M",
+    "tests/unit/test_ca_acquisition.py": "M",
+    "tests/unit/test_fr_execution_enforcement.py": "M",
+    "tests/unit/test_vn30_company_assessment_release.py": "M",
+    "tests/unit/test_vn30_delegation_discovery.py": "M",
+    "tests/unit/test_vn30_goal.py": "D",
+    "tests/unit/test_vn30_goal_sources.py": "M",
+    "tests/unit/test_vn30_lifecycle_consolidation.py": "M",
+    "tests/unit/test_vn30_research_worker.py": "M",
+    "tests/unit/test_vn30_score_cli.py": "M",
+    "tests/unit/test_vn30_sg01_release.py": "M",
+    "tests/unit/test_vn30_uto.py": "M",
+    "tools/scoring/acb_bank_company_release.py": "M",
+    "tools/scoring/bank_company_publication.py": "M",
+    "tools/scoring/check_vn30_shared_production.py": "M",
+    "tools/scoring/partial_company_assessment.py": "M",
+    "tools/scoring/tcb_delegated_lifecycle.py": "M",
+    "tools/scoring/tcb_personal_mac_lifecycle.py": "M",
+    "tools/scoring/vn30_company_assessment_release.py": "M",
+    "tools/scoring/vn30_goal.py": "M",
+    "tools/scoring/vn30_lifecycle.py": "M",
+    "tools/scoring/vn30_research_readiness.py": "M",
+    "tools/scoring/vn30_score.py": "M",
+    "tools/scoring/vn30_unified.py": "M",
+    "tools/scoring/vn30_uto.py": "M",
+    "config/vn30-workflow.json": "A",
+    "tests/unit/test_vn30_five_steps.py": "A",
+    "tests/unit/vn30-five-readback.tsx.fixture": "A",
+    "outputs/vn30-rollout/acceptance/resume-20261229/VCB/five-review.json": "A",
+    "app/api/company-assessment/VCB/research/route.ts": "A",
+    "app/company-assessment/VCB/research/page.tsx": "A",
+    "tests/unit/vn30_research_display_next.py": "A",
+    "outputs/vn30-rollout/acceptance/resume-20261229/VCB/research-display-review.json": "A"
+  },
+  "scope": "Static inventory of repository candidates at the recorded revision plus changed paths. KEEP preserves components and historical references, not execution eligibility. MERGE retains shared logic or updates routing. DELETE removes obsolete files. Not a certification of dynamic caller reachability."
+}

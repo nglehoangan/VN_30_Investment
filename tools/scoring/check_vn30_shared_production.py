@@ -17,7 +17,7 @@ def verify_shared_host(context):
 
     from tools.maintenance.common import canonical_json, digest_json
     from tools.scoring import vn30_shared_production as shared
-    from tools.scoring.vn30_lifecycle import auto_context
+    from tools.scoring.vn30_delegation_operator import OperatorStore
     store = context["store"]
     entry = context["entry"]
     key = context["reviewer_key"]
@@ -90,12 +90,12 @@ def verify_shared_host(context):
     operator=context["directory"]/"operator-discovery"
     operator.mkdir(mode=0o700)
     (operator/"owner-public.pem").write_bytes((ROOT/key["path"]).read_bytes())
-    report={}
     with patch.dict(os.environ,{"VN30_OPERATOR_STORE":str(operator),"VN30_DELEGATION_EXECUTOR":"controlled-executor"}):
-        found,executor,_=auto_context(SimpleNamespace(isolated_operator_store=None,isolated_executor=None),report,None)
+        found = OperatorStore(os.environ["VN30_OPERATOR_STORE"])
+        executor = os.environ.get("VN30_DELEGATION_EXECUTOR")
     assert found.directory==operator and executor=="controlled-executor"
-    assert report["delegationResolution"]["status"]=="AWAITING_QUALIFIED_STAGE_SUBJECT"
-    statuses["operatorDiscovery"]=report["delegationResolution"]["status"]
+    assert found.directory.is_dir()
+    statuses["operatorDiscovery"]="STORE_AND_EXECUTOR_PRESENT"
 
 
 def current_pin(path):

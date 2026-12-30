@@ -243,7 +243,7 @@ def main():
         p.add_argument('--' + flag, required=True, action=Once)
     for flag in ('packet', 'store'):
         p.add_argument('--' + flag, required=True, type=Path, action=Once)
-    p.add_argument('--execute-official', action='store_true')
+    p.set_defaults(execute_official=False)
     p.set_defaults(mode='prepare', candidate=None, previous_proposal=None)
     try:
         result = reconcile(p.parse_args())

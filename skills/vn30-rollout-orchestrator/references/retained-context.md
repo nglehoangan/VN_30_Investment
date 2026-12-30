@@ -1,6 +1,6 @@
 # Retained context for maintenance v1
 
-Use this by default for presentation of supported 2026-11-30 retrospective files. For other scopes continue the original native workflow without projecting unsupported evidence. It cannot dispatch, sign, issue evidence, authorize scoring or replace a reviewer. Use the active single-ticker guard. Keep the reviewed binary profiles and all original receipts intact.
+Use this by default for presentation of supported 2026-11-30 retrospective files. Other scopes are disabled. Packet selectors are internal projections only.
 
 1. Read the single-ticker contract and FR01–FR12. Resolve one issuer, cutoff, sector, universe and stage. Start with the annual disclosure, separately from interim history. Load only references required by the current operation.
 2. Request a bounded projection from the repository root. Use the exact prepared identity. For example, the following reads the accepted research history without re-running scoring.

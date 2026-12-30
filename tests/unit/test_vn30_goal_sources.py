@@ -5,9 +5,9 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from tools.scoring import vn30_lifecycle as lifecycle
+from tools.scoring import vn30_current_snapshot_v2
+import membership_lifecycle as lifecycle
 from tools.scoring import vn30_goal_sources as sources
-from tools.scoring.vn30_goal import Operation, drive, complete, blocked, Blocker
 from control import Rollout
 
 
@@ -89,13 +89,3 @@ class GoalSources(TestCase):
                                     for r in report['rubrics'].values()))
                 self.assertEqual(len(rows), 23)
                 self.assertTrue(all(r['methods'] and r['mandatoryFacts'] for r in rows.values()))
-
-    def test_independent_receipts_do_not_collide(self):
-        graph = {'authority': Operation((), lambda _: blocked(Blocker.AUTHORITY, 'NO_GRANT')),
-                 'target': Operation(('authority',)), 'inventory': Operation((), lambda _: complete(), True),
-                 'market': Operation((), lambda _: complete(), True)}
-        with TemporaryDirectory() as temp:
-            store = Rollout(Path(temp).resolve(), None)
-            report = drive(store, self.identity('VCB'), graph, 'target', independent=('market', 'inventory'))
-            self.assertEqual(report['completedStages'], ['market', 'inventory'])
-            self.assertEqual(report['waiting']['target'], ['authority'])

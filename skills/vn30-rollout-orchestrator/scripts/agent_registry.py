@@ -270,3 +270,11 @@ def wrapper_specs(checkpoints):
                           resumePolicy='LAST_VERIFIED_CHECKPOINT', crossTickerProtection='PINNED_SINGLE_TICKER',
                           **dict.fromkeys(FLAGS, False)))
     return specs
+
+
+def scoring_roles(policy):
+    """The legacy HOST table describes lower-level capabilities only."""
+    steps = ('DATA_COLLECTION', 'INPUT_VALIDATION', 'SCORING', 'AI_REVIEW', 'OWNER_ACCEPTANCE')
+    roles = ('AI_ANALYST',) * 3 + ('INDEPENDENT_AI_REVIEWER', 'HUMAN_OWNER')
+    check(tuple(policy['steps']) == steps and tuple(policy['roles']) == roles, 'SCORING_ROUTING')
+    return roles

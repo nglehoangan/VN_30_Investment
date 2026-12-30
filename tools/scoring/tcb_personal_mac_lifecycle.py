@@ -223,7 +223,7 @@ def main():
     import json
     import sys
     parser = argparse.ArgumentParser(allow_abbrev=False)
-    parser.add_argument('--mode', choices=('prepare-activation', 'prepare-grant', 'read', 'resume'), required=True)
+    parser.add_argument('--mode', choices=('read',), required=True)
     args = parser.parse_args()
     try:
         directory = os.environ.get('VN30_TCB_PERSONAL_MAC_HOST')
@@ -231,31 +231,15 @@ def main():
             print('null')
             return 0
         scope = production_scope()
-        if args.mode == 'prepare-activation':
-            subject = activation_subject(scope)
-            print(json.dumps({'subject': subject, 'sha256': digest(subject), 'scope': scope, 'statement':
-                f'Activate exact Personal Mac production bridge {digest(subject)} for COMPANY_ASSESSMENT_ONLY'}))
-            return 0
         require(directory, 'PERSONAL_MAC_HOST_NOT_ENROLLED')
         store = LocalAuthority(directory)
         require(not store.directory.is_relative_to(partial.ROOT) and
                 not lifecycle.isolated_store(partial.ROOT, store.directory), 'PERSONAL_MAC_PRODUCTION_CUSTODY')
-        if args.mode == 'prepare-grant':
-            print(json.dumps(prepare_grant(store, scope)))
-            return 0
         if args.mode == 'read' and not (store.directory / 'grant.json').exists():
             print('null')
             return 0
         runner = PersonalMacLifecycle(store, scope=scope)
-        if args.mode == 'read':
-            print(json.dumps(runner.read()))
-        else:
-            verify_deployed_route()
-            for _ in trust.OPERATIONS:
-                receipt = runner.advance()
-                print(json.dumps(receipt), flush=True)
-                if receipt['operation'] == 'CLOSE':
-                    break
+        print(json.dumps(runner.read()))
         return 0
     except (OSError, KeyError, ValueError, TypeError) as error:
         print(json.dumps({'status': 'BLOCKED', 'reason': str(error)}), file=sys.stderr)

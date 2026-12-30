@@ -36,3 +36,18 @@ function checkPublication(result: CompanyAssessmentPublication | null, symbol: s
   }
   return result;
 }
+
+// Separate from the formal reader. Never fall back between the two contracts.
+export async function loadResearchDisplay() {
+  const root = process.cwd();
+  const database = loadDatabaseConfig(process.env, root);
+  if (database.filePath !== resolve(root, "data/vn30.sqlite")) return null;
+  const {stdout} = await execute("python3", [
+    "-B", "-c", "from tools.scoring.vn30_lifecycle import read_display; import json; print(json.dumps(read_display()))",
+  ], { cwd: root, encoding: "utf8", maxBuffer: 2_000_000, timeout: 30000 });
+  const result = JSON.parse(stdout) as import("@/ui/company-assessment").ResearchDisplay | null;
+  if (result && (result.contract !== "vn30-research-display-v1" || result.formal !== false ||
+      result.downstreamAllowed !== false || result.effectiveSnapshot.identity.ticker !== "VCB" ||
+      result.effectiveSnapshot.identity.cutoff !== "2026-11-30")) throw Error("RESEARCH_SCOPE");
+  return result;
+}

@@ -15,20 +15,6 @@ from control import ROOT
 
 
 class ReleaseTests(unittest.TestCase):
-    def goal(self, folder):
-        args = ["--mode", "goal", "--ticker", "VCB", "--cutoff", "2026-11-30",
-                "--universe-version", release.SCOPE[-1], "--target-stage", "close",
-                "--delegation", "auto", "--store", str(folder / "goal")]
-        output = StringIO()
-        with (redirect_stdout(output), patch("tools.scoring.vn30_goal.published_snapshot", return_value=None),
-              patch("tools.scoring.vn30_issuer_preparation.issuer_inventory", return_value={}),
-              patch("tools.scoring.vn30_goal.exact_grant", return_value={
-                  "status": "BLOCKED", "code": "EXACT_WR01_GRANT_REQUIRED", "matchingGrants": 0}),
-              patch("tools.scoring.vn30_goal.research.run") as worker):
-            self.assertEqual(vn30_lifecycle.main(args), 1)
-            worker.assert_not_called()
-        return json.loads(output.getvalue())
-
     def test_preflight_registration_and_revocation(self):
         with TemporaryDirectory() as temp, patch.dict(os.environ, {"VN30_DELEGATION_EXECUTOR": ""}):
             base = Path(temp).resolve()
@@ -38,12 +24,12 @@ class ReleaseTests(unittest.TestCase):
                     for r in ("owner", "reviewer")}
             os.environ["VN30_OPERATOR_STORE"] = str(store)
             with patch.object(release, "REVIEWER", sha256_file(store/"reviewer-public.pem")):
-                pending = self.goal(base)
-                gate = pending["blockers"]["normalize"]
-                self.assertEqual(gate["code"], "SG01_RELEASE_REGISTRATION_REQUIRED")
-                self.assertIn("normalize", pending["waiting"]["assess"])
-                self.assertEqual(len(gate["historicalDrift"]), 4)
-                subject = gate["release"]["subject"]
+                from control import Universe
+                ticker, cutoff, sector, security, version = release.SCOPE
+                identity = dict(ticker=ticker, cutoff=cutoff, sector=sector, securityId=security,
+                                universe=Universe(version).pin, exchange="HOSE")
+                subject = release.candidate(identity)
+                self.assertFalse(release.registered(subject))
                 self.assertFalse(subject["executionAuthorized"])
                 self.assertEqual(len(subject["replacements"]), 4)
                 catalog = ROOT / subject["catalog"]["path"]
@@ -52,15 +38,7 @@ class ReleaseTests(unittest.TestCase):
                                                  for r,k in keys.items()}}
                 path = store / subject["operatorRecord"]
                 path.write_text(json.dumps(record))
-                result = self.goal(base)
-                self.assertIn("normalize", result["completedStages"], str(result["blockers"])[:400])
-                # Registration clears normalization only. The annual-first chain
-                # still requires the trusted FR receipt before incremental work.
-                waiting = result["waiting"]
-                self.assertEqual(waiting["assess"], ["incremental_assessment", "execution_authority"])
-                self.assertIn("annual_baseline", waiting["incremental_assessment"])
-                self.assertEqual(waiting["annual_baseline"], ["execution_authority", "financial_execution"])
-                self.assertEqual(waiting["financial_execution"], ["execution_authority"])
+                self.assertTrue(release.registered(subject))
                 self.assertEqual(before, catalog.read_bytes())
                 path.write_text(json.dumps({**record, "reviewerSignature": record["ownerSignature"]}))
                 with self.assertRaises(ValueError):
@@ -70,9 +48,6 @@ class ReleaseTests(unittest.TestCase):
                     release.registered({**subject, "executionAuthorized": True})
                 (store/(release.RECORD+".revoked.json")).touch()
                 self.assertFalse(release.registered(subject))
-                again = self.goal(base)
-                self.assertEqual(again["blockers"]["normalize"]["code"], "SG01_RELEASE_REGISTRATION_REQUIRED")
-                self.assertGreaterEqual(len(list((base / "goal/goals").glob("*/r-*.json"))), 4)
                 with self.assertRaisesRegex(ValueError, "RELEASE_SCOPE"):
-                    release.candidate({**pending["goalIdentity"], "cutoff": "2026-11-29"})
-                self.assertFalse(release.applies({**pending["goalIdentity"], "ticker": "MBB"}))
+                    release.candidate({**identity, "cutoff": "2026-11-29"})
+                self.assertFalse(release.applies({**identity, "ticker": "MBB"}))

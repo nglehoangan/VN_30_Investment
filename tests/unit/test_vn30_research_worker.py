@@ -376,23 +376,7 @@ class WorkerTransaction(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "STANDING_RESEARCH_AUTHORITY_AMBIGUOUS"):
             runner.run(self.args)
         operator.revoke("equal-scope", fixture.private_key, "fixture disambiguation")
-        from contextlib import redirect_stdout
-        from io import StringIO
-        from tools.scoring import vn30_lifecycle
-
-        subject_path = operator.path(f"wr01-VNM-{identity['cutoff']}", "subject")
-        subject_path.write_text(json.dumps(subject))
-        command = ("--mode", "resume", "--target-stage", "effective_scores", "--ticker", "VNM",
-                   "--cutoff", identity["cutoff"], "--universe-version", self.universe.pin["version"],
-                   "--delegation", "auto", "--isolated-operator-store", str(operator_path),
-                   "--isolated-executor", parent["executor"], "--store", str(self.store),
-                   "--standing-subject", str(subject_path))
-        stdout = StringIO()
-        with patch.dict("os.environ", {"VN30_OPERATOR_STORE": "", "VN30_DELEGATION_EXECUTOR": ""}):
-            with redirect_stdout(stdout):
-                status = vn30_lifecycle.main(command)
-        self.assertEqual(status, 0, stdout.getvalue())
-        started = json.loads(stdout.getvalue())["research"]
+        started = runner.run(self.args)
         self.assertEqual(started["status"], "AWAITING_ANALYST")
         result = started["dispatch"]["nativeResults"]["FH-BS"]
         self.assertEqual((result["status"], result["output"]["points"]), ("NATIVE_NUMERIC", 0))
@@ -475,38 +459,6 @@ class WorkerTransaction(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, code):
                 validate_judgment('BQ-MOAT', changed, {**review, 'proposalHash': digest(changed)},
                                   {'s'}, self.matrix['BQ-MOAT'], {}, [])
-
-    def test_codex_cli_handoff_uses_pinned_dispatch_and_actual_review_submission(self):
-        from contextlib import redirect_stdout
-        from io import StringIO
-        from tools.scoring import vn30_lifecycle
-
-        command = ("--ticker", "VNM", "--cutoff", self.args.cutoff, "--mode", "resume",
-                   "--target-stage", "effective_scores", "--research-mode", "full",
-                   "--research-authorization", self.args.authorization, "--store", str(self.store))
-
-        def invoke(*flags):
-            output = StringIO()
-            with redirect_stdout(output):
-                code = vn30_lifecycle.main((*command, *flags))
-            packet = json.loads(output.getvalue())
-            self.assertEqual(code, 0, packet)
-            return packet
-
-        started = invoke()
-        analyst, reviewer = self.records(started["research"])
-        handoff = started["codexHandoff"]
-        self.assertEqual(handoff["submissionHeader"], {k: v for k, v in analyst.items() if k != "rows"})
-        self.assertEqual(handoff["evidence"]["identity"], analyst["identity"])
-        self.assertFalse(handoff["independentReviewClaimed"])
-        self.write("codex-analyst.json", analyst)
-        reviewed = invoke("--analyst", str(self.inputs / "codex-analyst.json"))
-        self.assertEqual(reviewed["codexHandoff"]["submissionHeader"],
-                         {k: v for k, v in reviewer.items() if k != "rows"})
-        self.write("codex-reviewer.json", reviewer)
-        done = invoke("--reviewer", str(self.inputs / "codex-reviewer.json"))
-        self.assertEqual(done["status"], "COMPLETED")
-        self.assertEqual(invoke("--research-result-readback")["research"], done["research"])
 
     def test_signed_research_acceptance_uses_same_persisted_wr01_campaign(self):
         from datetime import datetime, timedelta, timezone
@@ -594,43 +546,7 @@ class WorkerTransaction(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "EXECUTION_RESULT_INTEGRITY"):
             accept(**options)
         result_path.write_bytes(saved_result)
-        from contextlib import redirect_stdout
-        from io import StringIO
-        from tools.scoring import vn30_lifecycle
-
-        command = (
-            "--ticker", self.args.ticker[0], "--cutoff", self.args.cutoff, "--mode", "resume",
-            "--target-stage", "research_adoption", "--research-mode", "full",
-            "--research-authorization", self.args.authorization, "--research-result-readback",
-            "--isolated-operator-store", str(directory), "--store", str(self.store),
-        )
-        with patch.dict("os.environ", {"VN30_OPERATOR_STORE": "", "VN30_DELEGATION_EXECUTOR": ""}):
-            output = StringIO()
-            with redirect_stdout(output):
-                code = vn30_lifecycle.main((*command, "--delegation", "auto", "--isolated-executor", "wrong-host"))
-            blocked = json.loads(output.getvalue())
-            self.assertEqual((code, blocked["reason"]), (1, "NO_MATCH"))
-            proposal = blocked["delegationResolution"]["unsignedProposal"]
-            self.assertEqual(proposal["allowedOperations"], [ISOLATED_RESEARCH_ACCEPT])
-            self.assertEqual(proposal["scope"], payload["scope"])
-            self.assertFalse((rollout.home(job) / "DELEGATED_RESEARCH_ACCEPTANCE.json").exists())
-            output = StringIO()
-            with patch.dict("os.environ", {"VN30_OPERATOR_STORE": str(directory / "unavailable")}):
-                with redirect_stdout(output):
-                    code = vn30_lifecycle.main((*command, "--delegation", "auto", "--isolated-executor", "test-codex"))
-            unavailable = json.loads(output.getvalue())["delegationResolution"]
-            self.assertEqual((code, unavailable["status"]), (1, "OPERATOR_STORE_UNAVAILABLE"))
-            self.assertEqual(unavailable["unsignedProposal"]["executor"], "test-codex")
-            self.assertEqual(unavailable["subject"], blocked["delegationResolution"]["subject"])
-            self.assertFalse((rollout.home(job) / "DELEGATED_RESEARCH_ACCEPTANCE.json").exists())
-            output = StringIO()
-            with redirect_stdout(output):
-                status = vn30_lifecycle.main((*command, "--delegation", "auto", "--isolated-executor", "test-codex"))
-        self.assertEqual(status, 0, output.getvalue())
-        report = json.loads(output.getvalue())
-        self.assertEqual(report["delegationResolution"]["delegationId"], payload["id"])
-        self.assertEqual(report["resumeAt"], "source_admission")
-        receipt = report["researchAcceptance"]
+        receipt = accept(**options)
         self.acceptance_receipt = receipt
         self.assertEqual(receipt["campaignId"], started["executionId"])
         self.assertEqual(receipt["subject"]["scorecardHash"], digest(card))

@@ -333,18 +333,13 @@ def published(entry, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--ticker', action='append', required=True)
-    parser.add_argument('--mode', choices=('materialize', 'publish', 'read'), required=True)
+    parser.add_argument('--mode', choices=('read',), required=True)
     parser.add_argument('--database', required=True)
     args = parser.parse_args()
     try:
         require(len(args.ticker) == 1, 'EXACTLY_ONE_TICKER_REQUIRED')
         entry = registry_entry(ticker(args.ticker[0]))
-        if args.mode == 'read':
-            result = published(entry, args.database)
-        else:
-            require(entry is not None, 'COMPANY_SERVER_REGISTRATION_REQUIRED')
-            operation = materialize if args.mode == 'materialize' else publish
-            result = operation(entry, args.database)
+        result = published(entry, args.database)
         print(json.dumps(result, ensure_ascii=False))
     except (ValueError, KeyError, OSError, sqlite3.Error, TypeError) as error:
         print(json.dumps({'status': 'BLOCKED', 'reason': str(error)}), file=sys.stderr)

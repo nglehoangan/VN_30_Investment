@@ -1,0 +1,49 @@
+// Run only in a disposable directory with the migrated SCORING packet.
+import { DatabaseSync } from "node:sqlite";
+import { createServer } from "node:http";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { EffectiveReviewView } from "./src/ui/company-assessment";
+
+async function verify() {
+  const packet = JSON.parse(readFileSync("packet.json", "utf8"));
+  assert.equal(packet.step, "SCORING");
+  const card = packet.payload;
+  assert.equal(card.publicationAuthorized, false);
+  assert.equal(card.identity.ticker, "VCB");
+  const db = new DatabaseSync(":memory:");
+  db.exec("create table snapshots (id text primary key, body text not null)");
+  const insert = db.prepare("insert into snapshots values (?,?) on conflict(id) do nothing");
+  insert.run("historical", "unchanged");
+  assert.equal(insert.run(packet.parent, JSON.stringify(card)).changes, 1);
+  assert.equal(insert.run(packet.parent, JSON.stringify(card)).changes, 0);
+  const read = db.prepare("select body from snapshots where id=?");
+  const server = createServer((req, res) => {
+    const saved = JSON.parse(String(read.get(packet.parent)?.body));
+    if (req.url === "/api/VCB") return res.end(JSON.stringify(saved));
+    if (req.url === "/VCB") return res.end(renderToStaticMarkup(EffectiveReviewView({candidate:{effectiveSnapshot:saved}})));
+    res.writeHead(404).end();
+  });
+  await new Promise<void>((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  try {
+    const addr = server.address();
+    assert(addr && typeof addr !== "string");
+    const origin = "http://127.0.0.1:" + addr.port;
+    assert.deepEqual(await (await fetch(origin + "/api/VCB")).json(), card);
+    const html = await (await fetch(origin + "/VCB")).text();
+    for (const label of ["DATA_COLLECTION","OWNER_ACCEPTANCE","No confirmed score","Research only · 42/100",
+        "Direct provisional","Inherited provisional","MATERIAL_REVIEW_PENDING","2026-03-27"])
+      assert(html.includes(label), label);
+    assert.equal(html.split("No direct score").length - 1, 2);
+    assert.equal(read.get("historical")?.body, "unchanged");
+    console.log("PASS isolated SQLite, retry, HTTP JSON, research SSR, history");
+  } finally {
+    server.close();
+    db.close();
+  }
+}
+verify().catch(error => {console.error(error); process.exitCode = 1;});

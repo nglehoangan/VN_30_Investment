@@ -402,7 +402,7 @@ def main(argv=None):
         return 0
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sub = parser.add_subparsers(dest='operation', required=True)
-    for name in ('prepare', 'inventory', 'plan', 'status'):
+    for name in ('prepare', 'inventory'):
         command = sub.add_parser(name, allow_abbrev=False)
         command.add_argument('--universe-version', required=True)
         if name in ('prepare', 'inventory'):
@@ -415,10 +415,6 @@ def main(argv=None):
             command.add_argument('--sector')
             command.add_argument('--parameters-json')
             command.add_argument('--financial-index')
-        if name in ('plan', 'status'):
-            command.add_argument('--store', required=True)
-        if name == 'plan': command.add_argument('--requests-json', required=True)
-        if name == 'status': command.add_argument('--queue-id', required=True)
     bank = sub.add_parser('prepare-bank-readiness', allow_abbrev=False)
     bank.add_argument('--ticker', action='append', required=True)
     bank.add_argument('--reference-date', required=True)
@@ -432,7 +428,7 @@ def main(argv=None):
     validation.add_argument('--universe-version', required=True)
     validation.add_argument('--store', required=True)
     execute = sub.add_parser('execute-runtime', allow_abbrev=False)
-    execute.add_argument('--function', choices=('formal_scoring','ranking','decision','portfolio_review','dca_review','post_trade_reconciliation'), required=True)
+    execute.add_argument('--function', choices=('ranking','decision','portfolio_review','dca_review','post_trade_reconciliation'), required=True)
     execute.add_argument('--scenario', choices=('initial','unchanged','price','financial','methodology','evidence_expiry','resume','retry'), default='initial')
     execute.add_argument('--fixture', action='store_true')
     execute.add_argument('--ticker', action='append')
@@ -531,15 +527,6 @@ def main(argv=None):
         output = prepare_research(request, universe, read(args.financial_index) if args.financial_index else None)
     elif args.operation == 'inventory':
         output = universe.inventory(args.reference_date)
-    else:
-        rollout = Rollout(args.store, universe)
-        output = ({'queueId': rollout.plan(read(args.requests_json)), 'concurrency': 1, 'workersInvoked': 0}
-                  if args.operation == 'plan' else rollout.status(args.queue_id))
-    if args.operation == 'status':
-        output['stateHashes'] = {
-            row['executionId']: digest({k: v for k, v in row.items() if k not in ('ticker', 'executionId')})
-            for row in output['jobs'] if row['status'] != 'INTEGRITY_BLOCKED'
-        }
     print(json.dumps(output, ensure_ascii=False, indent=2))
 
 

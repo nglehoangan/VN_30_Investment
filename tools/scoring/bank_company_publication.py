@@ -131,7 +131,7 @@ def publish(database):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mode', choices=('check', 'read', 'publish'), required=True)
+    parser.add_argument('--mode', choices=('check','read'), required=True)
     parser.add_argument('--database', type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(publish(args.database) if args.mode == 'publish' else check(args.mode, args.database), ensure_ascii=False))
+    print(json.dumps(check(args.mode, args.database), ensure_ascii=False))

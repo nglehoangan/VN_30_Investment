@@ -175,23 +175,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--ticker', action='append', required=True)
     parser.add_argument('--cutoff', required=True)
-    parser.add_argument('--mode', choices=('prepare-only', 'plan-only', 'dry-run', 'readback',
-                                                         'full-research-assessment', 'incremental-research-assessment'))
+    parser.add_argument('--mode', required=True, choices=('prepare-only','plan-only','dry-run','readback'))
     parser.add_argument('--universe-version')
     parser.add_argument('--sector')
     parser.add_argument('--methodology-version', default=METHOD)
-    parser.add_argument('--authorization', help='SHA-256 of a registered owner grant')
-    parser.add_argument('--store', help='Dedicated directory beneath the system temporary directory')
-    parser.add_argument('--analyst', type=Path)
-    parser.add_argument('--reviewer', type=Path)
-    parser.add_argument('--result-readback', action='store_true')
+    parser.set_defaults(authorization=None,store=None,analyst=None,reviewer=None,result_readback=False)
     parser.add_argument('--worker-registry', action='store_true')
     try:
         args = parser.parse_args()
-        require((args.mode is None and args.authorization) or args.mode in ('full-research-assessment', 'incremental-research-assessment') or
-                not any((args.authorization, args.store, args.analyst, args.reviewer, args.result_readback)),
-                'EXECUTION_OPTIONS_REQUIRE_ASSESSMENT_MODE')
-        require(not args.result_readback or not (args.analyst or args.reviewer), 'READBACK_WITH_SUBMISSION_DENIED')
         print(json.dumps(run(args), ensure_ascii=False, indent=2))
     except (ValueError, KeyError, OSError, TypeError, AttributeError) as error:
         print(json.dumps({'status': 'BLOCKED', 'reason': str(error), 'workersInvoked': 0}), file=sys.stderr)

@@ -139,13 +139,6 @@ class OperatorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             u.intake(self.universe,self.ident,bad)
 
-    def test_no_implicit_production(self):
-        with patch.object(u.vn30_lifecycle,'main') as dispatch:
-            for name in ['ranking','decision','portfolio_review','dca_review','post_trade_reconciliation']:
-                self.assertEqual(u.resolve('codex',name,self.ident,self.universe)['status'],'NO_PRODUCTION_DISPATCH')
-            with self.assertRaises(ValueError):
-                u.resolve('codex','formal_scoring',self.ident,self.universe,delegation={})
-            dispatch.assert_not_called()
 
     def test_native_release_signature_and_resume_boundary(self):
         self.standing_grant()
@@ -163,14 +156,6 @@ class OperatorTests(unittest.TestCase):
                     u.sg01.registered(subject)
         self.assertNotIn('VN30_OPERATOR_STORE',os.environ)
 
-    def test_unchanged_decision_no_dispatch(self):
-        self.assertEqual(u.sha256_file(SUBJECT),APPROVED)
-        os.environ.pop('VN30_UTO_EXECUTOR')
-        with patch.object(u.subprocess,'run',side_effect=AssertionError('unexpected dispatch')):
-            a = u.resume('codex')
-            self.assertFalse(a['repeatOwnerApprovalRequired'])
-            self.assertEqual(a['status'],'BLOCKED')
-            self.assertEqual(a['approvedSubject'],APPROVED)
 
     def test_routine_discovery_is_not_formal_authority(self):
         for workflow in ['research','evidence_preparation','incremental_scoring',
@@ -179,23 +164,7 @@ class OperatorTests(unittest.TestCase):
             self.assertEqual(result['status'],'NATIVE_AUTHORITY_REQUIRED')
             self.assertFalse(result['productionAuthorized'])
 
-    def test_interrupted_handoff_rechecks_before_dispatch(self):
-        status = dict(status='READY_FOR_NATIVE_HANDOFF', executor=self.row['id'])
-        with (patch.object(u,'vcb_preflight',side_effect=[status,dict(status,status='BLOCKED')]),
-              patch.object(u,'enroll',return_value=(u.OperatorStore(self.store),self.row,{})),
-              patch.object(u.subprocess,'run') as run):
-            with self.assertRaisesRegex(ValueError,'HANDOFF_CHANGED'):
-                u.resume('codex')
-            run.assert_not_called()
 
-    def test_fixture_store_cannot_enter_production(self):
-        status = dict(status='READY_FOR_NATIVE_HANDOFF', executor=self.row['id'])
-        with (patch.object(u,'vcb_preflight',return_value=status),
-              patch.object(u,'enroll',return_value=(u.OperatorStore(self.store),self.row,{})),
-              patch.object(u.subprocess,'run') as run):
-            with self.assertRaisesRegex(ValueError,'TEMP_STORE_DENIED'):
-                u.resume('codex')
-            run.assert_not_called()
 
     def test_personal_approval_does_not_convert_to_rsa(self):
         with self.assertRaisesRegex(ValueError,'PERSONAL_ANCHOR'):

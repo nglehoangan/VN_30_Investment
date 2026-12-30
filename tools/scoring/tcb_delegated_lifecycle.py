@@ -320,7 +320,7 @@ def main():
     import os
     import sys
     parser = argparse.ArgumentParser(allow_abbrev=False)
-    parser.add_argument('--mode', choices=('read', 'prepare-grant', 'resume'), required=True)
+    parser.add_argument('--mode', choices=('read',), required=True)
     mode = parser.parse_args().mode
     try:
         config = os.environ.get('VN30_TCB_LIFECYCLE_HOST')
@@ -331,9 +331,6 @@ def main():
         require(config, 'TCB_PRODUCTION_HOST_NOT_ENROLLED')
         host = partial.ca.read(trusted_host_file(config))
         payload = production_payload(host)
-        if mode == 'prepare-grant':
-            print(trust.partial.canonical({'payload': payload, 'sha256': trust.digest_json(payload)}))
-            return 0
         store = trust.LifecycleOperatorStore(host['operatorStore'])
         grant_file = store.path(payload['id'], 'delegation')
         decision_file = Path(host['reviewDecision'])
@@ -348,14 +345,7 @@ def main():
                            partial.ca.read(trusted_host_file(decision_file)), scope=payload['scope'],
                            executor=payload['executor'], reviewer_key=trusted_host_file(host['reviewerPublicKey']),
                            live_host=host)
-        if mode == 'read':
-            print(json.dumps(runner.read()))
-        else:
-            for _ in trust.OPERATIONS:
-                receipt = runner.advance()
-                print(json.dumps(receipt), flush=True)
-                if receipt['operation'] == 'CLOSE':
-                    return 0
+        print(json.dumps(runner.read()))
         return 0
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(json.dumps({'status': 'BLOCKED', 'reason': str(error)}), file=sys.stderr)

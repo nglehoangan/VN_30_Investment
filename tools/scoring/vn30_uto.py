@@ -10,7 +10,7 @@ import sys
 from types import SimpleNamespace
 
 from tools.maintenance.common import canonical_json, digest_json, require_ticker, sha256_file
-from tools.scoring import vn30_lifecycle, vn30_goal, vn30_research_worker as worker
+from tools.scoring import vn30_goal, vn30_research_worker as worker
 from tools.scoring import vn30_standing_research as standing, vn30_sg01_release as sg01
 from tools.scoring import vn30_shared_production as shared
 from tools.scoring.annual_reassessment import inspect_financial_execution
@@ -292,27 +292,6 @@ def vcb_preflight(provider):
     return result
 
 
-def resume(provider):
-    report = vcb_preflight(provider)
-    if report['status']!='READY_FOR_NATIVE_HANDOFF':
-        return report
-    op,row,_ = enroll(provider)
-    require(row['id']==report['executor'] and vcb_preflight(provider)==report,'UTO_HANDOFF_CHANGED')
-    # No fixture profiles or database overrides can reach the native production CLI.
-    from tempfile import gettempdir
-    require(not op.directory.is_relative_to(Path(gettempdir()).resolve()), 'UTO_TEMP_STORE_DENIED')
-    require(not any(os.getenv(k) for k in ('VN30_SNAPSHOT_RELEASE_REGISTRY',
-            'VN30_SNAPSHOT_RELEASE_REGISTRY_SHA256')), 'UTO_FIXTURE_OVERRIDE_FORBIDDEN')
-    # Fixed arguments. The native lifecycle retains its lock, checkpoints and every write gate.
-    env = dict(os.environ,VN30_OPERATOR_STORE=str(op.directory),VN30_DELEGATION_EXECUTOR=row['id'])
-    cmd = [sys.executable,'-B','-m','tools.scoring.vn30_lifecycle','--ticker','VCB',
-           '--cutoff','2026-11-30','--universe-version',sg01.SCOPE[-1],'--mode','goal',
-           '--target-stage','close','--delegation','auto']
-    run = subprocess.run(cmd,env=env,cwd=ROOT,capture_output=True,text=True)
-    require(run.returncode in (0,1) and run.stdout,'UTO_LIFECYCLE_FAILURE')
-    return json.loads(run.stdout)
-
-
 def release_envelope(provider, owner_signature, reviewer_signature):
     """Verify two detached public signatures without issuing credentials or registering them."""
     from tools.scoring.vn30_uto_vcb import SUBJECT, APPROVED
@@ -337,7 +316,7 @@ def release_envelope(provider, owner_signature, reviewer_signature):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('command',choices=('profile','verify','resolve','pilot','resume','verify-release','assemble-release'))
+    parser.add_argument('command',choices=('profile','verify','resolve','pilot','verify-release','assemble-release'))
     parser.add_argument('--provider',required=True,choices=tuple(PROVIDERS.values()))
     for field in ('executor','store','reviewer','start','end','ticker','cutoff','universe-version','subject','owner-signature','reviewer-signature'):
         parser.add_argument('--'+field,action='append')
@@ -376,7 +355,7 @@ def main():
     if cmd=='verify':
         _,row,_=enroll(provider)
         return dict(status='ENROLLMENT_VERIFIED',executor=row['id'],profileHash=digest_json(row))
-    return (resume if cmd=='resume' else vcb_preflight)(provider)
+    return vcb_preflight(provider)
 
 
 if __name__=='__main__':

@@ -81,19 +81,3 @@ class CapitalAcquisition(unittest.TestCase):
                                 x['status']=='AUTHORIZATION_BLOCKED' for x in result['receipts']))
             with self.assertRaisesRegex(ValueError,'CAPITAL_EVIDENCE_SCOPE'):
                 capital_evidence(dict(identity,securityId='other'),u,store,None)
-
-    def test_goal_dispatch_retained_only(self):
-        from types import SimpleNamespace
-        from tools.scoring.vn30_goal import run_goal
-        u=ca.Universe(VERSION)
-        cutoff='2026-11-30'
-        with tempfile.TemporaryDirectory() as tmp:
-            args=SimpleNamespace(store=tmp, target_stage='acquire', acquisition_start=None)
-            result=run_goal(args=args,universe=u,member=u.eligible('ACB',cutoff),
-                            symbol='ACB',cutoff=cutoff,handoff=None)
-            stage=result['operations']['capital_inputs']
-            self.assertEqual(stage['status'],'COMPLETED')
-            self.assertFalse(stage['admitted'])
-            self.assertTrue(any(r['capability']=='TCBS-5.11' for r in stage['receipts']))
-            for row in result['operations']['corporate_actions']['attempts'].values():
-                self.assertEqual(row['capabilityStatus'],'NOT_INVOKED_INELIGIBLE')

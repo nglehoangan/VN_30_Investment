@@ -79,17 +79,9 @@ def materialize(registration, packet, authority):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mode', choices=('register', 'check', 'score'), required=True)
+    parser.add_argument('--mode', choices=('check',), required=True)
     args = parser.parse_args()
     registration, packet = check()
-    if args.mode == 'register':
-        if REGISTRATION.exists():
-            ca.require(json.loads(REGISTRATION.read_bytes()) == registration,
-                       'COMPANY_BANK_REGISTRATION_CONFLICT')
-        else:
-            with REGISTRATION.open('x') as f:
-                json.dump(registration, f, indent=2, ensure_ascii=False)
-                f.write('\n')
     ca.require(REGISTRATION.is_file() and json.loads(REGISTRATION.read_bytes()) == registration,
                'COMPANY_BANK_SERVER_RELEASE_REGISTRATION_REQUIRED')
     authorized = False
@@ -99,15 +91,11 @@ def main():
             release.timestamp(release.json_pin(registration['payload']['reviewPolicy'])['recordedAt']))
         ca.require(receipt['payloadHash'] == registration['payloadHash'], 'COMPANY_EXECUTABLE_PAYLOAD_BINDING')
         authorized = True
-    if args.mode == 'score':
-        ca.require(authorized, 'COMPANY_EXACT_CA02_OWNER_APPROVAL_REQUIRED')
-        print(json.dumps(materialize(registration, packet, receipt), indent=2))
-        return 0
     print(json.dumps({'status': 'CA02_AUTHORIZED' if authorized else 'COMPANY_EXACT_CA02_OWNER_APPROVAL_REQUIRED',
         'registration': ca.source_pin(REGISTRATION), 'payloadHash': registration['payloadHash'],
         'reviewedPoints': packet['reconciledResearchPoints'], 'coverage': packet['coverage'],
         'ownerStatement': approve_statement(registration), 'formalScoringAuthorized': authorized}, indent=2))
-    return 0 if authorized or args.mode == 'register' else 1
+    return 0 if authorized else 1
 
 
 if __name__ == '__main__':

@@ -40,27 +40,3 @@ class RubricExecutionIndexTests(unittest.TestCase):
                     registry, "read", side_effect=lambda path: modified if path == target else original(path)):
                 with self.assertRaisesRegex(ValueError, expected):
                     registry.load()
-
-
-class LifecycleCommandTests(unittest.TestCase):
-    def invoke(self, *args):
-        output = StringIO()
-        with redirect_stdout(output):
-            status = lifecycle.main(args)
-        return status, json.loads(output.getvalue())
-
-    def test_status_and_frozen_mutation_guard(self):
-        base = ("--ticker", "ACB", "--cutoff", "2026-11-30")
-        status, result = self.invoke(*base, "--mode", "status")
-        self.assertEqual(status, 0)
-        self.assertEqual(result["indexedLifecycle"]["lifecycle"], "CLOSED")
-        status, result = self.invoke(*base, "--mode", "publication-resume")
-        self.assertEqual(status, 1)
-        self.assertEqual(result["blockers"], ["FROZEN_LIFECYCLE_REQUIRES_SEPARATE_REASSESSMENT_CAMPAIGN"])
-        self.assertEqual(len(result["stageGraph"]), 35)
-
-    def test_repeated_ticker_rejected_before_any_resolution(self):
-        status, result = self.invoke("--ticker", "ACB", "--ticker", "FPT", "--cutoff",
-                                     "2026-11-30", "--mode", "replay")
-        self.assertEqual(status, 1)
-        self.assertEqual(result["reason"], "EXACTLY_ONE_TICKER_REQUIRED")

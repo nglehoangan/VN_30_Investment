@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single-ticker current-purpose scoring control plane."""
+"""Read-only route checks and candidate preparation. No scoring dispatch."""
 import argparse
 from contextlib import closing
 import json
@@ -222,7 +222,8 @@ def execute(args, store=STORE):
     if args.mode == 'prepare':
         return prepare_route(args)
     universe, request, job, route = scope(args)
-    rollout = Rollout(store, universe)
+    if args.mode != "check":
+        raise ValueError("RETIRED_SCORING_MODE")
     # Same immutable one-job plan identity as Rollout.plan, with no persistence for reads.
     plan = {'contract': 'sequential-vn30-rollout-v1', 'universe': universe.pin,
             'concurrency': 1, 'jobs': [job]}
@@ -233,69 +234,3 @@ def execute(args, store=STORE):
     if args.mode == 'check':
         report = check(job, route)
         return {**base, **report, 'status': 'BLOCKED' if report['blockers'] else 'READY'}
-
-    planned = (rollout.store / queue_id / 'PLAN.json').is_file()
-    if planned:
-        state = rollout.status(queue_id)['jobs'][0]
-        if state.get('resultFile'):
-            state['result'] = read(rollout.home(job) / state['resultFile'])
-    else:
-        state = {'status': 'NOT_STARTED'}
-
-    if args.mode == 'status' or state['status'] in ('COMPLETED', 'INTEGRITY_BLOCKED'):
-        return {**base, **state}
-    if args.mode == 'resume' and not planned:
-        return {**base, **state, 'blockers': ['NO_EXECUTION_TO_RESUME']}
-    if args.mode == 'score' and state['status'] in ('BLOCKED', 'FAILED', 'RUNNING'):
-        return {**base, **state, 'blockers': ['USE_EXPLICIT_RESUME']}
-
-    def work(context, checkpoint):
-        require_input_identity(context, {'ticker': symbol, 'cutoff': args.cutoff})
-        report = check(context, route)
-        checkpoint('PREREQUISITES', report)
-        evidence = [{'subjectTicker': symbol, 'kind': 'PREREQUISITES', 'sha256': digest(report)}]
-        result = {'ticker': symbol, 'executionId': context['executionId'], 'evidence': evidence}
-        if report['blockers']:
-            return {**result, 'status': 'BLOCKED', 'blockers': report['blockers']}
-        scored = invoke_adapter(context, 'score', lock_fd=rollout.lock_fd)
-        if scored['blockers']:
-            return {**result, 'status': 'BLOCKED', 'blockers': scored['blockers']}
-        evidence.append({'subjectTicker': symbol, 'kind': 'GOVERNED_SCORE', **scored['artifact']})
-        return {**result, 'status': 'COMPLETED', 'blockers': []}
-
-    if not planned:
-        if rollout.plan([request]) != queue_id:
-            raise ValueError('SCORING_QUEUE_IDENTITY_CHANGED')
-    retry_mode = 'IDEMPOTENT' if args.mode == 'resume' else 'RECONCILE_REQUIRED'
-    worker = Worker(request['skill'], work, retry_mode)
-    result = rollout.run_next(queue_id, worker, retry_ticker=symbol if args.mode == 'resume' else None)
-    if result is None:
-        return {**base, **rollout.status(queue_id)['jobs'][0]}
-    return {**base, **result}
-
-
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument('--ticker', action=Once, required=True)
-    parser.add_argument('--mode', action=Once, required=True, choices=('check', 'score', 'status', 'resume', 'prepare'))
-    parser.add_argument('--universe-version', action=Once, required=True)
-    parser.add_argument('--cutoff', '--reference-date', action=Once, required=True)
-    parser.add_argument('--candidate', action=Once, type=Path)
-    parser.add_argument('--previous-proposal', action=Once, type=Path)
-    args = parser.parse_args(argv)
-    if (args.candidate or args.previous_proposal) and args.mode != 'prepare':
-        parser.error('--candidate and --previous-proposal require --mode prepare')
-    try:
-        result = execute(args)
-    except (ValueError, OSError, KeyError, sqlite3.Error) as error:
-        print(json.dumps({'status': 'ERROR', 'reason': str(error)}))
-        return 2
-    print(json.dumps(result, indent=2))
-    if result['status'] in ('READY', 'READY_FOR_CIO', 'COMPLETED') or (
-            args.mode == 'status' and result['status'] != 'INTEGRITY_BLOCKED'):
-        return 0
-    return 1
-
-
-if __name__ == '__main__':
-    sys.exit(main())
