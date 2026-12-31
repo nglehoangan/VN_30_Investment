@@ -1,0 +1,31 @@
+--- a/tools/scoring/vn30_lifecycle.py
++++ b/tools/scoring/vn30_lifecycle.py
+@@ -193,6 +193,9 @@
+         'vn30_rubric_registry.py','wp5_bank_host.py')]
+     files += ['skills/vn30-rollout-orchestrator/scripts/' + k + '.py'
+               for k in ('control','agent_registry','runtime')]
++    files.extend(['skills/vn30-rollout-orchestrator/scripts/annual_workpapers.py',
++                  'outputs/vn30-rollout/acceptance/research-24-20261230/annual/growth.mjs',
++                  'src/domain/current-scoring/gq-research.ts'])
+     return [dict(path=p, sha256=sha256((ROOT / p).read_bytes()).hexdigest()) for p in files]
+ 
+ 
+@@ -449,6 +452,18 @@
+     sources=retained(source_identity)
+     source_key=record(folder,STEPS[0],digest(identity),sources)
+     if not manifest.exists():
++        if (approval is None and authenticate is None and cutoff == '2026-11-30'
++                and version == 'vn30-20260803-lifecycle-20261130'):
++            import annual_workpapers as work
++            retained_campaign = work.CAMPAIGN/'dependencies.json'
++            previous = work.read(retained_campaign).get(symbol) if retained_campaign.is_file() else None
++            if previous and previous['identity'] == identity and (ROOT / previous['source']).stem == source_key:
++                validation, score, results = work.resume(symbol, cutoff, version)
++                return dict(identity=identity, step=STEPS[2] if score else STEPS[1], closed=False,
++                            sourceCheckpoint=source_key, validation=validation, scoring=score,
++                            annualPoints={k:v.get('points') for k,v in results.items()},
++                            formal=False, researchDisplayEligible=False, cutoffEffectiveScore=None,
++                            blockers=['FR_INVENTORY_INCOMPLETE','FR_NATIVE_BUNDLE_REQUIRED'])
+         return dict(step=STEPS[1],required=str(manifest.relative_to(ROOT)),closed=False,
+                     sourceCheckpoint=source_key,blockers=['FR_NATIVE_BUNDLE_REQUIRED'])
+     inputs=json.loads(manifest.read_bytes())
