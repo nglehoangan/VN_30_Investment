@@ -1,0 +1,92 @@
+--- a/tools/scoring/vn30_lifecycle.py
++++ b/tools/scoring/vn30_lifecycle.py
+@@ -193,6 +193,9 @@
+         'vn30_rubric_registry.py','wp5_bank_host.py')]
+     files += ['skills/vn30-rollout-orchestrator/scripts/' + k + '.py'
+               for k in ('control','agent_registry','runtime')]
++    files += ['skills/vn30-rollout-orchestrator/scripts/'+x+'.py'
++              for x in ('annual_workpapers','rubric_workpapers')]
++    files.append(str((RELEASE_DIR/'resume.json').relative_to(ROOT)))
+     return [dict(path=p, sha256=sha256((ROOT / p).read_bytes()).hexdigest()) for p in files]
+ 
+ 
+@@ -317,7 +320,7 @@
+                 approval=approval, subjectSha256=key, publicationId=doc['publicationId'], blockers=[])
+ 
+ 
+-RELEASE_DIR = ROOT / 'docs/maintenance/five-step/shared'
++RELEASE_DIR = ROOT / 'outputs/vn30-rollout/acceptance/research-24-20261230/integration/release'
+ RELEASE_FILE = RELEASE_DIR/'activation.json'
+ 
+ 
+@@ -420,6 +423,59 @@
+     return dict(doc,publicationId=digest(doc))
+ 
+ 
++def annual_resume(identity, folder, source_key):
++    # This release binds the exact reviewed annual proposals, never a live display.
++    import rubric_workpapers as work
++    request = identity['ticker']
++    expected = json.loads((RELEASE_DIR/'resume.json').read_bytes()).get(request)
++    if not expected or expected['identity'] != identity:
++        return None
++    require(source_key == expected['source'], 'CHANGED_SOURCE_REVALIDATION_REQUIRED')
++    validation = work.checked(folder/STEPS[1]/(expected['validation']+'.json'))
++    ancestor = validation
++    visited = set()
++    while ancestor['parent'] != source_key:
++        parent = ancestor['parent']
++        require(re.fullmatch('[0-9a-f]{64}',parent) and parent not in visited, 'VALIDATION_PARENT')
++        visited.add(parent)
++        ancestor = work.checked(folder/STEPS[1]/(parent+'.json'))
++        require(ancestor['payload']['identity']==identity, 'VALIDATION_IDENTITY')
++    work.checked(folder/STEPS[0]/(source_key+'.json'),digest(identity))
++    data = validation['payload']
++    require(data['identity']==identity and data['registry']==digest(work.bindings())
++            and data['scope']=='ANNUAL_PROPOSALS_ONLY' and not data['formal']
++            and not data['publicationAuthorized'] and data['cutoffEffectiveScore'] is None
++            and set(data['rows'])==set(work.native.MODULES), 'RESEARCH_SCOPE')
++    require(all(work.pin(ROOT/x['path'])==x for x in data['dependencies']), 'RESEARCH_DEPENDENCY_DRIFT')
++    result=dict(identity=identity, step=STEPS[1], closed=False, reused=True,
++                validation=expected['validation'], sourceCheckpoint=source_key, formal=False,
++                researchDisplayEligible=False, cutoffEffectiveScore=None, publicationAuthorized=False,
++                blockers=['FR_INVENTORY_INCOMPLETE','FR_NATIVE_BUNDLE_REQUIRED'])
++    if expected['scoring']:
++        packet=work.checked(folder/STEPS[2]/(expected['scoring']+'.json'), expected['validation'])
++        score=packet['payload']
++        review=work.checked(folder/STEPS[3]/(expected['review']+'.json'),expected['scoring'])['payload']
++        require(score['identity']==review['identity']==identity and review['validation']==expected['validation']
++                and review['publicationAuthorized'] is False and review['cutoffCarry'] is False
++                and score['dependencies']==data['dependencies'], 'RESEARCH_REVIEW_DRIFT')
++        for key,r in score['receipts'].items():
++            require(r['source']==data['rows'][key]['input'] and r['output']['rubricId']==key
++                    and r['output']['status']=='PROPOSED_ONLY' and r['status']=='NATIVE_NUMERIC'
++                    and work.native.digest_json(r['output'])==r['outputHash']
++                    and all(work.pin(ROOT/x['path'])==x for x in r['modulePins'])
++                    and r['runnerHash']==work.native.sha256_file(work.Path(work.native.__file__).with_suffix('.mjs')),
++                    'RESEARCH_RECEIPT_DRIFT')
++        points={k:r['points'] for k,r in score['reused'].items()}
++        require(review['decision']=='ACCEPT_WITH_LIMITATIONS' and review['reviewer']
++                and not points.keys() & score['receipts'].keys()
++                and review['rowHashes']=={k:digest(r) for k,r in score['receipts'].items()}
++                and review['annualPoints']==dict(points,**{k:r['output']['points'] for k,r in score['receipts'].items()}),
++                'RESEARCH_POINTS_DRIFT')
++        result.update(annualProposals=review['annualPoints'], scoring=expected['scoring'],
++                      independentReview=expected['review'])
++    return result
++
++
+ def run(symbol,cutoff,version,approval=None,authenticate=None):
+     identity,raw,universe=scope(symbol,cutoff,version)
+     folder=home(identity)
+@@ -449,6 +505,10 @@
+     sources=retained(source_identity)
+     source_key=record(folder,STEPS[0],digest(identity),sources)
+     if not manifest.exists():
++        if approval is None and authenticate is None:
++            partial=annual_resume(identity,folder,source_key)
++            if partial is not None:
++                return partial
+         return dict(step=STEPS[1],required=str(manifest.relative_to(ROOT)),closed=False,
+                     sourceCheckpoint=source_key,blockers=['FR_NATIVE_BUNDLE_REQUIRED'])
+     inputs=json.loads(manifest.read_bytes())

@@ -36,3 +36,25 @@ as non-display research only. Never use a workpaper as a native bundle, FR
 receipt, review authorization, cutoff score or Owner approval. For a changed
 source, complete inventory, new issuer, or native manifest, use the standard
 single issuer command and revalidate scope and eligibility.
+
+### December 31 research continuation
+
+For the same 24-issuer campaign, the later integration/release/resume.json index under
+outputs/vn30-rollout/acceptance/research-24-20261230 identifies the latest
+validation, scoring and review digests. Follow the exact digests rather than
+choosing a file by date. Supplemental WP2 work and bounded revisions have
+additional validation parents. Do not replace them with an earlier proposal.
+
+For an eligible annual research input, the skill uses rubric_workpapers.bindings()
+and the registered WR01 proposal contract. Verify the current source checkpoint,
+identity, annual event, receipts, units, notes pages and assessment pin. Use
+rubric_workpapers.prepare and invoke only for newly eligible, unreviewed rows
+inside the existing serial lease. Preserve previous receipts and link the
+successor validation and scoring records with the existing stage recorder.
+Require separate review of the changed digest. A market-dependent assessment
+requires the native S4 route. No annual workpaper authorizes historical carry.
+
+The release candidate under integration/release is unsigned. Its missing-manifest
+branch is scoped to the pinned annual replay. It cannot issue new native
+assessments, grant permissions or publish. Use the signed native manifest
+route for full FR execution. No fallback from an invalid manifest.
