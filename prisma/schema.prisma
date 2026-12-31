@@ -272,6 +272,7 @@ model FundamentalObservation {
   availabilityAssessments FundamentalAvailabilityAssessment[]
   snapshotMembers FundamentalSnapshotMember[]
   derivationInputs FundamentalDerivationInput[]
+  purposeBindings FundamentalObservationPurposeBinding[]
   id String @id
   securityId String @map("security_id")
   security Security @relation(fields: [securityId], references: [id], onDelete: Restrict, onUpdate: Restrict)
@@ -302,9 +303,26 @@ model FundamentalObservation {
   @@map("fundamental_observation")
 }
 
+model FundamentalObservationPurposeBinding {
+  observationId String @map("observation_id")
+  observation FundamentalObservation @relation(fields: [observationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  purpose String
+  authorizedConsumer String @map("authorized_consumer")
+  economicCutoff String @map("economic_cutoff")
+  knowledgeTime String @map("knowledge_time")
+  authorityReference String @map("authority_reference")
+  recordedAt String @map("recorded_at")
+  body String
+  bodyHash String @map("body_hash")
+  @@id([observationId, purpose, authorizedConsumer, economicCutoff, knowledgeTime])
+  @@index([purpose, authorizedConsumer, economicCutoff, knowledgeTime])
+  @@map("fundamental_observation_purpose_binding")
+}
+
 model FundamentalDerivation {
   snapshotMembers FundamentalSnapshotDerivedMember[]
   context FundamentalDerivationContext?
+  purposeBindings FundamentalDerivationPurposeBinding[]
   id String @id
   securityId String @map("security_id")
   security Security @relation(fields: [securityId], references: [id], onDelete: Restrict, onUpdate: Restrict)
@@ -339,6 +357,22 @@ model FundamentalDerivationContext {
   supersedesDerivationId String? @map("supersedes_derivation_id")
   @@index([derivationId, economicCutoff, knowledgeTime])
   @@map("fundamental_derivation_context")
+}
+
+model FundamentalDerivationPurposeBinding {
+  derivationId String @map("derivation_id")
+  derivation FundamentalDerivation @relation(fields: [derivationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  purpose String
+  authorizedConsumer String @map("authorized_consumer")
+  economicCutoff String @map("economic_cutoff")
+  knowledgeTime String @map("knowledge_time")
+  authorityReference String @map("authority_reference")
+  recordedAt String @map("recorded_at")
+  body String
+  bodyHash String @map("body_hash")
+  @@id([derivationId, purpose, authorizedConsumer, economicCutoff, knowledgeTime])
+  @@index([purpose, authorizedConsumer, economicCutoff, knowledgeTime])
+  @@map("fundamental_derivation_purpose_binding")
 }
 
 model IncrementalScoringCache {

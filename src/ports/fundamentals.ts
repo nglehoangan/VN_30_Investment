@@ -10,6 +10,8 @@ export interface FundamentalRepository {
   findImport(id: string): Promise<FundamentalImportBatch | null>;
   findCapture(id: string): Promise<FundamentalRawCapture | null>;
   findObservation(id: string): Promise<FundamentalObservation | null>;
+  appendObservationPurposeBinding?(binding: import('@/infrastructure/repositories/fundamentals').FundamentalObservationPurposeBinding): Promise<void>;
+  findObservationPurposeBinding?(observationId:string,purpose:string,authorizedConsumer:string,economicCutoff:string,knowledgeTime:string): Promise<import('@/infrastructure/repositories/fundamentals').FundamentalObservationPurposeBinding|null>;
 }
 
 /** Raw document collection only: no canonical financial observations. */
@@ -49,6 +51,9 @@ export interface FundamentalDerivationRepository {
   appendContext(context: import('@/infrastructure/repositories/fundamental-derivation').FundamentalDerivationContext): Promise<void>;
   findContext(derivationId:string): Promise<import('@/infrastructure/repositories/fundamental-derivation').FundamentalDerivationContext|null>;
   find(id:string): Promise<import('@/domain/fundamentals/derivation').DerivationAssessment|null>;
+  appendDerivationPurposeBinding?(binding: import('@/infrastructure/repositories/fundamental-derivation').FundamentalDerivationPurposeBinding): Promise<void>;
+  findDerivationPurposeBinding?(derivationId:string,purpose:string,authorizedConsumer:string,economicCutoff:string,knowledgeTime:string): Promise<import('@/infrastructure/repositories/fundamental-derivation').FundamentalDerivationPurposeBinding|null>;
+  appendPurposeDerivedMetric?(metric: import('@/infrastructure/repositories/fundamental-derivation').PurposeDerivedMetric): Promise<void>;
 }
 
 export interface FundamentalSnapshotRepository {

@@ -9,6 +9,16 @@ import { ConflictError, DataIntegrityError } from '@/shared/errors';
 import { comparableKey } from '@/domain/fundamentals/normalization';
 import { methodologyId } from '@/shared/ids';
 
+export interface FundamentalObservationPurposeBinding {
+  readonly observationId:string;
+  readonly purpose:'CURRENT_FORMAL_VALUATION'|'HISTORICAL_REPLAY'|'RESEARCH_ONLY';
+  readonly authorizedConsumer:string;
+  readonly economicCutoff:string;
+  readonly knowledgeTime:string;
+  readonly authorityReference:string;
+  readonly recordedAt:string;
+}
+
 const hash=(body:string)=>createHash('sha256').update(body).digest('hex');
 const encode=(value:unknown)=>{const body=JSON.stringify(value);return {body,bodyHash:hash(body)};};
 function stored<T>(row:{id:string;body:string;bodyHash:string}, validate:(value:T)=>T): T {
@@ -98,6 +108,28 @@ export class PrismaFundamentals implements FundamentalRepository {
         if(o.revisionKind==='ISSUER_RESTATEMENT') requireFundamental(o.publication.evidenceReference!==null && o.publication.evidenceReference!==old.publication.evidenceReference,'RESTATEMENT_REQUIRES_OWN_DISCLOSURE');
       }
       return o;
+    }catch(error){failure(error);}
+  }
+  async appendObservationPurposeBinding(binding:FundamentalObservationPurposeBinding){
+    requireFundamental(['CURRENT_FORMAL_VALUATION','HISTORICAL_REPLAY','RESEARCH_ONLY'].includes(binding.purpose),'PURPOSE_BINDING_UNSUPPORTED');
+    requireFundamental(binding.authorizedConsumer.trim().length>0&&binding.authorityReference.trim().length>0,'PURPOSE_BINDING_REFERENCE_REQUIRED');
+    fundamentalId(binding.observationId);
+    const observation=await this.findObservation(binding.observationId);
+    requireFundamental(observation,'PURPOSE_BINDING_OBSERVATION_REQUIRED');
+    requireFundamental(binding.purpose==='HISTORICAL_REPLAY'?observation.scope==='FORMAL':observation.scope!=='FORMAL'||binding.purpose==='CURRENT_FORMAL_VALUATION','PURPOSE_SCOPE_BOUNDARY');
+    const body=JSON.stringify(binding),bodyHash=hash(body);
+    try{await this.client.$executeRawUnsafe('INSERT INTO fundamental_observation_purpose_binding VALUES(?,?,?,?,?,?,?,?,?)',binding.observationId,binding.purpose,binding.authorizedConsumer,binding.economicCutoff,binding.knowledgeTime,binding.authorityReference,binding.recordedAt,body,bodyHash);}
+    catch(error){failure(error);}
+  }
+  async findObservationPurposeBinding(observationId:string,purpose:string,authorizedConsumer:string,economicCutoff:string,knowledgeTime:string){
+    fundamentalId(observationId);
+    try{
+      const row=(await this.client.$queryRawUnsafe<Array<{observation_id:string;purpose:string;authorized_consumer:string;economic_cutoff:string;knowledge_time:string;authority_reference:string;recorded_at:string;body:string;body_hash:string}>>('SELECT * FROM fundamental_observation_purpose_binding WHERE observation_id=? AND purpose=? AND authorized_consumer=? AND economic_cutoff=? AND knowledge_time=?',observationId,purpose,authorizedConsumer,economicCutoff,knowledgeTime))[0];
+      if(!row)return null;
+      requireFundamental(hash(row.body)===row.body_hash,'OBSERVATION_PURPOSE_BODY_HASH');
+      const binding=JSON.parse(row.body) as FundamentalObservationPurposeBinding;
+      requireFundamental(binding.observationId===row.observation_id&&binding.purpose===row.purpose&&binding.authorizedConsumer===row.authorized_consumer&&binding.economicCutoff===row.economic_cutoff&&binding.knowledgeTime===row.knowledge_time&&binding.authorityReference===row.authority_reference&&binding.recordedAt===row.recorded_at,'OBSERVATION_PURPOSE_METADATA_MISMATCH');
+      return binding;
     }catch(error){failure(error);}
   }
 }

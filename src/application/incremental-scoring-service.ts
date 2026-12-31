@@ -5,7 +5,7 @@ import { deepFreeze } from "@/domain/portfolio/transaction";
 
 export interface IncrementalScoringCache {
   find(key: string): Scorecard | null | Promise<Scorecard | null>;
-  save(card: Scorecard): void | Promise<void>;
+  save(card: Scorecard): unknown;
 }
 
 export interface IncrementalScoreRequest {

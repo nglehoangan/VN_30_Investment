@@ -1,4 +1,5 @@
 import type { PrismaClient,Prisma } from '@/infrastructure/db/generated/client';
+import {createHash} from 'node:crypto';
 import type { FundamentalDerivationRepository } from '@/ports/fundamentals';
 import { deriveFundamentals } from '@/domain/fundamentals/derivation';
 import type { DerivationAssessment } from '@/domain/fundamentals/derivation';
@@ -19,6 +20,36 @@ export interface FundamentalDerivationContext {
   readonly formulaVersion:string;
   readonly dependencyIdentity:string;
   readonly supersedesDerivationId:string|null;
+}
+export interface FundamentalDerivationPurposeBinding {
+  readonly derivationId:string;
+  readonly purpose:'CURRENT_FORMAL_VALUATION'|'HISTORICAL_REPLAY'|'RESEARCH_ONLY';
+  readonly authorizedConsumer:string;
+  readonly economicCutoff:string;
+  readonly knowledgeTime:string;
+  readonly authorityReference:string;
+  readonly recordedAt:string;
+}
+
+export interface PurposeDerivedMetric {
+  readonly id:string;
+  readonly securityId:string;
+  readonly ticker:string;
+  readonly metric:string;
+  readonly economicVariant:'REPORTED'|'NORMALIZED'|'FORECAST'|'VALUATION_ASSUMPTION';
+  readonly value:string|null;
+  readonly status:'CALCULATED'|'N_R';
+  readonly reason:string|null;
+  readonly unit:'RATIO'|'CURRENCY'|'CURRENCY_PER_SHARE';
+  readonly formulaVersion:string;
+  readonly period:{readonly start:string;readonly end:string};
+  readonly reportingScope:'CONSOLIDATED'|'SEPARATE_STANDALONE';
+  readonly economicCutoff:string;
+  readonly knowledgeTime:string;
+  readonly calculatedAt:string;
+  readonly observationIds:readonly string[];
+  readonly sourceHash:string;
+  readonly authorityReference:string;
 }
 /** Append-only arithmetic artifacts. No fact selection, availability evaluator or scoring integration. */
 export class PrismaFundamentalDerivation implements FundamentalDerivationRepository {
@@ -69,6 +100,53 @@ export class PrismaFundamentalDerivation implements FundamentalDerivationReposit
         dependencyIdentity:row.dependencyIdentity,supersedesDerivationId:row.supersedesDerivationId,
       }:null;
     }catch(error){throw new DataIntegrityError({cause:error});}
+  }
+  async appendDerivationPurposeBinding(binding:FundamentalDerivationPurposeBinding){
+    requireFundamental(['CURRENT_FORMAL_VALUATION','HISTORICAL_REPLAY','RESEARCH_ONLY'].includes(binding.purpose),'DERIVATION_PURPOSE_UNSUPPORTED');
+    requireFundamental(binding.authorizedConsumer.trim().length>0&&binding.authorityReference.trim().length>0,'DERIVATION_PURPOSE_REFERENCE_REQUIRED');
+    fundamentalId(binding.derivationId);
+    const derivation=await this.find(binding.derivationId);
+    requireFundamental(derivation,'DERIVATION_PURPOSE_DERIVATION_REQUIRED');
+    requireFundamental(binding.purpose==='HISTORICAL_REPLAY'?derivation.request.scope==='FORMAL':derivation.request.scope!=='FORMAL'||binding.purpose==='CURRENT_FORMAL_VALUATION','DERIVATION_PURPOSE_SCOPE_BOUNDARY');
+    const body=JSON.stringify(binding),bodyHash=normalizationHash(binding);
+    try{await this.client.$executeRawUnsafe('INSERT INTO fundamental_derivation_purpose_binding VALUES(?,?,?,?,?,?,?,?,?)',binding.derivationId,binding.purpose,binding.authorizedConsumer,binding.economicCutoff,binding.knowledgeTime,binding.authorityReference,binding.recordedAt,body,bodyHash);}
+    catch(error){throw new DataIntegrityError({cause:error});}
+  }
+  async findDerivationPurposeBinding(derivationId:string,purpose:string,authorizedConsumer:string,economicCutoff:string,knowledgeTime:string){
+    fundamentalId(derivationId);
+    try{
+      const rows=await this.client.$queryRawUnsafe('SELECT * FROM fundamental_derivation_purpose_binding WHERE derivation_id=? AND purpose=? AND authorized_consumer=? AND economic_cutoff=? AND knowledge_time=?',derivationId,purpose,authorizedConsumer,economicCutoff,knowledgeTime) as Array<{derivation_id:string;purpose:string;authorized_consumer:string;economic_cutoff:string;knowledge_time:string;authority_reference:string;recorded_at:string;body:string;body_hash:string}>;
+      const row=rows[0];
+      if(!row)return null;
+      requireFundamental(createHash('sha256').update(row.body).digest('hex')===row.body_hash,'DERIVATION_PURPOSE_BODY_HASH');
+      const binding=JSON.parse(row.body) as FundamentalDerivationPurposeBinding;
+      requireFundamental(binding.derivationId===row.derivation_id&&binding.purpose===row.purpose&&binding.authorizedConsumer===row.authorized_consumer&&binding.economicCutoff===row.economic_cutoff&&binding.knowledgeTime===row.knowledge_time&&binding.authorityReference===row.authority_reference&&binding.recordedAt===row.recorded_at,'DERIVATION_PURPOSE_METADATA_MISMATCH');
+      return binding;
+    }catch(error){throw new DataIntegrityError({cause:error});}
+  }
+  async appendPurposeDerivedMetric(metric:PurposeDerivedMetric){
+    fundamentalId(metric.id);
+    requireFundamental(typeof metric.metric==='string'&&metric.metric.trim().length>0,'PURPOSE_DERIVATION_METRIC_REQUIRED');
+    requireFundamental(metric.status==='CALCULATED'?metric.value!==null&&metric.reason===null:metric.value===null&&typeof metric.reason==='string','PURPOSE_DERIVATION_VALUE_STATUS');
+    requireFundamental(metric.observationIds.length===2?new Set(metric.observationIds).size===2:true,'PURPOSE_DERIVATION_OPERAND_UNIQUE');
+    for(const observationId of metric.observationIds)fundamentalId(observationId);
+    const body=JSON.stringify({contract:'purpose-derived-metric-v1',...metric});
+    const bodyHash=normalizationHash(JSON.parse(body));
+    try{await this.client.$transaction(async tx=>{
+      await tx.fundamentalDerivation.create({data:{id:metric.id,securityId:metric.securityId,recordedAt:metric.calculatedAt,status:metric.status==='CALCULATED'?'CALCULATED':'N_R',body,bodyHash}});
+      for(const [operand,observationId] of metric.observationIds.entries()){
+        await tx.fundamentalDerivationInput.create({data:{derivationId:metric.id,operand,position:0,observationId}});
+      }
+      await tx.fundamentalDerivationContext.create({data:{
+        derivationId:metric.id,metricVariant:metric.economicVariant,economicCutoff:metric.economicCutoff,
+        knowledgeTime:metric.knowledgeTime,reportingScope:metric.reportingScope,
+        formulaVersion:metric.formulaVersion,dependencyIdentity:`purpose:${metric.metric}:${metric.sourceHash}`,
+        supersedesDerivationId:null,
+      }});
+      await tx.$executeRawUnsafe('INSERT INTO fundamental_derivation_purpose_binding VALUES(?,?,?,?,?,?,?,?,?)',
+        metric.id,'CURRENT_FORMAL_VALUATION','CURRENT_FINANCIAL_DATA',metric.economicCutoff,metric.knowledgeTime,
+        metric.authorityReference,metric.calculatedAt,body,bodyHash);
+    });}catch(error){throw new DataIntegrityError({cause:error});}
   }
   async find(id:string){
     fundamentalId(id);try{

@@ -41,7 +41,7 @@ describe("Phase F3 end-to-end isolated acceptance", () => {
     const cache = new Map<string, typeof scorecard>();
     const incremental = new IncrementalScoringService({
       find: key => cache.get(key) ?? null,
-      save: card => cache.set(card.id, card),
+      save: card => { cache.set(card.id, card); },
     }, engine);
     const initial = await incremental.execute({ key: input.id, input, changedRubricIds: input.assessments.map(a => a.subcategory), priorCard: null });
     const unchanged = await incremental.execute({ key: input.id, input, changedRubricIds: [], priorCard: initial.card });

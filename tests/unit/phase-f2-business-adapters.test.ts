@@ -101,7 +101,7 @@ describe("Phase F2 business-service adapters", () => {
 
   it("incremental scoring service performs real initial and no-change reuse", async () => {
     const cache = new Map<string, Scorecard>();
-    const store = { find: (key: string) => cache.get(key) ?? null, save: (card: Scorecard) => cache.set(card.id, card) };
+    const store = { find: (key: string) => cache.get(key) ?? null, save: (card: Scorecard) => { cache.set(card.id, card); } };
     const input = fixture();
     const service = new IncrementalScoringService(store);
     const initial = await service.execute({ key: input.id, input, changedRubricIds: input.assessments.map(a => a.subcategory), priorCard: null });

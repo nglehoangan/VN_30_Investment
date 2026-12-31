@@ -63,7 +63,7 @@ if (fn === "formal_scoring" || fn === "ranking") {
   const cache = new Map<string, typeof scorecard>();
   const incremental = new IncrementalScoringService({
     find: key => cache.get(key) ?? null,
-    save: card => cache.set(card.id, card),
+    save: card => { cache.set(card.id, card); },
   }, engine);
   const changed = scenario === "unchanged" ? []
     : scenario === "price" ? ["VAL-PRIMARY", "VAL-RET", "VAL-MOS", "RG-UNC"]
