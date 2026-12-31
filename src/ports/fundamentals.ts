@@ -46,6 +46,8 @@ export interface FundamentalNormalizationRepository {
 
 export interface FundamentalDerivationRepository {
   append(assessment: import('@/domain/fundamentals/derivation').DerivationAssessment): Promise<void>;
+  appendContext(context: import('@/infrastructure/repositories/fundamental-derivation').FundamentalDerivationContext): Promise<void>;
+  findContext(derivationId:string): Promise<import('@/infrastructure/repositories/fundamental-derivation').FundamentalDerivationContext|null>;
   find(id:string): Promise<import('@/domain/fundamentals/derivation').DerivationAssessment|null>;
 }
 

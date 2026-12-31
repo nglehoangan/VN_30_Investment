@@ -1,5 +1,4 @@
 import { mkdtempSync, rmSync, mkdirSync, copyFileSync, writeFileSync, readdirSync } from "node:fs";
-import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { loadDatabaseConfig } from "@/infrastructure/config/database";
@@ -8,13 +7,15 @@ import { openDatabase } from "@/infrastructure/db/client";
 import { PrismaMethodologyRegistry } from "@/infrastructure/repositories/methodology-registry";
 /** No caller target or inherited DATABASE_URL: every invocation owns a new private temp directory. */
 export async function testDatabase(options: { readinessBaseline?: boolean; snapshotBaseline?: boolean; derivationBaseline?: boolean; normalizationBaseline?: boolean; fundamentalsBaseline?: boolean; foundationOnly?: boolean; portfolioOnly?: boolean; scoringOnly?: boolean; decisionOnly?: boolean; approvedDecisionOnly?: boolean; workflowOnly?: boolean; monotonicDecisionOnly?: boolean } = {}) {
-  const directory = mkdtempSync(path.join(tmpdir(), "vn30-test-db-"));
-  const config = loadDatabaseConfig({ DATABASE_URL: `file:${path.join(directory, "fixture data.sqlite")}` }, process.cwd());
+  const testRoot = path.join(process.cwd(), "data", ".vitest-fixtures");
+  mkdirSync(testRoot, { recursive: true });
+  const directory = mkdtempSync(path.join(testRoot, "vn30-test-db-"));
+  const config = loadDatabaseConfig({ DATABASE_URL: `file:${path.join(directory, "fixture.sqlite")}` }, process.cwd());
   function migration(command: "migrate" | "status") {
     const result = spawnSync(process.execPath, ["scripts/database.mjs", command, "--no-env-file"], {
       cwd: process.cwd(), env: { ...process.env, DATABASE_URL: config.url }, encoding: "utf8", timeout: 25000,
     });
-    if (result.status !== 0) throw new Error(`Test migration ${command} failed (exit ${result.status}); test DB only`);
+    if (result.status !== 0) throw new Error(`Test migration ${command} failed (exit ${result.status}); test DB only\n${result.stdout ?? ""}\n${result.stderr ?? ""}`);
     return result.status;
   }
   try {

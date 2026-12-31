@@ -25,11 +25,14 @@ export function loadDatabaseConfig(environment: Readonly<Record<string, string |
   const supplied = environment.DATABASE_URL;
   const value = supplied === undefined ? `file:${path.join(/* turbopackIgnore: true */ root, "data", "vn30.sqlite")}` : supplied;
   if (!urlSchema.safeParse(value).success) throw databaseConfigurationError();
-  const filePath = path.resolve(value.slice(5));
-  if (!path.isAbsolute(value.slice(5)) || !/\.(?:sqlite3?|db)$/.test(filePath)) throw databaseConfigurationError();
+  const rawFilePath = process.platform === "win32" && /^\/[A-Za-z]:[\\/]/.test(value.slice(5))
+    ? value.slice(6)
+    : value.slice(5);
+  const filePath = path.resolve(rawFilePath);
+  if (!path.isAbsolute(rawFilePath) || !/\.(?:sqlite3?|db)$/.test(filePath)) throw databaseConfigurationError();
   assertPrivateLocation(filePath, root);
   const canonicalPath = process.platform === "win32"
-    ? `file:/${filePath.replace(/\\/g, "/")}`
+    ? `file:${filePath.replace(/\\/g, "/")}`
     : `file:${filePath}`;
   return Object.freeze({ url: canonicalPath, filePath, projectDirectory: root });
 }

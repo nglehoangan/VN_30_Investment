@@ -28,6 +28,17 @@ it('persists exact formula/input/adjustment lineage atomically, reopens and reta
   try{expect(await new PrismaFundamentalDerivation(reopened).find(r.id)).toEqual(r);}finally{await reopened.$disconnect();}
  }finally{await db.close();}
 },30_000);
+it('persists additive cutoff/knowledge/reporting/formula/dependency/supersession context',async()=>{
+ const db=await testDatabase();try{
+  const s=await setup(db),r=await s.service.run(s.input.request);
+  const context={derivationId:r.id,metricVariant:'AS_REPORTED',economicCutoff:r.request.periodEnd,
+    knowledgeTime:r.recordedAt,reportingScope:'CONSOLIDATED',formulaVersion:r.crosswalk.formulaVersion,
+    dependencyIdentity:'ROE:FY2025',supersedesDerivationId:null};
+  await s.results.appendContext(context);
+  expect(await s.results.findContext(r.id)).toEqual(context);
+  await expect(db.client.$executeRawUnsafe('UPDATE fundamental_derivation_context SET formula_version=? WHERE derivation_id=?','v2',r.id)).rejects.toThrow();
+ }finally{await db.close();}
+},30_000);
 it('rejects forged output, missing inputs and formal proposed release without partial writes',async()=>{
  const db=await testDatabase();try{
   const s=await setup(db),r=deriveFundamentals(s.input);

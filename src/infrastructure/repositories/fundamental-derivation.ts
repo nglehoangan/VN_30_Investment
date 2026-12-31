@@ -10,6 +10,16 @@ import { PrismaFundamentals } from './fundamentals';
 import { PrismaMethodologyRegistry } from './methodology-registry';
 import { methodologyId } from '@/shared/ids';
 import { DataIntegrityError } from '@/shared/errors';
+export interface FundamentalDerivationContext {
+  readonly derivationId:string;
+  readonly metricVariant:string;
+  readonly economicCutoff:string;
+  readonly knowledgeTime:string;
+  readonly reportingScope:string;
+  readonly formulaVersion:string;
+  readonly dependencyIdentity:string;
+  readonly supersedesDerivationId:string|null;
+}
 /** Append-only arithmetic artifacts. No fact selection, availability evaluator or scoring integration. */
 export class PrismaFundamentalDerivation implements FundamentalDerivationRepository {
   constructor(private readonly client:PrismaClient|Prisma.TransactionClient,private readonly registry:RegistryRelease=loadCanonicalRegistry(),private readonly binding:RegistryApprovalBinding|null=null){}
@@ -35,6 +45,30 @@ export class PrismaFundamentalDerivation implements FundamentalDerivationReposit
       await tx.fundamentalDerivation.create({data:{id:checked.id,securityId:checked.request.securityId,recordedAt:checked.recordedAt,status:checked.status,body,bodyHash:normalizationHash(checked)}});
       for(const [operand,spec] of checked.request.operands.entries())for(const [position,observationId] of spec.observationIds.entries())await tx.fundamentalDerivationInput.create({data:{derivationId:checked.id,operand,position,observationId}});
     });}catch(error){throw new DataIntegrityError({cause:error});}
+  }
+  async appendContext(context:FundamentalDerivationContext){
+    for(const value of [context.derivationId,context.metricVariant,context.economicCutoff,context.knowledgeTime,context.reportingScope,context.formulaVersion,context.dependencyIdentity]){
+      if(typeof value!=='string'||!value.trim())throw new DataIntegrityError({cause:new Error('DERIVATION_CONTEXT_REQUIRED')});
+    }
+    try{await this.client.$transaction(async tx=>{
+      await tx.fundamentalDerivationContext.create({data:{
+        derivationId:context.derivationId,metricVariant:context.metricVariant,
+        economicCutoff:context.economicCutoff,knowledgeTime:context.knowledgeTime,
+        reportingScope:context.reportingScope,formulaVersion:context.formulaVersion,
+        dependencyIdentity:context.dependencyIdentity,supersedesDerivationId:context.supersedesDerivationId,
+      }});
+    });}catch(error){throw new DataIntegrityError({cause:error});}
+  }
+  async findContext(derivationId:string){
+    fundamentalId(derivationId);
+    try{
+      const row=await this.client.fundamentalDerivationContext.findUnique({where:{derivationId}});
+      return row?{
+        derivationId:row.derivationId,metricVariant:row.metricVariant,economicCutoff:row.economicCutoff,
+        knowledgeTime:row.knowledgeTime,reportingScope:row.reportingScope,formulaVersion:row.formulaVersion,
+        dependencyIdentity:row.dependencyIdentity,supersedesDerivationId:row.supersedesDerivationId,
+      }:null;
+    }catch(error){throw new DataIntegrityError({cause:error});}
   }
   async find(id:string){
     fundamentalId(id);try{

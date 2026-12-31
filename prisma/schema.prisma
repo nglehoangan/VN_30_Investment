@@ -304,6 +304,7 @@ model FundamentalObservation {
 
 model FundamentalDerivation {
   snapshotMembers FundamentalSnapshotDerivedMember[]
+  context FundamentalDerivationContext?
   id String @id
   securityId String @map("security_id")
   security Security @relation(fields: [securityId], references: [id], onDelete: Restrict, onUpdate: Restrict)
@@ -324,6 +325,39 @@ model FundamentalDerivationInput {
   observation FundamentalObservation @relation(fields: [observationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   @@id([derivationId, operand, position])
   @@map("fundamental_derivation_input")
+}
+
+model FundamentalDerivationContext {
+  derivationId String @id @map("derivation_id")
+  derivation FundamentalDerivation @relation(fields: [derivationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  metricVariant String @map("metric_variant")
+  economicCutoff String @map("economic_cutoff")
+  knowledgeTime String @map("knowledge_time")
+  reportingScope String @map("reporting_scope")
+  formulaVersion String @map("formula_version")
+  dependencyIdentity String @map("dependency_identity")
+  supersedesDerivationId String? @map("supersedes_derivation_id")
+  @@index([derivationId, economicCutoff, knowledgeTime])
+  @@map("fundamental_derivation_context")
+}
+
+model IncrementalScoringCache {
+  key String @id
+  ticker String
+  securityId String @map("security_id")
+  economicCutoff String @map("economic_cutoff")
+  knowledgeTime String @map("knowledge_time")
+  metricVariant String @map("metric_variant")
+  reportingScope String @map("reporting_scope")
+  formulaVersion String @map("formula_version")
+  dependencyIdentity String @map("dependency_identity")
+  supersedesCacheKey String? @map("supersedes_cache_key")
+  cardBody String @map("card_body")
+  cardHash String @map("card_hash")
+  recordedAt String @map("recorded_at")
+  @@index([ticker, economicCutoff, knowledgeTime])
+  @@index([dependencyIdentity, supersedesCacheKey])
+  @@map("incremental_scoring_cache")
 }
 
 model FundamentalAvailabilityAssessment {
